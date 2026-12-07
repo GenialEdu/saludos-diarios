@@ -1,51 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <!-- Fondo blanco puro -->
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+
+  <!-- Definiciones de gradientes y estilos -->
   <defs>
-    <linearGradient id="glow" x1="540" y1="150" x2="540" y2="450" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6d4c9b" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#6d4c9b" stop-opacity="0"/>
+    <linearGradient id="pathGradient" x1="540" y1="950" x2="540" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6d4c9b" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#9575cd" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#d1c4e9" stop-opacity="0.3"/>
     </linearGradient>
-    <linearGradient id="pathGrad" x1="540" y1="700" x2="540" y2="1200" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#b8a9c9"/>
-      <stop offset="100%" stop-color="#6d4c9b"/>
+    
+    <linearGradient id="starGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb74d"/>
+      <stop offset="100%" stop-color="#ffa726"/>
     </linearGradient>
+
+    <radialGradient id="glow" cx="540" cy="300" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b39ddb" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" fill="#ffffff"/>
+  <!-- Resplandor sutil superior -->
+  <circle cx="540" cy="300" r="350" fill="url(#glow)"/>
 
-  <!-- Halo de luz superior (esperanza de Adviento) -->
-  <circle cx="540" cy="300" r="220" fill="url(#glow)"/>
+  <!-- Estrellas minimalistas de Adviento (esperanza) -->
+  <g opacity="0.8">
+    <!-- Estrella principal (Guía) -->
+    <path d="M540 220 L548 255 L583 263 L548 271 L540 306 L532 271 L497 263 L532 255 Z" fill="url(#starGradient)"/>
+    <circle cx="540" cy="263" r="3" fill="#fff"/>
 
-  <!-- Estreya guía minimalista en lo alto -->
-  <g transform="translate(540, 220)">
-    <path d="M 0,-50 L 12,-12 L 50,0 L 12,12 L 0,50 L -12,12 L -50,0 L -12,-12 Z" fill="#6d4c9b"/>
-    <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+    <!-- Pequeñas estrellas secundarias -->
+    <path d="M380 320 L384 335 L399 339 L384 343 L380 358 L376 343 L361 339 L376 335 Z" fill="#b39ddb" opacity="0.6"/>
+    <path d="M700 280 L703 292 L715 295 L703 298 L700 310 L697 298 L685 295 L697 292 Z" fill="#b39ddb" opacity="0.6"/>
+    
+    <circle cx="450" cy="200" r="2" fill="#9575cd" opacity="0.5"/>
+    <circle cx="620" cy="230" r="1.5" fill="#9575cd" opacity="0.5"/>
+    <circle cx="330" cy="400" r="2" fill="#9575cd" opacity="0.4"/>
+    <circle cx="750" cy="370" r="2.5" fill="#9575cd" opacity="0.4"/>
   </g>
 
-  <!-- Elementos de paisaje minimalista (Colinas lejanas) -->
-  <path d="M 180,900 Q 360,780 540,820 T 900,850 L 900,1350 L 180,1350 Z" fill="#f3f0f7"/>
-  <path d="M 180,980 Q 400,900 540,930 T 900,950 L 900,1350 L 180,1350 Z" fill="#e2d9ec"/>
+  <!-- Colinas minimalistas en capas (Tonos Adviento: Morados suaves) -->
+  <g>
+    <!-- Colina lejana -->
+    <path d="M 0 850 Q 300 780 540 820 T 1080 800 L 1080 1350 L 0 1350 Z" fill="#ede7f6"/>
+    
+    <!-- Colina mediana -->
+    <path d="M 0 920 Q 400 850 700 900 T 1080 880 L 1080 1350 L 0 1350 Z" fill="#d1c4e9" opacity="0.7"/>
 
-  <!-- Camino sinuoso hacia la luz -->
-  <path d="M 540,1250 C 540,1100 480,950 520,850 C 550,770 540,700 540,700 C 540,700 530,770 560,850 C 600,950 540,1100 540,1250 Z" fill="url(#pathGrad)"/>
+    <!-- Colina cercana principal -->
+    <path d="M 0 1000 Q 250 940 540 980 T 1080 960 L 1080 1350 L 0 1350 Z" fill="#b39ddb" opacity="0.5"/>
+  </g>
 
-  <!-- Velas / Pilares minimalistas laterales (simbolizando las semanas de Adviento) -->
-  <!-- Par izquierdo -->
-  <rect x="320" y="850" width="16" height="80" rx="4" fill="#d4c9e2"/>
-  <ellipse cx="328" cy="850" rx="8" ry="4" fill="#6d4c9b"/>
-  <path d="M 328,835 Q 332,842 328,848 Q 324,842 328,835 Z" fill="#6d4c9b" opacity="0.6"/>
+  <!-- El Camino (Convergencia hacia arriba, simbolizando el viaje/adviento) -->
+  <g>
+    <!-- Sombra suave del camino -->
+    <path d="M 500 1150 C 510 950 520 700 538 480 L 542 480 C 560 700 570 950 580 1150 Z" fill="#d1c4e9" opacity="0.3"/>
+    
+    <!-- Camino principal -->
+    <path d="M 515 1150 C 522 950 530 700 538 480 L 542 480 C 550 700 558 950 565 1150 Z" fill="url(#pathGradient)"/>
+  </g>
 
-  <rect x="260" y="900" width="16" height="70" rx="4" fill="#d4c9e2"/>
-  <ellipse cx="268" cy="900" rx="8" ry="4" fill="#6d4c9b"/>
-  <path d="M 268,885 Q 272,892 268,898 Q 264,892 268,885 Z" fill="#6d4c9b" opacity="0.6"/>
+  <!-- Elementos botánicos estilizados minimalistas (Bordes del camino) -->
+  <g fill="#5e35b1" opacity="0.8">
+    <!-- Lado izquierdo -->
+    <path d="M 500 1050 Q 490 1030 470 1035 Q 490 1055 480 1075 Z"/>
+    <path d="M 480 1000 Q 465 985 450 995 Q 465 1010 455 1030 Z"/>
+    <path d="M 460 920 Q 440 910 435 925 Q 450 935 440 955 Z"/>
+    <path d="M 490 850 Q 475 835 460 845 Q 475 860 465 880 Z"/>
 
-  <!-- Par derecho -->
-  <rect x="744" y="850" width="16" height="80" rx="4" fill="#d4c9e2"/>
-  <ellipse cx="752" cy="850" rx="8" ry="4" fill="#6d4c9b"/>
-  <path d="M 752,835 Q 756,842 752,848 Q 748,842 752,835 Z" fill="#6d4c9b" opacity="0.6"/>
+    <!-- Lado derecho -->
+    <path d="M 580 1060 Q 595 1040 615 1045 Q 595 1065 605 1085 Z"/>
+    <path d="M 600 980 Q 620 970 625 985 Q 610 995 620 1015 Z"/>
+    <path d="M 620 900 Q 635 885 650 895 Q 635 910 645 930 Z"/>
+    <path d="M 590 820 Q 610 810 615 825 Q 600 835 610 855 Z"/>
+  </g>
 
-  <rect x="804" y="900" width="16" height="70" rx="4" fill="#d4c9e2"/>
-  <ellipse cx="812" cy="900" rx="8" ry="4" fill="#6d4c9b"/>
-  <path d="M 812,885 Q 816,892 812,898 Q 808,892 812,885 Z" fill="#6d4c9b" opacity="0.6"/>
+  <!-- Siluetas sutiles de árboles de Adviento (abetos minimalistas) -->
+  <g fill="#7e57c2" opacity="0.4">
+    <!-- Grupo izquierdo -->
+    <polygon points="350,980 330,1020 370,1020"/>
+    <polygon points="350,960 335,990 365,990"/>
+    
+    <polygon points="280,930 260,980 300,980"/>
+    <polygon points="280,900 265,940 295,940"/>
 
+    <!-- Grupo derecho -->
+    <polygon points="730,950 710,990 750,990"/>
+    <polygon points="730,920 715,960 745,960"/>
+
+    <polygon points="810,910 790,960 830,960"/>
+    <polygon points="810,880 795,920 825,920"/>
+  </g>
+
+  <!-- Marco estético perimetral muy sutil (opcional, refuerza el diseño limpio) -->
+  <rect x="60" y="60" width="960" height="1230" fill="none" stroke="#ede7f6" stroke-width="2"/>
 </svg>
