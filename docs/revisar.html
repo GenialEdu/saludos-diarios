@@ -345,7 +345,11 @@ async function enviarAhora(card, fecha, tipo, btn) {
   try {
     const r = await fetch(CFG.telegram_func, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: CFG.supabase_key,
+        Authorization: 'Bearer ' + CFG.supabase_key,
+      },
       body: JSON.stringify({ fecha, tipo }),
     });
     const t = await r.json().catch(() => ({}));
