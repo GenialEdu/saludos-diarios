@@ -43,7 +43,7 @@ EVANGELIO_FALLBACK = "https://categpt.chat/api/v1/feast?locale=es&date={fecha}"
 LITURCAL = "https://liturcal.org/api/v1/es/days/{fecha}.json"
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
 
 ANCHO = 1080
