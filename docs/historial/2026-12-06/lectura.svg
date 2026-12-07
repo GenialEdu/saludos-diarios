@@ -1,80 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
-    <!-- Gradientes suaves para el camino y la estrella -->
-    <linearGradient id="pathGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#b8a9d9" />
-      <stop offset="100%" stop-color="#6d4c9b" />
+    <linearGradient id="glow" x1="540" y1="150" x2="540" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b19cd9" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    
-    <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffecb6" />
-      <stop offset="100%" stop-color="#f39c12" />
-    </linearGradient>
-
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6d4c9b" stop-opacity="0.15" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-    </radialGradient>
   </defs>
 
   <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" fill="#ffffff" />
+  <rect width="1080" height="1350" fill="#ffffff"/>
 
-  <!-- Resplandor atmosférico sutil centrado en la parte superior -->
-  <circle cx="540" cy="350" r="400" fill="url(#glow)" />
+  <!-- Resplandor superior (Estrella/Luz de Adviento) -->
+  <circle cx="540" cy="280" r="180" fill="url(#glow)"/>
 
-  <!-- Elementos decorativos minimalistas de Adviento (Colinas suaves al fondo) -->
-  <path d="M 140 1050 Q 340 920 540 980 T 940 940 L 940 1350 L 140 1350 Z" fill="#f4f1f8" />
-  <path d="M 80 1100 Q 300 1000 540 1050 T 1000 1020 L 1000 1350 L 80 1350 Z" fill="#e8e1f2" />
+  <!-- Sol / Estrella minimalista de Adviento -->
+  <circle cx="540" cy="280" r="16" fill="#6d4c9b"/>
+  <circle cx="540" cy="280" r="8" fill="#ffffff"/>
 
-  <!-- Camino sinuoso central que se ensancha hacia abajo (perspectiva) -->
-  <path d="M 500 550 C 500 700, 460 850, 420 1000 C 390 1115, 330 1250, 260 1350 L 820 1350 C 750 1250, 690 1115, 660 1000 C 620 850, 580 700, 580 550 Z" fill="url(#pathGradient)" />
+  <!-- Paisaje de colinas suaves en tonos morados y neutros (Adviento) -->
+  <!-- Colina lejana -->
+  <path d="M 180 850 Q 400 720 700 800 Q 900 850 960 900 L 960 1350 L 180 1350 Z" fill="#e8e1f2"/>
 
-  <!-- Bordes sutiles del camino para definir la línea -->
-  <path d="M 500 550 C 500 700, 460 850, 420 1000 C 390 1115, 330 1250, 260 1350" fill="none" stroke="#4a326b" stroke-width="4" stroke-linecap="round" opacity="0.6" />
-  <path d="M 580 550 C 580 700, 620 850, 660 1000 C 690 1115, 750 1250, 820 1350" fill="none" stroke="#4a326b" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+  <!-- Colina media -->
+  <path d="M 120 950 Q 350 820 650 900 Q 880 960 960 1020 L 960 1350 L 120 1350 Z" fill="#b19cd9"/>
 
-  <!-- Piedras/Hitos minimalistas a lo largo del camino -->
-  <circle cx="490" cy="680" r="8" fill="#d1c4e9" />
-  <circle cx="465" cy="780" r="10" fill="#b8a9d9" />
-  <circle cx="440" cy="890" r="12" fill="#9575cd" />
-  <circle cx="405" cy="1010" r="15" fill="#6d4c9b" />
-  
-  <circle cx="590" cy="680" r="8" fill="#d1c4e9" />
-  <circle cx="615" cy="780" r="10" fill="#b8a9d9" />
-  <circle cx="640" cy="890" r="12" fill="#9575cd" />
-  <circle cx="675" cy="1010" r="15" fill="#6d4c9b" />
+  <!-- Colina cercana -->
+  <path d="M 0 1080 Q 280 960 580 1040 Q 820 1100 1080 1150 L 1080 1350 L 0 1350 Z" fill="#6d4c9b"/>
 
-  <!-- Colinas principales del paisaje en tonos #6d4c9b y derivados suaves -->
-  <!-- Colina derecha -->
-  <path d="M 540 1350 C 540 1200, 750 1050, 1080 950 L 1080 1350 Z" fill="#d1c4e9" opacity="0.7" />
-  <!-- Colina izquierda -->
-  <path d="M 540 1350 C 540 1200, 330 1050, 0 920 L 0 1350 Z" fill="#b8a9d9" opacity="0.7" />
-  
-  <!-- Colinas delanteras (marcos laterales) -->
-  <path d="M 0 1200 Q 200 1100, 380 1350 Z" fill="#9575cd" opacity="0.4" />
-  <path d="M 1080 1150 Q 880 1080, 700 1350 Z" fill="#9575cd" opacity="0.4" />
+  <!-- El Camino sinuoso que asciende hacia la luz -->
+  <path d="M 540 1350 Q 520 1200 580 1100 Q 640 1000 520 900 Q 400 800 480 700 Q 560 600 540 450" 
+        fill="none" 
+        stroke="#ffffff" 
+        stroke-width="28" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
 
-  <!-- Elemento focal superior: La Estrella de Adviento (Guía del camino) -->
-  <g transform="translate(540, 280)">
-    <!-- Rayos sutiles de la estrella -->
-    <line x1="0" y1="-90" x2="0" y2="90" stroke="#f39c12" stroke-width="3" stroke-linecap="round" opacity="0.4" />
-    <line x1="-90" y1="0" x2="90" y2="0" stroke="#f39c12" stroke-width="3" stroke-linecap="round" opacity="0.4" />
-    <line x1="-65" y1="-65" x2="65" y2="65" stroke="#f39c12" stroke-width="2" stroke-linecap="round" opacity="0.3" />
-    <line x1="-65" y1="65" x2="65" y2="-65" stroke="#f39c12" stroke-width="2" stroke-linecap="round" opacity="0.3" />
+  <!-- Línea central sutil del camino -->
+  <path d="M 540 1350 Q 520 1200 580 1100 Q 640 1000 520 900 Q 400 800 480 700 Q 560 600 540 450" 
+        fill="none" 
+        stroke="#9575cd" 
+        stroke-width="4" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        stroke-dasharray="12 16"/>
 
-    <!-- Estrella principal de 4 puntas estilizada -->
-    <path d="M 0 -60 C 5 -15, 15 -5, 60 0 C 15 5, 5 15, 0 60 C -5 15, -15 5, -60 0 C -15 -5, -5 -15, 0 -60 Z" fill="url(#starGradient)" />
-    <!-- Pequeño núcleo brillante -->
-    <circle cx="0" cy="0" r="6" fill="#ffffff" />
-  </g>
-
-  <!-- Estrellas menores secundarias (minimalistas) -->
-  <circle cx="350" cy="200" r="3" fill="#b8a9d9" opacity="0.8" />
-  <circle cx="750" cy="180" r="2" fill="#b8a9d9" opacity="0.6" />
-  <circle cx="250" cy="320" r="2.5" fill="#b8a9d9" opacity="0.7" />
-  <circle cx="830" cy="290" r="3.5" fill="#b8a9d9" opacity="0.9" />
-  <circle cx="430" cy="130" r="2" fill="#b8a9d9" opacity="0.5" />
-  <circle cx="670" cy="120" r="3" fill="#b8a9d9" opacity="0.8" />
+  <!-- Elementos decorativos minimalistas (Pequeños árboles/puntos a los lados del camino) -->
+  <circle cx="360" cy="980" r="6" fill="#8c6bb1"/>
+  <circle cx="340" cy="1010" r="4" fill="#8c6bb1"/>
+  <circle cx="720" cy="880" r="8" fill="#ffffff" opacity="0.6"/>
+  <circle cx="700" cy="850" r="5" fill="#ffffff" opacity="0.6"/>
+  <circle cx="680" cy="890" r="4" fill="#ffffff" opacity="0.6"/>
 
 </svg>
