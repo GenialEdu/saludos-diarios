@@ -1,10 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <linearGradient id="glow" x1="540" y1="150" x2="540" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6d4c9b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#6d4c9b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="540" y1="650" x2="540" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b8a9c9"/>
+      <stop offset="100%" stop-color="#6d4c9b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo blanco puro -->
   <rect width="1080" height="1350" fill="#ffffff"/>
-  <circle cx="540" cy="470" r="300" fill="#6d4c9b" opacity="0.12"/>
-  <circle cx="540" cy="470" r="210" fill="#6d4c9b" opacity="0.18"/>
-  <g transform="translate(540,470)">
-    <rect x="-16" y="-150" width="32" height="300" rx="8" fill="#6d4c9b" opacity="0.9"/>
-    <rect x="-95" y="-70" width="190" height="32" rx="8" fill="#6d4c9b" opacity="0.9"/>
-  </g>
-  <circle cx="540" cy="250" r="90" fill="#ffffff" stroke="#6d4c9b" stroke-width="6" opacity="0.7"/>
+
+  <!-- Resplandor superior (Simbolizando la Luz/Esperanza del Adviento) -->
+  <circle cx="540" cy="320" r="220" fill="url(#glow)"/>
+
+  <!-- Sol / Estrella minimalista de Adviento -->
+  <circle cx="540" cy="320" r="45" fill="#6d4c9b"/>
+  <circle cx="540" cy="320" r="20" fill="#ffffff"/>
+
+  <!-- Colinas suaves del fondo (tonos lavanda/púrpura muy suaves) -->
+  <path d="M 150 850 Q 350 780 540 830 Q 730 880 930 810 L 930 1350 L 150 1350 Z" fill="#f3f0f7"/>
+  <path d="M 100 920 Q 320 860 540 900 Q 760 940 980 880 L 980 1350 L 100 1350 Z" fill="#e2d9ec"/>
+
+  <!-- Camino principal sinuoso y estilizado -->
+  <path d="M 540 1200 Q 510 980 570 850 Q 630 720 480 600 Q 330 480 540 380" fill="none" stroke="url(#pathGrad)" stroke-width="48" stroke-linecap="round"/>
+
+  <!-- Detalles de vegetación minimalista (Abetos estilizados de Adviento) -->
+  <!-- Lado izquierdo -->
+  <polygon points="280,780 260,830 300,830" fill="#6d4c9b" opacity="0.4"/>
+  <polygon points="280,810 245,870 315,870" fill="#6d4c9b" opacity="0.6"/>
+
+  <polygon points="200,860 185,910 215,910" fill="#6d4c9b" opacity="0.5"/>
+  <polygon points="200,895 170,950 230,950" fill="#6d4c9b" opacity="0.7"/>
+
+  <polygon points="350,720 335,765 365,765" fill="#b8a9c9" opacity="0.7"/>
+  <polygon points="350,750 325,800 375,800" fill="#6d4c9b" opacity="0.5"/>
+
+  <!-- Lado derecho -->
+  <polygon points="780,750 760,800 800,800" fill="#6d4c9b" opacity="0.5"/>
+  <polygon points="780,785 745,845 815,845" fill="#6d4c9b" opacity="0.7"/>
+
+  <polygon points="870,820 855,875 885,875" fill="#6d4c9b" opacity="0.4"/>
+  <polygon points="870,855 835,915 905,915" fill="#6d4c9b" opacity="0.6"/>
+
+  <polygon points="710,810 695,855 725,855" fill="#b8a9c9" opacity="0.6"/>
+  <polygon points="710,840 685,890 735,890" fill="#6d4c9b" opacity="0.5"/>
+
 </svg>
