@@ -221,6 +221,7 @@ function renderizar(fecha) {
         <button class="btn primario" data-accion="guardar">Guardar cambios</button>
         <button class="btn ok" data-accion="aprobar">Aprobar y elegir ✅</button>
         <button class="btn" data-accion="copiar">Copiar mensaje</button>
+        <button class="btn" data-accion="whatsapp">📱 Compartir a WhatsApp</button>
         ${estado === 'aprobado' && !m.enviado_en
           ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
             '<button class="btn" data-accion="deshacer">↩️ Deshacer</button>' : ''}
@@ -259,6 +260,11 @@ async function accion(accion, card, fecha, btn) {
     } catch (_) {
       flash(btn, 'No se pudo copiar');
     }
+    return;
+  }
+
+  if (accion === 'whatsapp') {
+    await compartirWhatsApp(card, fecha, tipo);
     return;
   }
 
@@ -332,6 +338,47 @@ async function accion(accion, card, fecha, btn) {
   } finally {
     btn.disabled = false;
   }
+}
+
+async function compartirWhatsApp(card, fecha, tipo) {
+  const m = MENSAJES.find(x => x.tipo === tipo) || {};
+  const datos = { ...m, ...leerCard(card) };
+  const texto = textoMensaje(datos);
+
+  // Consigue la imagen (primero la del repositorio, luego la de Supabase).
+  let file = null;
+  for (const src of [`historial/${fecha}/${tipo}.jpg`, datos.imagen_url].filter(Boolean)) {
+    try {
+      const r = await fetch(src);
+      if (!r.ok) continue;
+      const blob = await r.blob();
+      if (blob.size > 0) {
+        file = new File([blob], `${fecha}-${tipo}.jpg`, { type: blob.type || 'image/jpeg' });
+        break;
+      }
+    } catch (_) { /* sigue con la siguiente fuente */ }
+  }
+
+  // Ideal: imagen + texto en UNA sola compartición (WhatsApp la recibe como
+  // imagen con su pie de foto). Solo lo permite móvil/tablet.
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ title: 'Saludo', text: texto, files: [file] });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;   // el usuario canceló
+    }
+  }
+
+  // Respaldo: descarga la imagen y abre WhatsApp con el texto listo para pegar.
+  if (file) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = `${fecha}-${tipo}.jpg`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
 }
 
 async function enviarAhora(card, fecha, tipo, btn) {
