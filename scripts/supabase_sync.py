@@ -68,7 +68,9 @@ def upsert_mensaje(row: dict) -> None:
 
 def subir_archivo(ruta_relativa: str, contenido: bytes, content_type: str) -> str:
     url = f"{SUPABASE_URL}/storage/v1/object/{BUCKET}/{ruta_relativa}"
-    r = requests.post(url, data=contenido, headers=_headers(content_type), timeout=90)
+    headers = _headers(content_type)
+    headers["x-upsert"] = "true"  # sobrescribe si ya existe (evita 409)
+    r = requests.post(url, data=contenido, headers=headers, timeout=90)
     if r.status_code >= 300:
         raise RuntimeError(f"upload {ruta_relativa} -> {r.status_code}: {r.text[:300]}")
     return f"{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/{ruta_relativa}"
