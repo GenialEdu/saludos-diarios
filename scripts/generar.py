@@ -172,16 +172,16 @@ def _frase_valida(frase: str) -> bool:
 def _fallback_texto(evangelio: dict, fecha: str) -> dict:
     """Respuesta determinista cuando no hay Gemini. Nunca falla."""
     frases = [
-        "Que la luz de la fe ilumine hoy tu camino y tu hogar",
-        "Dios abre puertas nuevas y llena de esperanza tu jornada",
-        "El amor de Cristo renueva hoy tu corazón y tu casa",
-        "Que la paz del Señor acompañe cada paso de tu día",
-        "La gracia de hoy te sostiene y te llena de gozo",
-        "Confía: la semilla buena da fruto en su propio tiempo",
-        "Que la palabra viva de hoy fortalezca tu fe y tu hogar",
-        "Dios camina contigo hoy y renueva todas las cosas",
-        "La misericordia de hoy se derrama sobre ti y tu familia",
-        "Que el Espíritu guíe hoy tus decisiones con sabiduría",
+        "Que la luz de la fe ilumine hoy tu camino",
+        "Dios abre puertas nuevas y llena tu jornada",
+        "El amor de Cristo renueva hoy tu corazón",
+        "Que la paz del Señor acompañe cada paso",
+        "La gracia de hoy te sostiene y te llena",
+        "Confía en que la semilla buena da fruto",
+        "Que la palabra viva fortalezca hoy tu fe",
+        "Dios camina contigo hoy y renueva las cosas",
+        "La misericordia de hoy se derrama sobre tu familia",
+        "Que el Espíritu Santo guíe hoy tu camino",
     ]
     idx = int(fecha.replace("-", "")) % len(frases)
     return {
@@ -355,11 +355,11 @@ def componer_imagen(img: Image.Image, datos: dict) -> Image.Image:
     draw.rectangle([0, BANDA_Y, ANCHO, ALTO], fill="#ffffff")
     draw.line([(120, BANDA_Y), (ANCHO - 120, BANDA_Y)], fill=(229, 231, 235), width=3)
 
-    margen = 90
+    margen = 70
     ancho_max = ANCHO - 2 * margen
     y = BANDA_Y + 55
 
-    font_frase = ImageFont.truetype(str(FUENTE_BOLD), 58)
+    font_frase = ImageFont.truetype(str(FUENTE_BOLD), 52)
     font_ref = ImageFont.truetype(str(FUENTE), 34)
     font_fecha = ImageFont.truetype(str(FUENTE), 29)
     font_pie = ImageFont.truetype(str(FUENTE_BOLD), 27)
