@@ -68,7 +68,7 @@ async function cargar() {
         <div class="cabecera">
           <div class="izq">
             <div class="fecha">${it.fecha_larga || it.fecha}</div>
-            <div class="frase">${it.frase || ''}</div>
+            <div class="frase">${it.evangelio_frase || it.frase || ''}</div>
           </div>
           <div class="flecha">›</div>
         </div>
@@ -93,15 +93,36 @@ async function cargar() {
   }
 }
 
+const ETIQUETAS = { lectura: 'Primera lectura', salmo: 'Salmo', evangelio: 'Evangelio' };
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function tarjetaMensaje(m, fecha) {
+  const tipo = m.tipo || 'evangelio';
+  const img = m.imagen || `historial/${fecha}/${tipo}.png`;
+  return `
+    <div class="etiqueta">${esc(ETIQUETAS[tipo] || tipo)}</div>
+    <div class="texto" style="font-weight:700">${esc(m.frase || '')}</div>
+    <div class="texto" style="color:#6b7280">${esc(m.referencia || '')}</div>
+    <img src="${esc(img)}" alt="${esc(ETIQUETAS[tipo] || tipo)} ${fecha}">
+    <div class="texto">${esc(m.cuerpo || '')}</div>`;
+}
+
 async function cargarDetalle(det, fecha) {
   try {
     const m = await fetch(`historial/${fecha}/meta.json`, { cache: 'no-store' }).then(r => r.json());
+    const mensajes = Array.isArray(m.mensajes) && m.mensajes.length ? m.mensajes : null;
+
+    const contenido = mensajes
+      ? mensajes.map(x => tarjetaMensaje(x, fecha)).join('<hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0">')
+      : `<img src="historial/${fecha}/saludo.png" alt="Saludo ${fecha}">
+         <div class="etiqueta">Referencia</div><div class="texto">${esc(m.referencia || '')}</div>
+         <div class="etiqueta">Evangelio del día</div><div class="texto">${esc(m.evangelio || '')}</div>`;
+
     det.innerHTML = `
-      <img src="historial/${fecha}/saludo.png" alt="Saludo ${fecha}">
-      <div class="etiqueta">Referencia</div><div class="texto">${m.referencia || ''}</div>
-      <div class="etiqueta">Evangelio del día</div><div class="texto">${m.evangelio || ''}</div>
+      ${contenido}
       <div class="acciones">
-        <a class="btn primario" href="historial/${fecha}/saludo.png" download>Descargar imagen</a>
+        <a class="btn primario" href="revisar.html?fecha=${fecha}">Revisar / elegir</a>
         <a class="btn" href="historial/${fecha}/meta.json" target="_blank">Ver datos</a>
         ${REPO ? `<a class="btn" href="${REPO}/actions/workflows/diario.yml" target="_blank">Regenerar este día</a>` : ''}
       </div>

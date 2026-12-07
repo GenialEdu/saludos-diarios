@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisar mensajes · JJ Genial Labs</title>
+<style>
+  :root { --azul:#1f2937; --gris:#6b7280; --acento:#6d4c9b; --borde:#e5e7eb;
+          --ok:#2e7d32; --warn:#b8860b; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 60px; background:#f7f7f9; color:var(--azul);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .envoltura { max-width:760px; margin:0 auto; }
+  header { text-align:center; margin-bottom:18px; }
+  header .marca { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); }
+  header h1 { margin:6px 0 4px; font-size:24px; }
+  header .links a { font-size:14px; color:var(--acento); text-decoration:none; margin:0 8px; }
+
+  .barra { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center;
+    background:#fff; border:1px solid var(--borde); border-radius:12px; padding:14px; margin-bottom:18px; }
+  .barra label { font-size:14px; color:var(--gris); font-weight:600; }
+  .barra input[type=date] { padding:9px 12px; border:1px solid var(--borde); border-radius:9px;
+    font-size:15px; color:var(--azul); background:#fff; }
+  .estado-carga { font-size:14px; color:var(--gris); }
+
+  .card { background:#fff; border:1px solid var(--borde); border-radius:14px; overflow:hidden;
+    margin-bottom:18px; box-shadow:0 2px 12px rgba(0,0,0,.04); }
+  .card .top { display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding:12px 18px; background:#faf9fc; border-bottom:1px solid var(--borde); }
+  .card .tipo { font-weight:700; font-size:15px; text-transform:capitalize; }
+  .badge { font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;
+    border:1px solid var(--borde); background:#fff; color:var(--gris); }
+  .badge.aprobado { color:#fff; background:var(--ok); border-color:var(--ok); }
+  .badge.editado { color:#fff; background:var(--warn); border-color:var(--warn); }
+
+  .card .contenido { display:flex; gap:18px; padding:18px; flex-wrap:wrap; }
+  .card .preview { flex:1 1 240px; min-width:220px; }
+  .card .preview img { width:100%; border:1px solid var(--borde); border-radius:10px; display:block; }
+  .card .campos { flex:2 1 340px; min-width:280px; display:flex; flex-direction:column; gap:10px; }
+  .campo { display:flex; flex-direction:column; gap:4px; }
+  .campo span { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--gris); }
+  .campo input, .campo textarea { padding:9px 11px; border:1px solid var(--borde); border-radius:9px;
+    font-size:15px; font-family:inherit; color:var(--azul); background:#fff; }
+  .campo textarea { min-height:150px; resize:vertical; line-height:1.5; }
+  .campo input:focus, .campo textarea:focus { outline:2px solid var(--acento); outline-offset:1px; }
+
+  .acciones { display:flex; flex-wrap:wrap; gap:8px; padding:0 18px 18px; }
+  .btn { padding:10px 15px; border-radius:9px; border:1px solid var(--borde); background:#fff;
+    color:var(--azul); font-size:14px; font-weight:600; cursor:pointer; text-decoration:none;
+    display:inline-block; }
+  .btn.primario { background:var(--acento); border-color:var(--acento); color:#fff; }
+  .btn.ok { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .btn:hover { filter:brightness(.97); }
+  .btn:disabled { opacity:.5; cursor:wait; }
+
+  .nota { font-size:13px; color:var(--gris); text-align:center; margin-top:6px; }
+  .aviso { background:#fff7e6; border:1px solid #f0d090; color:#7a5b12; border-radius:10px;
+    padding:12px 14px; font-size:14px; margin-bottom:16px; display:none; }
+  .vacio { text-align:center; color:var(--gris); padding:40px 0; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header>
+    <div class="marca">JJ Genial Labs</div>
+    <h1>Revisar y elegir mensajes</h1>
+    <div class="links">
+      <a href="index.html">← Saludo del día</a>
+      <a href="historial.html">Historial</a>
+    </div>
+  </header>
+
+  <div class="barra">
+    <label for="fecha">Fecha</label>
+    <input type="date" id="fecha">
+    <button class="btn primario" id="cargar">Cargar</button>
+    <span class="estado-carga" id="estado-carga"></span>
+  </div>
+
+  <div class="aviso" id="aviso"></div>
+  <div id="lista"><div class="vacio">Cargando…</div></div>
+  <p class="nota">Los cambios se guardan en Supabase. El botón <b>Aprobar</b> marca la opción
+  elegida; el resto se conserva como borrador.</p>
+</div>
+
+<script>
+const TIPOS = [
+  ['lectura', 'Primera lectura'],
+  ['salmo', 'Salmo'],
+  ['evangelio', 'Evangelio'],
+];
+let CFG = { supabase_url: '', supabase_key: '' };
+let MENSAJES = [];   // filas de la tabla (o respaldo local)
+let MODO = 'db';     // 'db' | 'local'
+
+const $ = (id) => document.getElementById(id);
+const hoyISO = () => new Date().toISOString().slice(0, 10);
+
+function aviso(txt) {
+  const a = $('aviso');
+  a.style.display = txt ? 'block' : 'none';
+  a.textContent = txt || '';
+}
+
+async function cargarConfig() {
+  try {
+    CFG = await fetch('config.json', { cache: 'no-store' }).then(r => r.json());
+  } catch (_) {}
+}
+
+function headersDB() {
+  return {
+    apikey: CFG.supabase_key,
+    Authorization: 'Bearer ' + CFG.supabase_key,
+    'Content-Type': 'application/json',
+  };
+}
+
+function nombreTipo(t) {
+  const f = TIPOS.find(x => x[0] === t);
+  return f ? f[1] : t;
+}
+
+function textoMensaje(m) {
+  return [
+    m.encabezado || '',
+    '',
+    (m.cuerpo || '').trim(),
+    '',
+    m.referencia ? '📖 ' + m.referencia : '',
+    '',
+    m.cierre || '',
+    '',
+    '— JJ Genial Labs',
+  ].filter((l, i, a) => !(l === '' && (i === 0 || i === a.length - 1 || a[i-1] === ''))).join('\n');
+}
+
+async function cargar() {
+  const fecha = $('fecha').value || hoyISO();
+  $('estado-carga').textContent = 'Cargando…';
+  aviso('');
+  MENSAJES = [];
+
+  // 1) Intento: tabla de Supabase.
+  if (CFG.supabase_url && CFG.supabase_key) {
+    try {
+      const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&select=*`;
+      const r = await fetch(url, { headers: headersDB() });
+      if (r.ok) {
+        const rows = await r.json();
+        if (Array.isArray(rows) && rows.length) {
+          MENSAJES = rows;
+          MODO = 'db';
+        }
+      } else {
+        const t = await r.text();
+        aviso('Supabase respondió ' + r.status + '. Mostrando los datos del repositorio (solo lectura). ' + t.slice(0, 160));
+      }
+    } catch (e) {
+      aviso('Sin conexión con Supabase (' + e.message + '). Mostrando datos del repositorio (solo lectura).');
+    }
+  }
+
+  // 2) Respaldo: meta.json del repositorio.
+  if (!MENSAJES.length) {
+    try {
+      const m = await fetch(`historial/${fecha}/meta.json`, { cache: 'no-store' }).then(r => {
+        if (!r.ok) throw new Error('404');
+        return r.json();
+      });
+      MENSAJES = (m.mensajes || []).map(x => ({ ...x, estado: x.estado || 'borrador' }));
+      MODO = 'local';
+    } catch (_) {
+      MENSAJES = [];
+    }
+  }
+
+  $('estado-carga').textContent =
+    MENSAJES.length
+      ? (MODO === 'db' ? '3 mensajes desde Supabase ✅' : 'Datos del repositorio (solo lectura)')
+      : 'Sin mensajes para esa fecha';
+  renderizar(fecha);
+}
+
+function renderizar(fecha) {
+  const cont = $('lista');
+  if (!MENSAJES.length) {
+    cont.innerHTML = '<div class="vacio">No hay mensajes generados para esta fecha.<br><br>' +
+      'Genera el día desde <a href="' + (CFG.repo || '#') + '/actions/workflows/diario.yml" target="_blank">Actions → Saludo diario</a>.</div>';
+    return;
+  }
+
+  cont.innerHTML = TIPOS.map(([tipo, etiqueta]) => {
+    const m = MENSAJES.find(x => x.tipo === tipo);
+    if (!m) return '';
+    const estado = m.estado || 'borrador';
+    const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
+    return `
+    <div class="card" data-tipo="${tipo}">
+      <div class="top">
+        <div class="tipo">${etiqueta}</div>
+        <div class="badge ${estado}">${estado}</div>
+      </div>
+      <div class="contenido">
+        <div class="preview"><img src="${img}" alt="${etiqueta}" loading="lazy"></div>
+        <div class="campos">
+          <label class="campo"><span>Encabezado</span>
+            <input data-campo="encabezado" value="${esc(m.encabezado || '')}"></label>
+          <label class="campo"><span>Cuerpo (hasta 4 líneas)</span>
+            <textarea data-campo="cuerpo">${esc(m.cuerpo || '')}</textarea></label>
+          <label class="campo"><span>Cierre</span>
+            <input data-campo="cierre" value="${esc(m.cierre || '')}"></label>
+          <label class="campo"><span>Referencia</span>
+            <input data-campo="referencia" value="${esc(m.referencia || '')}"></label>
+          <label class="campo"><span>Frase de la imagen</span>
+            <input data-campo="frase" value="${esc(m.frase || '')}"></label>
+        </div>
+      </div>
+      <div class="acciones">
+        <button class="btn primario" data-accion="guardar">Guardar cambios</button>
+        <button class="btn ok" data-accion="aprobar">Aprobar y elegir ✅</button>
+        <button class="btn" data-accion="copiar">Copiar mensaje</button>
+        <a class="btn" href="${img}" download>Descargar imagen</a>
+      </div>
+    </div>`;
+  }).join('');
+
+  cont.querySelectorAll('.card').forEach(card => {
+    card.querySelectorAll('[data-accion]').forEach(btn => {
+      btn.addEventListener('click', () => accion(btn.dataset.accion, card, fecha, btn));
+    });
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function leerCard(card) {
+  const out = {};
+  card.querySelectorAll('[data-campo]').forEach(el => { out[el.dataset.campo] = el.value.trim(); });
+  return out;
+}
+
+async function accion(accion, card, fecha, btn) {
+  const tipo = card.dataset.tipo;
+  const datos = leerCard(card);
+
+  if (accion === 'copiar') {
+    const m = MENSAJES.find(x => x.tipo === tipo) || {};
+    const texto = textoMensaje({ ...m, ...datos });
+    try {
+      await navigator.clipboard.writeText(texto);
+      flash(btn, '¡Copiado!');
+    } catch (_) {
+      flash(btn, 'No se pudo copiar');
+    }
+    return;
+  }
+
+  if (MODO !== 'db') {
+    alert('Esta vista es de solo lectura: los datos vienen del repositorio porque no hay conexión con Supabase.');
+    return;
+  }
+
+  const estado = accion === 'aprobar' ? 'aprobado' : 'editado';
+  const body = { ...datos, estado, editado_en: new Date().toISOString() };
+  btn.disabled = true;
+  try {
+    const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`;
+    const r = await fetch(url, {
+      method: 'PATCH',
+      headers: { ...headersDB(), Prefer: 'return=minimal' },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
+    const fila = MENSAJES.find(x => x.tipo === tipo);
+    if (fila) Object.assign(fila, body);
+    const badge = card.querySelector('.badge');
+    badge.className = 'badge ' + estado;
+    badge.textContent = estado;
+    flash(btn, accion === 'aprobar' ? '¡Aprobado! ✅' : 'Guardado ✓');
+    if (accion === 'aprobar') {
+      // desmarca los demás para que se vea cuál es el elegido
+      document.querySelectorAll('.card').forEach(c => {
+        if (c !== card) {
+          const b = c.querySelector('.badge');
+          const f = MENSAJES.find(x => x.tipo === c.dataset.tipo);
+          if (f && f.estado === 'aprobado') { f.estado = 'borrador'; }
+          b.className = 'badge borrador';
+          b.textContent = 'borrador';
+        }
+      });
+      const url2 = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&estado=eq.aprobado&tipo=neq.${tipo}`;
+      await fetch(url2, {
+        method: 'PATCH',
+        headers: { ...headersDB(), Prefer: 'return=minimal' },
+        body: JSON.stringify({ estado: 'borrador' }),
+      }).catch(() => {});
+    }
+  } catch (e) {
+    alert('No se pudo guardar: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function flash(btn, txt) {
+  const original = btn.textContent;
+  btn.textContent = txt;
+  setTimeout(() => { btn.textContent = original; }, 1800);
+}
+
+(async function init() {
+  await cargarConfig();
+  const params = new URLSearchParams(location.search);
+  const qFecha = params.get('fecha');
+  $('fecha').value = (qFecha && /^\d{4}-\d{2}-\d{2}$/.test(qFecha)) ? qFecha : hoyISO();
+  $('fecha').max = hoyISO();
+  $('cargar').addEventListener('click', cargar);
+  $('fecha').addEventListener('change', cargar);
+  await cargar();
+})();
+</script>
+</body>
+</html>

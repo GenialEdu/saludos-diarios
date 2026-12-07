@@ -1,16 +1,56 @@
 {
   "fecha": "2026-12-06",
   "fecha_larga": "Domingo, 6 de diciembre de 2026",
-  "saludo": "Buenos y bendecidos días",
-  "frase": "Preparen hoy el camino del Señor con gran alegría",
-  "referencia": "Mc 1,1-8",
-  "motivo": "camino",
+  "mensajes": [
+    {
+      "fecha": "2026-12-06",
+      "tipo": "lectura",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Hoy la Escritura nos recuerda que Dios acompaña nuestro paso. Aplicémoslo hoy: en lo individual, con un acto de fe; en familia, compartiendo la palabra; en la sociedad, sirviendo con amor al prójimo.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Is 40, 1-5.9-11",
+      "frase": "La palabra de hoy ilumina el camino que recorremos juntos",
+      "fuente": "Consuelen, consuelen a mi pueblo, – dice su Dios – hablen al corazón de Jerusalén. Proclamen que su servicio ha terminado, que su culpa ha sido expiada, que ha recibido de la mano del Señor doble castigo por todos sus pecados. Una voz proclama: « En el desierto, preparen el camino del Señor; tracen recto, en las tierras áridas, un camino para nuestro Dios. ¡Que todo valle sea rellenado, toda montaña y colina rebajadas! que los escarpes se conviertan en llanura, y las cimas en ancho valle. Entonces se revelará la gloria del Señor, y todo ser viviente verá que la boca del Señor ha hablado.» Sube a una alta montaña, tú que anuncias la buena noticia a Sion. Eleva la voz con fuerza, tú que anuncias la buena noticia a Jerusalén. Levanta la voz, no temas. Di a las ciudades de Judá: «¡Aquí está su Dios!» ¡Aquí está el Señor Dios! Él viene con poder; su brazo lo somete todo. He aquí el fruto de su trabajo con él, y delante de él, su obra. Como un pastor, pastorea su rebaño: su brazo reúne los corderos, los lleva sobre su corazón, conduce a las ovejas que amamantan. – Palabra del Señor.",
+      "motivo": "esperanza",
+      "celebracion": "Segundo Domingo de Adviento",
+      "imagen": "historial/2026-12-06/lectura.png",
+      "jpg": "historial/2026-12-06/lectura.jpg",
+      "svg": "historial/2026-12-06/lectura.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-06",
+      "tipo": "salmo",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "El salmo de hoy nos confía en la ternura de Dios. Vivámoslo hoy: en lo individual, confiando; en familia, orando juntos; en la sociedad, sembrando paz y justicia con obras concretas.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "84 (85), 9ab.10, 11-12, 13-14",
+      "frase": "El Señor es mi pastor y nada me falta hoy",
+      "fuente": "Fais-nous voir, Seigneur, ton amour, et donne-nous ton salut. Escucharé: ¿qué dirá el Señor Dios? Lo que dice es la paz para su pueblo y sus fieles. Su salvación está cerca de los que lo temen, y la gloria habitará en nuestra tierra. Amor y verdad se encuentran, justicia y paz se besan; la verdad brotará de la tierra y la justicia se asomará desde el cielo. El Señor dará sus bienes, y nuestra tierra dará su fruto. La justicia irá delante de él, y sus pasos marcarán el camino.",
+      "motivo": "esperanza",
+      "celebracion": "Segundo Domingo de Adviento",
+      "imagen": "historial/2026-12-06/salmo.png",
+      "jpg": "historial/2026-12-06/salmo.jpg",
+      "svg": "historial/2026-12-06/salmo.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-06",
+      "tipo": "evangelio",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "El Evangelio nos invita a preparar el camino del Señor. Apliquémoslo hoy: en lo individual, con conversión; en familia, con perdón; en la sociedad, con obras de misericordia que renueven el mundo.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Mc 1, 1-8",
+      "frase": "Preparen hoy el camino del Señor con gran alegría",
+      "fuente": "Comienzo del Evangelio de Jesús, Cristo, Hijo de Dios. Está escrito en Isaías, el profeta: He aquí que envío a mi mensajero delante de ti, para que prepare tu camino. Voz del que clama en el desierto: Preparen el camino del Señor, enderecen sus senderos. Entonces Juan, el que bautizaba, apareció en el desierto. Proclamaba un bautismo de conversión para el perdón de los pecados. Toda Judea, todos los habitantes de Jerusalén acudían a él, y eran bautizados por él en el Jordán, confesando públicamente sus pecados. Juan estaba vestido con pelo de camello, con un cinturón de cuero a la cintura; se alimentaba de langostas y miel silvestre. Proclamaba: «Viene detrás de mí aquel que es más fuerte que yo; no soy digno de agacharme para desatar la correa de sus sandalias. Yo los he bautizado con agua; él los bautizará en el Espíritu Santo.» – Aclamemos la Palabra de Dios.",
+      "motivo": "esperanza",
+      "celebracion": "Segundo Domingo de Adviento",
+      "imagen": "historial/2026-12-06/evangelio.png",
+      "jpg": "historial/2026-12-06/evangelio.jpg",
+      "svg": "historial/2026-12-06/evangelio.svg",
+      "estado": "borrador"
+    }
+  ],
   "temporada": "Adviento",
-  "color": "Morado",
-  "celebracion": "Segundo Domingo de Adviento",
-  "evangelio": "Comienzo del Evangelio de Jesús, Cristo, Hijo de Dios. Está escrito en Isaías, el profeta: He aquí que envío a mi mensajero delante de ti, para que prepare tu camino. Voz del que clama en el desierto: Preparen el camino del Señor, enderecen sus senderos. Entonces Juan, el que bautizaba, apareció en el desierto. Proclamaba un bautismo de conversión para el perdón de los pecados. Toda Judea, todos los habitantes de Jerusalén acudían a él, y eran bautizados por él en el Jordán, confesando públicamente sus pecados. Juan estaba vestido con pelo de camello, con un cinturón de cuero a la cintura; se alimentaba de langostas y miel silvestre. Proclamaba: «Viene detrás de mí aquel que es más fuerte que yo; no soy digno de agacharme para desatar la correa de sus sandalias. Yo los he bautizado con agua; él los bautizará en el Espíritu Santo.» – Aclamemos la Palabra de Dios.",
-  "imagen": "historial/2026-12-06/saludo.png",
-  "jpg": "historial/2026-12-06/saludo.jpg",
-  "svg": "historial/2026-12-06/ilustracion.svg",
-  "creado_en": "2026-12-06T20:49:24.949032-06:00"
+  "color": "Morado"
 }

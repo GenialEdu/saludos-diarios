@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""Saludo diario: evangelio -> texto -> ilustración SVG -> imagen PNG.
+"""Saludo diario: 3 lecturas -> 3 mensajes + 3 imágenes.
+
+Para cada fecha genera tres mensajes completos (primera lectura, salmo y
+evangelio), cada uno con:
+    encabezado  "Buenos días familia y amigos"
+    cuerpo      hasta 4 líneas (frase de la lectura + acciones aplicables)
+    cierre      "Bendecido día para todos"
+    imagen      frase clave + referencia + fecha + pie "JJ Genial Labs"
 
 Uso:
     python scripts/generar.py [--fecha YYYY-MM-DD] [--regenerar]
-
-Depende de GEMINI_API_KEY para el texto y la ilustración. Si no hay clave o
-falla, usa respaldos deterministas para que el flujo nunca se rompa.
 """
 from __future__ import annotations
 
 import argparse
 import html
+import io
 import json
 import os
-import random
 import re
-import shutil
 import sys
-import textwrap
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -32,11 +34,15 @@ BASE = Path(__file__).resolve().parent.parent
 DOCS = BASE / "docs"
 HIST = DOCS / "historial"
 ASSETS = BASE / "assets"
-HISTORIA_DIAS_PNG = 30   # PNG en resolución completa
-HISTORIA_DIAS_JPG = 90   # JPG comprimido
+HISTORIA_DIAS_PNG = 30
+HISTORIA_DIAS_JPG = 90
 
 FUENTE = ASSETS / "fuente.ttf"
 FUENTE_BOLD = ASSETS / "fuente-bold.ttf"
+
+ENCABEZADO = "Buenos días familia y amigos"
+CIERRE = "Bendecido día para todos"
+TIPOS = ["lectura", "salmo", "evangelio"]
 
 EVANGELIO_PRIMARY = "https://evangelium.manuelsanchez.dev/api/es/days/{fecha}"
 EVANGELIO_FALLBACK = "https://categpt.chat/api/v1/feast?locale=es&date={fecha}"
@@ -48,16 +54,14 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 
 ANCHO = 1080
 ALTO = 1350
-BANDA_Y = 940  # inicio de la franja blanca inferior
+BANDA_Y = 940
 
 COLOR_TEMPORADA = {
     "adviento": "#6d4c9b",
     "cuaresma": "#6d4c9b",
     "navidad": "#b8860b",
     "pascua": "#2e7d32",
-    "tiempo ordinary": "#2e7d32",
     "tiempo ordinario": "#2e7d32",
-    "cuaresma": "#6d4c9b",
 }
 
 
@@ -65,25 +69,24 @@ def log(msg: str) -> None:
     print(msg, file=sys.stderr, flush=True)
 
 
-# ---------------------------------------------------------------- evangelio
+# ------------------------------------------------------------------ lecturas
 def _get_json(url: str, timeout: int = 30) -> dict:
     r = requests.get(url, timeout=timeout, headers={"User-Agent": "saludos-diarios/1.0"})
     r.raise_for_status()
     return r.json()
 
 
-def _buscar_gospel(obj, texto=""):
-    """Busca recursivamente la entrada del Evangelio en una estructura JSON."""
+def _buscar_por_clave(obj, clave: str):
     if isinstance(obj, dict):
-        if obj.get("key") == "gospel" and obj.get("text"):
+        if obj.get("key") == clave and obj.get("text"):
             return obj
         for v in obj.values():
-            res = _buscar_gospel(v)
+            res = _buscar_por_clave(v, clave)
             if res:
                 return res
     elif isinstance(obj, list):
         for v in obj:
-            res = _buscar_gospel(v)
+            res = _buscar_por_clave(v, clave)
             if res:
                 return res
     return None
@@ -94,48 +97,58 @@ def _limpiar_html(s: str) -> str:
     return html.unescape(re.sub(r"\s+", " ", s)).strip()
 
 
-def obtener_evangelio(fecha: str) -> dict:
-    """Devuelve {texto, referencia, temporada, color, celebracion}."""
-    data = {"texto": "", "referencia": "", "temporada": "", "color": "", "celebracion": ""}
+def obtener_lecturas(fecha: str) -> dict:
+    """Devuelve las tres lecturas + metadatos litúrgicos."""
+    res = {
+        "lectura": {"texto": "", "referencia": ""},
+        "salmo": {"texto": "", "referencia": ""},
+        "evangelio": {"texto": "", "referencia": ""},
+        "temporada": "",
+        "color": "",
+        "celebracion": "",
+    }
+    claves = {"lectura": "first_reading", "salmo": "psalm", "evangelio": "gospel"}
 
-    # Fuente principal: texto completo del Evangelio.
+    # Fuente principal: textos completos.
     try:
         d = _get_json(EVANGELIO_PRIMARY.format(fecha=fecha))
-        g = d.get("gospel") or {}
-        if g.get("text"):
-            data["texto"] = g["text"].strip()
-            data["referencia"] = (g.get("reference_displayed") or "").strip()
+        for tipo, clave in claves.items():
+            g = d.get(clave) or {}
+            if g.get("text"):
+                res[tipo]["texto"] = g["text"].strip()
+                res[tipo]["referencia"] = (g.get("reference_displayed") or "").strip()
     except Exception as e:
-        log(f"[evangelio] principal falló: {e}")
+        log(f"[lecturas] principal falló: {e}")
 
-    # Respaldo: CatéGPT (busca la entrada del evangelio en cualquier estructura).
-    if not data["texto"]:
+    # Respaldo: CatéGPT.
+    if not res["evangelio"]["texto"]:
         try:
             d = _get_json(EVANGELIO_FALLBACK.format(fecha=fecha))
-            g = _buscar_gospel(d)
-            if g:
-                data["texto"] = _limpiar_html(g.get("text", ""))
-                data["referencia"] = _limpiar_html(g.get("ref", ""))
+            for tipo, clave in claves.items():
+                e = _buscar_por_clave(d, clave)
+                if e:
+                    res[tipo]["texto"] = _limpiar_html(e.get("text", ""))
+                    res[tipo]["referencia"] = _limpiar_html(e.get("ref", ""))
         except Exception as e:
-            log(f"[evangelio] respaldo falló: {e}")
+            log(f"[lecturas] respaldo falló: {e}")
 
-    # Metadatos litúrgicos (temporada y color) para la paleta del SVG.
+    # Metadatos litúrgicos.
     try:
         d = _get_json(LITURCAL.format(fecha=fecha))
-        data["temporada"] = d.get("seasonLabel") or ""
-        data["celebracion"] = d.get("name") or ""
+        res["temporada"] = d.get("seasonLabel") or ""
+        res["celebracion"] = d.get("name") or ""
         nombres = d.get("colorNames") or []
         if nombres:
-            data["color"] = nombres[0]
+            res["color"] = nombres[0]
     except Exception as e:
         log(f"[liturcal] falló: {e}")
 
-    if not data["texto"]:
-        raise RuntimeError("No se pudo obtener el Evangelio del día")
-    return data
+    if not res["evangelio"]["texto"]:
+        raise RuntimeError("No se pudieron obtener las lecturas del día")
+    return res
 
 
-# ------------------------------------------------------------------- texto
+# -------------------------------------------------------------------- texto
 def _gemini_json(prompt: str) -> dict | None:
     if not GEMINI_API_KEY:
         return None
@@ -145,11 +158,7 @@ def _gemini_json(prompt: str) -> dict | None:
     }
     for model in GEMINI_MODELS:
         try:
-            r = requests.post(
-                GEMINI_URL.format(model=model, key=GEMINI_API_KEY),
-                json=body,
-                timeout=60,
-            )
+            r = requests.post(GEMINI_URL.format(model=model, key=GEMINI_API_KEY), json=body, timeout=60)
             if r.status_code != 200:
                 log(f"[gemini] {model} -> {r.status_code}")
                 continue
@@ -164,67 +173,87 @@ def _gemini_json(prompt: str) -> dict | None:
     return None
 
 
+def _n_palabras(s: str) -> int:
+    return len([p for p in re.split(r"\s+", s.strip()) if p])
+
+
 def _frase_valida(frase: str) -> bool:
-    palabras = [p for p in re.split(r"\s+", frase.strip()) if p]
-    return 8 <= len(palabras) <= 10
+    return 8 <= _n_palabras(frase) <= 10
 
 
-def _fallback_texto(evangelio: dict, fecha: str) -> dict:
-    """Respuesta determinista cuando no hay Gemini. Nunca falla."""
-    frases = [
-        "Que la luz de la fe ilumine hoy tu camino",
-        "Dios abre puertas nuevas y llena tu jornada",
-        "El amor de Cristo renueva hoy tu corazón",
-        "Que la paz del Señor acompañe cada paso",
-        "La gracia de hoy te sostiene y te llena",
-        "Confía en que la semilla buena da fruto",
-        "Que la palabra viva fortalezca hoy tu fe",
-        "Dios camina contigo hoy y renueva las cosas",
-        "La misericordia de hoy se derrama sobre tu familia",
-        "Que el Espíritu Santo guíe hoy tu camino",
-    ]
-    idx = int(fecha.replace("-", "")) % len(frases)
+def _cuerpo_valido(cuerpo: str) -> bool:
+    return 25 <= _n_palabras(cuerpo) <= 70
+
+
+def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
+    frases = {
+        "lectura": ["La palabra de hoy ilumina el camino que recorremos juntos"],
+        "salmo": ["El Señor es mi pastor y nada me falta hoy"],
+        "evangelio": ["Preparen hoy el camino del Señor con gran alegría"],
+    }
+    cuerpos = {
+        "lectura": (
+            "Hoy la Escritura nos recuerda que Dios acompaña nuestro paso. "
+            "Aplicémoslo hoy: en lo individual, con un acto de fe; en familia, "
+            "compartiendo la palabra; en la sociedad, sirviendo con amor al prójimo."
+        ),
+        "salmo": (
+            "El salmo de hoy nos confía en la ternura de Dios. Vivámoslo hoy: "
+            "en lo individual, confiando; en familia, orando juntos; en la sociedad, "
+            "sembrando paz y justicia con obras concretas."
+        ),
+        "evangelio": (
+            "El Evangelio nos invita a preparar el camino del Señor. Apliquémoslo hoy: "
+            "en lo individual, con conversión; en familia, con perdón; en la sociedad, "
+            "con obras de misericordia que renueven el mundo."
+        ),
+    }
+    idx = int(fecha.replace("-", "")) % 5
     return {
-        "saludo": "Buenos y bendecidos días",
-        "frase": frases[idx],
-        "referencia": evangelio.get("referencia", ""),
+        "frase": frases[tipo][0],
+        "cuerpo": cuerpos[tipo],
+        "referencia": lectura.get("referencia", ""),
         "motivo": "esperanza",
     }
 
 
-def generar_texto(evangelio: dict, fecha: str) -> dict:
+def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str) -> dict:
     prompt = (
-        "Eres un pastor carismático y cercano. A partir del Evangelio del día, escribe un "
-        "saludo matutino breve y alegre para amigos y familiares por WhatsApp.\n\n"
+        "Eres un pastor carismático y cercano. A partir de la siguiente lectura, redacta el "
+        "pensamiento de un saludo matutino para familia y amigos por WhatsApp.\n\n"
         "Devuelve SOLO un objeto JSON con estas claves exactas:\n"
-        '- "saludo": "Buenos y bendecidos días"\n'
-        '- "frase": una frase inspiradora de EXACTAMENTE 8 a 10 palabras, sin comillas, '
-        'sin emojis y sin caracteres especiales, en español, positiva y familiar. '
-        'Empieza con mayúscula y usa ortografía y tildes correctas (ej. "alegría", "Señor").\n'
-        '- "referencia": la referencia bíblica abreviada del evangelio (ej. "Mc 1,1-8").\n'
-        '- "motivo": una o dos palabras que describan el tema (ej. "luz", "camino", "siembra").\n\n'
+        '- "frase": una frase corta y poderosa TOMADA de la lectura, de EXACTAMENTE 8 a 10 '
+        'palabras, para usar en una imagen. Sin comillas ni emojis, con mayúscula inicial y '
+        'tildes correctas.\n'
+        '- "cuerpo": un pensamiento de máximo 4 líneas (entre 30 y 55 palabras) que mencione '
+        'una frase de la lectura y la relacione con acciones concretas que podamos aplicar en '
+        'lo individual, en familia y en la sociedad.\n'
+        '- "referencia": la referencia bíblica abreviada (ej. "Is 40,1-5").\n'
+        '- "motivo": una o dos palabras para ilustrar la imagen (ej. "luz", "camino", "esperanza").\n\n'
         f"Fecha: {fecha}\n"
-        f"Temporada litúrgica: {evangelio.get('temporada', 'desconocida')}\n"
-        f"Evangelio: {evangelio['texto'][:2000]}\n"
+        f"Temporada litúrgica: {temporada or 'desconocida'}\n"
+        f"Tipo de lectura: {tipo}\n"
+        f"Lectura: {lectura['texto'][:2500]}\n"
     )
     for intento in range(3):
         datos = _gemini_json(prompt)
         if not datos:
             break
         frase = str(datos.get("frase", "")).strip().strip('"“”')
-        if _frase_valida(frase):
+        cuerpo = str(datos.get("cuerpo", "")).strip()
+        if _frase_valida(frase) and _cuerpo_valido(cuerpo):
             return {
-                "saludo": str(datos.get("saludo") or "Buenos y bendecidos días").strip(),
                 "frase": frase,
-                "referencia": str(datos.get("referencia") or evangelio.get("referencia", "")).strip(),
+                "cuerpo": cuerpo,
+                "referencia": str(datos.get("referencia") or lectura.get("referencia", "")).strip(),
                 "motivo": str(datos.get("motivo") or "esperanza").strip(),
             }
-        log(f"[texto] frase inválida ({intento + 1}/3): {frase!r}")
-    log("[texto] usando respaldo determinista")
-    return _fallback_texto(evangelio, fecha)
+        log(f"[texto:{tipo}] inválida ({intento + 1}/3): frase={frase!r} cuerpo={_n_palabras(cuerpo)}p")
+    log(f"[texto:{tipo}] usando respaldo determinista")
+    return _fallback_texto(tipo, lectura, fecha)
 
 
-# -------------------------------------------------------------------- SVG
+# --------------------------------------------------------------------- SVG
 def _color_temporada(temporada: str, color: str) -> str:
     t = (temporada or "").lower()
     for clave, hexv in COLOR_TEMPORADA.items():
@@ -245,49 +274,40 @@ def _color_temporada(temporada: str, color: str) -> str:
 def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
     prompt = (
         "Genera un SVG de 1080x1350 px con fondo blanco puro, estilo ilustración plana "
-        "minimalista a color, que represente el siguiente tema: "
-        f"{motivo}. Temporada litúrgica: {temporada or 'tiempo ordinario'}. "
+        f"minimalista a color, que represente el siguiente tema: {motivo}. "
+        f"Temporada litúrgica: {temporada or 'tiempo ordinario'}. "
         f"Usa una paleta inspirada en el color {color_hex} combinado con tonos suaves. "
         "IMPORTANTE: NO incluyas texto, letras, palabras ni números en la imagen. "
         "Solo arte gráfico limpio y elegante, centrado, con mucho espacio en blanco. "
         "Devuelve únicamente el código SVG entre <svg>...</svg>, sin explicaciones."
     )
-    datos = None
-    if GEMINI_API_KEY:
-        body = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.8},
-        }
-        for model in GEMINI_MODELS:
-            try:
-                r = requests.post(
-                    GEMINI_URL.format(model=model, key=GEMINI_API_KEY), json=body, timeout=90
-                )
-                if r.status_code != 200:
-                    continue
-                cand = r.json().get("candidates") or []
-                if not cand:
-                    continue
-                txt = "".join(p.get("text", "") for p in cand[0].get("content", {}).get("parts", []))
-                datos = txt
-                break
-            except Exception as e:
-                log(f"[svg] {model} error: {e}")
-    if not datos:
+    if not GEMINI_API_KEY:
         return None
-    m = re.search(r"<svg[\s\S]*?</svg>", datos, re.IGNORECASE)
-    if not m:
-        return None
-    svg = m.group(0)
-    # Limpieza de seguridad: sin scripts, objetos externos ni referencias externas.
-    svg = re.sub(r"<script[\s\S]*?</script>", "", svg, flags=re.IGNORECASE)
-    svg = re.sub(r"<foreignObject[\s\S]*?</foreignObject>", "", svg, flags=re.IGNORECASE)
-    svg = re.sub(r'(?:href|src)\s*=\s*"https?://[^"]*"', "", svg, flags=re.IGNORECASE)
-    return svg
+    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8}}
+    for model in GEMINI_MODELS:
+        try:
+            r = requests.post(GEMINI_URL.format(model=model, key=GEMINI_API_KEY), json=body, timeout=90)
+            if r.status_code != 200:
+                continue
+            cand = r.json().get("candidates") or []
+            if not cand:
+                continue
+            txt = "".join(p.get("text", "") for p in cand[0].get("content", {}).get("parts", []))
+            m = re.search(r"<svg[\s\S]*?</svg>", txt, re.IGNORECASE)
+            if not m:
+                continue
+            svg = m.group(0)
+            svg = re.sub(r"<script[\s\S]*?</script>", "", svg, flags=re.IGNORECASE)
+            svg = re.sub(r"<foreignObject[\s\S]*?</foreignObject>", "", svg, flags=re.IGNORECASE)
+            svg = re.sub(r'(?:href|src)\s*=\s*"https?://[^"]*"', "", svg, flags=re.IGNORECASE)
+            ET.fromstring(svg)
+            return svg
+        except Exception as e:
+            log(f"[svg] {model} error: {e}")
+    return None
 
 
-def _svg_respaldario(motivo: str, color_hex: str) -> str:
-    """Ilustración simple determinista: nunca falla."""
+def _svg_respaldario(color_hex: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{ANCHO}" height="{ALTO}" viewBox="0 0 {ANCHO} {ALTO}">
   <rect width="{ANCHO}" height="{ALTO}" fill="#ffffff"/>
   <circle cx="540" cy="470" r="300" fill="{color_hex}" opacity="0.12"/>
@@ -296,32 +316,23 @@ def _svg_respaldario(motivo: str, color_hex: str) -> str:
     <rect x="-16" y="-150" width="32" height="300" rx="8" fill="{color_hex}" opacity="0.9"/>
     <rect x="-95" y="-70" width="190" height="32" rx="8" fill="{color_hex}" opacity="0.9"/>
   </g>
-  <circle cx="540" cy="250" r="90" fill="#ffffff" stroke="{color_hex}" stroke-width="6" opacity="0.7"/>
 </svg>"""
 
 
 def generar_svg(motivo: str, temporada: str, color_hex: str) -> str:
     svg = _svg_gemini(motivo, temporada, color_hex)
     if svg:
-        try:
-            ET.fromstring(svg)
-            return svg
-        except Exception as e:
-            log(f"[svg] inválido: {e}")
+        return svg
     log("[svg] usando plantilla de respaldo")
-    return _svg_respaldario(motivo, color_hex)
+    return _svg_respaldario(color_hex)
 
 
 def renderizar_svg(svg: str) -> Image.Image:
-    png = cairosvg.svg2png(
-        bytestring=svg.encode("utf-8"), output_width=ANCHO, background_color="white"
-    )
-    import io
-
+    png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=ANCHO, background_color="white")
     return Image.open(io.BytesIO(png)).convert("RGB")
 
 
-# --------------------------------------------------------------- composición
+# -------------------------------------------------------------- composición
 def _dibujar_centrado(draw, texto, font, y, fill, ancho_max, alto_max=None):
     palabras = texto.split()
     lineas, actual = [], ""
@@ -351,15 +362,12 @@ def componer_imagen(img: Image.Image, datos: dict) -> Image.Image:
         img = img.resize((ANCHO, ALTO))
     img = img.convert("RGB")
     draw = ImageDraw.Draw(img)
-
-    # Franja blanca inferior para que el texto siempre sea legible.
     draw.rectangle([0, BANDA_Y, ANCHO, ALTO], fill="#ffffff")
     draw.line([(120, BANDA_Y), (ANCHO - 120, BANDA_Y)], fill=(229, 231, 235), width=3)
 
     margen = 70
     ancho_max = ANCHO - 2 * margen
     y = BANDA_Y + 55
-
     font_frase = ImageFont.truetype(str(FUENTE_BOLD), 52)
     font_ref = ImageFont.truetype(str(FUENTE), 34)
     font_fecha = ImageFont.truetype(str(FUENTE), 29)
@@ -380,10 +388,8 @@ def componer_imagen(img: Image.Image, datos: dict) -> Image.Image:
 # ------------------------------------------------------------------ guardado
 def _fecha_larga(fecha: str) -> str:
     d = datetime.strptime(fecha, "%Y-%m-%d")
-    meses = [
-        "enero", "febrero", "marzo", "abril", "mayo", "junio",
-        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
-    ]
+    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+             "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
     dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
     return f"{dias[d.weekday()]}, {d.day} de {meses[d.month - 1]} de {d.year}"
 
@@ -401,13 +407,14 @@ def limpiar_retencion() -> None:
             continue
         edad = (hoy - d).days
         if edad > HISTORIA_DIAS_PNG:
-            (carpeta / "saludo.png").unlink(missing_ok=True)
+            for t in TIPOS:
+                (carpeta / f"{t}.png").unlink(missing_ok=True)
         if edad > HISTORIA_DIAS_JPG:
-            (carpeta / "saludo.jpg").unlink(missing_ok=True)
+            for t in TIPOS:
+                (carpeta / f"{t}.jpg").unlink(missing_ok=True)
 
 
-def _actualizar_indices(fecha: str, meta: dict) -> None:
-    # indice.json: lista resumida por fecha.
+def _actualizar_indices(fecha: str, fecha_larga: str, mensajes: list) -> None:
     indice_path = DOCS / "indice.json"
     try:
         indice = json.loads(indice_path.read_text(encoding="utf-8"))
@@ -416,31 +423,18 @@ def _actualizar_indices(fecha: str, meta: dict) -> None:
     except Exception:
         indice = []
     indice = [x for x in indice if x.get("fecha") != fecha]
-    indice.append(
-        {
-            "fecha": fecha,
-            "fecha_larga": meta["fecha_larga"],
-            "saludo": meta["saludo"],
-            "frase": meta["frase"],
-            "referencia": meta["referencia"],
-            "temporada": meta["temporada"],
-        }
-    )
+    ev = next((m for m in mensajes if m["tipo"] == "evangelio"), mensajes[0])
+    indice.append({
+        "fecha": fecha,
+        "fecha_larga": fecha_larga,
+        "celebracion": ev.get("celebracion", ""),
+        "evangelio_frase": ev.get("frase", ""),
+        "referencia": ev.get("referencia", ""),
+    })
     indice.sort(key=lambda x: x["fecha"], reverse=True)
     indice_path.write_text(json.dumps(indice, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # ultimo.json: el saludo vigente.
-    ultimo = {
-        "fecha": fecha,
-        "fecha_larga": meta["fecha_larga"],
-        "saludo": meta["saludo"],
-        "frase": meta["frase"],
-        "referencia": meta["referencia"],
-        "evangelio": meta["evangelio"],
-        "imagen": meta["imagen"],
-        "celebracion": meta["celebracion"],
-        "temporada": meta["temporada"],
-    }
+    ultimo = {"fecha": fecha, "fecha_larga": fecha_larga, "mensajes": mensajes}
     (DOCS / "ultimo.json").write_text(json.dumps(ultimo, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -453,55 +447,57 @@ def main() -> int:
     hoy = datetime.now(TZ).date()
     fecha = args.fecha.strip() or hoy.isoformat()
     regenerar = str(args.regenerar).lower() in ("true", "1", "yes", "si", "sí")
+    fecha_larga = _fecha_larga(fecha)
 
     carpeta = HIST / fecha
     meta_path = carpeta / "meta.json"
     if meta_path.exists() and not regenerar:
-        log(f"[main] {fecha} ya existe; uso el archivo existente.")
-        # Aun así refrescamos el índice y el último para que las páginas sirvan.
+        log(f"[main] {fecha} ya existe; refresco índices.")
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        _actualizar_indices(fecha, meta)
+        _actualizar_indices(fecha, meta.get("fecha_larga", fecha_larga), meta.get("mensajes", []))
         return 0
 
-    log(f"[main] generando saludo para {fecha}")
-    evangelio = obtener_evangelio(fecha)
-    texto = generar_texto(evangelio, fecha)
-    color_hex = _color_temporada(evangelio.get("temporada", ""), evangelio.get("color", ""))
-
-    svg = generar_svg(texto.get("motivo", "fe"), evangelio.get("temporada", ""), color_hex)
-    img = renderizar_svg(svg)
-
-    datos = {
-        "frase": texto["frase"],
-        "referencia": texto["referencia"],
-        "fecha_larga": _fecha_larga(fecha),
-    }
-    final = componer_imagen(img, datos)
-
+    log(f"[main] generando mensajes para {fecha}")
+    lecturas = obtener_lecturas(fecha)
+    color_hex = _color_temporada(lecturas.get("temporada", ""), lecturas.get("color", ""))
     carpeta.mkdir(parents=True, exist_ok=True)
-    final.save(carpeta / "saludo.png", optimize=True)
-    final.save(carpeta / "saludo.jpg", quality=82, optimize=True)
-    (carpeta / "ilustracion.svg").write_text(svg, encoding="utf-8")
 
-    meta = {
-        "fecha": fecha,
-        "fecha_larga": datos["fecha_larga"],
-        "saludo": texto["saludo"],
-        "frase": texto["frase"],
-        "referencia": texto["referencia"],
-        "motivo": texto.get("motivo", ""),
-        "temporada": evangelio.get("temporada", ""),
-        "color": evangelio.get("color", ""),
-        "celebracion": evangelio.get("celebracion", ""),
-        "evangelio": evangelio["texto"],
-        "imagen": f"historial/{fecha}/saludo.png",
-        "jpg": f"historial/{fecha}/saludo.jpg",
-        "svg": f"historial/{fecha}/ilustracion.svg",
-        "creado_en": datetime.now(TZ).isoformat(),
-    }
+    mensajes = []
+    for tipo in TIPOS:
+        lectura = lecturas[tipo]
+        texto = generar_texto(tipo, lectura, fecha, lecturas.get("temporada", ""))
+        svg = generar_svg(texto.get("motivo", "fe"), lecturas.get("temporada", ""), color_hex)
+        img = renderizar_svg(svg)
+        datos = {"frase": texto["frase"], "referencia": texto["referencia"], "fecha_larga": fecha_larga}
+        final = componer_imagen(img, datos)
+
+        final.save(carpeta / f"{tipo}.png", optimize=True)
+        final.save(carpeta / f"{tipo}.jpg", quality=82, optimize=True)
+        (carpeta / f"{tipo}.svg").write_text(svg, encoding="utf-8")
+
+        mensajes.append({
+            "fecha": fecha,
+            "tipo": tipo,
+            "encabezado": ENCABEZADO,
+            "cuerpo": texto["cuerpo"],
+            "cierre": CIERRE,
+            "referencia": texto["referencia"],
+            "frase": texto["frase"],
+            "fuente": lectura["texto"],
+            "motivo": texto.get("motivo", ""),
+            "celebracion": lecturas.get("celebracion", ""),
+            "imagen": f"historial/{fecha}/{tipo}.png",
+            "jpg": f"historial/{fecha}/{tipo}.jpg",
+            "svg": f"historial/{fecha}/{tipo}.svg",
+            "estado": "borrador",
+        })
+        log(f"[main] {tipo} listo ({_n_palabras(texto['cuerpo'])} palabras de cuerpo)")
+
+    meta = {"fecha": fecha, "fecha_larga": fecha_larga, "mensajes": mensajes,
+            "temporada": lecturas.get("temporada", ""), "color": lecturas.get("color", "")}
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    _actualizar_indices(fecha, meta)
+    _actualizar_indices(fecha, fecha_larga, mensajes)
     limpiar_retencion()
     log(f"[main] listo: {carpeta}")
     return 0

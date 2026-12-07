@@ -47,6 +47,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          REGENERAR: ${{ github.event.inputs.regenerar }}
         run: python scripts/supabase_sync.py
 
       - name: Commit y push
