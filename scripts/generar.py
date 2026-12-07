@@ -199,7 +199,8 @@ def generar_texto(evangelio: dict, fecha: str) -> dict:
         "Devuelve SOLO un objeto JSON con estas claves exactas:\n"
         '- "saludo": "Buenos y bendecidos días"\n'
         '- "frase": una frase inspiradora de EXACTAMENTE 8 a 10 palabras, sin comillas, '
-        'sin emojis y sin caracteres especiales, en español, positiva y familiar.\n'
+        'sin emojis y sin caracteres especiales, en español, positiva y familiar. '
+        'Empieza con mayúscula y usa ortografía y tildes correctas (ej. "alegría", "Señor").\n'
         '- "referencia": la referencia bíblica abreviada del evangelio (ej. "Mc 1,1-8").\n'
         '- "motivo": una o dos palabras que describan el tema (ej. "luz", "camino", "siembra").\n\n'
         f"Fecha: {fecha}\n"
