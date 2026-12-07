@@ -227,7 +227,8 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str) -> dict:
         'tildes correctas.\n'
         '- "cuerpo": un pensamiento de máximo 4 líneas (entre 30 y 55 palabras) que mencione '
         'una frase de la lectura y la relacione con acciones concretas que podamos aplicar en '
-        'lo individual, en familia y en la sociedad.\n'
+        'lo individual, en familia y en la sociedad. NO repitas el saludo ("Buenos días...") '
+        'ni el cierre ("Bendecido día..."): empieza directamente con el pensamiento, sin emojis.\n'
         '- "referencia": la referencia bíblica abreviada (ej. "Is 40,1-5").\n'
         '- "motivo": una o dos palabras para ilustrar la imagen (ej. "luz", "camino", "esperanza").\n\n'
         f"Fecha: {fecha}\n"
@@ -241,7 +242,13 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str) -> dict:
             break
         frase = str(datos.get("frase", "")).strip().strip('"“”')
         cuerpo = str(datos.get("cuerpo", "")).strip()
-        if _frase_valida(frase) and _cuerpo_valido(cuerpo):
+        ok = (
+            _frase_valida(frase)
+            and _cuerpo_valido(cuerpo)
+            and not re.match(r"^\s*¡?\s*buenos d[ií]as", cuerpo, re.I)
+            and "bendecido d" not in cuerpo.lower()
+        )
+        if ok:
             return {
                 "frase": frase,
                 "cuerpo": cuerpo,
