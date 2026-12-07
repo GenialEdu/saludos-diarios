@@ -222,7 +222,8 @@ function renderizar(fecha) {
         <button class="btn ok" data-accion="aprobar">Aprobar y elegir ✅</button>
         <button class="btn" data-accion="copiar">Copiar mensaje</button>
         ${estado === 'aprobado' && !m.enviado_en
-          ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' : ''}
+          ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
+            '<button class="btn" data-accion="deshacer">↩️ Deshacer</button>' : ''}
         <a class="btn" href="${img}" download>Descargar imagen</a>
       </div>
     </div>`;
@@ -268,6 +269,26 @@ async function accion(accion, card, fecha, btn) {
 
   if (accion === 'enviar') {
     await enviarAhora(card, fecha, tipo, btn);
+    return;
+  }
+
+  if (accion === 'deshacer') {
+    btn.disabled = true;
+    try {
+      const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`;
+      const r = await fetch(url, {
+        method: 'PATCH',
+        headers: { ...headersDB(), Prefer: 'return=minimal' },
+        body: JSON.stringify({ estado: 'borrador' }),
+      });
+      if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
+      const fila = MENSAJES.find(x => x.tipo === tipo);
+      if (fila) fila.estado = 'borrador';
+      renderizar(fecha);
+    } catch (e) {
+      alert('No se pudo deshacer: ' + e.message);
+      btn.disabled = false;
+    }
     return;
   }
 
