@@ -1,6 +1,8 @@
 // Supabase Edge Function: enviar-telegram
 // Envía al canal de Telegram un mensaje aprobado (estado='aprobado') y lo marca
 // como enviado (enviado_en). Idempotente: si ya fue enviado, responde ok.
+// Acepta {fecha, tipo} para mensajes diarios o {oracion_id} para oraciones
+// especiales de la tabla public.oraciones.
 //
 // Secrets necesarios (Dashboard → Edge Functions → Secrets):
 //   TELEGRAM_BOT_TOKEN   (obligatorio)
@@ -42,12 +44,26 @@ function textoMensaje(row: Record<string, string | null>): string {
   return texto.trim().slice(0, MAX_CAPTION);
 }
 
+function textoOracion(row: Record<string, string | null>): string {
+  const partes = [
+    (row.titulo ?? "").trim(),
+    "",
+    (row.cuerpo ?? "").trim(),
+    "",
+    row.referencia ? `📖 ${row.referencia}` : "",
+    "",
+    PIE,
+  ];
+  let texto = partes.join("\n");
+  while (texto.includes("\n\n\n")) texto = texto.replace("\n\n\n", "\n\n");
+  return texto.trim().slice(0, MAX_CAPTION);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
 
   try {
-    const { fecha, tipo } = await req.json().catch(() => ({}));
-    if (!fecha || !tipo) return json({ error: "falta fecha o tipo" }, 400);
+    const { fecha, tipo, oracion_id } = await req.json().catch(() => ({}));
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ??
@@ -59,6 +75,55 @@ Deno.serve(async (req) => {
     const db = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false },
     });
+
+    // ---------- Oración especial ----------
+    if (oracion_id) {
+      const { data, error } = await db
+        .from("oraciones")
+        .select("id,titulo,cuerpo,referencia,estado,enviado_en")
+        .eq("id", oracion_id)
+        .maybeSingle();
+      if (error) return json({ error: error.message }, 500);
+      if (!data) return json({ error: "oración no encontrada" }, 404);
+      if (data.estado !== "aprobado") {
+        return json({ error: "la oración debe estar aprobada antes de enviarla" }, 409);
+      }
+      if (data.enviado_en) return json({ ok: true, ya_enviado: true });
+
+      const ahora = new Date().toISOString();
+      const { data: reclamado } = await db
+        .from("oraciones")
+        .update({ enviado_en: ahora })
+        .eq("id", oracion_id)
+        .is("enviado_en", null)
+        .select("id");
+      if (!reclamado || reclamado.length === 0) return json({ ok: true, ya_enviado: true });
+
+      const caption = textoOracion(data);
+      const api = `https://api.telegram.org/bot${token}`;
+      let enviado = false;
+      let ultimoError = "";
+      try {
+        const r = await fetch(`${api}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: caption }),
+        });
+        if (r.ok) enviado = true;
+        else ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
+      } catch (e) {
+        ultimoError = `sendMessage: ${e}`;
+      }
+      if (!enviado) {
+        await db.from("oraciones").update({ enviado_en: null })
+          .eq("id", oracion_id).eq("enviado_en", ahora);
+        return json({ error: `telegram falló: ${ultimoError}` }, 502);
+      }
+      return json({ ok: true });
+    }
+
+    // ---------- Mensaje diario ----------
+    if (!fecha || !tipo) return json({ error: "falta fecha o tipo (o oracion_id)" }, 400);
 
     const { data, error } = await db
       .from("mensajes")

@@ -3,98 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a2c5a">
 <title>Revisar mensajes · JJ Genial Labs</title>
-<style>
-  :root { --azul:#1f2937; --gris:#6b7280; --acento:#6d4c9b; --borde:#e5e7eb;
-          --ok:#2e7d32; --warn:#b8860b; }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:24px 16px 60px; background:#f7f7f9; color:var(--azul);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  .envoltura { max-width:760px; margin:0 auto; }
-  header { text-align:center; margin-bottom:18px; }
-  header .marca { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); }
-  header h1 { margin:6px 0 4px; font-size:24px; }
-  header .links a { font-size:14px; color:var(--acento); text-decoration:none; margin:0 8px; }
-
-  .barra { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center;
-    background:#fff; border:1px solid var(--borde); border-radius:12px; padding:14px; margin-bottom:18px; }
-  .barra label { font-size:14px; color:var(--gris); font-weight:600; }
-  .barra input[type=date] { padding:9px 12px; border:1px solid var(--borde); border-radius:9px;
-    font-size:15px; color:var(--azul); background:#fff; }
-  .estado-carga { font-size:14px; color:var(--gris); }
-
-  .card { background:#fff; border:1px solid var(--borde); border-radius:14px; overflow:hidden;
-    margin-bottom:18px; box-shadow:0 2px 12px rgba(0,0,0,.04); }
-  .card .top { display:flex; justify-content:space-between; align-items:center; gap:10px;
-    padding:12px 18px; background:#faf9fc; border-bottom:1px solid var(--borde); }
-  .card .tipo { font-weight:700; font-size:15px; text-transform:capitalize; }
-  .badge { font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;
-    border:1px solid var(--borde); background:#fff; color:var(--gris); }
-  .badge.aprobado { color:#fff; background:var(--ok); border-color:var(--ok); }
-  .badge.editado { color:#fff; background:var(--warn); border-color:var(--warn); }
-
-  .card .contenido { display:flex; gap:18px; padding:18px; flex-wrap:wrap; }
-  .card .preview { flex:1 1 240px; min-width:220px; }
-  .card .preview img { width:100%; border:1px solid var(--borde); border-radius:10px; display:block; }
-  .card .campos { flex:2 1 340px; min-width:280px; display:flex; flex-direction:column; gap:10px; }
-  .campo { display:flex; flex-direction:column; gap:4px; }
-  .campo span { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--gris); }
-  .campo input, .campo textarea { padding:9px 11px; border:1px solid var(--borde); border-radius:9px;
-    font-size:15px; font-family:inherit; color:var(--azul); background:#fff; }
-  .campo textarea { min-height:150px; resize:vertical; line-height:1.5; }
-  .campo input:focus, .campo textarea:focus { outline:2px solid var(--acento); outline-offset:1px; }
-
-  .acciones { display:flex; flex-wrap:wrap; gap:8px; padding:0 18px 18px; }
-  .btn { padding:10px 15px; border-radius:9px; border:1px solid var(--borde); background:#fff;
-    color:var(--azul); font-size:14px; font-weight:600; cursor:pointer; text-decoration:none;
-    display:inline-block; }
-  .btn.primario { background:var(--acento); border-color:var(--acento); color:#fff; }
-  .btn.ok { background:var(--ok); border-color:var(--ok); color:#fff; }
-  .btn:hover { filter:brightness(.97); }
-  .btn:disabled { opacity:.5; cursor:wait; }
-
-  .nota { font-size:13px; color:var(--gris); text-align:center; margin-top:6px; }
-  .aviso { background:#fff7e6; border:1px solid #f0d090; color:#7a5b12; border-radius:10px;
-    padding:12px 14px; font-size:14px; margin-bottom:16px; display:none; }
-  .vacio { text-align:center; color:var(--gris); padding:40px 0; }
-</style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<div class="envoltura">
-  <header>
-    <div class="marca">JJ Genial Labs</div>
-    <h1>Revisar y elegir mensajes</h1>
-    <div class="links">
-      <a href="index.html">← Saludo del día</a>
-      <a href="historial.html">Historial</a>
-    </div>
-  </header>
 
-  <div class="barra">
-    <label for="fecha">Fecha</label>
-    <input type="date" id="fecha">
-    <button class="btn primario" id="cargar">Cargar</button>
-    <span class="estado-carga" id="estado-carga"></span>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#6b4a7d"/><stop offset="1" stop-color="#31203d"/>
+        </linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#g1)"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="#c9a227" stroke-width="2"/>
+        <path d="M28 13h8v15h15v8H36v15h-8V36H13v-8h15z" fill="#f0d98c"/>
+      </svg>
+      <div>
+        <h1>JJ Genial Labs</h1>
+        <p>SALUDOS DIARIOS DE FE</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Saludo</a>
+      <a class="activo" href="revisar.html">Revisar</a>
+      <a href="historial.html">Historial</a>
+      <a class="externo" href="https://catolicos.likesyou.org/">← Reflexiones</a>
+    </nav>
+  </div>
+</header>
+
+<main class="envoltura ancho">
+  <div class="titulo-pagina">
+    <div class="marca">JJ Genial Labs</div>
+    <h2>Revisar y elegir mensajes</h2>
+    <div class="sub">Edita, aprueba y envía al canal de Telegram</div>
   </div>
 
-  <div class="aviso" id="aviso"></div>
-  <div id="lista"><div class="vacio">Cargando…</div></div>
-  <p class="nota">Los cambios se guardan en Supabase. El botón <b>Aprobar</b> marca la opción
-  elegida; el resto se conserva como borrador.</p>
-</div>
+  <!-- ===================== Barra de fecha ===================== -->
+  <section class="panel">
+    <div class="panel-cuerpo">
+      <div class="fila" style="align-items:flex-end">
+        <label class="campo" style="max-width:220px">
+          <span>Fecha</span>
+          <input type="date" id="fecha">
+        </label>
+        <div class="campo" style="flex:0 0 auto">
+          <span>&nbsp;</span>
+          <button class="btn btn-primary" id="cargar">Cargar mensajes</button>
+        </div>
+        <div class="campo" style="flex:1 1 auto;min-width:200px">
+          <span>Estado</span>
+          <div id="estado-carga" style="font-size:.85rem;color:var(--suave)">Cargando…</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <div class="aviso" id="aviso"></div>
+
+  <!-- ===================== Oración especial ===================== -->
+  <section class="panel" id="panel-oracion">
+    <div class="panel-cabecera">
+      <h3>🙏 Oración especial</h3>
+      <span class="badge" id="or-badge">sin generar</span>
+    </div>
+    <div class="panel-cuerpo">
+      <div class="fila">
+        <label class="campo">
+          <span>Tipo de oración</span>
+          <select id="or-cat">
+            <option value="cumpleanos">🎂 Cumpleaños</option>
+            <option value="salud">🙏 Mejorar la salud</option>
+            <option value="difunto">🕯️ Difunto / consuelo</option>
+            <option value="onomastico">⛪ Onomástico (santo)</option>
+            <option value="boda">💍 Boda / aniversario</option>
+            <option value="bautizo">🕊️ Bautizo</option>
+            <option value="comunion">✝️ Primera comunión</option>
+            <option value="graduacion">🎓 Graduación</option>
+            <option value="trabajo">💼 Trabajo / empleo</option>
+            <option value="viaje">✈️ Viaje</option>
+            <option value="consuelo">💛 Consuelo / ánimo</option>
+            <option value="otro">✏️ Otro (escribir el motivo)</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>Motivo · persona · fecha</span>
+          <input id="or-motivo" placeholder="Ej.: cumpleaños de María, 15 años">
+        </label>
+      </div>
+
+      <div class="acciones">
+        <button class="btn btn-primary" id="or-generar">✨ Generar con IA</button>
+        <button class="btn btn-ghost" id="or-nueva">Nueva oración</button>
+      </div>
+
+      <div id="or-resultado" hidden>
+        <hr class="divisor">
+        <div class="campo">
+          <span>Título</span>
+          <input id="or-titulo">
+        </div>
+        <div class="campo">
+          <span>Oración</span>
+          <textarea id="or-cuerpo"></textarea>
+        </div>
+        <div class="fila">
+          <div class="campo"><span>Referencia bíblica</span><input id="or-ref"></div>
+          <div class="campo"><span>Frase destacada</span><input id="or-frase"></div>
+        </div>
+        <div class="acciones">
+          <button class="btn btn-primary" id="or-guardar">Guardar cambios</button>
+          <button class="btn btn-ok" id="or-aprobar">Aprobar y elegir ✅</button>
+          <button class="btn" id="or-copiar">Copiar</button>
+          <button class="btn" id="or-enviar">📤 Enviar ahora</button>
+          <button class="btn" id="or-whatsapp">📱 Compartir a WhatsApp</button>
+        </div>
+        <p class="nota" id="or-nota"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Mensajes + lecturas ===================== -->
+  <div class="rejilla">
+    <div class="columna-izquierda" id="lista">
+      <div class="panel"><div class="vacio">Cargando…</div></div>
+    </div>
+
+    <div class="columna-derecha">
+      <section class="panel" id="panel-lecturas">
+        <div class="panel-cabecera">
+          <h3>📖 Lecturas del día</h3>
+          <button class="btn btn-ghost" data-accion="copiar-lectura">Copiar</button>
+        </div>
+        <div class="panel-cuerpo">
+          <div class="tabs" data-tabs></div>
+          <div class="lectura-ref" data-ref></div>
+          <div class="lectura-texto" data-texto></div>
+        </div>
+      </section>
+
+      <p class="nota">
+        El texto completo de cada lectura sirve para que revises de dónde sale
+        la frase antes de aprobar.
+      </p>
+    </div>
+  </div>
+
+  <p class="nota">
+    Los cambios se guardan en Supabase. Las ediciones y aprobaciones no se pierden
+    al regenerar el día.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="index.html">Saludo</a><span class="sep">·</span>
+    <a href="historial.html">Historial</a><span class="sep">·</span>
+    <a href="https://catolicos.likesyou.org/">Reflexiones de fe</a>
+  </div>
+  <div style="opacity:.75;margin-top:.3rem">JJ Genial Labs · Bendecido día para todos</div>
+</footer>
+
+<script src="comun.js"></script>
 <script>
-const TIPOS = [
-  ['lectura', 'Primera lectura'],
-  ['salmo', 'Salmo'],
-  ['evangelio', 'Evangelio'],
-];
-let CFG = { supabase_url: '', supabase_key: '' };
-let MENSAJES = [];   // filas de la tabla (o respaldo local)
-let MODO = 'db';     // 'db' | 'local'
+const { esc, textoMensaje, compartirWhatsApp, montarLecturas, ETIQUETAS } = window.JJ;
+const TIPOS = ['lectura', 'salmo', 'evangelio'];
+const ETIQUETA_TIPO = ETIQUETAS;
+
+let CFG = { supabase_url: '', supabase_key: '', telegram_func: '' };
+let MENSAJES = [];
+let LECTURAS = null;      // control de la columna derecha
+let MODO = 'db';          // 'db' | 'local'
+let ORACION = null;       // oración especial en edición
 
 const $ = (id) => document.getElementById(id);
 const hoyISO = () => new Date().toISOString().slice(0, 10);
+
+function funcion(nombre) {
+  if (!CFG.telegram_func) return '';
+  return CFG.telegram_func.replace(/\/[^/]+$/, '/' + nombre);
+}
 
 function aviso(txt) {
   const a = $('aviso');
@@ -108,40 +198,21 @@ async function cargarConfig() {
   } catch (_) {}
 }
 
-function headersDB() {
-  return {
+function headersDB(extra) {
+  return Object.assign({
     apikey: CFG.supabase_key,
     Authorization: 'Bearer ' + CFG.supabase_key,
     'Content-Type': 'application/json',
-  };
+  }, extra || {});
 }
 
-function nombreTipo(t) {
-  const f = TIPOS.find(x => x[0] === t);
-  return f ? f[1] : t;
-}
-
-function textoMensaje(m) {
-  return [
-    m.encabezado || '',
-    '',
-    (m.cuerpo || '').trim(),
-    '',
-    m.referencia ? '📖 ' + m.referencia : '',
-    '',
-    m.cierre || '',
-    '',
-    '— JJ Genial Labs',
-  ].filter((l, i, a) => !(l === '' && (i === 0 || i === a.length - 1 || a[i-1] === ''))).join('\n');
-}
-
+/* ------------------------------------------------------------------ mensajes */
 async function cargar() {
   const fecha = $('fecha').value || hoyISO();
   $('estado-carga').textContent = 'Cargando…';
   aviso('');
   MENSAJES = [];
 
-  // 1) Intento: tabla de Supabase.
   if (CFG.supabase_url && CFG.supabase_key) {
     try {
       const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&select=*`;
@@ -161,7 +232,6 @@ async function cargar() {
     }
   }
 
-  // 2) Respaldo: meta.json del repositorio.
   if (!MENSAJES.length) {
     try {
       const m = await fetch(`historial/${fecha}/meta.json`, { cache: 'no-store' }).then(r => {
@@ -170,75 +240,76 @@ async function cargar() {
       });
       MENSAJES = (m.mensajes || []).map(x => ({ ...x, estado: x.estado || 'borrador' }));
       MODO = 'local';
-    } catch (_) {
-      MENSAJES = [];
-    }
+    } catch (_) { MENSAJES = []; }
   }
 
-  $('estado-carga').textContent =
-    MENSAJES.length
-      ? (MODO === 'db' ? '3 mensajes desde Supabase ✅' : 'Datos del repositorio (solo lectura)')
-      : 'Sin mensajes para esa fecha';
+  $('estado-carga').textContent = MENSAJES.length
+    ? (MODO === 'db' ? '3 mensajes desde Supabase ✅' : 'Datos del repositorio (solo lectura)')
+    : 'Sin mensajes para esa fecha';
+
   renderizar(fecha);
+  LECTURAS = montarLecturas($('panel-lecturas'), MENSAJES);
+  cargarOraciones(fecha);
 }
 
 function renderizar(fecha) {
   const cont = $('lista');
   if (!MENSAJES.length) {
-    cont.innerHTML = '<div class="vacio">No hay mensajes generados para esta fecha.<br><br>' +
-      'Genera el día desde <a href="' + (CFG.repo || '#') + '/actions/workflows/diario.yml" target="_blank">Actions → Saludo diario</a>.</div>';
+    cont.innerHTML = `<div class="panel"><div class="vacio">No hay mensajes generados para esta fecha.<br><br>
+      Genera el día desde <a href="${esc(CFG.repo || '#')}/actions/workflows/diario.yml" target="_blank">Actions → Saludo diario</a>.</div></div>`;
     return;
   }
 
-  cont.innerHTML = TIPOS.map(([tipo, etiqueta]) => {
+  cont.innerHTML = TIPOS.map(tipo => {
     const m = MENSAJES.find(x => x.tipo === tipo);
     if (!m) return '';
     const estado = m.estado || 'borrador';
-    const enviado = m.enviado_en ? ' · enviado' : '';
     const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
     return `
-    <div class="card" data-tipo="${tipo}">
-      <div class="top">
-        <div class="tipo">${etiqueta}</div>
-        <div class="badge ${estado}">${estado}${enviado}</div>
+    <section class="panel" data-tipo="${tipo}">
+      <div class="panel-cabecera" data-elegir="${tipo}">
+        <h3>${esc(ETIQUETA_TIPO[tipo] || tipo)}</h3>
+        <span class="badge ${esc(estado)}">${esc(estado)}${m.enviado_en ? ' · enviado' : ''}</span>
       </div>
-      <div class="contenido">
-        <div class="preview"><img src="${img}" alt="${etiqueta}" loading="lazy"></div>
-        <div class="campos">
-          <label class="campo"><span>Encabezado</span>
-            <input data-campo="encabezado" value="${esc(m.encabezado || '')}"></label>
-          <label class="campo"><span>Cuerpo (hasta 4 líneas)</span>
-            <textarea data-campo="cuerpo">${esc(m.cuerpo || '')}</textarea></label>
-          <label class="campo"><span>Cierre</span>
-            <input data-campo="cierre" value="${esc(m.cierre || '')}"></label>
-          <label class="campo"><span>Referencia</span>
-            <input data-campo="referencia" value="${esc(m.referencia || '')}"></label>
-          <label class="campo"><span>Frase de la imagen</span>
-            <input data-campo="frase" value="${esc(m.frase || '')}"></label>
+      <div class="panel-cuerpo">
+        <img src="${esc(img)}" alt="${esc(m.frase || '')}" loading="lazy"
+             style="border:1px solid var(--borde);border-radius:12px;max-width:340px;margin:0 auto .9rem">
+        <p class="frase-dia">${esc(m.frase || '')}</p>
+        <p class="ref-dia">📖 ${esc(m.referencia || '')}</p>
+        <div class="campo"><span>Encabezado</span>
+          <input data-campo="encabezado" value="${esc(m.encabezado || '')}"></div>
+        <div class="campo"><span>Cuerpo (hasta 4 líneas)</span>
+          <textarea data-campo="cuerpo">${esc(m.cuerpo || '')}</textarea></div>
+        <div class="campo"><span>Cierre</span>
+          <input data-campo="cierre" value="${esc(m.cierre || '')}"></div>
+        <div class="fila">
+          <div class="campo"><span>Referencia</span>
+            <input data-campo="referencia" value="${esc(m.referencia || '')}"></div>
+          <div class="campo"><span>Frase de la imagen</span>
+            <input data-campo="frase" value="${esc(m.frase || '')}"></div>
+        </div>
+        <div class="acciones" style="margin-top:1rem">
+          <button class="btn btn-primary" data-accion="guardar">Guardar cambios</button>
+          <button class="btn btn-ok" data-accion="aprobar">Aprobar y elegir ✅</button>
+          <button class="btn" data-accion="copiar">Copiar mensaje</button>
+          <button class="btn" data-accion="whatsapp">📱 Compartir a WhatsApp</button>
+          ${estado === 'aprobado' && !m.enviado_en
+            ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
+              '<button class="btn btn-ghost" data-accion="deshacer">↩️ Deshacer</button>' : ''}
+          <a class="btn" href="${esc(img)}" download>Descargar imagen</a>
         </div>
       </div>
-      <div class="acciones">
-        <button class="btn primario" data-accion="guardar">Guardar cambios</button>
-        <button class="btn ok" data-accion="aprobar">Aprobar y elegir ✅</button>
-        <button class="btn" data-accion="copiar">Copiar mensaje</button>
-        <button class="btn" data-accion="whatsapp">📱 Compartir a WhatsApp</button>
-        ${estado === 'aprobado' && !m.enviado_en
-          ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
-            '<button class="btn" data-accion="deshacer">↩️ Deshacer</button>' : ''}
-        <a class="btn" href="${img}" download>Descargar imagen</a>
-      </div>
-    </div>`;
+    </section>`;
   }).join('');
 
-  cont.querySelectorAll('.card').forEach(card => {
+  cont.querySelectorAll('.panel[data-tipo]').forEach(card => {
+    const tipo = card.dataset.tipo;
     card.querySelectorAll('[data-accion]').forEach(btn => {
       btn.addEventListener('click', () => accion(btn.dataset.accion, card, fecha, btn));
     });
+    const cab = card.querySelector('[data-elegir]');
+    if (cab) cab.addEventListener('click', () => LECTURAS && LECTURAS.seleccionar(tipo));
   });
-}
-
-function esc(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function leerCard(card) {
@@ -253,18 +324,17 @@ async function accion(accion, card, fecha, btn) {
 
   if (accion === 'copiar') {
     const m = MENSAJES.find(x => x.tipo === tipo) || {};
-    const texto = textoMensaje({ ...m, ...datos });
     try {
-      await navigator.clipboard.writeText(texto);
+      await navigator.clipboard.writeText(textoMensaje({ ...m, ...datos }));
       flash(btn, '¡Copiado!');
-    } catch (_) {
-      flash(btn, 'No se pudo copiar');
-    }
+    } catch (_) { flash(btn, 'No se pudo copiar'); }
     return;
   }
 
   if (accion === 'whatsapp') {
-    await compartirWhatsApp(card, fecha, tipo);
+    const m = MENSAJES.find(x => x.tipo === tipo) || {};
+    const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
+    await compartirWhatsApp(textoMensaje({ ...m, ...datos }), img, `${fecha}-${tipo}.jpg`);
     return;
   }
 
@@ -281,10 +351,9 @@ async function accion(accion, card, fecha, btn) {
   if (accion === 'deshacer') {
     btn.disabled = true;
     try {
-      const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`;
-      const r = await fetch(url, {
+      const r = await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`, {
         method: 'PATCH',
-        headers: { ...headersDB(), Prefer: 'return=minimal' },
+        headers: headersDB({ Prefer: 'return=minimal' }),
         body: JSON.stringify({ estado: 'borrador' }),
       });
       if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
@@ -302,10 +371,9 @@ async function accion(accion, card, fecha, btn) {
   const body = { ...datos, estado, editado_en: new Date().toISOString() };
   btn.disabled = true;
   try {
-    const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`;
-    const r = await fetch(url, {
+    const r = await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`, {
       method: 'PATCH',
-      headers: { ...headersDB(), Prefer: 'return=minimal' },
+      headers: headersDB({ Prefer: 'return=minimal' }),
       body: JSON.stringify(body),
     });
     if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
@@ -315,21 +383,20 @@ async function accion(accion, card, fecha, btn) {
     badge.className = 'badge ' + estado;
     badge.textContent = estado;
     flash(btn, accion === 'aprobar' ? '¡Aprobado! ✅' : 'Guardado ✓');
+
     if (accion === 'aprobar') {
-      // desmarca los demás para que se vea cuál es el elegido
-      document.querySelectorAll('.card').forEach(c => {
+      document.querySelectorAll('.panel[data-tipo]').forEach(c => {
         if (c !== card) {
           const b = c.querySelector('.badge');
           const f = MENSAJES.find(x => x.tipo === c.dataset.tipo);
-          if (f && f.estado === 'aprobado') { f.estado = 'borrador'; }
+          if (f && f.estado === 'aprobado') f.estado = 'borrador';
           b.className = 'badge borrador';
           b.textContent = 'borrador';
         }
       });
-      const url2 = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&estado=eq.aprobado&tipo=neq.${tipo}`;
-      await fetch(url2, {
+      await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&estado=eq.aprobado&tipo=neq.${tipo}`, {
         method: 'PATCH',
-        headers: { ...headersDB(), Prefer: 'return=minimal' },
+        headers: headersDB({ Prefer: 'return=minimal' }),
         body: JSON.stringify({ estado: 'borrador' }),
       }).catch(() => {});
     }
@@ -340,68 +407,22 @@ async function accion(accion, card, fecha, btn) {
   }
 }
 
-async function compartirWhatsApp(card, fecha, tipo) {
-  const m = MENSAJES.find(x => x.tipo === tipo) || {};
-  const datos = { ...m, ...leerCard(card) };
-  const texto = textoMensaje(datos);
-
-  // Consigue la imagen (primero la del repositorio, luego la de Supabase).
-  let file = null;
-  for (const src of [`historial/${fecha}/${tipo}.jpg`, datos.imagen_url].filter(Boolean)) {
-    try {
-      const r = await fetch(src);
-      if (!r.ok) continue;
-      const blob = await r.blob();
-      if (blob.size > 0) {
-        file = new File([blob], `${fecha}-${tipo}.jpg`, { type: blob.type || 'image/jpeg' });
-        break;
-      }
-    } catch (_) { /* sigue con la siguiente fuente */ }
-  }
-
-  // Ideal: imagen + texto en UNA sola compartición (WhatsApp la recibe como
-  // imagen con su pie de foto). Solo lo permite móvil/tablet.
-  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-    try {
-      await navigator.share({ title: 'Saludo', text: texto, files: [file] });
-      return;
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;   // el usuario canceló
-    }
-  }
-
-  // Respaldo: descarga la imagen y abre WhatsApp con el texto listo para pegar.
-  if (file) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(file);
-    a.download = `${fecha}-${tipo}.jpg`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  }
-  window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
-}
-
 async function enviarAhora(card, fecha, tipo, btn) {
-  const fila = MENSAJES.find(x => x.tipo === tipo) || {};
   if (!CFG.telegram_func) {
-    alert('El envío instantáneo aún no está configurado.\n\n' +
-          'El mensaje aprobado se enviará al canal automáticamente en unos minutos.');
+    alert('El envío instantáneo aún no está configurado.\nEl mensaje se enviará al canal automáticamente en unos minutos.');
     return;
   }
   btn.disabled = true;
   try {
     const r = await fetch(CFG.telegram_func, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: CFG.supabase_key,
-        Authorization: 'Bearer ' + CFG.supabase_key,
-      },
+      headers: headersDB(),
       body: JSON.stringify({ fecha, tipo }),
     });
     const t = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
-    fila.enviado_en = new Date().toISOString();
+    const fila = MENSAJES.find(x => x.tipo === tipo);
+    if (fila) fila.enviado_en = new Date().toISOString();
     const badge = card.querySelector('.badge');
     if (badge && !badge.textContent.includes('enviado')) badge.textContent += ' · enviado';
     btn.remove();
@@ -417,6 +438,180 @@ function flash(btn, txt) {
   setTimeout(() => { btn.textContent = original; }, 1800);
 }
 
+/* ------------------------------------------------------- oración especial */
+function pintarOracion(o) {
+  ORACION = o;
+  const hay = !!o;
+  $('or-resultado').hidden = !hay;
+  if (!hay) {
+    $('or-badge').className = 'badge';
+    $('or-badge').textContent = 'sin generar';
+    $('or-nota').textContent = '';
+    return;
+  }
+  $('or-cat').value = o.categoria || 'otro';
+  $('or-motivo').value = o.motivo || '';
+  $('or-titulo').value = o.titulo || '';
+  $('or-cuerpo').value = o.cuerpo || '';
+  $('or-ref').value = o.referencia || '';
+  $('or-frase').value = o.frase || '';
+  const estado = o.estado || 'borrador';
+  $('or-badge').className = 'badge ' + estado;
+  $('or-badge').textContent = estado + (o.enviado_en ? ' · enviado' : '');
+  $('or-nota').textContent = o.id ? `Guardada con id ${o.id}` : '';
+}
+
+function leerOracion() {
+  return {
+    categoria: $('or-cat').value,
+    motivo: $('or-motivo').value.trim(),
+    titulo: $('or-titulo').value.trim(),
+    cuerpo: $('or-cuerpo').value.trim(),
+    referencia: $('or-ref').value.trim(),
+    frase: $('or-frase').value.trim(),
+  };
+}
+
+async function cargarOraciones(fecha) {
+  if (MODO !== 'db') { pintarOracion(null); return; }
+  try {
+    const r = await fetch(
+      `${CFG.supabase_url}/rest/v1/oraciones?fecha=eq.${fecha}&select=*&order=creado_en.desc&limit=1`,
+      { headers: headersDB() });
+    if (!r.ok) { pintarOracion(null); return; }
+    const rows = await r.json();
+    pintarOracion(rows && rows.length ? rows[0] : null);
+  } catch (_) { pintarOracion(null); }
+}
+
+async function generarOracion() {
+  const datos = leerOracion();
+  if (!datos.motivo && datos.categoria !== 'otro') {
+    // el motivo es opcional salvo para "otro"
+  }
+  if (datos.categoria === 'otro' && !datos.motivo) {
+    alert('Escribe el motivo de la oración (p. ej. "graduación de Juan").');
+    $('or-motivo').focus();
+    return;
+  }
+  const url = funcion('generar-oracion');
+  if (!url) { alert('Falta configurar la función de IA en config.json.'); return; }
+
+  const btn = $('or-generar');
+  btn.disabled = true;
+  btn.textContent = 'Generando…';
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: headersDB(),
+      body: JSON.stringify({ fecha: $('fecha').value || hoyISO(), ...datos }),
+    });
+    const t = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
+    pintarOracion(t);
+    $('or-resultado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } catch (e) {
+    alert('No se pudo generar: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ Generar con IA';
+  }
+}
+
+async function guardarOracion(estado) {
+  if (!ORACION || !ORACION.id) { alert('Primero genera la oración con IA.'); return false; }
+  const body = { ...leerOracion() };
+  if (estado) body.estado = estado;
+  if (estado === 'editado' || estado === 'aprobado') body.editado_en = new Date().toISOString();
+  const r = await fetch(`${CFG.supabase_url}/rest/v1/oraciones?id=eq.${ORACION.id}`, {
+    method: 'PATCH',
+    headers: headersDB({ Prefer: 'return=minimal' }),
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
+  Object.assign(ORACION, body);
+  return true;
+}
+
+function textoOracion() {
+  const o = { ...ORACION, ...leerOracion() };
+  return [
+    o.titulo || 'Oración',
+    '',
+    (o.cuerpo || '').trim(),
+    '',
+    o.referencia ? '📖 ' + o.referencia : '',
+    '',
+    '— JJ Genial Labs',
+  ].join('\n');
+}
+
+function conectarOracion() {
+  $('or-generar').addEventListener('click', generarOracion);
+
+  $('or-nueva').addEventListener('click', () => {
+    ORACION = null;
+    $('or-motivo').value = '';
+    $('or-titulo').value = '';
+    $('or-cuerpo').value = '';
+    $('or-ref').value = '';
+    $('or-frase').value = '';
+    pintarOracion(null);
+  });
+
+  $('or-guardar').addEventListener('click', async (e) => {
+    try {
+      await guardarOracion(ORACION && ORACION.estado === 'aprobado' ? 'aprobado' : 'editado');
+      $('or-badge').className = 'badge editado';
+      $('or-badge').textContent = 'editado';
+      flash(e.target, 'Guardado ✓');
+    } catch (err) { alert('No se pudo guardar: ' + err.message); }
+  });
+
+  $('or-aprobar').addEventListener('click', async (e) => {
+    try {
+      await guardarOracion('aprobado');
+      $('or-badge').className = 'badge aprobado';
+      $('or-badge').textContent = 'aprobado';
+      flash(e.target, '¡Aprobado! ✅');
+    } catch (err) { alert('No se pudo aprobar: ' + err.message); }
+  });
+
+  $('or-copiar').addEventListener('click', async (e) => {
+    try {
+      await navigator.clipboard.writeText(textoOracion());
+      flash(e.target, '¡Copiado!');
+    } catch (_) { flash(e.target, 'No se pudo copiar'); }
+  });
+
+  $('or-whatsapp').addEventListener('click', async () => {
+    await compartirWhatsApp(textoOracion(), null, null);
+  });
+
+  $('or-enviar').addEventListener('click', async (e) => {
+    if (!ORACION || !ORACION.id) { alert('Primero genera la oración.'); return; }
+    if (!CFG.telegram_func) { alert('Envío instantáneo no configurado.'); return; }
+    e.target.disabled = true;
+    try {
+      await guardarOracion('aprobado');
+      const r = await fetch(CFG.telegram_func, {
+        method: 'POST',
+        headers: headersDB(),
+        body: JSON.stringify({ oracion_id: ORACION.id }),
+      });
+      const t = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
+      ORACION.enviado_en = new Date().toISOString();
+      $('or-badge').textContent = 'aprobado · enviado';
+      e.target.remove();
+    } catch (err) {
+      alert('No se pudo enviar: ' + err.message);
+      e.target.disabled = false;
+    }
+  });
+}
+
+/* -------------------------------------------------------------------- init */
 (async function init() {
   await cargarConfig();
   const params = new URLSearchParams(location.search);
@@ -425,6 +620,7 @@ function flash(btn, txt) {
   $('fecha').max = hoyISO();
   $('cargar').addEventListener('click', cargar);
   $('fecha').addEventListener('change', cargar);
+  conectarOracion();
   await cargar();
 })();
 </script>
