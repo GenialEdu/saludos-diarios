@@ -194,12 +194,13 @@ function renderizar(fecha) {
     const m = MENSAJES.find(x => x.tipo === tipo);
     if (!m) return '';
     const estado = m.estado || 'borrador';
+    const enviado = m.enviado_en ? ' · enviado' : '';
     const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
     return `
     <div class="card" data-tipo="${tipo}">
       <div class="top">
         <div class="tipo">${etiqueta}</div>
-        <div class="badge ${estado}">${estado}</div>
+        <div class="badge ${estado}">${estado}${enviado}</div>
       </div>
       <div class="contenido">
         <div class="preview"><img src="${img}" alt="${etiqueta}" loading="lazy"></div>
@@ -220,6 +221,8 @@ function renderizar(fecha) {
         <button class="btn primario" data-accion="guardar">Guardar cambios</button>
         <button class="btn ok" data-accion="aprobar">Aprobar y elegir ✅</button>
         <button class="btn" data-accion="copiar">Copiar mensaje</button>
+        ${estado === 'aprobado' && !m.enviado_en
+          ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' : ''}
         <a class="btn" href="${img}" download>Descargar imagen</a>
       </div>
     </div>`;
@@ -263,6 +266,11 @@ async function accion(accion, card, fecha, btn) {
     return;
   }
 
+  if (accion === 'enviar') {
+    await enviarAhora(card, fecha, tipo, btn);
+    return;
+  }
+
   const estado = accion === 'aprobar' ? 'aprobado' : 'editado';
   const body = { ...datos, estado, editado_en: new Date().toISOString() };
   btn.disabled = true;
@@ -301,6 +309,32 @@ async function accion(accion, card, fecha, btn) {
   } catch (e) {
     alert('No se pudo guardar: ' + e.message);
   } finally {
+    btn.disabled = false;
+  }
+}
+
+async function enviarAhora(card, fecha, tipo, btn) {
+  const fila = MENSAJES.find(x => x.tipo === tipo) || {};
+  if (!CFG.telegram_func) {
+    alert('El envío instantáneo aún no está configurado.\n\n' +
+          'El mensaje aprobado se enviará al canal automáticamente en unos minutos.');
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const r = await fetch(CFG.telegram_func, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fecha, tipo }),
+    });
+    const t = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
+    fila.enviado_en = new Date().toISOString();
+    const badge = card.querySelector('.badge');
+    if (badge && !badge.textContent.includes('enviado')) badge.textContent += ' · enviado';
+    btn.remove();
+  } catch (e) {
+    alert('No se pudo enviar: ' + e.message);
     btn.disabled = false;
   }
 }

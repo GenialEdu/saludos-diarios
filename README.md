@@ -21,8 +21,9 @@ capa gratuita de Gemini. **Costo: $0.**
    mensajes en la tabla **`mensajes`** de Supabase.
 4. GitHub Pages publica `docs/` como sitio estático.
 5. Un cron de Actions lo lanza todos los días a las **06:30 (hora del centro de México)**.
-6. Tú abres **`revisar.html`**, eliges/editas el mensaje que más te guste y lo apruebas
-   (luego lo envías manualmente a WhatsApp/Telegram).
+6. Tú abres **`revisar.html`**, eliges/editas el mensaje que más te guste y lo apruebas.
+7. El mensaje aprobado llega solo al **canal de Telegram** (automático cada 5 min, o al
+   instante con el botón *Enviar ahora*), y tú lo reenvías a WhatsApp.
 
 ## Estructura
 
@@ -138,6 +139,37 @@ Abre `revisar.html` (también desde el enlace del saludo del día):
 
 > Las ediciones/aprobaciones **no se pierden**: el sync no pisa un mensaje cuyo estado sea
 > `editado` o `aprobado`, salvo que se regenera el día a propósito.
+
+## Fase 2 — Canal de Telegram
+
+### 1. Crear el bot y el canal
+1. En Telegram, habla con **@BotFather** → `/newbot` → nombre *JJ Genial Labs Católicos*
+   → usuario `JJGeniallabsCatolicosBot` → copia el **token**.
+2. Crea un **canal privado** (p. ej. *JJ Genial Labs · Saludos*).
+3. En los ajustes del canal → **Administradores** → añade al bot con permiso de
+   **publicar mensajes**.
+4. Publica un mensaje de prueba en el canal y obtén el **chat id** (reenvía ese mensaje a
+   **@getidsbot**; el id tiene forma `-100XXXXXXXXXX`).
+
+### 2. Secretos de GitHub
+| Nombre | Valor |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | token de @BotFather |
+| `TELEGRAM_CHAT_ID` | id del canal (`-100...`) |
+
+### 3. Columna de control
+```sql
+alter table public.mensajes add column if not exists enviado_en timestamptz;
+grant update (enviado_en) on public.mensajes to anon;
+```
+
+### 4. Envío
+- **Automático**: workflow `telegram.yml` corre **cada 5 minutos**, busca mensajes con
+  `estado='aprobado'` y `enviado_en is null`, los envía (foto + texto) y los marca.
+  También se puede disparar a mano desde **Actions → Enviar a Telegram**.
+- **Instantáneo**: Edge Function `supabase/functions/enviar-telegram` (secretos
+  `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en el Dashboard de Supabase) y el botón
+  **📤 Enviar ahora** en `revisar.html`; su URL va en `docs/config.json → telegram_func`.
 
 ## Regenerar un día
 En `historial.html` o `revisar.html`, el botón **Regenerar este día** abre el workflow

@@ -1,0 +1,47 @@
+name: Enviar a Telegram
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # cada 5 minutos: revisa mensajes aprobados sin enviar
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha YYYY-MM-DD (opcional; por defecto, todo lo pendiente)'
+        required: false
+        default: ''
+      tipo:
+        description: 'Tipo (lectura|salmo|evangelio); opcional'
+        required: false
+        default: ''
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install requests
+
+      - name: Enviar mensajes aprobados
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SOLO_FECHA: ${{ github.event.inputs.fecha }}
+          SOLO_TIPO: ${{ github.event.inputs.tipo }}
+        run: python scripts/enviar_telegram.py

@@ -1,5 +1,6 @@
 {
   "repo": "https://github.com/GenialEdu/saludos-diarios",
   "supabase_url": "https://ncknkvctkeidemrfrnkp.supabase.co",
-  "supabase_key": "sb_publishable_aDsnNnFjt-_878Z1RH4TkQ_FpE2WOni"
+  "supabase_key": "sb_publishable_aDsnNnFjt-_878Z1RH4TkQ_FpE2WOni",
+  "telegram_func": ""
 }
