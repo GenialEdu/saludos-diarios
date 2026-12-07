@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <linearGradient id="glow" x1="540" y1="150" x2="540" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6d4c9b" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#6d4c9b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="540" y1="700" x2="540" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b8a9c9"/>
+      <stop offset="100%" stop-color="#6d4c9b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo blanco puro -->
+  <rect width="1080" height="1350" fill="#ffffff"/>
+
+  <!-- Halo de luz superior (esperanza de Adviento) -->
+  <circle cx="540" cy="300" r="220" fill="url(#glow)"/>
+
+  <!-- Estreya guía minimalista en lo alto -->
+  <g transform="translate(540, 220)">
+    <path d="M 0,-50 L 12,-12 L 50,0 L 12,12 L 0,50 L -12,12 L -50,0 L -12,-12 Z" fill="#6d4c9b"/>
+    <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+  </g>
+
+  <!-- Elementos de paisaje minimalista (Colinas lejanas) -->
+  <path d="M 180,900 Q 360,780 540,820 T 900,850 L 900,1350 L 180,1350 Z" fill="#f3f0f7"/>
+  <path d="M 180,980 Q 400,900 540,930 T 900,950 L 900,1350 L 180,1350 Z" fill="#e2d9ec"/>
+
+  <!-- Camino sinuoso hacia la luz -->
+  <path d="M 540,1250 C 540,1100 480,950 520,850 C 550,770 540,700 540,700 C 540,700 530,770 560,850 C 600,950 540,1100 540,1250 Z" fill="url(#pathGrad)"/>
+
+  <!-- Velas / Pilares minimalistas laterales (simbolizando las semanas de Adviento) -->
+  <!-- Par izquierdo -->
+  <rect x="320" y="850" width="16" height="80" rx="4" fill="#d4c9e2"/>
+  <ellipse cx="328" cy="850" rx="8" ry="4" fill="#6d4c9b"/>
+  <path d="M 328,835 Q 332,842 328,848 Q 324,842 328,835 Z" fill="#6d4c9b" opacity="0.6"/>
+
+  <rect x="260" y="900" width="16" height="70" rx="4" fill="#d4c9e2"/>
+  <ellipse cx="268" cy="900" rx="8" ry="4" fill="#6d4c9b"/>
+  <path d="M 268,885 Q 272,892 268,898 Q 264,892 268,885 Z" fill="#6d4c9b" opacity="0.6"/>
+
+  <!-- Par derecho -->
+  <rect x="744" y="850" width="16" height="80" rx="4" fill="#d4c9e2"/>
+  <ellipse cx="752" cy="850" rx="8" ry="4" fill="#6d4c9b"/>
+  <path d="M 752,835 Q 756,842 752,848 Q 748,842 752,835 Z" fill="#6d4c9b" opacity="0.6"/>
+
+  <rect x="804" y="900" width="16" height="70" rx="4" fill="#d4c9e2"/>
+  <ellipse cx="812" cy="900" rx="8" ry="4" fill="#6d4c9b"/>
+  <path d="M 812,885 Q 816,892 812,898 Q 808,892 812,885 Z" fill="#6d4c9b" opacity="0.6"/>
+
+</svg>
