@@ -1,55 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
-    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f3eef8" stop-opacity="1"/>
+    <!-- Gradientes suaves para dar profundidad sin recargar el estilo plano -->
+    <linearGradient id="bgGlow" x1="540" y1="100" x2="540" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3eff8" stop-opacity="0.8"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6d4c9b"/>
-      <stop offset="100%" stop-color="#9c7bbd"/>
+    
+    <linearGradient id="pathGradient" x1="540" y1="400" x2="540" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b8a1d1"/>
+      <stop offset="50%" stop-color="#8d6ab5"/>
+      <stop offset="100%" stop-color="#6d4c9b"/>
+    </linearGradient>
+
+    <linearGradient id="starGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d9f5"/>
+      <stop offset="100%" stop-color="#6d4c9b"/>
     </linearGradient>
   </defs>
 
   <!-- Fondo blanco puro -->
   <rect width="1080" height="1350" fill="#ffffff"/>
 
-  <!-- Resplandor sutil superior (Luz de Adviento) -->
-  <rect x="0" y="0" width="1080" height="700" fill="url(#glow)"/>
+  <!-- Sutil resplandor superior (esperanza/luz de Adviento) -->
+  <circle cx="540" cy="350" r="300" fill="url(#bgGlow)" />
 
-  <g transform="translate(0, 150)">
-    <!-- Sol / Estrella minimalista superior (Símbolo de la venida) -->
-    <circle cx="540" cy="220" r="45" fill="#6d4c9b" opacity="0.12"/>
-    <circle cx="540" cy="220" r="25" fill="#6d4c9b" opacity="0.25"/>
-    <circle cx="540" cy="220" r="8" fill="#6d4c9b"/>
+  <!-- Grupo principal centrado -->
+  <g>
+    <!-- Estrella de Adviento minimalista (Estrella de la Mañana / Guía) en la parte superior -->
+    <g transform="translate(540, 260)">
+      <!-- Rayos sutiles de la estrella -->
+      <path d="M0 -90 L12 -25 L75 -12 L18 0 L75 12 L12 25 L0 90 L-12 25 L-75 12 L-18 0 L-75 -12 L-12 -25 Z" fill="#b8a1d1" opacity="0.4"/>
+      <!-- Estrella principal de 4 puntas -->
+      <path d="M0 -60 C0 -15 15 0 60 0 C15 0 0 15 0 60 C0 15 -15 0 -60 0 C-15 0 0 -15 0 -60 Z" fill="#6d4c9b"/>
+      <!-- Pequeño núcleo luminoso -->
+      <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+    </g>
 
-    <!-- Colinas minimalistas de fondo (Tonos suaves basados en #6d4c9b) -->
-    <path d="M 0 950 Q 270 850 540 900 Q 810 950 1080 880 L 1080 1200 L 0 1200 Z" fill="#f4f0f7"/>
-    <path d="M 0 1000 Q 360 920 720 960 Q 900 980 1080 940 L 1080 1200 L 0 1200 Z" fill="#e8dfea"/>
+    <!-- Elementos de paisaje minimalistas a los lados (colinas suaves en tonos Adviento) -->
+    <!-- Colina izquierda -->
+    <path d="M -50 1150 Q 200 1000 380 1100 Q 450 1140 540 1250 L -50 1250 Z" fill="#f0ebf7" />
+    
+    <!-- Colina derecha -->
+    <path d="M 1130 1100 Q 850 950 650 1050 Q 580 1090 540 1250 L 1130 1250 Z" fill="#e2d6ef" opacity="0.6"/>
 
-    <!-- Camino sinuoso hacia el horizonte -->
-    <path d="M 540 1200 Q 520 1050 570 930 Q 610 830 540 700 Q 480 590 540 450 L 580 450 Q 520 590 580 700 Q 650 830 610 930 Q 560 1050 580 1200 Z" fill="url(#pathGrad)"/>
+    <!-- Colina central de fondo -->
+    <path d="M 250 1000 Q 540 850 830 1000 L 830 1250 L 250 1250 Z" fill="#d4c2ed" opacity="0.4"/>
 
-    <!-- Elementos botánicos abstractos y limpios (Brotes de Adviento / Espera) -->
-    <!-- Lado izquierdo -->
-    <path d="M 320 950 Q 320 850 280 800" fill="none" stroke="#6d4c9b" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
-    <path d="M 280 840 Q 250 830 240 800 Q 270 800 280 840 Z" fill="#9c7bbd" opacity="0.5"/>
-    <path d="M 300 890 Q 330 870 340 850 Q 310 860 300 890 Z" fill="#6d4c9b" opacity="0.4"/>
+    <!-- El Camino (Semicurva elegante que asciende hacia la luz) -->
+    <path d="M 540 1250 
+             C 520 1050, 620 900, 560 750 
+             C 510 630, 470 550, 540 380" 
+          fill="none" 
+          stroke="url(#pathGradient)" 
+          stroke-width="56" 
+          stroke-linecap="round"/>
 
-    <path d="M 240 1020 Q 240 940 200 900" fill="none" stroke="#6d4c9b" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
-    <path d="M 200 930 Q 170 920 165 900 Q 190 905 200 930 Z" fill="#9c7bbd" opacity="0.4"/>
+    <!-- Línea central del camino (detalle estético sutil) -->
+    <path d="M 540 1230 
+             C 520 1050, 620 900, 560 750 
+             C 510 630, 470 550, 540 400" 
+          fill="none" 
+          stroke="#ffffff" 
+          stroke-width="6" 
+          stroke-dasharray="16 20"
+          stroke-linecap="round"
+          opacity="0.8"/>
 
-    <!-- Lado derecho -->
-    <path d="M 760 920 Q 760 820 800 770" fill="none" stroke="#6d4c9b" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
-    <path d="M 800 810 Q 830 800 840 770 Q 810 775 800 810 Z" fill="#9c7bbd" opacity="0.5"/>
-    <path d="M 780 870 Q 750 850 740 830 Q 770 840 780 870 Z" fill="#6d4c9b" opacity="0.4"/>
-
-    <path d="M 840 980 Q 840 900 880 860" fill="none" stroke="#6d4c9b" stroke-width="4" stroke-linecap="round" opacity="0.3"/>
-    <path d="M 880 890 Q 910 880 915 860 Q 890 865 880 890 Z" fill="#9c7bbd" opacity="0.4"/>
-
-    <!-- Pequeñas formas flotantes / destellos de esperanza -->
-    <circle cx="450" cy="550" r="4" fill="#9c7bbd" opacity="0.6"/>
-    <circle cx="630" cy="620" r="3" fill="#6d4c9b" opacity="0.5"/>
-    <circle cx="480" cy="780" r="5" fill="#6d4c9b" opacity="0.3"/>
-    <circle cx="600" cy="800" r="3" fill="#9c7bbd" opacity="0.4"/>
+    <!-- Pequeños puntos/faros de luz a lo largo del camino simbolizando el progreso del Adviento -->
+    <circle cx="540" cy="1120" r="7" fill="#6d4c9b"/>
+    <circle cx="575" cy="950" r="6" fill="#6d4c9b"/>
+    <circle cx="550" cy="780" r="5" fill="#6d4c9b"/>
+    <circle cx="510" cy="610" r="4" fill="#6d4c9b"/>
   </g>
 </svg>

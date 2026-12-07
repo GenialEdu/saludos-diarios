@@ -1,81 +1,99 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
-    <!-- Gradientes suaves inspirados en #6d4c9b -->
-    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#8e6db2" />
+    <!-- Gradientes suaves inspirados en #6d4c9b y tonos litúrgicos de Adviento -->
+    <linearGradient id="purpleGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8e6ab2" />
       <stop offset="100%" stop-color="#6d4c9b" />
     </linearGradient>
-    <linearGradient id="lightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#d9d0e8" />
-      <stop offset="100%" stop-color="#b8a7d1" />
+    
+    <linearGradient id="softViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8a5d3" />
+      <stop offset="100%" stop-color="#957bb9" />
     </linearGradient>
-    <linearGradient id="warmGlow" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#ffedd5" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#ffd7ba" stop-opacity="0" />
+
+    <linearGradient id="leafGreen" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#769888" />
+      <stop offset="100%" stop-color="#9fb8ac" />
+    </linearGradient>
+
+    <linearGradient id="goldLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe8a3" />
+      <stop offset="100%" stop-color="#e3bc68" />
     </linearGradient>
   </defs>
 
   <!-- Fondo blanco puro -->
   <rect width="1080" height="1350" fill="#ffffff" />
 
-  <!-- Gran resplandor superior (Amanecer / Venida de la luz) -->
-  <circle cx="540" cy="280" r="280" fill="url(#warmGlow)" />
-  <circle cx="540" cy="280" r="180" fill="#fffaeb" />
+  <!-- Grupo principal centrado con amplio espacio en blanco -->
+  <g transform="translate(0, 40)">
+    
+    <!-- Aura / Halo de luz sutil y circular (Símbolo de Adviento y Paz) -->
+    <circle cx="540" cy="600" r="280" fill="#f8f6fc" />
+    <circle cx="540" cy="600" r="210" fill="#f1edf7" />
 
-  <!-- Sol / Estrella sutil de Adviento minimalista -->
-  <circle cx="540" cy="280" r="70" fill="#fbcfe8" opacity="0.4" />
-  <circle cx="540" cy="280" r="45" fill="#f472b6" opacity="0.3" />
-  <circle cx="540" cy="280" r="25" fill="#6d4c9b" />
+    <!-- Estrella de Adviento minimalista (Lo alto del diseño) -->
+    <g transform="translate(540, 260)">
+      <path d="M 0 -35 Q 0 0 35 0 Q 0 0 0 35 Q 0 0 -35 0 Q 0 0 0 -35 Z" fill="url(#goldLight)" />
+      <path d="M 0 -20 Q 0 0 20 0 Q 0 0 0 20 Q 0 0 -20 0 Q 0 0 0 -20 Z" fill="#ffffff" opacity="0.6" />
+      <circle cx="0" cy="0" r="4" fill="#d4af37" />
+    </g>
 
-  <!-- Grupo de colinas / paisaje de fondo (Tonos lavanda suave) -->
-  <path d="M 0 1000 Q 300 900 540 980 T 1080 940 L 1080 1350 L 0 1350 Z" fill="#d9d0e8" opacity="0.5" />
-  <path d="M 0 1050 Q 400 980 700 1040 T 1080 1010 L 1080 1350 L 0 1350 Z" fill="#b8a7d1" opacity="0.6" />
+    <!-- Rayos de luz descendentes (Estilo plano y elegante) -->
+    <path d="M 540 295 L 540 400" stroke="url(#goldLight)" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+    <path d="M 480 310 L 500 380" stroke="url(#goldLight)" stroke-width="2" stroke-linecap="round" opacity="0.3" />
+    <path d="M 600 310 L 580 380" stroke="url(#goldLight)" stroke-width="2" stroke-linecap="round" opacity="0.3" />
 
-  <!-- Colinas principales del camino -->
-  <path d="M 0 1120 Q 250 1020 540 1100 T 1080 1070 L 1080 1350 L 0 1350 Z" fill="url(#lightGrad)" />
-  
-  <!-- Camino curvo minimalista que asciende hacia la luz -->
-  <path d="M 540 1350 Q 560 1180 500 1080 Q 440 980 480 850 Q 510 750 540 580 Q 570 750 600 850 Q 640 980 580 1080 Q 520 1180 540 1350 Z" fill="#ffffff" />
-  <path d="M 540 1350 Q 555 1180 505 1080 Q 455 980 490 850 Q 515 750 540 580 Q 565 750 590 850 Q 625 980 575 1080 Q 525 1180 540 1350 Z" fill="url(#primaryGrad)" opacity="0.15" />
+    <!-- Manos estilizadas en gesto de ofrenda y acogida de la paz -->
+    <g>
+      <!-- Mano izquierda (tono suave violeta claro) -->
+      <path d="M 340 780 C 340 680, 420 620, 520 650 C 470 680, 430 730, 420 810 Z" fill="url(#softViolet)" opacity="0.85" />
+      
+      <!-- Mano derecha (tono principal #6d4c9b) -->
+      <path d="M 740 780 C 740 680, 660 620, 560 650 C 610 680, 650 730, 660 810 Z" fill="url(#purpleGlow)" />
+    </g>
 
-  <!-- El camino central definido (cinta principal) -->
-  <path d="M 505 1350 C 515 1200 480 1100 505 950 C 530 800 535 700 540 580 C 545 700 550 800 575 950 C 600 1100 565 1200 575 1350 Z" fill="url(#primaryGrad)" />
+    <!-- Paloma de la Paz minimalista emergiendo del centro -->
+    <g transform="translate(540, 530)">
+      <!-- Cuerpo y cabeza -->
+      <path d="M 0 50 C -20 30 -30 0 -10 -20 C 0 -30 15 -35 25 -30 C 35 -25 32 -10 20 0 C 10 10 5 30 0 50 Z" fill="#ffffff" stroke="url(#purpleGlow)" stroke-width="3" stroke-linejoin="round" />
+      
+      <!-- Ala principal (izquierda estilizada) -->
+      <path d="M 0 20 C -40 10 -80 -20 -110 -60 C -70 -30 -30 -10 0 20 Z" fill="url(#softViolet)" />
+      
+      <!-- Ala secundaria / trasera -->
+      <path d="M 5 25 C -25 25 -55 0 -80 -30 C -50 -15 -20 -5 5 25 Z" fill="#d3c7e4" opacity="0.7" />
+      
+      <!-- Cola de la paloma -->
+      <path d="M 0 50 C -10 70 -15 90 -20 110 C -5 95 5 85 10 70 Z" fill="url(#softViolet)" />
+    </g>
 
-  <!-- Elementos botánicos abstractos minimalistas (Brotes de Adviento / Espigas) -->
-  <!-- Lado izquierdo -->
-  <g fill="#6d4c9b" opacity="0.8">
-    <!-- Tallo 1 -->
-    <path d="M 320 1050 Q 300 950 330 880" stroke="#6d4c9b" stroke-width="4" fill="none" stroke-linecap="round" />
-    <ellipse cx="335" cy="875" rx="8" ry="16" transform="rotate(-20 335 875)" />
-    <ellipse cx="310" cy="910" rx="7" ry="14" transform="rotate(30 310 910)" />
-    <ellipse cx="330" cy="950" rx="7" ry="14" transform="rotate(-25 330 950)" />
+    <!-- Ramos de olivo / vegetación de Adviento en la base -->
+    <g transform="translate(540, 840)">
+      <!-- Rama izquierda -->
+      <path d="M 0 0 C -60 -10 -120 10 -180 50" fill="none" stroke="url(#leafGreen)" stroke-width="4" stroke-linecap="round" />
+      <!-- Hojas izquierda -->
+      <path d="M -40 5 C -50 -5 -35 -15 -25 -5 Z" fill="url(#leafGreen)" />
+      <path d="M -80 15 C -90 5 -75 -5 -65 5 Z" fill="url(#leafGreen)" />
+      <path d="M -120 28 C -130 18 -115 8 -105 18 Z" fill="url(#leafGreen)" />
+      <path d="M -155 40 C -162 30 -150 20 -140 30 Z" fill="url(#leafGreen)" />
 
-    <!-- Tallo 2 -->
-    <path d="M 220 1120 Q 200 1040 230 960" stroke="#8e6db2" stroke-width="3" fill="none" stroke-linecap="round" />
-    <ellipse cx="235" cy="955" rx="6" ry="12" transform="rotate(-15 235 955)" />
-    <ellipse cx="215" cy="990" rx="6" ry="12" transform="rotate(25 215 990)" />
+      <!-- Rama derecha -->
+      <path d="M 0 0 C 60 -10 120 10 180 50" fill="none" stroke="url(#leafGreen)" stroke-width="4" stroke-linecap="round" />
+      <!-- Hojas derecha -->
+      <path d="M 40 5 C 50 -5 35 -15 25 -5 Z" fill="url(#leafGreen)" />
+      <path d="M 80 15 C 90 5 75 -5 65 5 Z" fill="url(#leafGreen)" />
+      <path d="M 120 28 C 130 18 115 8 105 18 Z" fill="url(#leafGreen)" />
+      <path d="M 155 40 C 162 30 150 20 140 30 Z" fill="url(#leafGreen)" />
+    </g>
+
+    <!-- Círculos decorativos flotantes (Elementos litúrgicos modernos / estilo plano) -->
+    <circle cx="380" cy="460" r="6" fill="#b8a5d3" opacity="0.5" />
+    <circle cx="700" cy="430" r="10" fill="#e3bc68" opacity="0.4" />
+    <circle cx="680" cy="530" r="5" fill="#6d4c9b" opacity="0.3" />
+    <circle cx="390" cy="580" r="8" fill="#e3bc68" opacity="0.5" />
+    <circle cx="320" cy="720" r="4" fill="#957bb9" opacity="0.6" />
+    <circle cx="760" cy="700" r="6" fill="#769888" opacity="0.5" />
+
   </g>
-
-  <!-- Lado derecho -->
-  <g fill="#6d4c9b" opacity="0.8">
-    <!-- Tallo 3 -->
-    <path d="M 760 1020 Q 780 920 750 850" stroke="#6d4c9b" stroke-width="4" fill="none" stroke-linecap="round" />
-    <ellipse cx="745" cy="845" rx="8" ry="16" transform="rotate(20 745 845)" />
-    <ellipse cx="770" cy="880" rx="7" ry="14" transform="rotate(-30 770 880)" />
-    <ellipse cx="750" cy="920" rx="7" ry="14" transform="rotate(25 750 920)" />
-
-    <!-- Tallo 4 -->
-    <path d="M 860 1090 Q 880 1010 850 930" stroke="#8e6db2" stroke-width="3" fill="none" stroke-linecap="round" />
-    <ellipse cx="845" cy="925" rx="6" ry="12" transform="rotate(15 845 925)" />
-    <ellipse cx="865" cy="960" rx="6" ry="12" transform="rotate(-25 865 960)" />
-  </g>
-
-  <!-- Pequeños detalles flotantes (Estrellas / Expectación) -->
-  <circle cx="380" cy="450" r="4" fill="#6d4c9b" opacity="0.4" />
-  <circle cx="700" cy="380" r="3" fill="#6d4c9b" opacity="0.5" />
-  <circle cx="450" cy="320" r="2.5" fill="#6d4c9b" opacity="0.6" />
-  <circle cx="630" cy="480" r="3.5" fill="#6d4c9b" opacity="0.4" />
-  <circle cx="300" cy="600" r="2" fill="#6d4c9b" opacity="0.3" />
-  <circle cx="780" cy="550" r="3" fill="#6d4c9b" opacity="0.3" />
-
 </svg>

@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
     <linearGradient id="glow" x1="540" y1="150" x2="540" y2="450" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#b19cd9" stop-opacity="0.4"/>
+      <stop offset="0%" stop-color="#b8a5d1" stop-opacity="0.6"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="540" y1="650" x2="540" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6d4c9b"/>
+      <stop offset="100%" stop-color="#b8a5d1"/>
     </linearGradient>
   </defs>
 
@@ -15,39 +19,38 @@
   <!-- Sol / Estrella minimalista de Adviento -->
   <circle cx="540" cy="280" r="16" fill="#6d4c9b"/>
   <circle cx="540" cy="280" r="8" fill="#ffffff"/>
+  <path d="M540 220 L540 340 M480 280 L600 280" stroke="#6d4c9b" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+  <path d="M498 238 L582 322 M498 322 L582 238" stroke="#6d4c9b" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
 
-  <!-- Paisaje de colinas suaves en tonos morados y neutros (Adviento) -->
-  <!-- Colina lejana -->
-  <path d="M 180 850 Q 400 720 700 800 Q 900 850 960 900 L 960 1350 L 180 1350 Z" fill="#e8e1f2"/>
+  <!-- Colinas minimalistas de fondo (Tono muy suave) -->
+  <path d="M 0 900 Q 270 780 540 850 Q 810 920 1080 820 L 1080 1350 L 0 1350 Z" fill="#f3eff8"/>
+  <path d="M 0 980 Q 360 880 720 940 Q 900 970 1080 920 L 1080 1350 L 0 1350 Z" fill="#e2d7ed"/>
 
-  <!-- Colina media -->
-  <path d="M 120 950 Q 350 820 650 900 Q 880 960 960 1020 L 960 1350 L 120 1350 Z" fill="#b19cd9"/>
+  <!-- Colinas principales -->
+  <path d="M 0 1080 Q 270 980 540 1020 Q 810 1060 1080 1000 L 1080 1350 L 0 1350 Z" fill="#6d4c9b" opacity="0.15"/>
 
-  <!-- Colina cercana -->
-  <path d="M 0 1080 Q 280 960 580 1040 Q 820 1100 1080 1150 L 1080 1350 L 0 1350 Z" fill="#6d4c9b"/>
+  <!-- Camino sinuoso central -->
+  <path d="M 540 1350 
+           C 540 1150, 480 1050, 520 950 
+           C 560 850, 620 780, 550 650
+           C 480 520, 530 400, 540 380
+           C 550 400, 600 520, 530 650
+           C 460 780, 520 850, 480 950
+           C 440 1050, 540 1150, 540 1350 Z" 
+        fill="url(#pathGrad)" opacity="0.85"/>
 
-  <!-- El Camino sinuoso que asciende hacia la luz -->
-  <path d="M 540 1350 Q 520 1200 580 1100 Q 640 1000 520 900 Q 400 800 480 700 Q 560 600 540 450" 
-        fill="none" 
-        stroke="#ffffff" 
-        stroke-width="28" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"/>
+  <!-- Elementos sutiles a los lados del camino (Guijarros / Brotes de Adviento) -->
+  <circle cx="430" cy="780" r="4" fill="#6d4c9b" opacity="0.4"/>
+  <circle cx="410" cy="795" r="3" fill="#6d4c9b" opacity="0.3"/>
+  <circle cx="635" cy="850" r="5" fill="#6d4c9b" opacity="0.4"/>
+  <circle cx="655" cy="870" r="3" fill="#6d4c9b" opacity="0.3"/>
 
-  <!-- Línea central sutil del camino -->
-  <path d="M 540 1350 Q 520 1200 580 1100 Q 640 1000 520 900 Q 400 800 480 700 Q 560 600 540 450" 
-        fill="none" 
-        stroke="#9575cd" 
-        stroke-width="4" 
-        stroke-linecap="round" 
-        stroke-linejoin="round"
-        stroke-dasharray="12 16"/>
+  <circle cx="470" cy="620" r="4" fill="#6d4c9b" opacity="0.5"/>
+  <circle cx="590" cy="580" r="3.5" fill="#6d4c9b" opacity="0.4"/>
 
-  <!-- Elementos decorativos minimalistas (Pequeños árboles/puntos a los lados del camino) -->
-  <circle cx="360" cy="980" r="6" fill="#8c6bb1"/>
-  <circle cx="340" cy="1010" r="4" fill="#8c6bb1"/>
-  <circle cx="720" cy="880" r="8" fill="#ffffff" opacity="0.6"/>
-  <circle cx="700" cy="850" r="5" fill="#ffffff" opacity="0.6"/>
-  <circle cx="680" cy="890" r="4" fill="#ffffff" opacity="0.6"/>
-
+  <!-- Pequeños puntos decorativos flotantes (esperanza / luz) -->
+  <circle cx="380" cy="450" r="2" fill="#b8a5d1"/>
+  <circle cx="700" cy="380" r="2.5" fill="#b8a5d1"/>
+  <circle cx="320" cy="600" r="1.5" fill="#b8a5d1"/>
+  <circle cx="760" cy="520" r="2" fill="#b8a5d1"/>
 </svg>
