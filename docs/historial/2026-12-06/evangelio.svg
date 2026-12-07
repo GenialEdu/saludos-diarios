@@ -1,78 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
-  <style>
-    .bg { fill: #ffffff; }
-    .path-bg { fill: #f4f0f8; }
-    .path-main { fill: #6d4c9b; }
-    .path-accent { fill: #8d6cb5; }
-    .path-light { fill: #b8a2d1; }
-    .star-glow { fill: #f9f5eb; }
-    .star-core { fill: #e5b849; }
-    .mountain-back { fill: #e2daf0; }
-    .mountain-mid { fill: #c5b5dc; }
-    .dune-1 { fill: #eadff5; }
-    .dune-2 { fill: #d4c4e8; }
-  </style>
+  <defs>
+    <!-- Gradientes suaves inspirados en #6d4c9b y tonos litúrgicos de Adviento -->
+    <linearGradient id="skyGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#f9f6fc" />
+      <stop offset="100%" stop-color="#ebdff5" />
+    </linearGradient>
 
-  <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" class="bg"/>
+    <linearGradient id="pathGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#e2d2f0" />
+      <stop offset="100%" stop-color="#6d4c9b" />
+    </linearGradient>
 
-  <!-- Grupo centrado con amplio espacio en blanco (proporción ideal para 1080x1350) -->
-  <g transform="translate(0, 50)">
+    <linearGradient id="duneLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4bef2" />
+      <stop offset="100%" stop-color="#9d7abf" />
+    </linearGradient>
+
+    <linearGradient id="duneRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b89bcc" />
+      <stop offset="100%" stop-color="#6d4c9b" />
+    </linearGradient>
+
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd700" />
+      <stop offset="100%" stop-color="#ffb700" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="glow" />
+      <feComposite in="SourceGraphic" in2="glow" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Fondo blanco puro general, contenedor de 1080x1350 -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- CONTENEDOR CENTRAL CON MUCHO ESPACIO EN BLANCO -->
+  <g transform="translate(140, 175)">
+    <!-- Lienzo interior con esquinas sutiles o diseño flotante (800 x 1000) -->
     
-    <!-- Sol / Estrella de Adviento en lo alto -->
-    <g transform="translate(540, 220)">
-      <circle cx="0" cy="0" r="90" class="star-glow" opacity="0.6"/>
-      <circle cx="0" cy="0" r="50" class="star-glow"/>
-      <!-- Estrella de 8 puntas minimalista -->
-      <path d="M 0,-40 Q 0,0 40,0 Q 0,0 0,40 Q 0,0 -40,0 Q 0,0 0,-40 Z" class="star-core"/>
-      <path d="M -28,-28 Q 0,0 28,-28 Q 0,0 28,28 Q 0,0 -28,28 Q 0,0 -28,-28 Z" class="star-core" opacity="0.85"/>
-      <circle cx="0" cy="0" r="12" fill="#ffffff"/>
+    <!-- Cielo atmosférico de Adviento (forma orgánica/redondeada minimalista) -->
+    <path d="M 0,200 C 0,90 90,0 200,0 L 600,0 C 710,0 800,90 800,200 L 800,850 C 800,960 710,1050 600,1050 L 200,1050 C 90,1050 0,960 0,850 Z" fill="url(#skyGrad)" />
+
+    <!-- Estrella guía superior (Símbolo de Adviento / Luz en la oscuridad) -->
+    <g transform="translate(400, 160)" filter="url(#softGlow)">
+      <!-- Brillo de fondo sutil -->
+      <circle cx="0" cy="0" r="50" fill="#ffefb5" opacity="0.4" />
+      <!-- Estrella de 4 puntas minimalista -->
+      <path d="M 0,-45 C 5,-15 15,-5 45,0 C 15,5 5,15 0,45 C -5,15 -15,5 -45,0 C -15,-5 -5,-15 0,-45 Z" fill="url(#starGrad)" />
+      <!-- Pequeño núcleo brillante -->
+      <circle cx="0" cy="0" r="6" fill="#ffffff" />
     </g>
 
-    <!-- Montañas al fondo (capas sutiles) -->
-    <path d="M 140,800 L 380,480 L 620,800 Z" class="mountain-back"/>
-    <path d="M 400,800 L 680,420 L 960,800 Z" class="mountain-mid" opacity="0.7"/>
-    <path d="M 220,800 L 540,520 L 860,800 Z" class="mountain-mid"/>
+    <!-- Rayo de luz cenital descendente -->
+    <polygon points="380,210 420,210 520,700 280,700" fill="#ffffff" opacity="0.15" />
 
-    <!-- Dunas / Colinas suaves con tonos de #6d4c9b -->
-    <path d="M 140,800 Q 350,730 540,800 Q 750,870 940,800 L 940,1150 L 140,1150 Z" class="dune-1"/>
-    <path d="M 140,880 Q 320,820 540,880 Q 780,940 940,880 L 940,1150 L 140,1150 Z" class="dune-2"/>
+    <!-- Dunas / Colinas del paisaje (Tonos morados de Adviento) -->
+    <!-- Colina trasera izquierda -->
+    <path d="M 0,700 C 150,620 300,650 450,680 C 600,710 700,660 800,640 L 800,1050 L 0,1050 Z" fill="url(#duneLeft)" opacity="0.6" />
 
-    <!-- CAMINO PRINCIPAL (Sinuoso, elegante, plano, estilo minimalista) -->
-    <!-- El camino nace amplio abajo y converge armónicamente hacia el horizonte/estrella -->
-    <path d="M 440,1150 
-             Q 480,950 510,850 
-             Q 530,780 525,700 
-             Q 520,650 535,600 
-             Q 540,580 540,520
-             L 540,520
-             Q 540,580 545,600 
-             Q 560,650 555,700 
-             Q 550,780 570,850 
-             Q 600,950 640,1150 
-             Z" class="path-main"/>
+    <!-- Colina trasera derecha -->
+    <path d="M 800,680 C 650,650 500,700 350,730 C 200,760 100,720 0,750 L 0,1050 L 800,1050 Z" fill="url(#duneRight)" opacity="0.8" />
 
-    <!-- Elementos decorativos del camino (piedras o escalones abstractos planos) -->
-    <ellipse cx="522" cy="1050" rx="12" ry="6" class="path-light" opacity="0.6"/>
-    <ellipse cx="558" cy="980" rx="15" ry="7" class="path-light" opacity="0.6"/>
-    <ellipse cx="530" cy="900" rx="18" ry="8" class="path-light" opacity="0.6"/>
-    
-    <ellipse cx="538" cy="820" rx="14" ry="6" class="path-accent" opacity="0.4"/>
-    <ellipse cx="532" cy="750" rx="11" ry="5" class="path-accent" opacity="0.4"/>
-    <ellipse cx="535" cy="680" rx="8" ry="4" class="path-accent" opacity="0.4"/>
+    <!-- CAMINO PRINCIPAL (Curva elegante que invita a avanzar) -->
+    <path d="M 420,730 C 420,820 360,900 320,1050 L 480,1050 C 520,930 580,840 580,730 Z" fill="url(#pathGrad)" />
 
-    <!-- Siluetas sutiles de vegetación estilizada en los laterales (abetos minimalistas en tonos #6d4c9b) -->
-    <!-- Lado izquierdo -->
-    <polygon points="240,840 220,900 260,900" class="path-accent" opacity="0.5"/>
-    <polygon points="220,880 205,940 235,940" class="path-light" opacity="0.5"/>
-    <polygon points="300,810 285,870 315,870" class="path-main" opacity="0.4"/>
+    <!-- Colinas frontales que enmarcan el camino -->
+    <!-- Colina frontal izquierda -->
+    <path d="M 0,850 C 180,800 240,880 320,1050 L 0,1050 Z" fill="#6d4c9b" />
 
-    <!-- Lado derecho -->
-    <polygon points="840,830 820,890 860,890" class="path-main" opacity="0.4"/>
-    <polygon points="780,860 765,920 795,920" class="path-accent" opacity="0.5"/>
-    <polygon points="850,890 835,950 865,950" class="path-light" opacity="0.5"/>
+    <!-- Colina frontal derecha -->
+    <path d="M 800,830 C 600,800 550,890 480,1050 L 800,1050 Z" fill="#523478" />
 
-    <!-- Base inferior limpia para enmarcar el arte -->
-    <rect x="0" y="1130" width="1080" height="220" class="bg"/>
+    <!-- Elementos botánicos minimalistas (Brotes de esperanza / Tallo estilizado) -->
+    <g transform="translate(350, 880)" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9">
+      <!-- Tallo principal -->
+      <path d="M 0,60 C 0,30 20,10 40,0" />
+      <!-- Hojas incipientes -->
+      <path d="M 20,30 C 10,25 5,15 10,10" />
+      <path d="M 30,15 C 35,8 35,0 40,0" />
+    </g>
+
+    <g transform="translate(620, 910) scale(0.8)" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8">
+      <path d="M 20,50 C 20,25 0,10 -15,0" />
+      <path d="M 0,30 C 5,20 0,10 -5,5" />
+    </g>
+
   </g>
 </svg>
