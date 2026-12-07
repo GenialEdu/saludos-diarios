@@ -1,9 +1,0 @@
-name: Prueba cron
-on:
-  schedule:
-    - cron: '* * * * *'
-jobs:
-  prueba:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "el cron si funciona"
