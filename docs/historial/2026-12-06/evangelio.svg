@@ -1,9 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
-  <rect width="1080" height="1350" fill="#ffffff"/>
-  <circle cx="540" cy="470" r="300" fill="#6d4c9b" opacity="0.12"/>
-  <circle cx="540" cy="470" r="210" fill="#6d4c9b" opacity="0.18"/>
-  <g transform="translate(540,470)">
-    <rect x="-16" y="-150" width="32" height="300" rx="8" fill="#6d4c9b" opacity="0.9"/>
-    <rect x="-95" y="-70" width="190" height="32" rx="8" fill="#6d4c9b" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <style>
+    .bg { fill: #ffffff; }
+    .path-bg { fill: #f4f0f8; }
+    .path-main { fill: #6d4c9b; }
+    .path-accent { fill: #8d6cb5; }
+    .path-light { fill: #b8a2d1; }
+    .star-glow { fill: #f9f5eb; }
+    .star-core { fill: #e5b849; }
+    .mountain-back { fill: #e2daf0; }
+    .mountain-mid { fill: #c5b5dc; }
+    .dune-1 { fill: #eadff5; }
+    .dune-2 { fill: #d4c4e8; }
+  </style>
+
+  <!-- Fondo blanco puro -->
+  <rect width="1080" height="1350" class="bg"/>
+
+  <!-- Grupo centrado con amplio espacio en blanco (proporción ideal para 1080x1350) -->
+  <g transform="translate(0, 50)">
+    
+    <!-- Sol / Estrella de Adviento en lo alto -->
+    <g transform="translate(540, 220)">
+      <circle cx="0" cy="0" r="90" class="star-glow" opacity="0.6"/>
+      <circle cx="0" cy="0" r="50" class="star-glow"/>
+      <!-- Estrella de 8 puntas minimalista -->
+      <path d="M 0,-40 Q 0,0 40,0 Q 0,0 0,40 Q 0,0 -40,0 Q 0,0 0,-40 Z" class="star-core"/>
+      <path d="M -28,-28 Q 0,0 28,-28 Q 0,0 28,28 Q 0,0 -28,28 Q 0,0 -28,-28 Z" class="star-core" opacity="0.85"/>
+      <circle cx="0" cy="0" r="12" fill="#ffffff"/>
+    </g>
+
+    <!-- Montañas al fondo (capas sutiles) -->
+    <path d="M 140,800 L 380,480 L 620,800 Z" class="mountain-back"/>
+    <path d="M 400,800 L 680,420 L 960,800 Z" class="mountain-mid" opacity="0.7"/>
+    <path d="M 220,800 L 540,520 L 860,800 Z" class="mountain-mid"/>
+
+    <!-- Dunas / Colinas suaves con tonos de #6d4c9b -->
+    <path d="M 140,800 Q 350,730 540,800 Q 750,870 940,800 L 940,1150 L 140,1150 Z" class="dune-1"/>
+    <path d="M 140,880 Q 320,820 540,880 Q 780,940 940,880 L 940,1150 L 140,1150 Z" class="dune-2"/>
+
+    <!-- CAMINO PRINCIPAL (Sinuoso, elegante, plano, estilo minimalista) -->
+    <!-- El camino nace amplio abajo y converge armónicamente hacia el horizonte/estrella -->
+    <path d="M 440,1150 
+             Q 480,950 510,850 
+             Q 530,780 525,700 
+             Q 520,650 535,600 
+             Q 540,580 540,520
+             L 540,520
+             Q 540,580 545,600 
+             Q 560,650 555,700 
+             Q 550,780 570,850 
+             Q 600,950 640,1150 
+             Z" class="path-main"/>
+
+    <!-- Elementos decorativos del camino (piedras o escalones abstractos planos) -->
+    <ellipse cx="522" cy="1050" rx="12" ry="6" class="path-light" opacity="0.6"/>
+    <ellipse cx="558" cy="980" rx="15" ry="7" class="path-light" opacity="0.6"/>
+    <ellipse cx="530" cy="900" rx="18" ry="8" class="path-light" opacity="0.6"/>
+    
+    <ellipse cx="538" cy="820" rx="14" ry="6" class="path-accent" opacity="0.4"/>
+    <ellipse cx="532" cy="750" rx="11" ry="5" class="path-accent" opacity="0.4"/>
+    <ellipse cx="535" cy="680" rx="8" ry="4" class="path-accent" opacity="0.4"/>
+
+    <!-- Siluetas sutiles de vegetación estilizada en los laterales (abetos minimalistas en tonos #6d4c9b) -->
+    <!-- Lado izquierdo -->
+    <polygon points="240,840 220,900 260,900" class="path-accent" opacity="0.5"/>
+    <polygon points="220,880 205,940 235,940" class="path-light" opacity="0.5"/>
+    <polygon points="300,810 285,870 315,870" class="path-main" opacity="0.4"/>
+
+    <!-- Lado derecho -->
+    <polygon points="840,830 820,890 860,890" class="path-main" opacity="0.4"/>
+    <polygon points="780,860 765,920 795,920" class="path-accent" opacity="0.5"/>
+    <polygon points="850,890 835,950 865,950" class="path-light" opacity="0.5"/>
+
+    <!-- Base inferior limpia para enmarcar el arte -->
+    <rect x="0" y="1130" width="1080" height="220" class="bg"/>
   </g>
 </svg>

@@ -1,9 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Gradientes suaves inspirados en #6d4c9b y la temporada de Adviento -->
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8e6ab2"/>
+      <stop offset="100%" stop-color="#6d4c9b"/>
+    </linearGradient>
+    <linearGradient id="softViolet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d9cce8"/>
+      <stop offset="100%" stop-color="#b8a1d4"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6c687"/>
+      <stop offset="100%" stop-color="#c49e53"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="100%" stop-color="#f1c40f"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#6d4c9b" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo blanco puro -->
   <rect width="1080" height="1350" fill="#ffffff"/>
-  <circle cx="540" cy="470" r="300" fill="#6d4c9b" opacity="0.12"/>
-  <circle cx="540" cy="470" r="210" fill="#6d4c9b" opacity="0.18"/>
-  <g transform="translate(540,470)">
-    <rect x="-16" y="-150" width="32" height="300" rx="8" fill="#6d4c9b" opacity="0.9"/>
-    <rect x="-95" y="-70" width="190" height="32" rx="8" fill="#6d4c9b" opacity="0.9"/>
+
+  <!-- Elemento gráfico principal centrado con amplio espacio en blanco -->
+  <g transform="translate(0, -30)" filter="url(#softShadow)">
+
+    <!-- Círculo de luz / halo de fondo (Paz) -->
+    <circle cx="540" cy="650" r="320" fill="#f8f5fc"/>
+    <circle cx="540" cy="650" r="240" fill="#f0ebf7"/>
+
+    <!-- Símbolo de Justicia: Balanza estilizada y minimalista -->
+    <g>
+      <!-- Eje central de la balanza -->
+      <rect x="534" y="420" width="12" height="340" rx="6" fill="url(#purpleGrad)"/>
+      
+      <!-- Base de la balanza -->
+      <path d="M 460 780 L 620 780 C 620 780, 560 750, 540 750 C 520 750, 460 780, 460 780 Z" fill="url(#goldGrad)" opacity="0.9"/>
+      <ellipse cx="540" cy="765" rx="80" ry="12" fill="url(#goldGrad)"/>
+
+      <!-- Brazo superior (Yugo de equidad) -->
+      <path d="M 300 440 L 780 440 L 780 455 L 300 455 Z" fill="url(#goldGrad)" rx="4"/>
+      
+      <!-- Detalle superior (corona del eje) -->
+      <circle cx="540" cy="435" r="22" fill="url(#goldGrad)"/>
+      <circle cx="540" cy="435" r="10" fill="#ffffff"/>
+
+      <!-- Cuerdas o hilos de suspensión de los platos -->
+      <!-- Plato izquierdo -->
+      <line x1="340" y1="455" x2="390" y2="600" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="440" y1="455" x2="390" y2="600" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+      
+      <!-- Plato derecho -->
+      <line x1="640" y1="455" x2="690" y2="600" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="740" y1="455" x2="690" y2="600" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Platos de la balanza (curvos y elegantes) -->
+      <path d="M 310 600 C 310 620, 470 620, 470 600 Z" fill="url(#softViolet)"/>
+      <path d="M 610 600 C 610 620, 770 620, 770 600 Z" fill="url(#softViolet)"/>
+    </g>
+
+    <!-- Símbolo de Adviento y Paz: Corona de Adviento entrelazada con la balanza y la Paloma -->
+    <!-- Elementos botánicos abstractos (hojas de laurel/olivo de paz en tonos violeta y oro) -->
+    <g>
+      <!-- Hojas lado izquierdo -->
+      <path d="M 390 600 Q 330 560 350 490 Q 390 540 390 600 Z" fill="url(#purpleGrad)" opacity="0.8"/>
+      <path d="M 360 620 Q 290 600 330 530 Q 350 570 360 620 Z" fill="#b8a1d4" opacity="0.7"/>
+
+      <!-- Hojas lado derecho -->
+      <path d="M 690 600 Q 750 560 730 490 Q 690 540 690 600 Z" fill="url(#purpleGrad)" opacity="0.8"/>
+      <path d="M 720 620 Q 790 600 750 530 Q 730 570 720 620 Z" fill="#b8a1d4" opacity="0.7"/>
+    </g>
+
+    <!-- Paloma de la Paz (Estilizada, centrada sobre la balanza) -->
+    <g transform="translate(540, 310)">
+      <!-- Cuerpo y alas en blanco puro con sombra suave o silueta contrastada -->
+      <path d="M 0 -20 C -25 -10, -60 10, -80 30 C -50 35, -20 25, 0 10 C 20 25, 50 35, 80 30 C 60 10, 25 -10, 0 -20 Z" fill="#6d4c9b" opacity="0.15"/>
+      
+      <!-- Ala principal levantada (Paz ascendente) -->
+      <path d="M 0 -15 C -15 -45, -40 -70, -70 -85 C -50 -55, -25 -30, 0 -15 Z" fill="url(#purpleGrad)"/>
+      
+      <!-- Cuerpo y cabeza -->
+      <path d="M -40 20 C -60 30, -75 45, -85 60 C -65 55, -45 45, -30 35 C -15 55, 15 55, 30 35 C 45 45, 65 55, 85 60 C 75 45, 60 30, 40 20 C 15 5, -15 5, -40 20 Z" fill="url(#purpleGrad)"/>
+      
+      <!-- Cabeza y pico -->
+      <circle cx="0" cy="-20" r="14" fill="url(#purpleGrad)"/>
+      <path d="M 12 -22 L 28 -25 L 12 -18 Z" fill="url(#goldGrad)"/>
+    </g>
+
+    <!-- Velas de Adviento (4 velas sutiles integradas en la base inferior, representando la espera) -->
+    <g transform="translate(0, 850)">
+      <!-- Vela 1 -->
+      <rect x="420" y="0" width="20" height="70" rx="4" fill="url(#softViolet)"/>
+      <ellipse cx="430" cy="0" rx="10" ry="4" fill="#c49e53"/>
+      <path d="M 430 -5 C 425 -15, 435 -25, 430 -30 C 425 -25, 435 -15, 430 -5 Z" fill="url(#flameGrad)"/>
+
+      <!-- Vela 2 -->
+      <rect x="475" y="-20" width="20" height="90" rx="4" fill="url(#purpleGrad)"/>
+      <ellipse cx="485" cy="-20" rx="10" ry="4" fill="#c49e53"/>
+      <path d="M 485 -25 C 480 -35, 490 -45, 485 -50 C 480 -45, 490 -35, 485 -25 Z" fill="url(#flameGrad)"/>
+
+      <!-- Vela 3 (La rosa de Gaudete / central alta) -->
+      <rect x="530" y="-40" width="20" height="110" rx="4" fill="#e8d7f1"/>
+      <ellipse cx="540" cy="-40" rx="10" ry="4" fill="#c49e53"/>
+      <path d="M 540 -45 C 535 -55, 545 -65, 540 -70 C 535 -65, 545 -55, 540 -45 Z" fill="url(#flameGrad)"/>
+
+      <!-- Vela 4 -->
+      <rect x="585" y="-20" width="20" height="90" rx="4" fill="url(#purpleGrad)"/>
+      <ellipse cx="595" cy="-20" rx="10" ry="4" fill="#c49e53"/>
+      <path d="M 595 -25 C 590 -35, 600 -45, 595 -50 C 590 -45, 600 -35, 595 -25 Z" fill="url(#flameGrad)"/>
+
+      <!-- Vela 5 -->
+      <rect x="640" y="0" width="20" height="70" rx="4" fill="url(#softViolet)"/>
+      <ellipse cx="650" cy="0" rx="10" ry="4" fill="#c49e53"/>
+      <path d="M 650 -5 C 645 -15, 655 -25, 650 -30 C 645 -25, 655 -15, 650 -5 Z" fill="url(#flameGrad)"/>
+    </g>
+
   </g>
 </svg>
