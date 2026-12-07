@@ -26,6 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -60,4 +61,12 @@ jobs:
             exit 0
           fi
           git commit -m "Saludo $(date -u +%F)"
-          git push
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push rechazado (carrera); reintentando ($i)…"
+            git pull --rebase origin main
+            sleep 5
+          done
+          exit 1
