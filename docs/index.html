@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saludo del día · JJ Genial Labs</title>
+<style>
+  :root { --azul:#1f2937; --gris:#6b7280; --acento:#6d4c9b; --borde:#e5e7eb; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:24px 16px 48px; background:#f7f7f9;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--azul); display:flex; justify-content:center;
+  }
+  .tarjeta { max-width:620px; width:100%; background:#fff; border:1px solid var(--borde);
+    border-radius:16px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+  .encabezado { padding:20px 24px; background:var(--acento); color:#fff; }
+  .encabezado .marca { font-size:13px; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
+  .encabezado h1 { margin:6px 0 2px; font-size:22px; }
+  .encabezado .fecha { font-size:14px; opacity:.9; }
+  .cuerpo { padding:24px; }
+  .frase { font-size:26px; line-height:1.3; font-weight:700; margin:0 0 8px; }
+  .ref { color:var(--gris); font-size:17px; margin:0 0 18px; }
+  .imagen { width:100%; border:1px solid var(--borde); border-radius:12px; display:block; }
+  .acciones { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .btn { flex:1 1 auto; min-width:150px; text-align:center; padding:12px 16px; border-radius:10px;
+    border:1px solid var(--borde); background:#fff; color:var(--azul); font-size:15px;
+    text-decoration:none; cursor:pointer; font-weight:600; }
+  .btn.primario { background:var(--acento); border-color:var(--acento); color:#fff; }
+  .btn:hover { filter:brightness(.97); }
+  details { margin-top:18px; border-top:1px solid var(--borde); padding-top:14px; }
+  summary { cursor:pointer; font-weight:600; color:var(--acento); }
+  .evangelio { white-space:pre-wrap; line-height:1.55; font-size:15px; color:#374151; margin-top:12px; }
+  .vacio { padding:40px 24px; text-align:center; color:var(--gris); }
+  .pie { padding:16px 24px; border-top:1px solid var(--borde); font-size:13px; color:var(--gris);
+    text-align:center; }
+  a { color:var(--acento); }
+</style>
+</head>
+<body>
+<div class="tarjeta">
+  <div class="encabezado">
+    <div class="marca">JJ Genial Labs</div>
+    <h1 id="saludo">Cargando…</h1>
+    <div class="fecha" id="fecha"></div>
+  </div>
+  <div class="cuerpo" id="cuerpo">
+    <div class="vacio">Cargando el saludo del día…</div>
+  </div>
+  <div class="pie">
+    <a href="historial.html">Ver historial por fecha</a>
+  </div>
+</div>
+
+<script>
+async function cargar() {
+  try {
+    const r = await fetch('ultimo.json', { cache: 'no-store' });
+    const d = await r.json();
+    document.getElementById('saludo').textContent = d.saludo || 'Buenos y bendecidos días';
+    document.getElementById('fecha').textContent = d.fecha_larga || '';
+
+    const texto = [
+      (d.saludo || 'Buenos y bendecidos días') + ' 🙏',
+      '',
+      d.frase,
+      '',
+      '📖 ' + (d.referencia || ''),
+      d.fecha_larga || '',
+      '',
+      '— JJ Genial Labs'
+    ].join('\n');
+
+    document.getElementById('cuerpo').innerHTML = `
+      <p class="frase"></p>
+      <p class="ref"></p>
+      <img class="imagen" alt="Saludo del día">
+      <div class="acciones">
+        <button class="btn primario" id="copiar">Copiar texto</button>
+        <a class="btn" id="descargar" download>Descargar imagen</a>
+      </div>
+      <details>
+        <summary>Ver el Evangelio del día</summary>
+        <div class="evangelio"></div>
+      </details>
+    `;
+    document.querySelector('.frase').textContent = d.frase || '';
+    document.querySelector('.ref').textContent = d.referencia || '';
+    const img = document.querySelector('.imagen');
+    img.src = d.imagen || '';
+    document.getElementById('descargar').href = d.imagen || '#';
+    document.querySelector('.evangelio').textContent = d.evangelio || 'Sin texto disponible.';
+
+    document.getElementById('copiar').addEventListener('click', async (e) => {
+      try {
+        await navigator.clipboard.writeText(texto);
+        e.target.textContent = '¡Copiado!';
+      } catch (_) {
+        e.target.textContent = 'No se pudo copiar';
+      }
+      setTimeout(() => { e.target.textContent = 'Copiar texto'; }, 2000);
+    });
+  } catch (err) {
+    document.getElementById('cuerpo').innerHTML =
+      '<div class="vacio">Aún no hay saludo publicado.<br><br><a href="historial.html">Ver historial</a></div>';
+    document.getElementById('saludo').textContent = 'Sin saludo';
+  }
+}
+cargar();
+</script>
+</body>
+</html>

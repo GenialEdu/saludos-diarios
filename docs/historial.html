@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial · JJ Genial Labs</title>
+<style>
+  :root { --azul:#1f2937; --gris:#6b7280; --acento:#6d4c9b; --borde:#e5e7eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 48px; background:#f7f7f9; color:var(--azul);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .envoltura { max-width:720px; margin:0 auto; }
+  header { text-align:center; margin-bottom:20px; }
+  header .marca { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); }
+  header h1 { margin:6px 0 4px; font-size:24px; }
+  header a { font-size:14px; color:var(--acento); text-decoration:none; }
+  .item { background:#fff; border:1px solid var(--borde); border-radius:12px; margin-bottom:12px;
+    overflow:hidden; }
+  .cabecera { padding:16px 18px; cursor:pointer; display:flex; justify-content:space-between;
+    gap:12px; align-items:center; }
+  .cabecera:hover { background:#faf9fc; }
+  .cabecera .izq { min-width:0; }
+  .cabecera .fecha { font-weight:700; font-size:15px; }
+  .cabecera .frase { color:var(--gris); font-size:14px; margin-top:3px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cabecera .flecha { color:var(--acento); font-weight:700; transition:transform .2s; }
+  .item.abierto .flecha { transform:rotate(90deg); }
+  .detalle { display:none; padding:0 18px 18px; border-top:1px solid var(--borde); }
+  .item.abierto .detalle { display:block; }
+  .detalle img { width:100%; max-width:420px; display:block; margin:16px auto 12px;
+    border:1px solid var(--borde); border-radius:10px; }
+  .detalle .etiqueta { font-size:13px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--gris); margin-top:12px; }
+  .detalle .texto { white-space:pre-wrap; line-height:1.55; font-size:15px; color:#374151; }
+  .detalle .acciones { margin-top:14px; }
+  .btn { display:inline-block; padding:9px 14px; border-radius:9px; border:1px solid var(--borde);
+    background:#fff; color:var(--azul); font-size:14px; font-weight:600; text-decoration:none;
+    cursor:pointer; }
+  .btn.primario { background:var(--acento); border-color:var(--acento); color:#fff; }
+  .vacio { text-align:center; color:var(--gris); padding:40px 0; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header>
+    <div class="marca">JJ Genial Labs</div>
+    <h1>Historial de saludos</h1>
+    <a href="index.html">← Saludo del día</a>
+  </header>
+  <div id="lista"><div class="vacio">Cargando…</div></div>
+</div>
+
+<script>
+let REPO = '';
+async function cargar() {
+  try {
+    const cfg = await fetch('config.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({}));
+    REPO = cfg.repo || '';
+    const r = await fetch('indice.json', { cache: 'no-store' });
+    const items = await r.json();
+    const lista = document.getElementById('lista');
+    if (!Array.isArray(items) || items.length === 0) {
+      lista.innerHTML = '<div class="vacio">Aún no hay saludos registrados.</div>';
+      return;
+    }
+    lista.innerHTML = items.map((it, i) => `
+      <div class="item" data-i="${i}">
+        <div class="cabecera">
+          <div class="izq">
+            <div class="fecha">${it.fecha_larga || it.fecha}</div>
+            <div class="frase">${it.frase || ''}</div>
+          </div>
+          <div class="flecha">›</div>
+        </div>
+        <div class="detalle" data-fecha="${it.fecha}">
+          <div class="vacio">Cargando…</div>
+        </div>
+      </div>
+    `).join('');
+
+    lista.querySelectorAll('.cabecera').forEach(h => {
+      h.addEventListener('click', async () => {
+        const item = h.parentElement;
+        item.classList.toggle('abierto');
+        const det = item.querySelector('.detalle');
+        if (item.classList.contains('abierto') && !det.dataset.listo) {
+          await cargarDetalle(det, det.dataset.fecha);
+        }
+      });
+    });
+  } catch (e) {
+    document.getElementById('lista').innerHTML = '<div class="vacio">No se pudo cargar el historial.</div>';
+  }
+}
+
+async function cargarDetalle(det, fecha) {
+  try {
+    const m = await fetch(`historial/${fecha}/meta.json`, { cache: 'no-store' }).then(r => r.json());
+    det.innerHTML = `
+      <img src="historial/${fecha}/saludo.png" alt="Saludo ${fecha}">
+      <div class="etiqueta">Referencia</div><div class="texto">${m.referencia || ''}</div>
+      <div class="etiqueta">Evangelio del día</div><div class="texto">${m.evangelio || ''}</div>
+      <div class="acciones">
+        <a class="btn primario" href="historial/${fecha}/saludo.png" download>Descargar imagen</a>
+        <a class="btn" href="historial/${fecha}/meta.json" target="_blank">Ver datos</a>
+        ${REPO ? `<a class="btn" href="${REPO}/actions/workflows/diario.yml" target="_blank">Regenerar este día</a>` : ''}
+      </div>
+    `;
+    det.dataset.listo = '1';
+  } catch (e) {
+    det.innerHTML = '<div class="vacio">No se pudieron cargar los detalles.</div>';
+    det.dataset.listo = '1';
+  }
+}
+
+cargar();
+</script>
+</body>
+</html>
