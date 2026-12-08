@@ -1,74 +1,130 @@
 #!/usr/bin/env python3
-"""Recordatorio: si a las 07:00 MX no hay nada aprobado sin enviar, avisa al bot.
+"""Recordatorio 07:00 MX + recordatorios de onomásticos (1 y 7 días antes).
 
-Se usa desde .github/workflows/recordatorio.yml (cron 13:00 UTC = 07:00 MX).
-Envía el aviso al MISMO chat del canal de Telegram por medio del bot.
+- 07:00 MX: si no hay mensajes aprobados, avisa con enlace a revisar.html
+- 07:00 MX: también avisa de onomásticos en 1 y 7 días (para que prepares oración)
 """
 from __future__ import annotations
 
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
-TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-# Hora local de México (centro, UTC-6 en invierno / UTC-5 en verano).
-MX_OFFSET = -6
+MX_OFFSET = -6  # Hora centro México (invierno)
 
 
-def hoy_mx() -> str:
-    ahora = datetime.now(timezone(timedelta(hours=MX_OFFSET)))
-    return ahora.date().isoformat()
+def log(msg: str) -> None:
+    print(msg, file=sys.stderr, flush=True)
+
+
+def headers() -> dict:
+    return {"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}"}
+
+
+def hoy_mx() -> date:
+    return datetime.now(timezone(timedelta(hours=MX_OFFSET))).date()
+
+
+def obtener_onomasticos() -> list[dict]:
+    """Onomásticos activos con suscriptor."""
+    try:
+        r = requests.get(
+            f"{SUPABASE_URL}/rest/v1/cumpleanos?activo=eq.true&tipo=eq.onomastico&select=*,suscriptor:chat_id",
+            headers=headers(), timeout=30)
+        r.raise_for_status()
+        return r.json()
+    except Exception as e:
+        log(f"[recordatorio] error onomásticos: {e}")
+        return []
+
+
+def dias_hasta(fecha_iso: str, desde: date) -> int | None:
+    try:
+        f = date.fromisoformat(fecha_iso)
+        prox = date(desde.year, f.month, f.day)
+        if prox < desde:
+            prox = date(desde.year + 1, f.month, f.day)
+        return (prox - desde).days
+    except Exception:
+        return None
 
 
 def main() -> int:
     faltan = [k for k, v in {
         "SUPABASE_URL": SUPABASE_URL, "SUPABASE_KEY": SUPABASE_KEY,
-        "TELEGRAM_BOT_TOKEN": TOKEN, "TELEGRAM_CHAT_ID": CHAT,
+        "TELEGRAM_BOT_TOKEN": TELEGRAM_TOKEN, "TELEGRAM_CHAT_ID": TELEGRAM_CHAT_ID,
     }.items() if not v]
     if faltan:
-        print(f"[recordatorio] faltan {', '.join(faltan)}", file=sys.stderr)
+        log(f"[recordatorio] faltan {', '.join(faltan)}")
         return 0
 
-    fecha = hoy_mx()
-    headers = {"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}"}
+    hoy = hoy_mx()
+    hoy_str = hoy.strftime("%d/%m/%Y")
+
+    # 1. Recordatorio saludo diario
     try:
         r = requests.get(
-            f"{SUPABASE_URL}/rest/v1/mensajes"
-            f"?fecha=eq.{fecha}&estado=eq.aprobado&enviado_en=is.null&select=tipo",
-            headers=headers, timeout=30)
+            f"{SUPABASE_URL}/rest/v1/mensajes?fecha=eq.{hoy.isoformat()}&estado=eq.aprobado&enviado_en=is.null&select=tipo",
+            headers=headers(), timeout=30)
         r.raise_for_status()
         pendientes = r.json()
     except Exception as e:
-        print(f"[recordatorio] no se pudo consultar Supabase: {e}", file=sys.stderr)
+        log(f"[recordatorio] error consultando mensajes: {e}")
         return 1
 
-    hoy = datetime.now(timezone(timedelta(hours=MX_OFFSET))).strftime("%d/%m/%Y")
-    if pendientes:
-        print(f"[recordatorio] hay {len(pendientes)} mensaje(s) aprobado(s) sin enviar; no aviso.")
-        return 0
+    lineas = [f"☀️ <b>Recordatorio {hoy_str}</b>"]
 
-    texto = (
-        f"☀️ Recordatorio {hoy}\n\n"
-        "Aún no hay ningún mensaje aprobado para enviar hoy.\n"
-        "Abre https://genialedu.github.io/saludos-diarios/revisar.html, elige y aprueba el saludo de hoy.\n\n"
-        "— Hecho con fe por ♥ JJ Genial Labs"
-    )
+    if not pendientes:
+        lineas.append("❌ Aún no hay ningún mensaje aprobado para enviar hoy.")
+        lineas.append("👉 <a href='https://genialedu.github.io/saludos-diarios/revisar.html'>Abre revisar.html</a>, elige y aprueba el saludo.")
+    else:
+        lineas.append(f"✅ Hay {len(pendientes)} mensaje(s) aprobado(s) listos para enviar.")
+
+    # 2. Recordatorios onomásticos (1 y 7 días)
+    onom = obtener_onomasticos()
+    avisos = []
+    for o in onom:
+        d = dias_hasta(o["fecha"], hoy)
+        if d in (1, 7):
+            cuando = "mañana" if d == 1 else "en 7 días"
+            avisos.append(f"  • <b>{o['nombre']}</b> — {cuando} ({o['fecha'][5:]})" + (f" · {o['descripcion']}" if o.get("descripcion") else ""))
+
+    if avisos:
+        lineas.append("\n⏰ <b>Onomásticos próximos:</b>")
+        lineas.extend(avisos)
+        lineas.append("\n💡 Prepara la oración con /cumpleaños en el bot o desde revisar.html.")
+
+    lineas.append("\n— Hecho con fe por ♥ JJ Genial Labs")
+    texto = "\n".join(lineas)
+
     try:
         r = requests.post(
-            f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-            json={"chat_id": CHAT, "text": texto}, timeout=30)
+            f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+            json={"chat_id": TELEGRAM_CHAT_ID, "text": texto, "parse_mode": "HTML"}, timeout=30)
         r.raise_for_status()
-        print("[recordatorio] aviso enviado al canal ✅")
+        log("[recordatorio] aviso enviado ✅")
     except Exception as e:
-        print(f"[recordatorio] falló el aviso: {e}", file=sys.stderr)
+        log(f"[recordatorio] falló envío: {e}")
         return 1
     return 0
+
+
+def dias_hasta(fecha_iso: str, desde: date) -> int | None:
+    try:
+        f = date.fromisoformat(fecha_iso)
+        prox = date(desde.year, f.month, f.day)
+        if prox < desde:
+            prox = date(desde.year + 1, f.month, f.day)
+        return (prox - desde).days
+    except Exception:
+        return None
 
 
 if __name__ == "__main__":
