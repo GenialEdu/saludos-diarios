@@ -56,8 +56,8 @@ def main() -> int:
     texto = (
         f"☀️ Recordatorio {hoy}\n\n"
         "Aún no hay ningún mensaje aprobado para enviar hoy.\n"
-        "Abre revisar.html, elige y aprueba el saludo de hoy.\n\n"
-        "— JJ Genial Labs"
+        "Abre https://genialedu.github.io/saludos-diarios/revisar.html, elige y aprueba el saludo de hoy.\n\n"
+        "— Hecho con fe por ♥ JJ Genial Labs"
     )
     try:
         r = requests.post(

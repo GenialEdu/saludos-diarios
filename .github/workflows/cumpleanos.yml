@@ -1,0 +1,27 @@
+name: Cumpleaños / Onomásticos diarios
+
+# 12:30 UTC = 06:30 MX (mismo horario que el saludo diario, se ejecuta después)
+on:
+  schedule:
+    - cron: '35 12 * * *'   # 06:35 MX, unos minutos después del saludo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cumpleanos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Enviar felicitaciones
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/cumpleanos_diario.py

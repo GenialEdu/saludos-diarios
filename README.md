@@ -1,6 +1,6 @@
 # Saludos diarios · JJ Genial Labs
 
-Genera cada mañana un saludo cristiano para WhatsApp basado en las **lecturas del día**
+Genera cada mañana un saludo **católico** para WhatsApp basado en las **lecturas del día**
 (primera lectura, salmo y evangelio), con tres mensajes completos y tres imágenes a color
 sobre fondo blanco (frase de 8–10 palabras, referencia bíblica, fecha y pie **JJ Genial Labs**).
 

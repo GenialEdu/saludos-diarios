@@ -38,7 +38,7 @@ def texto_mensaje(m: dict) -> str:
     if m.get("referencia"):
         partes.append("Lectura: " + m["referencia"].replace("📖", "").strip())
     partes.append(m.get("cierre") or "Bendecido día para todos")
-    return ". ".join(p.strip().rstrip(".") for p in partes if p and p.strip()) + ". JJ Genial Labs."
+    return ". ".join(p.strip().rstrip(".") for p in partes if p and p.strip()) + ". Hecho con fe por ♥ JJ Genial Labs."
 
 
 async def generar_mp3(texto: str, salida: Path) -> None:

@@ -28,7 +28,7 @@ SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-PIE = "— JJ Genial Labs"
+PIE = "— Hecho con fe por ♥ JJ Genial Labs"
 MAX_CAPTION = 1024  # límite de Telegram para el pie de la foto
 
 

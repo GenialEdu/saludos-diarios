@@ -48,7 +48,7 @@ const NOMBRES_TONO: Record<string, string> = {
 function prompt(categoria: string, motivo: string, fecha: string, tono: string): string {
   const tipo = NOMBRES[categoria] || categoria;
   const estilo = NOMBRES_TONO[tono] || NOMBRES_TONO.cercano;
-  return `Eres un pastor carismático y cercano, con lenguaje sencillo y cálido en español.
+  return `Eres un sacerdote católico carismático y cercano, con lenguaje sencillo y cálido en español.
 Redacta una oración para pedir a Dios por algo concreto, con un tono ${estilo}.
 
 Devuelve SOLO un objeto JSON con estas claves exactas:

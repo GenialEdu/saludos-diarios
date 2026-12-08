@@ -11,7 +11,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const PIE = "— JJ Genial Labs";
+const PIE = "— Hecho con fe por ♥ JJ Genial Labs";
 const MAX_CAPTION = 1024;
 
 const CORS: Record<string, string> = {

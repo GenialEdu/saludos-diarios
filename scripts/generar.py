@@ -6,7 +6,7 @@ evangelio), cada uno con:
     encabezado  "Buenos días familia y amigos"
     cuerpo      hasta 4 líneas (frase de la lectura + acciones aplicables)
     cierre      "Bendecido día para todos"
-    imagen      frase clave + referencia + fecha + pie "JJ Genial Labs"
+    imagen      frase clave + referencia + fecha + pie "Hecho con fe por ♥ JJ Genial Labs"
 
 Uso:
     python scripts/generar.py [--fecha YYYY-MM-DD] [--regenerar]
@@ -44,6 +44,7 @@ ENCABEZADO = "Buenos días familia y amigos"
 CIERRE = "Bendecido día para todos"
 TIPOS = ["lectura", "salmo", "evangelio", "santo"]
 
+# Fuentes católicas oficiales
 EVANGELIO_PRIMARY = "https://evangelium.manuelsanchez.dev/api/es/days/{fecha}"
 EVANGELIO_FALLBACK = "https://categpt.chat/api/v1/feast?locale=es&date={fecha}"
 LITURCAL = "https://liturcal.org/api/v1/es/days/{fecha}.json"
@@ -235,7 +236,7 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str,
     }
     estilo = tonos.get((tono or "").lower(), tonos["cercano"])
     prompt = (
-        "Eres un pastor carismático y cercano. A partir de la siguiente lectura, redacta el "
+        "Eres un sacerdote católico carismático y cercano. A partir de la siguiente lectura, redacta el "
         "pensamiento de un saludo matutino para familia y amigos por WhatsApp, "
         f"con un tono {estilo}.\n\n"
         "Devuelve SOLO un objeto JSON con estas claves exactas:\n"
@@ -404,7 +405,7 @@ def componer_imagen(img: Image.Image, datos: dict) -> Image.Image:
     y += 10
     y = _dibujar_centrado(draw, datos["fecha_larga"], font_fecha, y, (156, 163, 175), ancho_max)
 
-    pie = "JJ Genial Labs"
+    pie = "Hecho con fe por ♥ JJ Genial Labs"
     w = draw.textlength(pie, font=font_pie)
     draw.text(((ANCHO - w) / 2, ALTO - 62), pie, font=font_pie, fill=(75, 85, 99))
     return img
@@ -509,7 +510,7 @@ def main() -> int:
             lectura = {
                 "texto": (
                     f"Memoria del día: {celebracion}. "
-                    "El cristiano es llamado a seguir el ejemplo de los santos, "
+                    "El católico es llamado a seguir el ejemplo de los santos, "
                     "a vivir la fe con obras y a interceder por la Iglesia y por el mundo."
                 ),
                 "referencia": "",
