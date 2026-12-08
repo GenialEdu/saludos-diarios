@@ -171,6 +171,59 @@ grant update (enviado_en) on public.mensajes to anon;
   `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en el Dashboard de Supabase) y el botón
   **📤 Enviar ahora** en `revisar.html`; su URL va en `docs/config.json → telegram_func`.
 
+## Fase 3 — Tema unificado, lecturas y oraciones especiales
+
+### 1. Diseño compartido
+`docs/estilos.css` usa la misma paleta que **reflexiones-catolicas**
+(`https://catolicos.likesyou.org/`): violeta `#4a2c5a`, oro `#c9a227`, crema
+`#f7f3ec`, títulos Georgia, tarjetas con radio 16px y cabecera con degradado.
+`index.html`, `revisar.html` e `historial.html` comparten hoja de estilos y tienen
+enlaces cruzados con Reflexiones.
+
+### 2. Columna con la lectura en `revisar.html`
+A la derecha de la imagen aparece un panel con pestañas
+**Primera lectura · Salmo · Evangelio** y el texto completo de cada uno (campo
+`fuente` de Supabase), con botón **Copiar**. En móvil el panel baja debajo de la
+imagen. Al hacer clic en la cabecera de un mensaje se selecciona su lectura.
+
+### 3. Oraciones especiales con IA
+En `revisar.html`, panel **🙏 Oración especial**:
+
+1. Elegir tipo (cumpleaños, salud, difunto, onomástico, boda, bautizo,
+   comunión, graduación, trabajo, viaje, consuelo u **Otro**).
+2. Escribir el motivo (p. ej. *"cumpleaños de María, 15 años"*). Obligatorio en *Otro*.
+3. **✨ Generar con IA** → Edge Function `generar-oracion` (Gemini), que guarda
+   la oración en `public.oraciones` y la muestra lista para editar.
+4. **Guardar cambios / Aprobar y elegir / Copiar / 📤 Enviar ahora / 📱 WhatsApp**.
+
+El envío de oraciones lo atiende la misma Edge Function `enviar-telegram` con
+`{"oracion_id": N}`.
+
+SQL de la tabla (ejecutada en Supabase):
+
+```sql
+create table if not exists public.oraciones (
+  id bigint generated always as identity primary key,
+  fecha date not null default current_date,
+  categoria text not null, motivo text default '', titulo text default '',
+  cuerpo text default '', referencia text default '', frase text default '',
+  estado text not null default 'borrador',
+  creado_en timestamptz not null default now(),
+  editado_en timestamptz, enviado_en timestamptz
+);
+alter table public.oraciones enable row level security;
+create policy "lectura publica" on public.oraciones for select using (true);
+create policy "edicion publica" on public.oraciones for update using (true) with check (true);
+create policy "insercion publica" on public.oraciones for insert with check (true);
+grant select, insert, update, delete on public.oraciones to anon;
+grant all on public.oraciones to service_role;
+grant usage, select on sequence public.oraciones_id_seq to anon, service_role;
+```
+
+> La función `generar-oracion` necesita el secret `GEMINI_API_KEY` en el Dashboard
+> de Supabase. Se copió desde los secrets de GitHub con el workflow temporal
+> `copiar-secrets.yml` (usa `SUPABASE_ACCESS_TOKEN`, también guardado en GitHub).
+
 ## Regenerar un día
 En `historial.html` o `revisar.html`, el botón **Regenerar este día** abre el workflow
 manual. Escribe la fecha y activa *Regenerar* (esto sí reemplaza el texto y limpia la
@@ -184,6 +237,6 @@ edición). El upsert evita duplicados.
 
 ## Notas
 - Sin clave de Gemini el sistema funciona igual, con textos y una ilustración de respaldo.
-- El envío a WhatsApp es manual desde la página (copiar texto + guardar imagen).
-- Fase 2 prevista: bot de Telegram `@JJGeniallabsCatolicosBot` en un canal privado,
-  enviando la versión aprobada en `revisar.html`.
+- El envío a WhatsApp es manual desde la página (compartir imagen + texto juntos).
+- El bot de Telegram `@JJGeniallabsCatolicosBot` publica en el canal privado
+  `JJ Genial Labs · Saludos` la versión aprobada en `revisar.html`.
