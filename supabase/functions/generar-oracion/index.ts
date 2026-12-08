@@ -38,10 +38,18 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-function prompt(categoria: string, motivo: string, fecha: string): string {
+const NOMBRES_TONO: Record<string, string> = {
+  cercano: "cercano y cálido, con lenguaje sencillo",
+  intimo: "íntimo y personal, hablando desde el corazón",
+  solemne: "solemne y reverente, propio de la liturgia",
+  juvenil: "juvenil y directo, con expresiones cercanas a los jóvenes",
+};
+
+function prompt(categoria: string, motivo: string, fecha: string, tono: string): string {
   const tipo = NOMBRES[categoria] || categoria;
+  const estilo = NOMBRES_TONO[tono] || NOMBRES_TONO.cercano;
   return `Eres un pastor carismático y cercano, con lenguaje sencillo y cálido en español.
-Redacta una oración para pedir a Dios por algo concreto.
+Redacta una oración para pedir a Dios por algo concreto, con un tono ${estilo}.
 
 Devuelve SOLO un objeto JSON con estas claves exactas:
 - "titulo": título corto de la oración, máximo 60 caracteres, con mayúscula inicial (ej. "Oración por el cumpleaños de María").
@@ -93,13 +101,13 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
 
   try {
-    const { fecha, categoria, motivo } = await req.json().catch(() => ({}));
+    const { fecha, categoria, motivo, tono } = await req.json().catch(() => ({}));
     if (!categoria) return json({ error: "falta la categoría" }, 400);
 
     const geminiKey = Deno.env.get("GEMINI_API_KEY");
     if (!geminiKey) return json({ error: "falta el secret GEMINI_API_KEY" }, 500);
 
-    const datos = await llamarGemini(geminiKey, prompt(categoria, motivo || "", fecha || ""));
+    const datos = await llamarGemini(geminiKey, prompt(categoria, motivo || "", fecha || "", tono || "cercano"));
     if (!datos) return json({ error: "la IA no respondió; inténtalo otra vez" }, 502);
 
     const url = Deno.env.get("SUPABASE_URL")!;
@@ -110,6 +118,7 @@ Deno.serve(async (req) => {
     const fila = {
       fecha: fecha || new Date().toISOString().slice(0, 10),
       categoria,
+      tono: tono || "cercano",
       motivo: motivo || "",
       titulo: String(datos.titulo || "Oración").slice(0, 120),
       cuerpo: String(datos.cuerpo || "").trim(),

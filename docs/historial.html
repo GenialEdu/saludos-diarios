@@ -46,6 +46,10 @@
     <div class="panel-cabecera"><h3>📈 Estadísticas</h3></div>
     <div class="panel-cuerpo">
       <div class="fila" id="stats-grid"></div>
+      <div class="acciones" style="margin-top:1rem">
+        <button class="btn" id="exp-json">📄 Exportar JSON</button>
+        <button class="btn btn-primary" id="exp-pdf">🖨️ Exportar PDF / imprimir</button>
+      </div>
     </div>
   </div>
 
@@ -84,6 +88,7 @@ async function cargar() {
     }
 
     await cargarStats(items);
+    conectarExportar();
 
     lista.innerHTML = items.map((it, i) => `
       <div class="item" data-i="${i}">
@@ -161,6 +166,44 @@ async function cargarStats(items) {
        </div>
      </div>`).join('');
   panel.hidden = false;
+}
+
+async function exportarJSON() {
+  const items = await fetch('indice.json', { cache: 'no-store' }).then(r => r.json()).catch(() => []);
+  const dias = [];
+  for (const it of items) {
+    const meta = await fetch(`historial/${it.fecha}/meta.json`, { cache: 'no-store' })
+      .then(r => r.json()).catch(() => null);
+    dias.push(meta || it);
+  }
+  const salida = {
+    exportado_en: new Date().toISOString(),
+    sitio: 'JJ Genial Labs · Saludos diarios',
+    dias,
+  };
+  const blob = new Blob([JSON.stringify(salida, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `saludos-${new Date().getFullYear()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function conectarExportar() {
+  document.getElementById('exp-json').addEventListener('click', async (e) => {
+    const t = e.target.textContent;
+    e.target.textContent = 'Preparando…';
+    try { await exportarJSON(); } catch (err) { alert('No se pudo exportar: ' + err.message); }
+    e.target.textContent = t;
+  });
+  document.getElementById('exp-pdf').addEventListener('click', () => {
+    document.querySelectorAll('.item').forEach(x => x.classList.add('abierto'));
+    document.querySelectorAll('.detalle').forEach(x => {
+      if (!x.dataset.listo) cargarDetalle(x, x.dataset.fecha);
+    });
+    setTimeout(() => window.print(), 700);
+  });
 }
 
 function tarjetaMensaje(m, fecha) {

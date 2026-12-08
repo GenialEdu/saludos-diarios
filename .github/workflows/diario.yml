@@ -9,6 +9,10 @@ on:
         description: 'Fecha YYYY-MM-DD (opcional; por defecto hoy)'
         required: false
         default: ''
+      generar:
+        description: 'Tono íntimo, solemne, juvenil o cercano (por defecto cercano)'
+        required: false
+        default: 'cercano'
       regenerar:
         description: 'Regenerar aunque el día ya exista'
         type: boolean
@@ -36,9 +40,19 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
+      - name: Leer reacciones del canal
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python scripts/reacciones.py
+
       - name: Generar saludo
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TONO: ${{ github.event.inputs.tono || 'cercano' }}
         run: |
           python scripts/generar.py \
             --fecha "${{ github.event.inputs.fecha }}" \

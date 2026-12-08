@@ -173,3 +173,16 @@ button{cursor:pointer}
   .brand h1{font-size:1.1rem}
   .acciones .btn{min-width:100%}
 }
+
+/* ---------------- Impresión / PDF ---------------- */
+@media print{
+  .site-header,.site-footer,.panel-tabs,.tabs,.acciones,.nota,
+  [data-accion],#stats,.cabecera-item .flecha{display:none !important}
+  body{background:#fff;color:#000}
+  .envoltura{max-width:100%;padding:0}
+  .panel,.item{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .detalle{display:block !important}
+  .cabecera-item{cursor:default}
+  .item .detalle img{max-width:60%;margin:0 auto}
+  a{color:#000;text-decoration:none}
+}

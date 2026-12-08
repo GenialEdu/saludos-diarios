@@ -121,6 +121,9 @@ async function cargar() {
             <button class="btn" data-compartir="${i}">📱 Compartir a WhatsApp</button>
             <button class="btn" data-audio="${i}">🔊 Escuchar audio</button>
             <button class="btn" data-compartir-audio="${i}">📱 Compartir audio</button>
+            <button class="btn" data-telegram="${i}">✈️ Telegram</button>
+            <button class="btn" data-correo="${i}">✉️ Correo</button>
+            <button class="btn" data-copiar-todo="${i}">📋 Copiar todo</button>
             <a class="btn" href="${esc(m.imagen || m.jpg || '')}" download>Descargar imagen</a>
           </div>
         </div>
@@ -161,6 +164,30 @@ async function cargar() {
           `historial/${d.fecha}/${m.tipo}.mp3`,
           `${d.fecha}-${m.tipo}.mp3`
         );
+      });
+    });
+
+    document.querySelectorAll('[data-telegram]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.telegram);
+        const m = mensajes[i];
+        window.JJ.compartirTelegram(textoMensaje(m), m.imagen || m.jpg || '');
+      });
+    });
+    document.querySelectorAll('[data-correo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.correo);
+        const m = mensajes[i];
+        window.JJ.compartirCorreo(textoMensaje(m),
+          'Saludo del día · ' + (d.fecha_larga || d.fecha || ''));
+      });
+    });
+    document.querySelectorAll('[data-copiar-todo]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const i = Number(btn.dataset.copiarTodo);
+        const ok = await window.JJ.copiarTodo(textoMensaje(mensajes[i]));
+        btn.textContent = ok ? '¡Copiado!' : 'No se pudo copiar';
+        setTimeout(() => { btn.textContent = '📋 Copiar todo'; }, 1800);
       });
     });
 

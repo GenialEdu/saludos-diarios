@@ -42,13 +42,15 @@ FUENTE_BOLD = ASSETS / "fuente-bold.ttf"
 
 ENCABEZADO = "Buenos días familia y amigos"
 CIERRE = "Bendecido día para todos"
-TIPOS = ["lectura", "salmo", "evangelio"]
+TIPOS = ["lectura", "salmo", "evangelio", "santo"]
 
 EVANGELIO_PRIMARY = "https://evangelium.manuelsanchez.dev/api/es/days/{fecha}"
 EVANGELIO_FALLBACK = "https://categpt.chat/api/v1/feast?locale=es&date={fecha}"
 LITURCAL = "https://liturcal.org/api/v1/es/days/{fecha}.json"
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
 
@@ -190,6 +192,7 @@ def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
         "lectura": ["La palabra de hoy ilumina el camino que recorremos juntos"],
         "salmo": ["El Señor es mi pastor y nada me falta hoy"],
         "evangelio": ["Preparen hoy el camino del Señor con gran alegría"],
+        "santo": ["Los santos nos enseñan a seguir a Cristo con alegría"],
     }
     cuerpos = {
         "lectura": (
@@ -207,6 +210,11 @@ def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
             "en lo individual, con conversión; en familia, con perdón; en la sociedad, "
             "con obras de misericordia que renueven el mundo."
         ),
+        "santo": (
+            "La memoria del santo de hoy nos recuerda que la fe se vive en obras. "
+            "Apliquémoslo hoy: en lo individual, imitando su ejemplo; en familia, "
+            "orando por los necesitados; en la sociedad, sirviendo con amor y alegría."
+        ),
     }
     idx = int(fecha.replace("-", "")) % 5
     return {
@@ -217,10 +225,19 @@ def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
     }
 
 
-def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str) -> dict:
+def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str,
+                  tono: str = "cercano", estilo_preferido: str = "") -> dict:
+    tonos = {
+        "intimo": "íntimo y personal, hablando desde el corazón",
+        "solemne": "solemne y reverente, propio de la liturgia",
+        "juvenil": "juvenil y directo, con expresiones cercanas a los jóvenes",
+        "cercano": "cercano y cálido",
+    }
+    estilo = tonos.get((tono or "").lower(), tonos["cercano"])
     prompt = (
         "Eres un pastor carismático y cercano. A partir de la siguiente lectura, redacta el "
-        "pensamiento de un saludo matutino para familia y amigos por WhatsApp.\n\n"
+        "pensamiento de un saludo matutino para familia y amigos por WhatsApp, "
+        f"con un tono {estilo}.\n\n"
         "Devuelve SOLO un objeto JSON con estas claves exactas:\n"
         '- "frase": una frase corta y poderosa TOMADA de la lectura, de EXACTAMENTE 8 a 10 '
         'palabras, para usar en una imagen. Sin comillas ni emojis, con mayúscula inicial y '
@@ -235,6 +252,7 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str) -> dict:
         f"Temporada litúrgica: {temporada or 'desconocida'}\n"
         f"Tipo de lectura: {tipo}\n"
         f"Lectura: {lectura['texto'][:2500]}\n"
+        + (f"Preferencia de estilo de la comunidad: {estilo_preferido}.\n" if estilo_preferido else "")
     )
     for intento in range(3):
         datos = _gemini_json(prompt)
@@ -454,6 +472,18 @@ def main() -> int:
     hoy = datetime.now(TZ).date()
     fecha = args.fecha.strip() or hoy.isoformat()
     regenerar = str(args.regenerar).lower() in ("true", "1", "yes", "si", "sí")
+    tono = os.environ.get("TONO", "cercano").strip().lower()
+    estilo_preferido = ""
+    if SUPABASE_URL and SUPABASE_KEY:
+        try:
+            r = requests.get(
+                f"{SUPABASE_URL}/rest/v1/preferencias?clave=eq.estilo&select=valor",
+                headers={"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}"},
+                timeout=15)
+            if r.ok and r.json():
+                estilo_preferido = (r.json()[0].get("valor") or "").strip()
+        except Exception:
+            pass
     fecha_larga = _fecha_larga(fecha)
 
     carpeta = HIST / fecha
@@ -471,8 +501,22 @@ def main() -> int:
 
     mensajes = []
     for tipo in TIPOS:
-        lectura = lecturas[tipo]
-        texto = generar_texto(tipo, lectura, fecha, lecturas.get("temporada", ""))
+        if tipo == "santo":
+            celebracion = (lecturas.get("celebracion") or "").strip()
+            if not celebracion:
+                log("[main] sin celebración del día; se omite la tarjeta del santo.")
+                continue
+            lectura = {
+                "texto": (
+                    f"Memoria del día: {celebracion}. "
+                    "El cristiano es llamado a seguir el ejemplo de los santos, "
+                    "a vivir la fe con obras y a interceder por la Iglesia y por el mundo."
+                ),
+                "referencia": "",
+            }
+        else:
+            lectura = lecturas[tipo]
+        texto = generar_texto(tipo, lectura, fecha, lecturas.get("temporada", ""), tono, estilo_preferido)
         svg = generar_svg(texto.get("motivo", "fe"), lecturas.get("temporada", ""), color_hex)
         img = renderizar_svg(svg)
         datos = {"frase": texto["frase"], "referencia": texto["referencia"], "fecha_larga": fecha_larga}

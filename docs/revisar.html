@@ -93,6 +93,15 @@
           <span>Motivo · persona · fecha</span>
           <input id="or-motivo" placeholder="Ej.: cumpleaños de María, 15 años">
         </label>
+        <label class="campo" style="max-width:190px">
+          <span>Tono</span>
+          <select id="or-tono">
+            <option value="cercano">Cercano (Recomendado)</option>
+            <option value="intimo">Íntimo</option>
+            <option value="solemne">Solemne</option>
+            <option value="juvenil">Juvenil</option>
+          </select>
+        </label>
       </div>
 
       <div class="acciones">
@@ -118,6 +127,8 @@
           <button class="btn btn-primary" id="or-guardar">Guardar cambios</button>
           <button class="btn btn-ok" id="or-aprobar">Aprobar y elegir ✅</button>
           <button class="btn" id="or-copiar">Copiar</button>
+          <button class="btn" id="or-copiar-todo">📋 Copiar todo</button>
+          <button class="btn" id="or-correo">✉️ Correo</button>
           <button class="btn" id="or-enviar">📤 Enviar ahora</button>
           <button class="btn btn-ghost" id="or-borrar">🗑️ Borrar de Telegram</button>
           <button class="btn" id="or-whatsapp">📱 Compartir a WhatsApp</button>
@@ -157,6 +168,18 @@
     Los cambios se guardan en Supabase. Las ediciones y aprobaciones no se pierden
     al regenerar el día.
   </p>
+
+  <!-- Modal de versiones guardadas -->
+  <div id="modal-versiones" hidden style="position:fixed;inset:0;z-index:500;background:rgba(30,20,35,.55);
+       display:flex;align-items:center;justify-content:center;padding:1rem">
+    <div class="panel" style="max-width:640px;width:100%;max-height:85vh;overflow:auto;margin:0">
+      <div class="panel-cabecera">
+        <h3>🕓 Versiones guardadas</h3>
+        <button class="btn btn-ghost" id="ver-cerrar">✕ Cerrar</button>
+      </div>
+      <div class="panel-cuerpo"><div id="ver-lista"><div class="vacio">Cargando…</div></div></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -272,7 +295,10 @@ function renderizar(fecha) {
       <div class="panel-cabecera" data-elegir="${tipo}">
         <h3>${esc(ETIQUETAS[tipo] || tipo)}</h3>
         <span class="badge ${esc(estado)}">${esc(estado)}${m.enviado_en ? ' · enviado' : ''}</span>
-        ${m.enviado_en ? `<button class="btn btn-ghost" data-accion="borrar" style="padding:.25rem .5rem;font-size:.75rem">🗑️ Borrar de Telegram</button>` : ''}
+        <span style="display:flex;gap:.3rem;flex-wrap:wrap">
+          <button class="btn btn-ghost" data-accion="versiones" style="padding:.25rem .5rem;font-size:.75rem">🕓 Versiones</button>
+          ${m.enviado_en ? `<button class="btn btn-ghost" data-accion="borrar" style="padding:.25rem .5rem;font-size:.75rem">🗑️ Borrar de Telegram</button>` : ''}
+        </span>
       </div>
       <div class="panel-cuerpo">
         <img src="${esc(img)}" alt="${esc(m.frase || '')}" loading="lazy"
@@ -298,6 +324,9 @@ function renderizar(fecha) {
           <button class="btn" data-accion="whatsapp">📱 Compartir a WhatsApp</button>
           <button class="btn" data-accion="audio">🔊 Escuchar audio</button>
           <button class="btn" data-accion="audio-whatsapp">📱 Compartir audio</button>
+          <button class="btn" data-accion="telegram">✈️ Telegram</button>
+          <button class="btn" data-accion="correo">✉️ Correo</button>
+          <button class="btn" data-accion="copiar-todo">📋 Copiar todo</button>
           ${estado === 'aprobado' && !m.enviado_en
             ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
               '<button class="btn btn-ghost" data-accion="deshacer">↩️ Deshacer</button>' : ''}
@@ -343,6 +372,12 @@ async function accion(accion, card, fecha, btn) {
     return;
   }
 
+  if (accion === 'versiones') {
+    if (MODO !== 'db') { alert('Las versiones solo están disponibles con Supabase.'); return; }
+    await verVersiones(fecha, tipo);
+    return;
+  }
+
   if (accion === 'borrar') {
     if (!confirm('¿Borrar este mensaje del canal de Telegram? Podrás volver a enviarlo.')) return;
     const url = funcion('borrar-telegram');
@@ -360,6 +395,19 @@ async function accion(accion, card, fecha, btn) {
       flash(btn, '¡Borrado! ✅');
       renderizar(fecha);
     } catch (e) { alert('No se pudo borrar: ' + e.message); btn.disabled = false; }
+    return;
+  }
+
+  if (accion === 'telegram' || accion === 'correo' || accion === 'copiar-todo') {
+    const m = MENSAJES.find(x => x.tipo === tipo) || {};
+    const txt = textoMensaje({ ...m, ...datos });
+    const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
+    if (accion === 'telegram') window.JJ.compartirTelegram(txt, img);
+    else if (accion === 'correo') window.JJ.compartirCorreo(txt, `Saludo del día · ${fecha}`);
+    else {
+      const ok = await window.JJ.copiarTodo(txt);
+      flash(btn, ok ? '¡Copiado!' : 'No se pudo copiar');
+    }
     return;
   }
 
@@ -406,6 +454,7 @@ async function accion(accion, card, fecha, btn) {
   const estado = accion === 'aprobar' ? 'aprobado' : 'editado';
   const body = { ...datos, estado, editado_en: new Date().toISOString() };
   btn.disabled = true;
+  await guardarVersion(fecha, tipo, accion === 'aprobar' ? 'antes de aprobar' : 'antes de editar');
   try {
     const r = await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`, {
       method: 'PATCH',
@@ -474,6 +523,79 @@ function flash(btn, txt) {
   setTimeout(() => { btn.textContent = original; }, 1800);
 }
 
+/* ------------------------------------------------------- versiones guardadas */
+const MODAL = () => document.getElementById('modal-versiones');
+
+async function guardarVersion(fecha, tipo, motivo) {
+  const fila = MENSAJES.find(x => x.tipo === tipo);
+  if (!fila || MODO !== 'db') return;
+  const valores = {
+    encabezado: fila.encabezado || '', cuerpo: fila.cuerpo || '',
+    cierre: fila.cierre || '', referencia: fila.referencia || '', frase: fila.frase || '',
+    estado: fila.estado || 'borrador',
+  };
+  try {
+    await fetch(`${CFG.supabase_url}/rest/v1/versiones`, {
+      method: 'POST',
+      headers: headersDB({ Prefer: 'return=minimal' }),
+      body: JSON.stringify({ fecha, tipo, valores, motivo: motivo || 'edición' }),
+    });
+  } catch (_) { /* no bloquea el guardado principal */ }
+}
+
+async function verVersiones(fecha, tipo) {
+  const modal = MODAL();
+  modal.hidden = false;
+  const lista = document.getElementById('ver-lista');
+  lista.innerHTML = '<div class="vacio">Cargando…</div>';
+  try {
+    const r = await fetch(
+      `${CFG.supabase_url}/rest/v1/versiones?fecha=eq.${fecha}&tipo=eq.${tipo}` +
+      '&select=*&order=creado_en.desc&limit=20', { headers: headersDB() });
+    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 150));
+    const rows = await r.json();
+    if (!rows.length) {
+      lista.innerHTML = '<div class="vacio">Todavía no hay versiones guardadas para este mensaje.</div>';
+      return;
+    }
+    lista.innerHTML = rows.map(v => {
+      const x = v.valores || {};
+      const cuando = new Date(v.creado_en).toLocaleString('es-MX', { timeZone: 'America/Mexico_City' });
+      return `<div class="item" style="padding:.8rem;margin-bottom:.6rem">
+        <div style="font-size:.78rem;color:var(--suave);margin-bottom:.4rem">
+          ${esc(cuando)} · ${esc(v.motivo || 'edición')} · ${esc(x.estado || '')}
+        </div>
+        <div class="etiqueta">Frase de la imagen</div>
+        <p class="texto-cuerpo">${esc(x.frase || '')}</p>
+        <div class="etiqueta">Cuerpo</div>
+        <p class="texto-cuerpo">${esc(x.cuerpo || '')}</p>
+        <button class="btn btn-primary" data-restaurar="${v.id}" style="margin-top:.6rem">
+          ↩️ Restaurar esta versión
+        </button>
+      </div>`;
+    }).join('');
+    lista.querySelectorAll('[data-restaurar]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const v = rows.find(x => x.id === Number(btn.dataset.restaurar));
+        if (!v || !confirm('¿Restaurar esta versión? La versión actual se guardará como copia.')) return;
+        await guardarVersion(fecha, tipo, 'antes de restaurar');
+        const r = await fetch(
+          `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`,
+          { method: 'PATCH', headers: headersDB({ Prefer: 'return=minimal' }),
+            body: JSON.stringify({ ...v.valores, editado_en: new Date().toISOString() }) });
+        if (!r.ok) { alert('No se pudo restaurar: ' + r.status); return; }
+        const fila = MENSAJES.find(x => x.tipo === tipo);
+        if (fila) Object.assign(fila, v.valores);
+        renderizar(fecha);
+        modal.hidden = true;
+        alert('Versión restaurada ✅');
+      });
+    });
+  } catch (e) {
+    lista.innerHTML = '<div class="vacio">No se pudieron cargar las versiones: ' + esc(e.message) + '</div>';
+  }
+}
+
 /* ------------------------------------------------------- oración especial */
 function pintarOracion(o) {
   ORACION = o;
@@ -491,6 +613,7 @@ function pintarOracion(o) {
   $('or-cuerpo').value = o.cuerpo || '';
   $('or-ref').value = o.referencia || '';
   $('or-frase').value = o.frase || '';
+  $('or-tono').value = o.tono || 'cercano';
   const estado = o.estado || 'borrador';
   $('or-badge').className = 'badge ' + estado;
   $('or-badge').textContent = estado + (o.enviado_en ? ' · enviado' : '');
@@ -505,6 +628,7 @@ function leerOracion() {
     cuerpo: $('or-cuerpo').value.trim(),
     referencia: $('or-ref').value.trim(),
     frase: $('or-frase').value.trim(),
+    tono: $('or-tono').value,
   };
 }
 
@@ -620,6 +744,15 @@ function conectarOracion() {
     } catch (_) { flash(e.target, 'No se pudo copiar'); }
   });
 
+  $('or-copiar-todo').addEventListener('click', async (e) => {
+    const ok = await window.JJ.copiarTodo(textoOracion());
+    flash(e.target, ok ? '¡Copiado!' : 'No se pudo copiar');
+  });
+
+  $('or-correo').addEventListener('click', () => {
+    window.JJ.compartirCorreo(textoOracion(), ORACION?.titulo || 'Oración especial');
+  });
+
   $('or-whatsapp').addEventListener('click', async () => {
     await compartirWhatsApp(textoOracion(), null, null);
   });
@@ -677,6 +810,10 @@ function conectarOracion() {
   $('fecha').max = hoyISO();
   $('cargar').addEventListener('click', cargar);
   $('fecha').addEventListener('change', cargar);
+  $('ver-cerrar').addEventListener('click', () => { MODAL().hidden = true; });
+  MODAL().addEventListener('click', (e) => {
+    if (e.target === MODAL()) MODAL().hidden = true;
+  });
   conectarOracion();
   await cargar();
 })();

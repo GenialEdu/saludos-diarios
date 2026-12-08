@@ -10,8 +10,9 @@
     lectura: 'Primera lectura',
     salmo: 'Salmo',
     evangelio: 'Evangelio',
+    santo: 'Santo del día',
   };
-  var ORDEN = ['lectura', 'salmo', 'evangelio'];
+  var ORDEN = ['lectura', 'salmo', 'evangelio', 'santo'];
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -176,11 +177,57 @@
     };
   }
 
+  /* Compartir en Telegram / correo / portapapeles. */
+  function compartirTelegram(texto, imagen) {
+    const url = imagen || location.href;
+    global.open('https://t.me/share/url?url=' + encodeURIComponent(url) +
+      '&text=' + encodeURIComponent(texto), '_blank');
+  }
+
+  function compartirCorreo(texto, asunto) {
+    global.location.href = 'mailto:?subject=' + encodeURIComponent(asunto || 'Saludo de fe') +
+      '&body=' + encodeURIComponent(texto);
+  }
+
+  async function copiarTodo(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch (_) { return false; }
+  }
+
+  /* PWA: registra el service worker y añade el manifest/inconos si faltan. */
+  function instalarPWA() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function () { });
+    }
+    if (!document.querySelector('link[rel="manifest"]')) {
+      var link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = './manifest.webmanifest';
+      document.head.appendChild(link);
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      var icon = document.createElement('link');
+      icon.rel = 'apple-touch-icon';
+      icon.href = './icon-192.png';
+      document.head.appendChild(icon);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', instalarPWA);
+  } else {
+    instalarPWA();
+  }
+
   global.JJ = {
     esc: esc,
     textoMensaje: textoMensaje,
     compartirWhatsApp: compartirWhatsApp,
     compartirAudio: compartirAudio,
+    compartirTelegram: compartirTelegram,
+    compartirCorreo: compartirCorreo,
+    copiarTodo: copiarTodo,
     montarLecturas: montarLecturas,
     ETIQUETAS: ETIQUETAS,
     ORDEN: ORDEN,

@@ -7,7 +7,7 @@ para no romper el flujo principal.
 
 Comportamiento:
 - Sube a Storage las imágenes (jpg + svg) del día vigente.
-- Hace upsert de los 3 mensajes (lectura, salmo, evangelio) en public.mensajes.
+- Hace upsert de los mensajes (lectura, salmo, evangelio y santo del día) en public.mensajes.
 - Respeta las ediciones hechas en la página revisar.html: si el estado es
   "editado" o "aprobado" no pisa el texto, salvo que REGENERAR=true.
 """
