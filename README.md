@@ -224,6 +224,42 @@ grant usage, select on sequence public.oraciones_id_seq to anon, service_role;
 > de Supabase. Se copió desde los secrets de GitHub con el workflow temporal
 > `copiar-secrets.yml` (usa `SUPABASE_ACCESS_TOKEN`, también guardado en GitHub).
 
+## Fase 4 — Audio, recordatorio, borrado y panel
+
+### 1. 🔊 Audio con voz neuronal
+`scripts/generar_audio.py` usa **edge-tts** (voces neuronales gratuitas de
+Microsoft, `es-MX-DaliaNeural` por defecto — mucho más natural que las voces
+clásicas). El workflow `diario.yml` genera automáticamente un MP3 por lectura
+en `docs/historial/<fecha>/<tipo>.mp3` y lo sube al bucket `saludos`.
+
+Botones en `index.html` y `revisar.html`: **🔊 Escuchar audio** y
+**📱 Compartir audio** (nota de voz para WhatsApp).
+
+### 2. ⏰ Recordatorio 07:00
+`scripts/recordatorio.py` + workflow `recordatorio.yml` (cron `0 13 * * *` =
+07:00 MX). Si no hay ningún mensaje aprobado sin enviar, el bot avisa al canal.
+También se puede disparar a mano en **Actions → Recordatorio 07:00**.
+
+### 3. 🗑️ Borrar mensaje enviado por error
+Al enviar, `enviar-telegram` guarda `telegram_message_id` en `mensajes` /
+`oraciones`. El botón **🗑️ Borrar de Telegram** llama a la Edge Function
+`borrar-telegram` con `{fecha, tipo}` o `{oracion_id}`; borra el mensaje y
+permite volver a enviarlo corregido.
+
+SQL añadido:
+
+```sql
+alter table public.mensajes add column if not exists telegram_message_id bigint;
+alter table public.oraciones add column if not exists telegram_message_id bigint;
+grant update (telegram_message_id, enviado_en) on public.mensajes to anon, service_role;
+grant update (telegram_message_id, enviado_en) on public.oraciones to anon, service_role;
+```
+
+### 4. 📊 Panel único y estadísticas
+`docs/panel.html` reúne Saludo · Revisar · Historial en pestañas con un iframe.
+`historial.html` muestra tarjetas con **días con saludo, racha actual,
+mensajes aprobados y enviados a Telegram**.
+
 ## Regenerar un día
 En `historial.html` o `revisar.html`, el botón **Regenerar este día** abre el workflow
 manual. Escribe la fecha y activa *Regenerar* (esto sí reemplaza el texto y limpia la
