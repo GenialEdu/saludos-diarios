@@ -260,6 +260,46 @@ grant update (telegram_message_id, enviado_en) on public.oraciones to anon, serv
 `historial.html` muestra tarjetas con **días con saludo, racha actual,
 mensajes aprobados y enviados a Telegram**.
 
+## Fase 5 — Versiones, tono, santo, exportar, PWA y reacciones
+
+### 6. 🕓 Versiones guardadas
+Antes de **Guardar cambios** o **Aprobar**, `revisar.html` inserta una copia del
+mensaje en `public.versiones`. El botón **🕓 Versiones** de cada tarjeta abre un
+modal con las últimas 20 versiones y permite **↩️ Restaurar** (guardando antes
+la versión actual). Tabla creada con RLS y grants `anon`/`service_role`.
+
+### 7. 🎛️ Tono configurable
+- En oraciones especiales: selector **Cercano / Íntimo / Solemne / Juvenil**;
+  el tono se envía a `generar-oracion` y se guarda en `oraciones.tono`.
+- En el saludo diario: el workflow `diario.yml` tiene el parámetro **tono** y lo
+  pasa a `generar.py` como `TONO` (por defecto `cercano`).
+
+### 8. ⛪ Santo del día
+`generar.py` añade una cuarta tarjeta (`tipo='santo'`) con la memoria del día
+(campo `celebracion` de la API litúrgica). Si no hay celebración, se omite.
+Tiene frase/imagen propia y fallback determinista; el sync y las páginas ya
+aceptan el cuarto tipo.
+
+### 9. 📤 Exportar
+En `historial.html`: **📄 Exportar JSON** (todos los días en un archivo) y
+**🖨️ Exportar PDF / imprimir** (abre todos los detalles y usa la hoja de
+impresión de `estilos.css`).
+
+### 10. 🌐 PWA
+`manifest.webmanifest`, `icon-192.png`, `icon-512.png` y `sw.js` (network-first:
+nunca muestra páginas viejas). Se registran desde `comun.js` en todas las
+páginas → **Instalar app** desde el navegador del teléfono.
+
+### 11. 🔁 Reacciones ❤️
+`scripts/reacciones.py` (paso previo del workflow diario) consulta
+`getUpdates` del bot, guarda ❤️/👍/🙏 en `public.reacciones`, relaciona el
+mensaje más reaccionado con su tipo y escribe una pista de estilo en
+`public.preferencias`. `generar.py` la lee y la añade al prompt.
+
+### 12. 📱 Más apps de compartir
+Botones **✈️ Telegram**, **✉️ Correo** y **📋 Copiar todo** en `index.html`,
+`revisar.html` y las oraciones especiales (además de WhatsApp y audio).
+
 ## Regenerar un día
 En `historial.html` o `revisar.html`, el botón **Regenerar este día** abre el workflow
 manual. Escribe la fecha y activa *Regenerar* (esto sí reemplaza el texto y limpia la
