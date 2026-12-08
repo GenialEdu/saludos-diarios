@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Genera la versión en audio (voz neuronal) de los mensajes aprobados/diarios.
+
+Usa edge-tts (voces neuronales gratuitas de Microsoft, p. ej. es-MX-DaliaNeural).
+Para cada mensaje del día crea un MP3 en docs/historial/<fecha>/<tipo>.mp3
+y lo sube al bucket `saludos` de Supabase Storage como <fecha>/<tipo>.mp3.
+
+Variables de entorno: SUPABASE_URL, SUPABASE_KEY (secret/service role).
+Opcional: FECHA (YYYY-MM-DD), VOZ (por defecto es-MX-DaliaNeural).
+"""
+from __future__ import annotations
+
+import asyncio
+import os
+import sys
+from pathlib import Path
+
+import edge_tts
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+VOZ = os.environ.get("VOZ", "es-MX-DaliaNeural")
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
+
+
+def log(msg: str) -> None:
+    print(msg, file=sys.stderr, flush=True)
+
+
+def texto_mensaje(m: dict) -> str:
+    """_texto para hablar_: sin emojis ni marcas, con pausas naturales."""
+    partes = [
+        m.get("encabezado") or "Buenos días familia y amigos",
+        (m.get("cuerpo") or "").strip(),
+    ]
+    if m.get("referencia"):
+        partes.append("Lectura: " + m["referencia"].replace("📖", "").strip())
+    partes.append(m.get("cierre") or "Bendecido día para todos")
+    return ". ".join(p.strip().rstrip(".") for p in partes if p and p.strip()) + ". JJ Genial Labs."
+
+
+async def generar_mp3(texto: str, salida: Path) -> None:
+    comm = edge_tts.Communicate(texto, VOZ, rate="+0%", volume="+0%")
+    await comm.save(str(salida))
+
+
+def subir(fecha: str, tipo: str, archivo: Path) -> bool:
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        return False
+    url = f"{SUPABASE_URL}/storage/v1/object/saludos/{fecha}/{tipo}.mp3"
+    headers = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": f"Bearer {SUPABASE_KEY}",
+        "Content-Type": "audio/mpeg",
+        "x-upsert": "true",
+    }
+    r = requests.post(url, headers=headers, data=archivo.read_bytes(), timeout=90)
+    if r.status_code >= 300:
+        log(f"[audio] storage {fecha}/{tipo}: HTTP {r.status_code} {r.text[:160]}")
+        return False
+    return True
+
+
+async def main() -> int:
+    fecha = os.environ.get("FECHA", "").strip()
+    if not fecha:
+        try:
+            fecha = __import__("json").loads((DOCS / "ultimo.json").read_text())["fecha"]
+        except Exception:
+            fecha = __import__("datetime").date.today().isoformat()
+
+    meta = DOCS / "historial" / fecha / "meta.json"
+    if not meta.exists():
+        log(f"[audio] no existe {meta}; se omite.")
+        return 0
+    datos = __import__("json").loads(meta.read_text())
+    mensajes = datos.get("mensajes") or []
+    if not mensajes:
+        log("[audio] sin mensajes; se omite.")
+        return 0
+
+    carpeta = DOCS / "historial" / fecha
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ok = 0
+    for m in mensajes:
+        tipo = m.get("tipo", "evangelio")
+        salida = carpeta / f"{tipo}.mp3"
+        try:
+            await generar_mp3(texto_mensaje(m), salida)
+            sube = subir(fecha, tipo, salida)
+            ok += 1
+            log(f"[audio] {fecha}/{tipo}: {salida.stat().st_size} bytes"
+                + (" · subido a Storage ✅" if sube else " · solo local"))
+        except Exception as e:
+            log(f"[audio] falló {tipo}: {e}")
+
+    log(f"[audio] {ok}/{len(mensajes)} audios generados con voz {VOZ}.")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(asyncio.run(main()))

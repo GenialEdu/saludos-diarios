@@ -293,6 +293,8 @@ function renderizar(fecha) {
           <button class="btn btn-ok" data-accion="aprobar">Aprobar y elegir ✅</button>
           <button class="btn" data-accion="copiar">Copiar mensaje</button>
           <button class="btn" data-accion="whatsapp">📱 Compartir a WhatsApp</button>
+          <button class="btn" data-accion="audio">🔊 Escuchar audio</button>
+          <button class="btn" data-accion="audio-whatsapp">📱 Compartir audio</button>
           ${estado === 'aprobado' && !m.enviado_en
             ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
               '<button class="btn btn-ghost" data-accion="deshacer">↩️ Deshacer</button>' : ''}
@@ -335,6 +337,17 @@ async function accion(accion, card, fecha, btn) {
     const m = MENSAJES.find(x => x.tipo === tipo) || {};
     const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
     await compartirWhatsApp(textoMensaje({ ...m, ...datos }), img, `${fecha}-${tipo}.jpg`);
+    return;
+  }
+
+  if (accion === 'audio' || accion === 'audio-whatsapp') {
+    const src = `historial/${fecha}/${tipo}.mp3`;
+    if (accion === 'audio') {
+      new Audio(src).play().catch(() => alert('Audio no disponible aún para este día.'));
+    } else {
+      const m = MENSAJES.find(x => x.tipo === tipo) || {};
+      await compartirAudio(textoMensaje({ ...m, ...datos }), src, `${fecha}-${tipo}.mp3`);
+    }
     return;
   }
 

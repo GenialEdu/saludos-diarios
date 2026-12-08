@@ -118,6 +118,8 @@ async function cargar() {
           <div class="acciones" style="margin-top:.9rem">
             <button class="btn btn-primary" data-copiar="${i}">Copiar mensaje</button>
             <button class="btn" data-compartir="${i}">📱 Compartir a WhatsApp</button>
+            <button class="btn" data-audio="${i}">🔊 Escuchar audio</button>
+            <button class="btn" data-compartir-audio="${i}">📱 Compartir audio</button>
             <a class="btn" href="${esc(m.imagen || m.jpg || '')}" download>Descargar imagen</a>
           </div>
         </div>
@@ -146,6 +148,27 @@ async function cargar() {
           m.imagen || m.jpg || '',
           `${d.fecha || 'saludo'}-${m.tipo}.jpg`
         );
+      });
+    });
+
+    document.querySelectorAll('[data-compartir-audio]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.compartirAudio);
+        const m = mensajes[i];
+        compartirAudio(
+          textoMensaje(m),
+          `historial/${d.fecha}/${m.tipo}.mp3`,
+          `${d.fecha}-${m.tipo}.mp3`
+        );
+      });
+    });
+
+    document.querySelectorAll('[data-audio]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.audio);
+        const m = mensajes[i];
+        const src = `historial/${d.fecha}/${m.tipo}.mp3`;
+        new Audio(src).play().catch(() => alert('Audio no disponible aún para este día.'));
       });
     });
 
