@@ -170,8 +170,7 @@
   </p>
 
   <!-- Modal de versiones guardadas -->
-  <div id="modal-versiones" hidden style="position:fixed;inset:0;z-index:500;background:rgba(30,20,35,.55);
-       display:flex;align-items:center;justify-content:center;padding:1rem">
+  <div id="modal-versiones" class="modal-versiones">
     <div class="panel" style="max-width:640px;width:100%;max-height:85vh;overflow:auto;margin:0">
       <div class="panel-cabecera">
         <h3>🕓 Versiones guardadas</h3>
@@ -545,7 +544,7 @@ async function guardarVersion(fecha, tipo, motivo) {
 
 async function verVersiones(fecha, tipo) {
   const modal = MODAL();
-  modal.hidden = false;
+  modal.classList.add('activo');
   const lista = document.getElementById('ver-lista');
   lista.innerHTML = '<div class="vacio">Cargando…</div>';
   try {
@@ -587,7 +586,7 @@ async function verVersiones(fecha, tipo) {
         const fila = MENSAJES.find(x => x.tipo === tipo);
         if (fila) Object.assign(fila, v.valores);
         renderizar(fecha);
-        modal.hidden = true;
+        modal.classList.remove('activo');
         alert('Versión restaurada ✅');
       });
     });
@@ -810,9 +809,9 @@ function conectarOracion() {
   $('fecha').max = hoyISO();
   $('cargar').addEventListener('click', cargar);
   $('fecha').addEventListener('change', cargar);
-  $('ver-cerrar').addEventListener('click', () => { MODAL().hidden = true; });
+  $('ver-cerrar').addEventListener('click', () => { MODAL().classList.remove('activo'); });
   MODAL().addEventListener('click', (e) => {
-    if (e.target === MODAL()) MODAL().hidden = true;
+    if (e.target === MODAL()) MODAL().classList.remove('activo');
   });
   conectarOracion();
   await cargar();

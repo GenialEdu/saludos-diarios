@@ -174,6 +174,11 @@ button{cursor:pointer}
   .acciones .btn{min-width:100%}
 }
 
+/* ---------------- Modal de versiones ---------------- */
+.modal-versiones{display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(30,20,35,.55);align-items:center;justify-content:center;padding:1rem}
+.modal-versiones.activo{display:flex}
+
 /* ---------------- Impresión / PDF ---------------- */
 @media print{
   .site-header,.site-footer,.panel-tabs,.tabs,.acciones,.nota,
