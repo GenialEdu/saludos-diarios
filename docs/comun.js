@@ -1,118 +1,189 @@
 /* ============================================================
    JJ Genial Labs · utilidades compartidas entre páginas
+   Todo va dentro de un IIFE para no colisionar con los scripts
+   de cada página (evita "Identifier already declared").
    ============================================================ */
+(function (global) {
+  'use strict';
 
-const ETIQUETAS = { lectura: 'Primera lectura', salmo: 'Salmo', evangelio: 'Evangelio' };
-const ORDEN = ['lectura', 'salmo', 'evangelio'];
+  var ETIQUETAS = {
+    lectura: 'Primera lectura',
+    salmo: 'Salmo',
+    evangelio: 'Evangelio',
+  };
+  var ORDEN = ['lectura', 'salmo', 'evangelio'];
 
-function esc(s) {
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-/* Texto listo para WhatsApp (encabezado + cuerpo + referencia + cierre). */
-function textoMensaje(m) {
-  return [
-    m.encabezado || 'Buenos días familia y amigos',
-    '',
-    (m.cuerpo || '').trim(),
-    '',
-    m.referencia ? '📖 ' + m.referencia : '',
-    '',
-    m.cierre || 'Bendecido día para todos',
-    '',
-    '— JJ Genial Labs',
-  ].join('\n');
-}
-
-/* Compartir imagen + texto juntos (en móvil WhatsApp los recibe como
-   imagen con su pie de foto). Respaldo: descarga la imagen + wa.me. */
-async function compartirWhatsApp(texto, fuenteImagen, nombreArchivo) {
-  let file = null;
-  const fuentes = [fuenteImagen].filter(Boolean);
-  for (const src of fuentes) {
-    try {
-      const r = await fetch(src);
-      if (!r.ok) continue;
-      const blob = await r.blob();
-      if (blob.size > 0) {
-        file = new File([blob], nombreArchivo || 'saludo.jpg', { type: blob.type || 'image/jpeg' });
-        break;
-      }
-    } catch (_) { /* intenta la siguiente fuente */ }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-    try {
-      await navigator.share({ title: 'Saludo', text: texto, files: [file] });
-      return;
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;   // cancelado por el usuario
-    }
+  /* Fecha local (México), no UTC, para que el selector muestre el día real. */
+  function hoyISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
   }
 
-  if (file) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(file);
-    a.download = nombreArchivo || 'saludo.jpg';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  }
-  window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
-}
-
-/* Monta las pestañas de lecturas dentro de un contenedor con:
-     <div class="tabs" data-tabs></div>
-     <div class="lectura-ref" data-ref></div>
-     <div class="lectura-texto" data-texto></div>
-   Opcional: <button data-accion="copiar-lectura"> en el contenedor. */
-function montarLecturas(raiz, mensajes) {
-  if (!raiz || !mensajes || !mensajes.length) return;
-  const tabs = raiz.querySelector('[data-tabs]');
-  const ref = raiz.querySelector('[data-ref]');
-  const texto = raiz.querySelector('[data-texto]');
-  if (!tabs || !ref || !texto) return;
-
-  const ordenados = ORDEN.map(t => mensajes.find(m => m.tipo === t))
-    .filter(Boolean)
-    .concat(mensajes.filter(m => ORDEN.indexOf(m.tipo) === -1));
-
-  let actual = ordenados[0].tipo;
-
-  function pintar() {
-    const m = ordenados.find(x => x.tipo === actual) || ordenados[0];
-    ref.textContent = m.referencia || '';
-    texto.textContent = (m.fuente || '').trim() || 'Sin texto de la lectura disponible.';
-    tabs.querySelectorAll('button').forEach(b =>
-      b.classList.toggle('activo', b.dataset.tipo === actual));
-    raiz.dataset.tipo = actual;
+  /* Texto listo para WhatsApp (encabezado + cuerpo + referencia + cierre). */
+  function textoMensaje(m) {
+    return [
+      m.encabezado || 'Buenos días familia y amigos',
+      '',
+      (m.cuerpo || '').trim(),
+      '',
+      m.referencia ? '📖 ' + m.referencia : '',
+      '',
+      m.cierre || 'Bendecido día para todos',
+      '',
+      '— JJ Genial Labs',
+    ].join('\n');
   }
 
-  tabs.innerHTML = ordenados.map(m =>
-    `<button type="button" data-tipo="${esc(m.tipo)}">${esc(ETIQUETAS[m.tipo] || m.tipo)}</button>`
-  ).join('');
-
-  tabs.querySelectorAll('button').forEach(b => {
-    b.addEventListener('click', () => { actual = b.dataset.tipo; pintar(); });
-  });
-
-  const copiar = raiz.querySelector('[data-accion="copiar-lectura"]');
-  if (copiar) {
-    copiar.addEventListener('click', async () => {
-      const m = ordenados.find(x => x.tipo === actual) || ordenados[0];
-      const txt = (m.referencia ? m.referencia + '\n\n' : '') + (m.fuente || '');
+  /* Compartir imagen + texto juntos (en móvil WhatsApp los recibe como
+     imagen con su pie de foto). Respaldo: descarga la imagen + wa.me. */
+  async function compartirWhatsApp(texto, fuenteImagen, nombreArchivo) {
+    var file = null;
+    var fuentes = [fuenteImagen].filter(Boolean);
+    for (var i = 0; i < fuentes.length; i++) {
       try {
-        await navigator.clipboard.writeText(txt);
-        const t = copiar.textContent;
-        copiar.textContent = '¡Copiado!';
-        setTimeout(() => { copiar.textContent = t; }, 1600);
-      } catch (_) {}
-    });
+        var r = await fetch(fuentes[i]);
+        if (!r.ok) continue;
+        var blob = await r.blob();
+        if (blob.size > 0) {
+          file = new File([blob], nombreArchivo || 'saludo.jpg', {
+            type: blob.type || 'image/jpeg',
+          });
+          break;
+        }
+      } catch (_) { /* intenta la siguiente fuente */ }
+    }
+
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: 'Saludo', text: texto, files: [file] });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;  // cancelado por el usuario
+      }
+    }
+
+    if (file) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(file);
+      a.download = nombreArchivo || 'saludo.jpg';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    }
+    global.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
   }
 
-  pintar();
-  return { seleccionar: (t) => { if (ordenados.some(x => x.tipo === t)) { actual = t; pintar(); } } };
-}
+  /* Compartir audio + texto juntos. Si el navegador no puede compartir el
+     archivo, cae a descarga + wa.me. */
+  async function compartirAudio(texto, fuenteAudio, nombreArchivo) {
+    var file = null;
+    if (fuenteAudio) {
+      try {
+        var r = await fetch(fuenteAudio);
+        if (r.ok) {
+          var blob = await r.blob();
+          if (blob.size > 0) {
+            file = new File([blob], nombreArchivo || 'saludo.mp3', {
+              type: blob.type || 'audio/mpeg',
+            });
+          }
+        }
+      } catch (_) { /* sigue con el respaldo */ }
+    }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: 'Reflexión en audio', text: texto, files: [file] });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    if (file) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(file);
+      a.download = nombreArchivo || 'saludo.mp3';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    }
+    global.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
+  }
 
-window.JJ = { esc, textoMensaje, compartirWhatsApp, montarLecturas, ETIQUETAS, ORDEN };
+  /* Monta las pestañas de lecturas dentro de un contenedor con:
+       <div class="tabs" data-tabs></div>
+       <div class="lectura-ref" data-ref></div>
+       <div class="lectura-texto" data-texto></div>
+     Opcional: <button data-accion="copiar-lectura"> en el contenedor. */
+  function montarLecturas(raiz, mensajes) {
+    if (!raiz || !mensajes || !mensajes.length) return null;
+    var tabs = raiz.querySelector('[data-tabs]');
+    var ref = raiz.querySelector('[data-ref]');
+    var texto = raiz.querySelector('[data-texto]');
+    if (!tabs || !ref || !texto) return null;
+
+    var ordenados = ORDEN.map(function (t) {
+      return mensajes.find(function (m) { return m.tipo === t; });
+    }).filter(Boolean).concat(mensajes.filter(function (m) {
+      return ORDEN.indexOf(m.tipo) === -1;
+    }));
+
+    var actual = ordenados[0].tipo;
+
+    function pintar() {
+      var m = ordenados.find(function (x) { return x.tipo === actual; }) || ordenados[0];
+      ref.textContent = m.referencia || '';
+      texto.textContent = (m.fuente || '').trim() || 'Sin texto de la lectura disponible.';
+      tabs.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('activo', b.dataset.tipo === actual);
+      });
+      raiz.dataset.tipo = actual;
+    }
+
+    tabs.innerHTML = ordenados.map(function (m) {
+      return '<button type="button" data-tipo="' + esc(m.tipo) + '">' +
+        esc(ETIQUETAS[m.tipo] || m.tipo) + '</button>';
+    }).join('');
+
+    tabs.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () { actual = b.dataset.tipo; pintar(); });
+    });
+
+    var copiar = raiz.querySelector('[data-accion="copiar-lectura"]');
+    if (copiar) {
+      copiar.addEventListener('click', async function () {
+        var m = ordenados.find(function (x) { return x.tipo === actual; }) || ordenados[0];
+        var txt = (m.referencia ? m.referencia + '\n\n' : '') + (m.fuente || '');
+        try {
+          await navigator.clipboard.writeText(txt);
+          var t = copiar.textContent;
+          copiar.textContent = '¡Copiado!';
+          setTimeout(function () { copiar.textContent = t; }, 1600);
+        } catch (_) { }
+      });
+    }
+
+    pintar();
+    return {
+      seleccionar: function (t) {
+        if (ordenados.some(function (x) { return x.tipo === t; })) { actual = t; pintar(); }
+      },
+    };
+  }
+
+  global.JJ = {
+    esc: esc,
+    textoMensaje: textoMensaje,
+    compartirWhatsApp: compartirWhatsApp,
+    compartirAudio: compartirAudio,
+    montarLecturas: montarLecturas,
+    ETIQUETAS: ETIQUETAS,
+    ORDEN: ORDEN,
+    hoyISO: hoyISO,
+  };
+})(window);

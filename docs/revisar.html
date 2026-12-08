@@ -168,9 +168,10 @@
 
 <script src="comun.js"></script>
 <script>
-const { esc, textoMensaje, compartirWhatsApp, montarLecturas, ETIQUETAS } = window.JJ;
-const TIPOS = ['lectura', 'salmo', 'evangelio'];
-const ETIQUETA_TIPO = ETIQUETAS;
+(function () {
+const { esc, textoMensaje, compartirWhatsApp, compartirAudio, montarLecturas, hoyISO } = window.JJ;
+const ETIQUETAS = window.JJ.ETIQUETAS;
+const TIPOS = window.JJ.ORDEN;
 
 let CFG = { supabase_url: '', supabase_key: '', telegram_func: '' };
 let MENSAJES = [];
@@ -179,7 +180,6 @@ let MODO = 'db';          // 'db' | 'local'
 let ORACION = null;       // oración especial en edición
 
 const $ = (id) => document.getElementById(id);
-const hoyISO = () => new Date().toISOString().slice(0, 10);
 
 function funcion(nombre) {
   if (!CFG.telegram_func) return '';
@@ -268,7 +268,7 @@ function renderizar(fecha) {
     return `
     <section class="panel" data-tipo="${tipo}">
       <div class="panel-cabecera" data-elegir="${tipo}">
-        <h3>${esc(ETIQUETA_TIPO[tipo] || tipo)}</h3>
+        <h3>${esc(ETIQUETAS[tipo] || tipo)}</h3>
         <span class="badge ${esc(estado)}">${esc(estado)}${m.enviado_en ? ' · enviado' : ''}</span>
       </div>
       <div class="panel-cuerpo">
@@ -622,6 +622,7 @@ function conectarOracion() {
   $('fecha').addEventListener('change', cargar);
   conectarOracion();
   await cargar();
+})();
 })();
 </script>
 </body>

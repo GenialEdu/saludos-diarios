@@ -57,7 +57,9 @@
 
 <script src="comun.js"></script>
 <script>
-const { esc, montarLecturas, ETIQUETAS } = window.JJ;
+(function () {
+const { esc, montarLecturas, hoyISO } = window.JJ;
+const ETIQUETAS = window.JJ.ETIQUETAS;
 let REPO = '';
 
 async function cargar() {
@@ -161,6 +163,7 @@ async function cargarDetalle(det, fecha) {
 }
 
 cargar();
+})();
 </script>
 </body>
 </html>

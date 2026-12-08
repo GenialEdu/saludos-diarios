@@ -74,7 +74,8 @@
 
 <script src="comun.js"></script>
 <script>
-const { esc, textoMensaje, compartirWhatsApp, montarLecturas } = window.JJ;
+(function () {
+const { esc, textoMensaje, compartirWhatsApp, compartirAudio, montarLecturas, hoyISO } = window.JJ;
 
 async function cargar() {
   try {
@@ -159,6 +160,7 @@ async function cargar() {
   }
 }
 cargar();
+})();
 </script>
 </body>
 </html>
