@@ -102,6 +102,7 @@ Deno.serve(async (req) => {
       const caption = textoOracion(data);
       const api = `https://api.telegram.org/bot${token}`;
       let enviado = false;
+      let msgId = null;
       let ultimoError = "";
       try {
         const r = await fetch(`${api}/sendMessage`, {
@@ -109,10 +110,17 @@ Deno.serve(async (req) => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chat_id: chatId, text: caption }),
         });
-        if (r.ok) enviado = true;
-        else ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
+        if (r.ok) {
+          enviado = true;
+          const j = await r.json().catch(() => ({}));
+          msgId = j.result?.message_id ?? null;
+        } else ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
       } catch (e) {
         ultimoError = `sendMessage: ${e}`;
+      }
+      if (enviado) {
+        if (msgId) await db.from("oraciones").update({ telegram_message_id: msgId }).eq("id", oracion_id);
+        return json({ ok: true, message_id: msgId });
       }
       if (!enviado) {
         await db.from("oraciones").update({ enviado_en: null })
@@ -156,6 +164,7 @@ Deno.serve(async (req) => {
     const caption = textoMensaje(data);
     const api = `https://api.telegram.org/bot${token}`;
     let enviado = false;
+    let msgId = null;
     let ultimoError = "";
 
     if (data.imagen_url) {
@@ -169,7 +178,11 @@ Deno.serve(async (req) => {
             caption,
           }),
         });
-        if (r.ok) enviado = true;
+        if (r.ok) {
+          enviado = true;
+          const j = await r.json().catch(() => ({}));
+          msgId = j.result?.message_id ?? null;
+        }
         else ultimoError = `sendPhoto: ${r.status} ${(await r.text()).slice(0, 200)}`;
       } catch (e) {
         ultimoError = `sendPhoto: ${e}`;
@@ -182,8 +195,17 @@ Deno.serve(async (req) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: chatId, text: caption }),
       });
-      if (r.ok) enviado = true;
+      if (r.ok) {
+        enviado = true;
+        const j = await r.json().catch(() => ({}));
+        msgId = j.result?.message_id ?? null;
+      }
       else ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
+    }
+
+    if (enviado && msgId) {
+      await db.from("mensajes").update({ telegram_message_id: msgId })
+        .eq("fecha", fecha).eq("tipo", tipo);
     }
 
     if (!enviado) {

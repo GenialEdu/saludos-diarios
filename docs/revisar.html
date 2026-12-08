@@ -26,6 +26,7 @@
       </div>
     </div>
     <nav class="nav">
+      <a href="panel.html">📊 Panel</a>
       <a href="index.html">Saludo</a>
       <a class="activo" href="revisar.html">Revisar</a>
       <a href="historial.html">Historial</a>
@@ -118,6 +119,7 @@
           <button class="btn btn-ok" id="or-aprobar">Aprobar y elegir ✅</button>
           <button class="btn" id="or-copiar">Copiar</button>
           <button class="btn" id="or-enviar">📤 Enviar ahora</button>
+          <button class="btn btn-ghost" id="or-borrar">🗑️ Borrar de Telegram</button>
           <button class="btn" id="or-whatsapp">📱 Compartir a WhatsApp</button>
         </div>
         <p class="nota" id="or-nota"></p>
@@ -270,6 +272,7 @@ function renderizar(fecha) {
       <div class="panel-cabecera" data-elegir="${tipo}">
         <h3>${esc(ETIQUETAS[tipo] || tipo)}</h3>
         <span class="badge ${esc(estado)}">${esc(estado)}${m.enviado_en ? ' · enviado' : ''}</span>
+        ${m.enviado_en ? `<button class="btn btn-ghost" data-accion="borrar" style="padding:.25rem .5rem;font-size:.75rem">🗑️ Borrar de Telegram</button>` : ''}
       </div>
       <div class="panel-cuerpo">
         <img src="${esc(img)}" alt="${esc(m.frase || '')}" loading="lazy"
@@ -337,6 +340,26 @@ async function accion(accion, card, fecha, btn) {
     const m = MENSAJES.find(x => x.tipo === tipo) || {};
     const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
     await compartirWhatsApp(textoMensaje({ ...m, ...datos }), img, `${fecha}-${tipo}.jpg`);
+    return;
+  }
+
+  if (accion === 'borrar') {
+    if (!confirm('¿Borrar este mensaje del canal de Telegram? Podrás volver a enviarlo.')) return;
+    const url = funcion('borrar-telegram');
+    if (!url) { alert('Función de borrado no configurada.'); return; }
+    btn.disabled = true;
+    try {
+      const r = await fetch(url, {
+        method: 'POST', headers: headersDB(),
+        body: JSON.stringify({ fecha, tipo }),
+      });
+      const t = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
+      const fila = MENSAJES.find(x => x.tipo === tipo);
+      if (fila) { fila.enviado_en = null; fila.telegram_message_id = null; }
+      flash(btn, '¡Borrado! ✅');
+      renderizar(fecha);
+    } catch (e) { alert('No se pudo borrar: ' + e.message); btn.disabled = false; }
     return;
   }
 
@@ -599,6 +622,27 @@ function conectarOracion() {
 
   $('or-whatsapp').addEventListener('click', async () => {
     await compartirWhatsApp(textoOracion(), null, null);
+  });
+
+  $('or-borrar').addEventListener('click', async (e) => {
+    if (!ORACION || !ORACION.id) { alert('Primero genera la oración.'); return; }
+    if (!ORACION.enviado_en) { alert('Esta oración aún no se ha enviado.'); return; }
+    if (!confirm('¿Borrar esta oración del canal de Telegram?')) return;
+    const url = funcion('borrar-telegram');
+    if (!url) { alert('Función de borrado no configurada.'); return; }
+    e.target.disabled = true;
+    try {
+      const r = await fetch(url, {
+        method: 'POST', headers: headersDB(),
+        body: JSON.stringify({ oracion_id: ORACION.id }),
+      });
+      const t = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
+      ORACION.enviado_en = null;
+      ORACION.telegram_message_id = null;
+      $('or-badge').textContent = ORACION.estado || 'borrador';
+      flash(e.target, '¡Borrado! ✅');
+    } catch (err) { alert('No se pudo borrar: ' + err.message); e.target.disabled = false; }
   });
 
   $('or-enviar').addEventListener('click', async (e) => {

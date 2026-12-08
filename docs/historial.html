@@ -26,6 +26,7 @@
       </div>
     </div>
     <nav class="nav">
+      <a href="panel.html">📊 Panel</a>
       <a href="index.html">Saludo</a>
       <a href="revisar.html">Revisar</a>
       <a class="activo" href="historial.html">Historial</a>
@@ -39,6 +40,13 @@
     <div class="marca">JJ Genial Labs</div>
     <h2>Historial de saludos</h2>
     <div class="sub">Por fecha, con sus tres lecturas</div>
+  </div>
+
+  <div id="stats" class="panel" hidden>
+    <div class="panel-cabecera"><h3>📈 Estadísticas</h3></div>
+    <div class="panel-cuerpo">
+      <div class="fila" id="stats-grid"></div>
+    </div>
   </div>
 
   <div id="lista"><div class="panel"><div class="vacio">Cargando…</div></div></div>
@@ -60,12 +68,13 @@
 (function () {
 const { esc, montarLecturas, hoyISO } = window.JJ;
 const ETIQUETAS = window.JJ.ETIQUETAS;
+let CFG = {};
 let REPO = '';
 
 async function cargar() {
   try {
-    const cfg = await fetch('config.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({}));
-    REPO = cfg.repo || '';
+    CFG = await fetch('config.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({}));
+    REPO = CFG.repo || '';
     const items = await fetch('indice.json', { cache: 'no-store' }).then(r => r.json());
     const lista = document.getElementById('lista');
 
@@ -73,6 +82,8 @@ async function cargar() {
       lista.innerHTML = '<div class="panel"><div class="vacio">Aún no hay saludos registrados.</div></div>';
       return;
     }
+
+    await cargarStats(items);
 
     lista.innerHTML = items.map((it, i) => `
       <div class="item" data-i="${i}">
@@ -102,6 +113,54 @@ async function cargar() {
     document.getElementById('lista').innerHTML =
       '<div class="panel"><div class="vacio">No se pudo cargar el historial.</div></div>';
   }
+}
+
+async function cargarStats(items) {
+  const panel = document.getElementById('stats');
+  const grid = document.getElementById('stats-grid');
+  const fechas = items.map(x => x.fecha).sort();
+
+  // Racha de días consecutivos (hacia atrás desde hoy o desde el último día).
+  let racha = 0;
+  const set = new Set(fechas);
+  let cursor = new Date((fechas[fechas.length - 1] || hoyISO()) + 'T12:00:00');
+  while (set.has(cursor.toISOString().slice(0, 10))) {
+    racha++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  let enviados = 0;
+  let aprobados = 0;
+  if (CFG.supabase_url && CFG.supabase_key) {
+    try {
+      const r = await fetch(
+        `${CFG.supabase_url}/rest/v1/mensajes?select=estado,enviado_en,editado_en,creado_en`,
+        { headers: {
+          apikey: CFG.supabase_key,
+          Authorization: 'Bearer ' + CFG.supabase_key,
+        } });
+      if (r.ok) {
+        const rows = await r.json();
+        enviados = rows.filter(x => x.enviado_en).length;
+        aprobados = rows.filter(x => x.estado === 'aprobado').length;
+      }
+    } catch (_) { /* sin conexión: mostramos solo lo local */ }
+  }
+
+  const tarjetas = [
+    ['📅 Días con saludo', fechas.length],
+    ['🔥 Racha actual', racha + ' día(s)'],
+    ['✅ Mensajes aprobados', aprobados],
+    ['📤 Enviados a Telegram', enviados],
+  ];
+  grid.innerHTML = tarjetas.map(([t, v]) =>
+    `<div class="panel" style="margin:0;flex:1 1 150px;text-align:center">
+       <div class="panel-cuerpo">
+         <div style="font-family:Georgia,serif;font-size:1.8rem;color:var(--violeta);font-weight:700">${esc(v)}</div>
+         <div style="font-size:.75rem;color:var(--suave);text-transform:uppercase;letter-spacing:.06em">${esc(t)}</div>
+       </div>
+     </div>`).join('');
+  panel.hidden = false;
 }
 
 function tarjetaMensaje(m, fecha) {
