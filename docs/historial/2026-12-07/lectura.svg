@@ -1,98 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
-  <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" fill="#FFFFFF"/>
-
-  <!-- Definiciones de gradientes y estilos -->
   <defs>
-    <linearGradient id="pathGradient" x1="540" y1="950" x2="540" y2="450" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6d4c9b" stop-opacity="0.9"/>
-      <stop offset="50%" stop-color="#9575cd" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#d1c4e9" stop-opacity="0.3"/>
+    <!-- Gradientes suaves para dar profundidad sin recargar el minimalismo -->
+    <linearGradient id="pathGradient" x1="540" y1="950" x2="540" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6d4c9b" />
+      <stop offset="100%" stop-color="#b8a5d1" />
     </linearGradient>
     
-    <linearGradient id="starGradient" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffb74d"/>
-      <stop offset="100%" stop-color="#ffa726"/>
+    <linearGradient id="starGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3ebfc" stop-opacity="1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
 
-    <radialGradient id="glow" cx="540" cy="300" r="300" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#b39ddb" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
+    <!-- Sombra suave para los elementos flotantes -->
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#6d4c9b" flood-opacity="0.08" />
+    </filter>
   </defs>
 
-  <!-- Resplandor sutil superior -->
-  <circle cx="540" cy="300" r="350" fill="url(#glow)"/>
+  <!-- Fondo blanco puro -->
+  <rect width="1080" height="1350" fill="#ffffff" />
 
-  <!-- Estrellas minimalistas de Adviento (esperanza) -->
-  <g opacity="0.8">
-    <!-- Estrella principal (Guía) -->
-    <path d="M540 220 L548 255 L583 263 L548 271 L540 306 L532 271 L497 263 L532 255 Z" fill="url(#starGradient)"/>
-    <circle cx="540" cy="263" r="3" fill="#fff"/>
-
-    <!-- Pequeñas estrellas secundarias -->
-    <path d="M380 320 L384 335 L399 339 L384 343 L380 358 L376 343 L361 339 L376 335 Z" fill="#b39ddb" opacity="0.6"/>
-    <path d="M700 280 L703 292 L715 295 L703 298 L700 310 L697 298 L685 295 L697 292 Z" fill="#b39ddb" opacity="0.6"/>
+  <!-- Elementos decorativos de fondo (Ambiente de Adviento / Espera) -->
+  <g opacity="0.6">
+    <!-- Círculo sutil de luz cenital -->
+    <circle cx="540" cy="320" r="220" fill="#f7f3fc" />
     
-    <circle cx="450" cy="200" r="2" fill="#9575cd" opacity="0.5"/>
-    <circle cx="620" cy="230" r="1.5" fill="#9575cd" opacity="0.5"/>
-    <circle cx="330" cy="400" r="2" fill="#9575cd" opacity="0.4"/>
-    <circle cx="750" cy="370" r="2.5" fill="#9575cd" opacity="0.4"/>
+    <!-- Estrellas minimalistas superiores (guía) -->
+    <path d="M540,160 L545,190 L575,195 L545,200 L540,230 L535,200 L505,195 L535,190 Z" fill="#6d4c9b" opacity="0.8" />
+    <circle cx="420" cy="240" r="3" fill="#b8a5d1" />
+    <circle cx="680" cy="220" r="2" fill="#b8a5d1" />
+    <circle cx="630" cy="280" r="4" fill="#9c82c2" opacity="0.5" />
+    <circle cx="390" cy="300" r="2.5" fill="#9c82c2" opacity="0.6" />
   </g>
 
-  <!-- Colinas minimalistas en capas (Tonos Adviento: Morados suaves) -->
-  <g>
-    <!-- Colina lejana -->
-    <path d="M 0 850 Q 300 780 540 820 T 1080 800 L 1080 1350 L 0 1350 Z" fill="#ede7f6"/>
-    
-    <!-- Colina mediana -->
-    <path d="M 0 920 Q 400 850 700 900 T 1080 880 L 1080 1350 L 0 1350 Z" fill="#d1c4e9" opacity="0.7"/>
+  <!-- Colinas / Paisaje minimalista en capas -->
+  <!-- Colina trasera (tono más claro) -->
+  <path d="M 0,950 Q 270,870 540,900 Q 810,930 1080,880 L 1080,1350 L 0,1350 Z" fill="#f3ebfc" />
+  
+  <!-- Colina frontal (tono medio/suave) -->
+  <path d="M 0,1050 Q 350,960 540,990 Q 730,1020 1080,960 L 1080,1350 L 0,1350 Z" fill="#e2d2f4" opacity="0.7" />
 
-    <!-- Colina cercana principal -->
-    <path d="M 0 1000 Q 250 940 540 980 T 1080 960 L 1080 1350 L 0 1350 Z" fill="#b39ddb" opacity="0.5"/>
+  <!-- CAMINO PRINCIPAL (Símbolo central de Adviento) -->
+  <!-- El camino serpentea desde la base inferior hacia el punto de luz superior -->
+  <path d="M 540,1350 
+           C 540,1200 480,1050 520,950 
+           C 560,850 630,750 580,620 
+           C 540,520 480,480 540,380" 
+        fill="none" 
+        stroke="url(#pathGradient)" 
+        stroke-width="56" 
+        stroke-linecap="round" />
+
+  <!-- Piedras / Escalones simbólicos a lo largo del camino (pequeños detalles planos) -->
+  <path d="M545,1230 Q540,1225 535,1230" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+  <path d="M530,1110 Q525,1105 520,1110" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8" />
+  <path d="M535,990 Q530,983 525,990" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8" />
+  <path d="M575,860 Q570,855 565,860" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.8" />
+  <path d="M605,730 Q600,725 595,730" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8" />
+  <path d="M580,610 Q575,605 570,610" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+  <path d="M550,500 Q545,495 540,500" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8" />
+
+  <!-- Elementos orgánicos minimalistas laterales (Abstracción de flora de invierno / Adviento) -->
+  <!-- Lado izquierdo -->
+  <g fill="#9c82c2" opacity="0.4">
+    <path d="M 180,950 Q 190,850 150,780 Q 210,840 220,960 Z" />
+    <path d="M 120,1020 Q 125,960 100,920 Q 140,960 150,1030 Z" />
   </g>
 
-  <!-- El Camino (Convergencia hacia arriba, simbolizando el viaje/adviento) -->
-  <g>
-    <!-- Sombra suave del camino -->
-    <path d="M 500 1150 C 510 950 520 700 538 480 L 542 480 C 560 700 570 950 580 1150 Z" fill="#d1c4e9" opacity="0.3"/>
-    
-    <!-- Camino principal -->
-    <path d="M 515 1150 C 522 950 530 700 538 480 L 542 480 C 550 700 558 950 565 1150 Z" fill="url(#pathGradient)"/>
+  <!-- Lado derecho -->
+  <g fill="#9c82c2" opacity="0.4">
+    <path d="M 900,920 Q 890,820 930,760 Q 870,820 860,940 Z" />
+    <path d="M 960,1000 Q 955,940 980,900 Q 940,940 930,1010 Z" />
   </g>
 
-  <!-- Elementos botánicos estilizados minimalistas (Bordes del camino) -->
-  <g fill="#5e35b1" opacity="0.8">
-    <!-- Lado izquierdo -->
-    <path d="M 500 1050 Q 490 1030 470 1035 Q 490 1055 480 1075 Z"/>
-    <path d="M 480 1000 Q 465 985 450 995 Q 465 1010 455 1030 Z"/>
-    <path d="M 460 920 Q 440 910 435 925 Q 450 935 440 955 Z"/>
-    <path d="M 490 850 Q 475 835 460 845 Q 475 860 465 880 Z"/>
+  <!-- Foco de luz superior (Destino del camino) -->
+  <circle cx="540" cy="350" r="12" fill="#6d4c9b" filter="url(#softShadow)" />
+  <circle cx="540" cy="350" r="6" fill="#ffffff" />
 
-    <!-- Lado derecho -->
-    <path d="M 580 1060 Q 595 1040 615 1045 Q 595 1065 605 1085 Z"/>
-    <path d="M 600 980 Q 620 970 625 985 Q 610 995 620 1015 Z"/>
-    <path d="M 620 900 Q 635 885 650 895 Q 635 910 645 930 Z"/>
-    <path d="M 590 820 Q 610 810 615 825 Q 600 835 610 855 Z"/>
-  </g>
-
-  <!-- Siluetas sutiles de árboles de Adviento (abetos minimalistas) -->
-  <g fill="#7e57c2" opacity="0.4">
-    <!-- Grupo izquierdo -->
-    <polygon points="350,980 330,1020 370,1020"/>
-    <polygon points="350,960 335,990 365,990"/>
-    
-    <polygon points="280,930 260,980 300,980"/>
-    <polygon points="280,900 265,940 295,940"/>
-
-    <!-- Grupo derecho -->
-    <polygon points="730,950 710,990 750,990"/>
-    <polygon points="730,920 715,960 745,960"/>
-
-    <polygon points="810,910 790,960 830,960"/>
-    <polygon points="810,880 795,920 825,920"/>
-  </g>
-
-  <!-- Marco estético perimetral muy sutil (opcional, refuerza el diseño limpio) -->
-  <rect x="60" y="60" width="960" height="1230" fill="none" stroke="#ede7f6" stroke-width="2"/>
 </svg>

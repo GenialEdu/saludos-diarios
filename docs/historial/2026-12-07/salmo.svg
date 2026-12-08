@@ -1,60 +1,263 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
-    <linearGradient id="glow" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#6d4c9b" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#6d4c9b" stop-opacity="0"/>
+    <!-- Background Soft Aura -->
+    <radialGradient id="bgAura" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#F4EFF9" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#FAF7FC" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Candle Flames Glow -->
+    <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4D1" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#FCE49C" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FCE49C" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Flame Gradient -->
+    <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#F39C12"/>
+      <stop offset="50%" stop-color="#F1C40F"/>
+      <stop offset="100%" stop-color="#FFFDF0"/>
     </linearGradient>
-    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#b8a9d2"/>
-      <stop offset="50%" stop-color="#8e73bc"/>
-      <stop offset="100%" stop-color="#6d4c9b"/>
+
+    <!-- Star & Light Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E0A3"/>
+      <stop offset="50%" stop-color="#E5C158"/>
+      <stop offset="100%" stop-color="#C89D32"/>
     </linearGradient>
+
+    <!-- Primary Advent Purple Gradient -->
+    <linearGradient id="mainPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8561B3"/>
+      <stop offset="100%" stop-color="#6D4C9B"/>
+    </linearGradient>
+
+    <!-- Deep Purple Gradient -->
+    <linearGradient id="deepPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5A3D82"/>
+      <stop offset="100%" stop-color="#442B66"/>
+    </linearGradient>
+
+    <!-- Light Lavender Gradient -->
+    <linearGradient id="lightPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B39DCE"/>
+      <stop offset="100%" stop-color="#9B7EBD"/>
+    </linearGradient>
+
+    <!-- Gaudete Rose Gradient -->
+    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8B4C8"/>
+      <stop offset="100%" stop-color="#D18DA7"/>
+    </linearGradient>
+
+    <!-- Soft Sage Green Gradient -->
+    <linearGradient id="sageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B5C4B1"/>
+      <stop offset="100%" stop-color="#8A9A86"/>
+    </linearGradient>
+    
+    <!-- Soft Olive Gradient -->
+    <linearGradient id="oliveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99A98F"/>
+      <stop offset="100%" stop-color="#748869"/>
+    </linearGradient>
+
+    <!-- Soft Drop Shadow for Depth -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#4A2E76" flood-opacity="0.06"/>
+    </filter>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" fill="#ffffff"/>
+  <!-- Canvas Background -->
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
 
-  <!-- Resplandor superior sutil (simbolizando la luz/venida) -->
-  <circle cx="540" cy="300" r="350" fill="url(#glow)"/>
+  <!-- Subtle Radial Background Aura -->
+  <circle cx="540" cy="630" r="500" fill="url(#bgAura)"/>
 
-  <!-- Elementos gráficos (Estilo plano minimalista) -->
-  <g transform="translate(0, 100)">
+  <g filter="url(#softShadow)">
     
-    <!-- Sol / Estrella minimalista de Adviento -->
-    <circle cx="540" cy="220" r="60" fill="#6d4c9b" opacity="0.1"/>
-    <circle cx="540" cy="220" r="35" fill="#6d4c9b" opacity="0.2"/>
-    <circle cx="540" cy="220" r="15" fill="#6d4c9b"/>
+    <!-- BACKGROUND ARTISTIC ELEMENTS: Radiating Rays & Geometric Rings -->
+    <g opacity="0.4">
+      <!-- Minimalist Halo Rings -->
+      <circle cx="540" cy="610" r="330" fill="none" stroke="#E8DFFA" stroke-width="1.5" stroke-dasharray="4 8"/>
+      <circle cx="540" cy="610" r="280" fill="none" stroke="#D6C7EC" stroke-width="2"/>
+      <circle cx="540" cy="610" r="230" fill="none" stroke="#E8DFFA" stroke-width="1"/>
+      
+      <!-- Soft Light Beams -->
+      <path d="M540 210 L510 610 L570 610 Z" fill="url(#bgAura)" opacity="0.5"/>
+      <path d="M210 610 L540 580 L540 640 Z" fill="url(#bgAura)" opacity="0.3"/>
+      <path d="M870 610 L540 580 L540 640 Z" fill="url(#bgAura)" opacity="0.3"/>
+    </g>
 
-    <!-- Colinas / Paisaje suave -->
-    <!-- Colina fondo izq -->
-    <path d="M 0 850 Q 250 750 540 850 Q 800 940 1080 820 L 1080 1350 L 0 1350 Z" fill="#f4f1f8"/>
-    
-    <!-- Colina fondo der -->
-    <path d="M 1080 900 Q 800 800 540 920 Q 300 1020 0 950 L 0 1350 L 1080 1350 Z" fill="#e4dbec"/>
+    <!-- ADVENT STAR OF BETHLEHEM (Top Center) -->
+    <g transform="translate(540, 230)">
+      <!-- Star Glow -->
+      <circle cx="0" cy="0" r="55" fill="url(#flameGlow)" opacity="0.8"/>
+      <!-- Main Star Rays -->
+      <path d="M0 -65 L13 -18 L60 0 L13 18 L0 65 L-13 18 L-60 0 L-13 -18 Z" fill="url(#goldGrad)"/>
+      <!-- Diagonal Rays -->
+      <path d="M0 -35 L7 -9 L35 0 L7 9 L0 35 L-7 9 L-35 0 L-7 -9 Z" fill="url(#goldGrad)" transform="rotate(45)"/>
+      <!-- Core Brightness -->
+      <circle cx="0" cy="0" r="6" fill="#FFFFFF"/>
+    </g>
 
-    <!-- Colinas principales con tonos #6d4c9b -->
-    <path d="M 0 1050 Q 350 950 650 1020 Q 900 1080 1080 1000 L 1080 1350 L 0 1350 Z" fill="#b8a9d2" opacity="0.5"/>
-    <path d="M 0 1150 Q 400 1080 750 1120 Q 950 1150 1080 1100 L 1080 1350 L 0 1350 Z" fill="#8e73bc" opacity="0.7"/>
+    <!-- STYLIZED ADVENT WREATH (Abstract Foliage Curves) -->
+    <g id="wreath-leaves">
+      <!-- Back Layer Foliage (Olive & Lavender/Sage) -->
+      <path d="M 300 780 C 260 660, 340 520, 440 470 C 380 530, 340 640, 370 740 Z" fill="url(#sageGrad)" opacity="0.7"/>
+      <path d="M 780 780 C 820 660, 740 520, 640 470 C 700 530, 740 640, 710 740 Z" fill="url(#oliveGrad)" opacity="0.7"/>
 
-    <!-- El Camino serpenteante -->
-    <!-- Sombra del camino -->
-    <path d="M 540 1350 Q 530 1150 560 1020 Q 590 900 520 800 Q 450 700 540 500" fill="none" stroke="#d5cde4" stroke-width="65" stroke-linecap="round"/>
-    
-    <!-- Camino principal -->
-    <path d="M 540 1350 Q 530 1150 560 1020 Q 590 900 520 800 Q 450 700 540 500" fill="none" stroke="url(#pathGrad)" stroke-width="45" stroke-linecap="round"/>
+      <!-- Base Wreath Arc Rings -->
+      <path d="M 260 730 A 300 140 0 0 0 820 730" fill="none" stroke="url(#lightPurple)" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
+      <path d="M 290 760 A 270 110 0 0 0 790 760" fill="none" stroke="url(#mainPurple)" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+      <path d="M 340 790 A 220 80 0 0 0 740 790" fill="none" stroke="url(#deepPurple)" stroke-width="16" stroke-linecap="round"/>
 
-    <!-- Acentos minimalistas en el paisaje (pequeños árboles/puntos geométricos) -->
-    <!-- Grupo izq -->
-    <polygon points="280,940 295,900 310,940" fill="#8e73bc" opacity="0.6"/>
-    <polygon points="315,960 325,925 335,960" fill="#6d4c9b" opacity="0.6"/>
-    <polygon points="255,970 265,935 275,970" fill="#b8a9d2" opacity="0.8"/>
+      <!-- Decorative Leaf Shapes - Left Side -->
+      <path d="M 280 710 C 240 690, 230 640, 250 600 C 270 630, 290 660, 295 700 Z" fill="url(#sageGrad)"/>
+      <path d="M 330 750 C 280 740, 260 700, 275 650 C 300 680, 320 710, 340 735 Z" fill="url(#oliveGrad)"/>
+      <path d="M 370 780 C 320 790, 290 760, 300 710 C 330 730, 360 760, 380 770 Z" fill="url(#lightPurple)"/>
 
-    <!-- Grupo der -->
-    <polygon points="780,1010 795,960 810,1010" fill="#6d4c9b" opacity="0.7"/>
-    <polygon points="815,1025 825,990 835,1025" fill="#8e73bc" opacity="0.5"/>
-    <polygon points="755,1030 765,995 775,1030" fill="#b8a9d2" opacity="0.8"/>
-    
-    <polygon points="845,1050 853,1020 861,1050" fill="#6d4c9b" opacity="0.5"/>
+      <!-- Decorative Leaf Shapes - Right Side -->
+      <path d="M 800 710 C 840 690, 850 640, 830 600 C 810 630, 790 660, 785 700 Z" fill="url(#sageGrad)"/>
+      <path d="M 750 750 C 800 740, 820 700, 805 650 C 780 680, 760 710, 740 735 Z" fill="url(#oliveGrad)"/>
+      <path d="M 710 780 C 760 790, 790 760, 780 710 C 750 730, 720 760, 700 770 Z" fill="url(#lightPurple)"/>
+    </g>
+
+    <!-- ADVENT CANDLES (4 Candles - Representing the 4 Weeks of Advent) -->
+    <g id="candles">
+      <!-- Candle 1: Hope (Purple) - Left Outer -->
+      <g transform="translate(370, 630)">
+        <rect x="-22" y="0" width="44" height="170" rx="8" fill="url(#deepPurple)"/>
+        <rect x="-22" y="0" width="14" height="170" rx="4" fill="#FFFFFF" opacity="0.15"/> <!-- Highlight -->
+        <!-- Wax Drip Detail -->
+        <path d="M -22 15 C -20 25, -12 25, -10 15 C -8 30, -2 30, 0 15" fill="none" stroke="#442B66" stroke-width="3"/>
+        <!-- Wick -->
+        <path d="M 0 0 L 0 -18" stroke="#2C1A47" stroke-width="3" stroke-linecap="round"/>
+        <!-- Flame Glow & Flame -->
+        <circle cx="0" cy="-38" r="35" fill="url(#flameGlow)"/>
+        <path d="M 0 -58 C 12 -38, 10 -20, 0 -18 C -10 -20, -12 -38, 0 -58 Z" fill="url(#flameGrad)" filter="url(#glow)"/>
+        <path d="M 0 -42 C 5 -30, 4 -22, 0 -20 C -4 -22, -5 -30, 0 -42 Z" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Candle 2: Peace (Purple) - Left Inner (Taller, focal for Peace) -->
+      <g transform="translate(470, 570)">
+        <rect x="-24" y="0" width="48" height="240" rx="8" fill="url(#mainPurple)"/>
+        <rect x="-24" y="0" width="15" height="240" rx="4" fill="#FFFFFF" opacity="0.2"/>
+        <!-- Wick -->
+        <path d="M 0 0 L 0 -20" stroke="#2C1A47" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Flame Glow & Flame -->
+        <circle cx="0" cy="-45" r="45" fill="url(#flameGlow)"/>
+        <path d="M 0 -68 C 14 -45, 12 -22, 0 -20 C -12 -22, -14 -45, 0 -68 Z" fill="url(#flameGrad)" filter="url(#glow)"/>
+        <path d="M 0 -48 C 6 -34, 5 -24, 0 -22 C -5 -24, -6 -34, 0 -48 Z" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Candle 3: Joy / Gaudete (Rose/Pink) - Right Inner -->
+      <g transform="translate(610, 590)">
+        <rect x="-24" y="0" width="48" height="210" rx="8" fill="url(#roseGrad)"/>
+        <rect x="-24" y="0" width="15" height="210" rx="4" fill="#FFFFFF" opacity="0.25"/>
+        <!-- Wick -->
+        <path d="M 0 0 L 0 -18" stroke="#5A3A47" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Flame Glow & Flame -->
+        <circle cx="0" cy="-40" r="40" fill="url(#flameGlow)"/>
+        <path d="M 0 -62 C 13 -40, 11 -20, 0 -18 C -11 -20, -13 -40, 0 -62 Z" fill="url(#flameGrad)" filter="url(#glow)"/>
+        <path d="M 0 -44 C 5 -30, 4 -22, 0 -20 C -4 -22, -5 -30, 0 -44 Z" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Candle 4: Love (Purple) - Right Outer -->
+      <g transform="translate(710, 650)">
+        <rect x="-22" y="0" width="44" height="145" rx="8" fill="url(#lightPurple)"/>
+        <rect x="-22" y="0" width="14" height="145" rx="4" fill="#FFFFFF" opacity="0.3"/>
+        <!-- Wick -->
+        <path d="M 0 0 L 0 -16" stroke="#2C1A47" stroke-width="3" stroke-linecap="round"/>
+        <!-- Flame Glow & Flame -->
+        <circle cx="0" cy="-35" r="30" fill="url(#flameGlow)"/>
+        <path d="M 0 -52 C 10 -35, 9 -18, 0 -16 C -9 -18, -10 -35, 0 -52 Z" fill="url(#flameGrad)" filter="url(#glow)"/>
+        <path d="M 0 -38 C 4 -26, 3 -18, 0 -17 C -3 -18, -4 -26, 0 -38 Z" fill="#FFFFFF"/>
+      </g>
+    </g>
+
+    <!-- Foreground Overlapping Wreath Leaves (Adds Depth in front of candles) -->
+    <g id="wreath-front">
+      <path d="M 410 800 C 470 770, 610 770, 670 800 C 600 830, 480 830, 410 800 Z" fill="url(#mainPurple)"/>
+      <path d="M 450 810 C 510 790, 570 790, 630 810 C 580 835, 500 835, 450 810 Z" fill="url(#deepPurple)"/>
+      
+      <!-- Berries / Small Spheres of Light (Minimalist Accent) -->
+      <circle cx="430" cy="785" r="7" fill="url(#goldGrad)"/>
+      <circle cx="445" cy="795" r="5" fill="url(#goldGrad)"/>
+      <circle cx="645" cy="795" r="6" fill="url(#goldGrad)"/>
+      <circle cx="660" cy="785" r="8" fill="url(#goldGrad)"/>
+      <circle cx="540" cy="815" r="7" fill="url(#goldGrad)"/>
+    </g>
+
+    <!-- CENTRAL SYMBOL OF PEACE: THE DOVE (Ascending Gracefully) -->
+    <g id="dove" transform="translate(540, 430)">
+      <!-- Soft Dove Aura -->
+      <ellipse cx="0" cy="-10" rx="110" ry="80" fill="#FFFFFF" opacity="0.9" filter="url(#glow)"/>
+      
+      <!-- Dove Body & Wings (Minimalist Flat Vectors) -->
+      <!-- Left Wing (Extended Upward) -->
+      <path d="M -12 0 C -45 -45, -110 -80, -165 -75 C -135 -30, -85 5, -25 22 Z" fill="#F4EFF9"/>
+      <path d="M -10 -5 C -40 -45, -95 -75, -150 -72 C -125 -32, -80 0, -20 18 Z" fill="#FFFFFF"/>
+
+      <!-- Right Wing (Sweeping Back/Up) -->
+      <path d="M 12 0 C 50 -55, 115 -100, 180 -105 C 145 -50, 90 -5, 20 20 Z" fill="#E8DFFA"/>
+      <path d="M 10 -5 C 45 -50, 105 -92, 165 -95 C 135 -48, 85 -8, 15 16 Z" fill="#FFFFFF"/>
+
+      <!-- Tail Feathers -->
+      <path d="M -15 35 C -35 75, -55 105, -40 120 C -20 110, -5 70, 0 45 C 5 70, 20 110, 40 120 C 55 105, 35 75, 15 35 Z" fill="#E8DFFA"/>
+      <path d="M -8 38 C -22 70, -38 95, -28 108 C -12 98, -3 65, 0 43 C 3 65, 12 98, 28 108 C 38 95, 22 70, 8 38 Z" fill="#FFFFFF"/>
+
+      <!-- Main Body -->
+      <path d="M -25 18 C -45 5, -30 -25, 0 -30 C 25 -30, 35 -10, 25 15 C 15 35, -5 45, -25 18 Z" fill="#FFFFFF"/>
+      <!-- Sleek Head & Neck -->
+      <path d="M -8 -22 C -12 -35, -8 -55, 5 -60 C 18 -63, 24 -48, 15 -32 C 8 -20, -2 -15, -8 -22 Z" fill="#FFFFFF"/>
+      
+      <!-- Beak (Soft Gold) -->
+      <path d="M 12 -54 L 28 -50 L 16 -44 Z" fill="url(#goldGrad)"/>
+
+      <!-- OLIVE BRANCH IN BEAK (Symbol of Peace) -->
+      <g transform="translate(22, -50) rotate(-15)">
+        <!-- Stem -->
+        <path d="M 0 0 Q 25 -10 55 -5" fill="none" stroke="#748869" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Olive Leaves -->
+        <path d="M 12 -5 C 10 -15, 22 -18, 25 -10 C 22 -2, 14 0, 12 -5 Z" fill="url(#sageGrad)"/>
+        <path d="M 25 -7 C 28 -18, 40 -15, 38 -5 C 33 0, 27 2, 25 -7 Z" fill="url(#oliveGrad)"/>
+        <path d="M 38 -4 C 40 -13, 50 -10, 48 -2 C 44 2, 40 1, 38 -4 Z" fill="url(#sageGrad)"/>
+        <!-- Golden Olive Fruit -->
+        <circle cx="20" cy="-2" r="3.5" fill="url(#goldGrad)"/>
+        <circle cx="34" cy="-1" r="3.5" fill="url(#goldGrad)"/>
+      </g>
+    </g>
+
+    <!-- FLOATING LIGHT PARTICLES / SPARKLES (Minimalist Magic & Hope) -->
+    <g fill="url(#goldGrad)" opacity="0.7">
+      <circle cx="540" cy="330" r="3"/>
+      <circle cx="480" cy="360" r="2"/>
+      <circle cx="610" cy="350" r="2.5"/>
+      <circle cx="420" cy="480" r="3"/>
+      <circle cx="660" cy="470" r="2"/>
+      <circle cx="330" cy="580" r="3.5"/>
+      <circle cx="750" cy="590" r="3"/>
+      <circle cx="540" cy="530" r="2"/>
+      
+      <!-- Four Point Sparkles -->
+      <path d="M 360 420 L 363 427 L 370 430 L 363 433 L 360 440 L 357 433 L 350 430 L 357 427 Z" transform="scale(0.6)" opacity="0.8"/>
+      <path d="M 1180 700 L 1183 707 L 1190 710 L 1183 713 L 1180 720 L 1177 713 L 1170 710 L 1177 707 Z" transform="scale(0.5)" opacity="0.8"/>
+    </g>
+
+    <!-- ELEGANT MINIMALIST BORDER / FRAME LINES -->
+    <rect x="50" y="50" width="980" height="1250" fill="none" stroke="url(#lightPurple)" stroke-width="1" opacity="0.3" rx="4"/>
+    <rect x="65" y="65" width="950" height="1220" fill="none" stroke="url(#mainPurple)" stroke-width="1.5" opacity="0.2" rx="2"/>
 
   </g>
 </svg>
