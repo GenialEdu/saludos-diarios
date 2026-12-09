@@ -243,7 +243,7 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str,
         '- "frase": una frase corta y poderosa TOMADA de la lectura, de EXACTAMENTE 8 a 10 '
         'palabras, para usar en una imagen. Sin comillas ni emojis, con mayúscula inicial y '
         'tildes correctas.\n'
-        '- "cuerpo": un pensamiento de máximo 4 líneas (entre 30 y 55 palabras) que mencione '
+        '- "cuerpo": un pensamiento de máximo 5 líneas (entre 55 y 70 palabras) que mencione '
         'una frase de la lectura y la relacione con acciones concretas que podamos aplicar en '
         'lo individual, en familia y en la sociedad. NO repitas el saludo ("Buenos días...") '
         'ni el cierre ("Bendecido día..."): empieza directamente con el pensamiento, sin emojis.\n'
@@ -300,11 +300,11 @@ def _color_temporada(temporada: str, color: str) -> str:
 def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
     prompt = (
         "Genera un SVG de 1080x1350 px con fondo blanco puro, estilo ilustración plana "
-        f"minimalista a color, que represente el siguiente tema: {motivo}. "
+        f"minimalista con líneas a color, que represente el siguiente tema: {motivo}. "
         f"Temporada litúrgica: {temporada or 'tiempo ordinario'}. "
-        f"Usa una paleta inspirada en el color {color_hex} combinado con tonos suaves. "
+        f"Usa una paleta inspirada en el color {color_hex} combinado con tonos neón contrastantes con el fondo. "
         "IMPORTANTE: NO incluyas texto, letras, palabras ni números en la imagen. "
-        "Solo arte gráfico limpio y elegante, centrado, con mucho espacio en blanco. "
+        "Solo arte gráfico limpio y elegante, centrado. Imagen debe estar relacionada con el saludo. "
         "Devuelve únicamente el código SVG entre <svg>...</svg>, sin explicaciones."
     )
     if not GEMINI_API_KEY:
