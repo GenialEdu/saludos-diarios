@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Gradientes para dar profundidad sutil a los neones contra el fondo blanco -->
+    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a5fb8" />
+      <stop offset="100%" stop-color="#6d4c9b" />
+    </linearGradient>
+    
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+
+    <linearGradient id="neonCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff758c" />
+      <stop offset="100%" stop-color="#ff7eb3" />
+    </linearGradient>
+
+    <linearGradient id="goldBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0" />
+    </linearGradient>
+    
+    <!-- Filtro de brillo suave para efecto neón -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Fondo blanco puro -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- Destellos de luz de Adviento (Esperanza/Consuelo) -->
+  <path d="M540 150 L565 300 L540 450 L515 300 Z" fill="url(#goldBeam)" />
+  <path d="M540 200 L620 280 L540 360 L460 280 Z" fill="url(#goldBeam)" opacity="0.6" />
+
+  <!-- Círculo decorativo minimalista de fondo (Corona de Adviento abstracta) -->
+  <circle cx="540" cy="675" r="320" fill="none" stroke="#f3edf9" stroke-width="4" stroke-dasharray="12 12" />
+  <circle cx="540" cy="675" r="280" fill="none" stroke="url(#neonPurple)" stroke-width="3" opacity="0.15" />
+
+  <!-- GRUPO PRINCIPAL: CONSUELO (Manos envolventes / abrazo abstracto y luz) -->
+  <g transform="translate(0, 50)">
+    
+    <!-- Rayos de luz neón de fondo -->
+    <g stroke-linecap="round" stroke-width="4" filter="url(#glow)">
+      <line x1="540" y1="350" x2="540" y2="250" stroke="url(#neonCyan)" />
+      <line x1="400" y1="420" x2="340" y2="360" stroke="url(#neonCoral)" />
+      <line x1="680" y1="420" x2="740" y2="360" stroke="url(#neonCyan)" />
+    </g>
+
+    <!-- Estrella central de Adviento (Luz en la oscuridad) -->
+    <g transform="translate(540, 380)" filter="url(#glow)">
+      <path d="M0 -45 C5 -15 15 -5 45 0 C15 5 5 15 0 45 C-5 15 -15 5 -45 0 C-15 -5 -5 -15 0 -45 Z" fill="url(#neonCyan)" />
+      <circle cx="0" cy="0" r="6" fill="#ffffff" />
+    </g>
+
+    <!-- Figura acogedora exterior (Protección / Consuelo mayor) -->
+    <path d="M 320 780 
+             C 300 600, 420 480, 540 480 
+             C 660 480, 780 600, 760 780" 
+          fill="none" stroke="url(#neonPurple)" stroke-width="12" stroke-linecap="round" />
+
+    <!-- Figura acogedora interior / Abrazada (Ser humano reconfortado) -->
+    <path d="M 400 820 
+             C 390 700, 460 620, 540 620 
+             C 620 620, 690 700, 680 820" 
+          fill="none" stroke="url(#neonCoral)" stroke-width="8" stroke-linecap="round" />
+
+    <!-- Manos entrelazadas / Gestos de encuentro en el centro -->
+    <path d="M 470 730 C 500 700, 580 700, 610 730" 
+          fill="none" stroke="url(#neonCyan)" stroke-width="6" stroke-linecap="round" filter="url(#glow)" />
+    
+    <path d="M 500 750 C 520 735, 560 735, 580 750" 
+          fill="none" stroke="url(#neonPurple)" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Elementos botánicos minimalistas de Adviento (Ramas de olivo/esperanza estilizadas) -->
+    <!-- Rama izquierda -->
+    <g stroke="url(#neonCyan)" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M 300 700 Q 250 650 220 580" />
+      <path d="M 275 660 Q 240 660 230 640" />
+      <path d="M 255 620 Q 220 610 215 590" />
+      <path d="M 235 580 Q 200 580 195 560" />
+    </g>
+
+    <!-- Rama derecha -->
+    <g stroke="url(#neonCoral)" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M 780 700 Q 830 650 860 580" />
+      <path d="M 805 660 Q 840 660 850 640" />
+      <path d="M 825 620 Q 860 610 865 590" />
+      <path d="M 845 580 Q 880 580 885 560" />
+    </g>
+
+    <!-- Base de sustento / Línea de horizonte sutil y elegante -->
+    <path d="M 380 900 L 700 900" stroke="#6d4c9b" stroke-width="3" stroke-linecap="round" opacity="0.3" />
+    
+    <!-- Pequeños puntos de luz flotantes (Calidez y asombro) -->
+    <circle cx="440" cy="530" r="4" fill="url(#neonCyan)" filter="url(#glow)" />
+    <circle cx="640" cy="530" r="4" fill="url(#neonCoral)" filter="url(#glow)" />
+    <circle cx="360" cy="620" r="3" fill="url(#neonCoral)" filter="url(#glow)" />
+    <circle cx="720" cy="620" r="3" fill="url(#neonCyan)" filter="url(#glow)" />
+
+  </g>
+
+</svg>

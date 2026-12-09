@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <!-- Fondo blanco puro -->
+  <rect width="1080" height="1350" fill="#ffffff"/>
+
+  <defs>
+    <!-- Gradiente suave para el fondo del círculo central -->
+    <linearGradient id="softGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f0fc"/>
+      <stop offset="100%" stop-color="#ede3f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Elemento gráfico de fondo: Círculo contenedor de la escena (Simboliza espera/úter/adviento) -->
+  <circle cx="540" cy="620" r="320" fill="url(#softGlow)"/>
+
+  <!-- Líneas de órbita minimalistas (Esperanza/Tiempo litúrgico) -->
+  <circle cx="540" cy="620" r="380" fill="none" stroke="#6d4c9b" stroke-width="2" stroke-dasharray="8 12" opacity="0.4"/>
+  <circle cx="540" cy="620" r="420" fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.3"/>
+
+  <!-- DESTELLOS NEÓN DE CONTRASTE (Simbolizan la Luz que viene en la oscuridad) -->
+  <!-- Estrella de Adviento / Destello superior -->
+  <g transform="translate(540, 220)">
+    <path d="M 0 -45 Q 0 0 45 0 Q 0 0 0 45 Q 0 0 -45 0 Q 0 0 0 -45 Z" fill="#00f0ff"/>
+    <path d="M 0 -20 Q 0 0 20 0 Q 0 0 0 20 Q 0 0 -20 0 Q 0 0 0 -20 Z" fill="#ffffff"/>
+    <circle cx="0" cy="0" r="4" fill="#ff007f"/>
+  </g>
+
+  <!-- Destello lateral izquierdo -->
+  <path d="M 220 500 Q 220 520 240 520 Q 220 520 220 540 Q 220 520 200 520 Q 220 520 220 500 Z" fill="#ff007f"/>
+  
+  <!-- Destello lateral derecho -->
+  <path d="M 860 680 Q 860 700 880 700 Q 860 700 860 720 Q 860 700 840 700 Q 860 700 860 680 Z" fill="#00f0ff"/>
+
+  <!-- ELEMENTO CENTRAL: El Descanso / Paz (Silueta estilizada y minimalista de una figura en reposo/meditación dentro de una forma acogedora) -->
+  
+  <!-- Corona de Adviento abstracta / Base de reposo -->
+  <path d="M 380 780 C 380 720 700 720 700 780 C 700 840 380 840 380 780 Z" fill="none" stroke="#6d4c9b" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Hojas de Adviento estilizadas (Líneas a color) -->
+  <path d="M 380 780 C 320 760 280 680 320 620" fill="none" stroke="#6d4c9b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 700 780 C 760 760 800 680 760 620" fill="none" stroke="#00f0ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 540 810 C 540 870 500 920 440 940" fill="none" stroke="#6d4c9b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 540 810 C 540 870 580 920 640 940" fill="none" stroke="#ff007f" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Figura central de descanso (Líneas limpias y elegantes) -->
+  <!-- Cuerpo / Manto protector -->
+  <path d="M 460 720 C 420 720 400 660 440 600 C 470 550 510 520 540 520 C 570 520 610 550 640 600 C 680 660 660 720 620 720 Z" fill="#ffffff" stroke="#6d4c9b" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Cabeza en descanso (inclinada) -->
+  <circle cx="540" cy="535" r="35" fill="none" stroke="#6d4c9b" stroke-width="5"/>
+
+  <!-- Línea de paz interior (Ojos cerrados / Rostro sereno) -->
+  <path d="M 530 535 Q 540 542 550 535" fill="none" stroke="#ff007f" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Manos cruzadas / Reposo -->
+  <path d="M 500 640 C 520 660 560 660 580 640" fill="none" stroke="#6d4c9b" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Elementos flotantes de calma y espera (Líneas geométricas y orgánicas) -->
+  <!-- Onda de paz ascendente -->
+  <path d="M 480 440 C 500 420 520 460 540 440 C 560 420 580 460 600 440" fill="none" stroke="#00f0ff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 440 400 C 480 370 600 370 640 400" fill="none" stroke="#6d4c9b" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- Acentos Neón de vitalidad en el descanso -->
+  <circle cx="410" cy="560" r="8" fill="#ff007f"/>
+  <circle cx="670" cy="560" r="6" fill="#00f0ff"/>
+  <circle cx="540" cy="400" r="5" fill="#ff007f"/>
+
+  <!-- Rayos de luz sutiles que descienden (Adviento) -->
+  <line x1="540" y1="120" x2="540" y2="260" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <line x1="480" y1="140" x2="500" y2="240" stroke="#6d4c9b" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <line x1="600" y1="140" x2="580" y2="240" stroke="#ff007f" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+
+</svg>

@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-09",
+  "fecha_larga": "Miércoles, 9 de diciembre de 2026",
+  "mensajes": [
+    {
+      "fecha": "2026-12-09",
+      "tipo": "lectura",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "El Señor nos pide hoy consolar a su pueblo con gestos concretos de amor. En familia, escuchemos con paciencia las cargas del otro; en la sociedad, seamos bálsamo para los que sufren soledad o injusticia. Que este Adviento transforme nuestro corazón en un instrumento vivo de su ternura y paz.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Is 40,1",
+      "frase": "Consuelen, consolad a mi pueblo, dice su Dios",
+      "fuente": "",
+      "motivo": "consuelo",
+      "celebracion": "Miércoles de la II semana de Adviento",
+      "imagen": "historial/2026-12-09/lectura.png",
+      "jpg": "historial/2026-12-09/lectura.jpg",
+      "svg": "historial/2026-12-09/lectura.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-09",
+      "tipo": "salmo",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Al recordar que el Señor perdona nuestras ofensas y nos corona de amor, abramos hoy el corazón. En lo individual, dejemos atrás todo rencor mediante el perdón sincero. En familia, cultivemos la paciencia y la ternura con los nuestros. En la sociedad, seamos instrumentos de paz y misericordia para quienes más sufren, llevando esperanza con gestos concretos de bondad a cada hermano que encontremos en este camino.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Sal 103,1-4.8.10",
+      "frase": "El Señor es ternura y piedad rico en misericordia",
+      "fuente": "Bénis le Seigneur, ô mon âme ! Bendice al Señor, alma mía, bendice su santo nombre, todo mi ser. Bendice al Señor, alma mía, no olvides ninguno de sus beneficios. Pues él perdona todas tus ofensas y cura todas tus dolencias; salva tu vida del sepulcro y te corona de amor y de ternura. El Señor es ternura y piedad, lento a la ira y rico en misericordia; no actúa con nosotros según nuestras faltas, ni nos paga según nuestras ofensas.",
+      "motivo": "misericordia",
+      "celebracion": "Miércoles de la II semana de Adviento",
+      "imagen": "historial/2026-12-09/salmo.png",
+      "jpg": "historial/2026-12-09/salmo.jpg",
+      "svg": "historial/2026-12-09/salmo.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-09",
+      "tipo": "evangelio",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Jesús nos invita hoy a acudir a Él cuando el peso del día nos abrume. En nuestra vida personal, entreguemos nuestras cargas en oración; en familia, seamos refugio y descanso mutuo escuchándonos con paciencia; y en la sociedad, llevemos alivio a quienes sufren soledad o injusticia, siendo testigos cercanos de su amor manso y humilde.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Mt 11,28-30",
+      "frase": "Venid a mí todos los que estáis cansados y agobiados",
+      "fuente": "En aquel tiempo, Jesús tomó la palabra y dijo: «Venid a mí, todos los que estáis cansados y agobiados, y yo os aliviaré. Cargad con mi yugo, y aprended de mí, que soy manso y humilde de corazón, y encontraréis descanso para vuestra alma. Sí, mi yugo es llevadero y mi carga, ligera.» – Palabra del Señor.",
+      "motivo": "descanso",
+      "celebracion": "Miércoles de la II semana de Adviento",
+      "imagen": "historial/2026-12-09/evangelio.png",
+      "jpg": "historial/2026-12-09/evangelio.jpg",
+      "svg": "historial/2026-12-09/evangelio.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-09",
+      "tipo": "santo",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Inspirados en los santos, recordemos que nuestra fe debe traducirse en obras concretas. En lo individual, cultivemos la paciencia; en familia, seiscemos la comprensión mutua; y en la sociedad, seamos constructores incansables de paz y solidaridad genuina.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Miércoles de la II semana de Adviento",
+      "frase": "Vivamos hoy la fe cristiana mediante nuestras buenas obras cotidianas",
+      "fuente": "Memoria del día: Miércoles de la II semana de Adviento. El católico es llamado a seguir el ejemplo de los santos, a vivir la fe con obras y a interceder por la Iglesia y por el mundo.",
+      "motivo": "fe activa",
+      "celebracion": "Miércoles de la II semana de Adviento",
+      "imagen": "historial/2026-12-09/santo.png",
+      "jpg": "historial/2026-12-09/santo.jpg",
+      "svg": "historial/2026-12-09/santo.svg",
+      "estado": "borrador"
+    }
+  ],
+  "temporada": "Adviento",
+  "color": "Morado"
+}
