@@ -40,6 +40,8 @@ COMANDOS = {
     "mis_cumpleanos": "mis_cumpleanos",
     "borrar_cumple": "borrar_cumple",
     "borrar_cumpleaños": "borrar_cumple",
+    "adviento": "desafio_adviento",
+    "cuaresma": "desafio_cuaresma",
     "ayuda": "ayuda",
     "help": "ayuda",
 }
@@ -144,9 +146,38 @@ def ayuda() -> str:
         "• /cumpleaños — registrar un cumpleaños, onomástico o aniversario\n"
         "• /mis_cumpleaños — ver los tuyos\n"
         "• /borrar_cumple &lt;id&gt; — eliminar uno\n"
+        "• /adviento — suscribirte al desafío diario de Adviento\n"
+        "• /cuaresma — suscribirte al desafío diario de Cuaresma\n"
         "• /ayuda — esta ayuda\n\n"
         "Los cumpleaños/onomásticos se envían automáticamente el día correspondiente."
     )
+
+
+def desafio_toggle(chat_id: int, tipo: str) -> str:
+    """Alta/baja de suscripción al desafío diario ('adviento' o 'cuaresma')."""
+    clave = f"desafio_{chat_id}"
+    pref = db_select("preferencias", f"clave=eq.{clave}&select=valor")
+    estado = {}
+    if pref:
+        try:
+            estado = json.loads(pref[0]["valor"] or "{}")
+        except Exception:
+            estado = {}
+    nuevo = not estado.get(tipo)
+    estado[tipo] = nuevo
+    requests.post(
+        f"{SUPABASE_URL}/rest/v1/preferencias",
+        headers={**headers(), "Prefer": "resolution=merge-duplicates"},
+        json={"clave": clave, "valor": json.dumps(estado)},
+        params={"on_conflict": "clave"},
+        timeout=30,
+    )
+    emoji, nombre = ("🕯️", "Adviento") if tipo == "adviento" else ("🌿", "Cuaresma")
+    if nuevo:
+        return (f"{emoji} <b>¡Suscrito al desafío de {nombre}!</b>\n\n"
+                f"Cada día recibirás el desafío en tu chat y en el canal.\n"
+                f"Vuelve a escribir /{tipo} para darte de baja.")
+    return f"Dado de baja del desafío de {nombre}. 👋 Escribe /{tipo} si lo quieres de nuevo."
 
 
 def mis_cumpleanos(chat_id: int) -> str:
@@ -364,6 +395,10 @@ def main() -> int:
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": "Uso: /borrar_cumple &lt;id&gt;", "parse_mode": "HTML"})
             else:
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": borrar_cumple(chat_id, args[0]), "parse_mode": "HTML"})
+
+        elif cmd in ("adviento", "cuaresma"):
+            tipo = "adviento" if cmd == "adviento" else "cuaresma"
+            api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, tipo), "parse_mode": "HTML"})
 
         else:
             api_telegram("sendMessage", {"chat_id": chat_id, "text": "Comando no reconocido. Usa /ayuda.", "parse_mode": "HTML"})
