@@ -76,6 +76,41 @@
       box-shadow: var(--sombra);
     }
 
+    .suscripcion {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+      margin: 0 0 1rem;
+      padding: .9rem 1rem;
+      border: 1px dashed var(--verde);
+      border-radius: 16px;
+      background: #eef6f4;
+    }
+
+    .suscripcion p { margin: 0; font-weight: 700; }
+
+    .suscripcion small {
+      display: block;
+      margin-top: .2rem;
+      font-weight: 400;
+      opacity: .85;
+    }
+
+    .suscripcion a {
+      display: inline-block;
+      min-height: 42px;
+      padding: .6rem 1.1rem;
+      border-radius: 10px;
+      background: var(--verde);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .suscripcion a:hover { filter: brightness(.9); }
+
     .controls {
       display: grid;
       grid-template-columns: minmax(180px, 1fr) minmax(150px, .6fr) minmax(220px, 1fr);
@@ -364,6 +399,13 @@
         <button class="secondary" id="resetButton" type="button">Borrar mi progreso</button>
         <input id="importFile" type="file" accept="application/json" hidden>
       </div>
+    </section>
+
+    <section class="suscripcion" aria-label="Suscripción al desafío diario">
+      <p>🔔 Recibe el desafío de cada día en tu chat de Telegram
+        <small>Suscripción gratuita por el bot; el desafío también se publica en el canal. Escribe /cuaresma cuando quieras darte de baja.</small>
+      </p>
+      <a href="https://t.me/JJGeniallabsCatolicosBot?start=cuaresma">Suscribirme al desafío diario</a>
     </section>
 
     <section id="days" class="days" aria-label="Desafíos de Cuaresma"></section>

@@ -153,8 +153,11 @@ def ayuda() -> str:
     )
 
 
-def desafio_toggle(chat_id: int, tipo: str) -> str:
-    """Alta/baja de suscripción al desafío diario ('adviento' o 'cuaresma')."""
+def desafio_toggle(chat_id: int, tipo: str, forzar: bool = False) -> str:
+    """Alta/baja de suscripción al desafío diario ('adviento' o 'cuaresma').
+
+    forzar=True (deep-link desde la web): siempre da de alta, nunca baja.
+    """
     clave = f"desafio_{chat_id}"
     pref = db_select("preferencias", f"clave=eq.{clave}&select=valor")
     estado = {}
@@ -163,7 +166,7 @@ def desafio_toggle(chat_id: int, tipo: str) -> str:
             estado = json.loads(pref[0]["valor"] or "{}")
         except Exception:
             estado = {}
-    nuevo = not estado.get(tipo)
+    nuevo = True if forzar else not estado.get(tipo)
     estado[tipo] = nuevo
     requests.post(
         f"{SUPABASE_URL}/rest/v1/preferencias",
@@ -379,7 +382,12 @@ def main() -> int:
             api_telegram("sendMessage", {"chat_id": chat_id, "text": ayuda(), "parse_mode": "HTML"})
 
         elif cmd in ("suscribir", "start"):
-            api_telegram("sendMessage", {"chat_id": chat_id, "text": suscribir(chat_id, username, first_name), "parse_mode": "HTML"})
+            # Deep-link desde la web: /start adviento | /start cuaresma
+            # suscribe al desafío directamente (un toque desde la página).
+            if args and args[0].lower() in ("adviento", "cuaresma"):
+                api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, args[0].lower(), forzar=True), "parse_mode": "HTML"})
+            else:
+                api_telegram("sendMessage", {"chat_id": chat_id, "text": suscribir(chat_id, username, first_name), "parse_mode": "HTML"})
 
         elif cmd == "baja":
             api_telegram("sendMessage", {"chat_id": chat_id, "text": baja(chat_id), "parse_mode": "HTML"})
