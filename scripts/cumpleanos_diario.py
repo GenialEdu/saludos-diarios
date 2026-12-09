@@ -17,7 +17,7 @@ import os
 import re
 import sys
 import icalendar
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 
 import requests
 
@@ -42,10 +42,6 @@ def headers() -> dict:
 
 def hoy() -> date:
     return date.today()
-
-
-def fecha_mas_dias(d: date, dias: int) -> date:
-    return d + timedelta(days=dias)
 
 
 def obtener_todos_cumpleanos() -> list[dict]:
@@ -133,16 +129,6 @@ def formatear_evento(c: dict, prefijo: str = "") -> str:
     )
 
 
-def formatear_recordatorio(c: dict, dias: int) -> str:
-    cuando = "mañana" if dias == 1 else f"en {dias} días"
-    return (
-        f"⏰ <b>Recordatorio: {c['tipo'].capitalize()} {cuando}</b>\n\n"
-        f"👤 <b>{c['nombre']}</b>\n"
-        f"📅 {c['fecha'][5:]} ({c['tipo']})" + (f"\n📝 {c['descripcion']}" if c.get("descripcion") else "") + "\n\n"
-        f"— Hecho con fe por ♥ JJ Genial Labs"
-    )
-
-
 # ---------- IMPORTACIÓN GOOGLE CALENDAR ----------
 def importar_desde_google_calendar() -> int:
     """Descarga el .ics de Storage, parsea eventos recurrentes y upserta en cumpleanos."""
@@ -153,8 +139,8 @@ def importar_desde_google_calendar() -> int:
     url_ics = f"{SUPABASE_URL}/storage/v1/object/public/{ICAL_BUCKET}/{ICAL_OBJECT}"
     try:
         r = requests.get(url_ics, timeout=30)
-        if r.status_code == 404:
-            log("[importar] no hay archivo google.ics en bucket 'calendario'")
+        if r.status_code == 404 or "NoSuchKey" in r.text[:200]:
+            log("[importar] aún no hay archivo google.ics en bucket 'calendario' (sube tu exportación)")
             return 0
         r.raise_for_status()
         ics_content = r.content
@@ -267,19 +253,8 @@ def main() -> int:
             else:
                 log(f"[cumpleanos] FALLO envío HOY: {c['nombre']}")
 
-    # 2. RECORDATORIOS: 7 y 1 día ANTES (solo onomásticos)
-    for dias in (7, 1):
-        objetivo = fecha_mas_dias(hoy_, dias)
-        for c in todos:
-            if c["tipo"] != "onomastico":
-                continue  # solo recordatorios para onomásticos
-            if coincide_hoy(c["fecha"], objetivo):
-                texto = formatear_recordatorio(c, dias)
-                chat_destino = TELEGRAM_CHAT_ID
-                if chat_destino and enviar_telegram(chat_destino, texto):
-                    log(f"[cumpleanos] RECORDATORIO {dias}d: {c['nombre']}")
-                else:
-                    log(f"[cumpleanos] FALLO recordatorio {dias}d: {c['nombre']}")
+    # 2. Recordatorios 1/7 días NO se envían aquí: los cubre recordatorio.py
+    #    a las 07:00 MX en un solo mensaje unificado (evita duplicados).
 
     return 0
 

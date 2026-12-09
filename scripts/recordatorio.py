@@ -36,7 +36,7 @@ def obtener_onomasticos() -> list[dict]:
     """Onomásticos activos con suscriptor."""
     try:
         r = requests.get(
-            f"{SUPABASE_URL}/rest/v1/cumpleanos?activo=eq.true&tipo=eq.onomastico&select=*,suscriptor:chat_id",
+            f"{SUPABASE_URL}/rest/v1/cumpleanos?activo=eq.true&tipo=eq.onomastico&select=*,suscriptores(chat_id)",
             headers=headers(), timeout=30)
         r.raise_for_status()
         return r.json()
@@ -87,7 +87,7 @@ def main() -> int:
     else:
         lineas.append(f"✅ Hay {len(pendientes)} mensaje(s) aprobado(s) listos para enviar.")
 
-    # 2. Recordatorios onomásticos (1 y 7 días)
+    # 2. Recordatorios onomásticos Y CUMPLEAÑOS (1 y 7 días)
     onom = obtener_onomasticos()
     avisos = []
     for o in onom:
@@ -96,8 +96,16 @@ def main() -> int:
             cuando = "mañana" if d == 1 else "en 7 días"
             avisos.append(f"  • <b>{o['nombre']}</b> — {cuando} ({o['fecha'][5:]})" + (f" · {o['descripcion']}" if o.get("descripcion") else ""))
 
+    # También cumpleaños
+    cumple = obtener_cumpleanos()
+    for c in cumple:
+        d = dias_hasta(c["fecha"], hoy)
+        if d in (1, 7):
+            cuando = "mañana" if d == 1 else "en 7 días"
+            avisos.append(f"  • 🎂 <b>{c['nombre']}</b> — {cuando} ({c['fecha'][5:]})" + (f" · {c['descripcion']}" if c.get("descripcion") else ""))
+
     if avisos:
-        lineas.append("\n⏰ <b>Onomásticos próximos:</b>")
+        lineas.append("\n⏰ <b>Fechas especiales próximas:</b>")
         lineas.extend(avisos)
         lineas.append("\n💡 Prepara la oración con /cumpleaños en el bot o desde revisar.html.")
 
@@ -114,6 +122,19 @@ def main() -> int:
         log(f"[recordatorio] falló envío: {e}")
         return 1
     return 0
+
+
+def obtener_cumpleanos() -> list[dict]:
+    """Cumpleaños activos (tipo cumpleanos)."""
+    try:
+        r = requests.get(
+            f"{SUPABASE_URL}/rest/v1/cumpleanos?activo=eq.true&tipo=eq.cumpleanos&select=*,suscriptores(chat_id)",
+            headers=headers(), timeout=30)
+        r.raise_for_status()
+        return r.json()
+    except Exception as e:
+        log(f"[recordatorio] error cumpleaños: {e}")
+        return []
 
 
 def dias_hasta(fecha_iso: str, desde: date) -> int | None:

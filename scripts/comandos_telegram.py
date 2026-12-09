@@ -93,7 +93,7 @@ def db_select(tabla: str, filtros: str = "") -> list[dict]:
 def db_upsert(tabla: str, datos: dict, on_conflict: str = "") -> dict:
     url = f"{SUPABASE_URL}/rest/v1/{tabla}"
     h = headers()
-    h["Prefer"] = "return=representation"
+    h["Prefer"] = "return=representation, resolution=merge-duplicates"
     if on_conflict:
         url += f"?on_conflict={on_conflict}"
     r = requests.post(url, headers=h, json=datos, timeout=30)
@@ -193,7 +193,7 @@ def cumpleanos_inicio(chat_id: int, first_name: str | None) -> str:
     estado = {"paso": "esperando_nombre", "suscriptor_id": sid, "datos": {}}
     requests.post(
         f"{SUPABASE_URL}/rest/v1/preferencias",
-        headers=headers(),
+        headers={**headers(), "Prefer": "resolution=merge-duplicates"},
         json={"clave": f"cumple_estado_{chat_id}", "valor": json.dumps(estado)},
         params={"on_conflict": "clave"},
         timeout=30
@@ -216,7 +216,7 @@ def procesar_estado_cumple(chat_id: int, texto: str) -> str | None:
         estado["paso"] = "esperando_fecha"
         requests.post(
             f"{SUPABASE_URL}/rest/v1/preferencias",
-            headers=headers(),
+            headers={**headers(), "Prefer": "resolution=merge-duplicates"},
             json={"clave": f"cumple_estado_{chat_id}", "valor": json.dumps(estado)},
             params={"on_conflict": "clave"},
             timeout=30
@@ -236,7 +236,7 @@ def procesar_estado_cumple(chat_id: int, texto: str) -> str | None:
         estado["paso"] = "esperando_tipo"
         requests.post(
             f"{SUPABASE_URL}/rest/v1/preferencias",
-            headers=headers(),
+            headers={**headers(), "Prefer": "resolution=merge-duplicates"},
             json={"clave": f"cumple_estado_{chat_id}", "valor": json.dumps(estado)},
             params={"on_conflict": "clave"},
             timeout=30
@@ -255,7 +255,7 @@ def procesar_estado_cumple(chat_id: int, texto: str) -> str | None:
         estado["paso"] = "esperando_descripcion"
         requests.post(
             f"{SUPABASE_URL}/rest/v1/preferencias",
-            headers=headers(),
+            headers={**headers(), "Prefer": "resolution=merge-duplicates"},
             json={"clave": f"cumple_estado_{chat_id}", "valor": json.dumps(estado)},
             params={"on_conflict": "clave"},
             timeout=30

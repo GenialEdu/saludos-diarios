@@ -169,6 +169,55 @@
     al regenerar el día.
   </p>
 
+  <!-- ===================== Fechas especiales (Onomásticos y Cumpleaños) ===================== -->
+  <section class="panel" id="panel-fechas">
+    <div class="panel-cabecera">
+      <h3>📅 Fechas especiales (Onomásticos y Cumpleaños)</h3>
+      <button class="btn btn-primary" id="nueva-fecha">➕ Añadir</button>
+    </div>
+    <div class="panel-cuerpo">
+      <div id="lista-fechas" class="vacio">Cargando…</div>
+    </div>
+  </section>
+
+  <!-- Modal para editar/crear fecha especial -->
+  <div id="modal-fecha" class="modal-versiones">
+    <div class="panel" style="max-width:520px;width:100%;max-height:85vh;overflow:auto;margin:0">
+      <div class="panel-cabecera">
+        <h3 id="modal-fecha-titulo">➕ Nueva fecha especial</h3>
+        <button class="btn btn-ghost" id="modal-fecha-cerrar">✕ Cerrar</button>
+      </div>
+      <div class="panel-cuerpo">
+        <div class="campo">
+          <span>Tipo</span>
+          <select id="modal-fecha-tipo">
+            <option value="onomastico">⛪ Onomástico</option>
+            <option value="cumpleanos">🎂 Cumpleaños</option>
+            <option value="aniversario">💍 Aniversario</option>
+            <option value="otro">✏️ Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <span>Nombre</span>
+          <input id="modal-fecha-nombre" placeholder="Ej.: José, María, boda de plata…">
+        </div>
+        <div class="campo">
+          <span>Fecha (día/mes)</span>
+          <input id="modal-fecha-fecha" type="text" placeholder="DD/MM" maxlength="5">
+        </div>
+        <div class="campo">
+          <span>Descripción</span>
+          <textarea id="modal-fecha-desc" placeholder="Ej.: San José, esposo de María / 25 años / bodas de plata…"></textarea>
+        </div>
+        <div class="acciones">
+          <button class="btn btn-primary" id="modal-fecha-guardar">Guardar</button>
+          <button class="btn btn-ghost" id="modal-fecha-borrar" style="display:none">🗑️ Borrar</button>
+        </div>
+        <p class="nota" id="modal-fecha-nota"></p>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de versiones guardadas -->
   <div id="modal-versiones" class="modal-versiones">
     <div class="panel" style="max-width:640px;width:100%;max-height:85vh;overflow:auto;margin:0">
@@ -595,6 +644,153 @@ async function verVersiones(fecha, tipo) {
   }
 }
 
+/* ------------------------------------------------------- fechas especiales (onomásticos/cumpleaños) */
+let FECHA_EDITANDO = null;  // {id, ...} o null si es nueva
+
+async function cargarFechas() {
+  if (MODO !== 'db') {
+    $('lista-fechas').innerHTML = '<div class="vacio">Conecta con Supabase para gestionar fechas.</div>';
+    return;
+  }
+  try {
+    const r = await fetch(
+      `${CFG.supabase_url}/rest/v1/cumpleanos?activo=eq.true&select=*&order=fecha`,
+      { headers: headersDB() });
+    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 150));
+    const items = await r.json();
+    renderFechas(items);
+  } catch (e) {
+    $('lista-fechas').innerHTML = '<div class="vacio">Error: ' + esc(e.message) + '</div>';
+  }
+}
+
+function renderFechas(items) {
+  if (!items.length) {
+    $('lista-fechas').innerHTML = '<div class="vacio">No hay fechas registradas. Usa ➕ Añadir.</div>';
+    return;
+  }
+  const iconos = { onomastico: '⛪', cumpleanos: '🎂', aniversario: '💍', otro: '📅' };
+  $('lista-fechas').innerHTML = items.map(f => {
+    const icono = iconos[f.tipo] || '📅';
+    const fechaStr = f.fecha ? f.fecha.slice(5) : '--/--';  // MM-DD
+    return `<div class="item" style="padding:.8rem;margin-bottom:.5rem;border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">
+      <span style="font-size:1.4rem">${icono}</span>
+      <div style="flex:1;min-width:180px">
+        <div style="font-weight:700">${esc(f.nombre)}</div>
+        <div style="font-size:.82rem;color:var(--suave)">${fechaStr} · ${esc(f.tipo)}` + (f.descripcion ? ' · ' + esc(f.descripcion) : '') + `</div>
+      </div>
+      <div style="display:flex;gap:.4rem">
+        <button class="btn btn-ghost" data-editar="${f.id}" style="padding:.25rem .5rem;font-size:.75rem">✏️ Editar</button>
+        <button class="btn btn-ghost" data-borrar="${f.id}" style="padding:.25rem .5rem;font-size:.75rem">🗑️ Borrar</button>
+      </div>
+    </div>`;
+  }).join('') + '<div style="height:1px"></div>';  // evita que se corte el último borde
+
+  $('lista-fechas').querySelectorAll('[data-editar]').forEach(btn => {
+    btn.addEventListener('click', () => abrirModalFecha(btn.dataset.editar));
+  });
+  $('lista-fechas').querySelectorAll('[data-borrar]').forEach(btn => {
+    btn.addEventListener('click', () => borrarFecha(btn.dataset.borrar));
+  });
+}
+
+function abrirModalFecha(id) {
+  const modal = document.getElementById('modal-fecha');
+  const titulo = document.getElementById('modal-fecha-titulo');
+  const btnBorrar = document.getElementById('modal-fecha-borrar');
+  const nota = document.getElementById('modal-fecha-nota');
+
+  if (id === 'nueva') {
+    FECHA_EDITANDO = null;
+    titulo.textContent = '➕ Nueva fecha especial';
+    document.getElementById('modal-fecha-tipo').value = 'onomastico';
+    document.getElementById('modal-fecha-nombre').value = '';
+    document.getElementById('modal-fecha-fecha').value = '';
+    document.getElementById('modal-fecha-desc').value = '';
+    btnBorrar.style.display = 'none';
+    nota.textContent = '';
+  } else {
+    FECHA_EDITANDO = { id };
+    titulo.textContent = '✏️ Editar fecha especial';
+    btnBorrar.style.display = 'inline-flex';
+    nota.textContent = 'Cargando…';
+    // Cargar datos
+    fetch(`${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${id}&select=*`, { headers: headersDB() })
+      .then(r => r.json())
+      .then(rows => {
+        if (!rows.length) { nota.textContent = 'No encontrado'; return; }
+        const f = rows[0];
+        document.getElementById('modal-fecha-tipo').value = f.tipo || 'onomastico';
+        document.getElementById('modal-fecha-nombre').value = f.nombre || '';
+        // fecha viene como YYYY-MM-DD, mostrar DD/MM
+        if (f.fecha) {
+          const partes = f.fecha.split('-');
+          document.getElementById('modal-fecha-fecha').value = partes[2] + '/' + partes[1];
+        } else {
+          document.getElementById('modal-fecha-fecha').value = '';
+        }
+        document.getElementById('modal-fecha-desc').value = f.descripcion || '';
+        nota.textContent = '';
+      }).catch(() => { nota.textContent = 'Error al cargar'; });
+  }
+  modal.classList.add('activo');
+}
+
+async function guardarFecha() {
+  const tipo = document.getElementById('modal-fecha-tipo').value;
+  const nombre = document.getElementById('modal-fecha-nombre').value.trim();
+  const fechaStr = document.getElementById('modal-fecha-fecha').value.trim();  // DD/MM
+  const descripcion = document.getElementById('modal-fecha-desc').value.trim();
+
+  if (!nombre) { alert('Escribe un nombre'); return; }
+  if (!/^\d{2}\/\d{2}$/.test(fechaStr)) { alert('Fecha inválida. Usa DD/MM'); return; }
+  const [dd, mm] = fechaStr.split('/').map(Number);
+  if (!(1 <= dd && dd <= 31 && 1 <= mm && mm <= 12)) { alert('Fecha inválida'); return; }
+  // Guardar con año actual (solo día/mes importa)
+  const año = new Date().getFullYear();
+  const fechaISO = `${año}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+
+  const payload = { tipo, nombre, fecha: fechaISO, descripcion };
+  const modal = document.getElementById('modal-fecha');
+  const btn = document.getElementById('modal-fecha-guardar');
+  btn.disabled = true;
+
+  try {
+    let url, method;
+    if (FECHA_EDITANDO) {
+      url = `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${FECHA_EDITANDO.id}`;
+      method = 'PATCH';
+    } else {
+      url = `${CFG.supabase_url}/rest/v1/cumpleanos`;
+      method = 'POST';
+    }
+    const r = await fetch(url, {
+      method, headers: headersDB({ Prefer: 'return=representation' }),
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
+    document.getElementById('modal-fecha').classList.remove('activo');
+    await cargarFechas();
+  } catch (e) {
+    alert('No se pudo guardar: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function borrarFecha(id) {
+  if (!confirm('¿Borrar esta fecha permanentemente?')) return;
+  try {
+    const r = await fetch(
+      `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${id}`,
+      { method: 'DELETE', headers: headersDB() });
+    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
+    await cargarFechas();
+  } catch (e) {
+    alert('No se pudo borrar: ' + e.message);
+  }
+}
+
 /* ------------------------------------------------------- oración especial */
 function pintarOracion(o) {
   ORACION = o;
@@ -814,7 +1010,27 @@ function conectarOracion() {
     if (e.target === MODAL()) MODAL().classList.remove('activo');
   });
   conectarOracion();
+
+  /* --- fechas especiales (onomásticos/cumpleaños) --- */
+  $('nueva-fecha').addEventListener('click', () => abrirModalFecha('nueva'));
+  $('modal-fecha-cerrar').addEventListener('click', () => $('modal-fecha').classList.remove('activo'));
+  $('modal-fecha').addEventListener('click', (e) => {
+    if (e.target === $('modal-fecha')) $('modal-fecha').classList.remove('activo');
+  });
+  $('modal-fecha-guardar').addEventListener('click', guardarFecha);
+  $('modal-fecha-borrar').addEventListener('click', async () => {
+    if (!FECHA_EDITANDO) return;
+    if (!confirm('¿Borrar esta fecha permanentemente?')) return;
+    try {
+      const r = await fetch(`${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${FECHA_EDITANDO.id}`,
+        { method: 'DELETE', headers: headersDB() });
+      if (!r.ok) throw new Error(r.status);
+      $('modal-fecha').classList.remove('activo');
+      await cargarFechas();
+    } catch (e) { alert('No se pudo borrar: ' + e.message); }
+  });
   await cargar();
+  await cargarFechas();
 })();
 })();
 </script>
