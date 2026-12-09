@@ -300,7 +300,7 @@ def _color_temporada(temporada: str, color: str) -> str:
 def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
     prompt = (
         "Genera un SVG de 1080x1350 px con fondo blanco puro, estilo ilustración plana "
-        f"minimalista con líneas a color, que represente el siguiente tema: {motivo}. "
+        f"realista con líneas a color, que represente el siguiente tema: {motivo}. "
         f"Temporada litúrgica: {temporada or 'tiempo ordinario'}. "
         f"Usa una paleta inspirada en el color {color_hex} combinado con tonos neón contrastantes con el fondo. "
         "IMPORTANTE: NO incluyas texto, letras, palabras ni números en la imagen. "
