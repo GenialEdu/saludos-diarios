@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Envía el desafío del día de Adviento/Cuaresma a suscriptores.
+"""Envía el desafío del día de Adviento/Cuaresma/Semana Santa a suscriptores.
 
-- Lee los challenges directamente de docs/adviento.html y docs/cuaresma.html
-  (misma fuente que las páginas web; no hay duplicación de datos).
+- Lee los challenges directamente de docs/adviento.html, docs/cuaresma.html y
+  docs/semanasanta.html (misma fuente que las páginas web; sin duplicación).
 - Adviento: busca el challenge cuya fecha [mes, día] coincide con hoy.
 - Cuaresma: calcula el Miércoles de Ceniza con computus (Pascua) y toma
   el challenge de índice (hoy - ceniza).
+- Semana Santa: challenge con `offset` = (hoy - Domingo de Pascua), de -7 a 0.
+  El Domingo de Ramos es a la vez el día 40 de Cuaresma y el día 1 de
+  Semana Santa: ese día salen LOS DOS desafíos (cada uno a sus suscriptores).
 - Suscripciones en `preferencias` con clave `desafio_{chat_id}` y valor
-  JSON como {"adviento": true, "cuaresma": true}.
+  JSON como {"adviento": true, "cuaresma": true, "semanasanta": true}.
 - Envío: SIEMPRE al canal (para revisión) + en privado a cada suscriptor
   activo de ese desafío.
+- Guardia anti-reenvío: `preferencias.clave = desafio_ultimo` guarda qué se
+  envió hoy, para que un segundo disparo (cron externo + cron de GitHub)
+  no repita mensajes.
 """
 from __future__ import annotations
 
@@ -30,7 +36,17 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 BASE = Path(__file__).resolve().parent.parent
 PAGINA_ADVIENTO = BASE / "docs" / "adviento.html"
 PAGINA_CUARESMA = BASE / "docs" / "cuaresma.html"
+PAGINA_SEMANASANTA = BASE / "docs" / "semanasanta.html"
 SITE = "https://genialedu.github.io/saludos-diarios"
+
+CLAVE_ULTIMO = "desafio_ultimo"  # estado de envíos de hoy (guardia anti-duplicados)
+
+# tipo -> (nombre para mostrar, emoji, página)
+TIPOS_DESAFIO = {
+    "adviento": ("Adviento", "🕯️", f"{SITE}/adviento.html"),
+    "cuaresma": ("Cuaresma", "🌿", f"{SITE}/cuaresma.html"),
+    "semanasanta": ("Semana Santa", "✝️", f"{SITE}/semanasanta.html"),
+}
 
 
 def log(msg: str) -> None:
@@ -138,13 +154,16 @@ def miercoles_ceniza(year: int) -> date:
     return pascua(year) - timedelta(days=46)
 
 
-def desafio_hoy(hoy: date) -> tuple[str, dict, int] | None:
-    """Devuelve (tipo, challenge, índice) del día, o None si no hay desafío hoy."""
+def desafios_hoy(hoy: date) -> list[tuple[str, dict, int]]:
+    """Retos del día: puede haber DOS (Ramos: último de Cuaresma + 1º de Semana Santa)."""
+    encontrados: list[tuple[str, dict, int]] = []
+
     # Adviento: fecha fija [mes, día] en el challenge
     for idx, ch in enumerate(cargar_challenges(PAGINA_ADVIENTO)):
         f = ch.get("date")
         if isinstance(f, list) and len(f) == 2 and f[0] == hoy.month and f[1] == hoy.day:
-            return "adviento", ch, idx
+            encontrados.append(("adviento", ch, idx))
+            break
 
     # Cuaresma: índice = días desde el Miércoles de Ceniza
     challenges = cargar_challenges(PAGINA_CUARESMA)
@@ -152,9 +171,24 @@ def desafio_hoy(hoy: date) -> tuple[str, dict, int] | None:
         ceniza = miercoles_ceniza(hoy.year)
         n = (hoy - ceniza).days
         if 0 <= n < len(challenges):
-            return "cuaresma", challenges[n], n
+            encontrados.append(("cuaresma", challenges[n], n))
 
-    return None
+    # Semana Santa: offset respecto al Domingo de Pascua (-7 … 0)
+    sem = cargar_challenges(PAGINA_SEMANASANTA)
+    if sem:
+        n = (hoy - pascua(hoy.year)).days
+        for idx, ch in enumerate(sem):
+            if ch.get("offset") == n:
+                encontrados.append(("semanasanta", ch, idx))
+                break
+
+    return encontrados
+
+
+def desafio_hoy(hoy: date) -> tuple[str, dict, int] | None:
+    """Compatibilidad: primer desafío del día, si lo hay."""
+    res = desafios_hoy(hoy)
+    return res[0] if res else None
 
 
 # ------------------------------------------------------------------ envío
@@ -180,11 +214,14 @@ def suscriptores_de(tipo: str) -> list[int]:
 
 
 def formatear(tipo: str, ch: dict, idx: int) -> str:
-    nombre = "Adviento" if tipo == "adviento" else "Cuaresma"
-    emoji = "🕯️" if tipo == "adviento" else "🌿"
-    pagina = f"{SITE}/{tipo}.html"
+    nombre, emoji, pagina = TIPOS_DESAFIO.get(tipo, (tipo, "🔔", SITE))
+    if tipo == "semanasanta":
+        # El título ya trae el día ("Domingo de Ramos", "Viernes Santo"…)
+        cabecera = f"{emoji} <b>Desafío de Semana Santa · {ch.get('title', '')}</b>"
+    else:
+        cabecera = f"{emoji} <b>Desafío de {nombre} · día {idx + 1}</b>"
     lineas = [
-        f"{emoji} <b>Desafío de {nombre} · día {idx + 1}</b>",
+        cabecera,
         "",
         f"<b>{ch.get('icon', '')} {ch.get('title', '')}</b>",
         "",
@@ -214,35 +251,87 @@ def enviar_telegram(chat_id: str | int, texto: str) -> bool:
         return False
 
 
+# ------------------------------------------------------- guardia anti-reenvío
+def _envios_de_hoy(fecha: str) -> dict:
+    """{'canal': [...], 'suscriptores': [...]} enviados hoy (vacío si no hay)."""
+    if not (SUPABASE_URL and SUPABASE_KEY):
+        return {"canal": [], "suscriptores": []}
+    try:
+        r = requests.get(
+            f"{SUPABASE_URL}/rest/v1/preferencias?clave=eq.{CLAVE_ULTIMO}&select=valor",
+            headers=headers(), timeout=30)
+        if r.ok and r.json():
+            d = json.loads(r.json()[0].get("valor") or "{}")
+            if d.get("fecha") == fecha:
+                return {"canal": list(d.get("canal") or []),
+                        "suscriptores": list(d.get("suscriptores") or [])}
+    except Exception as e:
+        log(f"[desafios] no se pudo leer el estado de envíos: {e}")
+    return {"canal": [], "suscriptores": []}
+
+
+def _guardar_envio(fecha: str, canal: list[str], suscriptores: list[str]) -> None:
+    if not (SUPABASE_URL and SUPABASE_KEY):
+        return
+    try:
+        r = requests.post(
+            f"{SUPABASE_URL}/rest/v1/preferencias",
+            headers={**headers(), "Content-Type": "application/json"},
+            params={"on_conflict": "clave"},
+            json={"clave": CLAVE_ULTIMO,
+                  "valor": json.dumps({"fecha": fecha, "canal": canal,
+                                       "suscriptores": suscriptores})},
+            timeout=30)
+        if not r.ok:
+            log(f"[desafios] no se pudo guardar el estado de envíos: {r.status_code}")
+    except Exception as e:
+        log(f"[desafios] error guardando estado de envíos: {e}")
+
+
 def main() -> int:
     if not all([SUPABASE_URL, SUPABASE_KEY, TELEGRAM_TOKEN]):
         log("[desafios] faltan variables de entorno")
         return 0
 
     hoy = date.today()
-    resultado = desafio_hoy(hoy)
-    if not resultado:
+    pendientes = desafios_hoy(hoy)
+    if not pendientes:
         log(f"[desafios] {hoy.isoformat()}: sin desafío hoy")
         return 0
-    tipo, ch, idx = resultado
-    texto = formatear(tipo, ch, idx)
-    log(f"[desafios] {tipo} día {idx + 1}: {ch.get('title')}")
 
-    # 1. Canal (siempre, para revisión)
-    if TELEGRAM_CHAT_ID and enviar_telegram(TELEGRAM_CHAT_ID, texto):
-        log("[desafios] enviado al canal ✅")
-    else:
-        log("[desafios] FALLO envío al canal")
+    fecha = hoy.isoformat()
+    estado = _envios_de_hoy(fecha)
+    enviados_canal = list(estado["canal"])
+    enviados_priv = list(estado["suscriptores"])
 
-    # 2. Suscriptores del desafío (en privado)
-    chats = suscriptores_de(tipo)
-    ok = 0
-    for chat in chats:
-        if enviar_telegram(chat, texto):
-            ok += 1
+    for tipo, ch, idx in pendientes:
+        texto = formatear(tipo, ch, idx)
+        log(f"[desafios] {tipo} [{idx}]: {ch.get('title')}")
+
+        # 1. Canal (siempre, para revisión) — salvo que ya se haya enviado hoy
+        if tipo in enviados_canal:
+            log(f"[desafios] {tipo}: ya enviado hoy al canal, se omite")
+        elif TELEGRAM_CHAT_ID and enviar_telegram(TELEGRAM_CHAT_ID, texto):
+            log("[desafios] enviado al canal ✅")
+            enviados_canal.append(tipo)
+            _guardar_envio(fecha, enviados_canal, enviados_priv)
         else:
-            log(f"[desafios] FALLO suscriptor {chat}")
-    log(f"[desafios] suscriptores {tipo}: {ok}/{len(chats)} ✅")
+            log("[desafios] FALLO envío al canal")
+
+        # 2. Suscriptores del desafío (en privado)
+        if tipo in enviados_priv:
+            log(f"[desafios] {tipo}: ya enviado hoy a suscriptores, se omite")
+            continue
+        chats = suscriptores_de(tipo)
+        ok = 0
+        for chat in chats:
+            if enviar_telegram(chat, texto):
+                ok += 1
+            else:
+                log(f"[desafios] FALLO suscriptor {chat}")
+        enviados_priv.append(tipo)
+        _guardar_envio(fecha, enviados_canal, enviados_priv)
+        log(f"[desafios] suscriptores {tipo}: {ok}/{len(chats)} ✅")
     return 0
 
 

@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Procesa comandos de Telegram para suscriptores y cumpleaños.
+"""Procesa comandos de Telegram para suscriptores, desafíos y cumpleaños.
 
 Comandos:
-  /start           -> suscribe al usuario
+  /start           -> suscribe a los saludos diarios (o /start adviento|cuaresma|
+                      semanasanta -> suscribe a ese desafío desde un botón web)
   /suscribir       -> suscribe al usuario
-  /baja            -> da de baja al usuario
+  /baja            -> da de baja de los saludos diarios
+  /adviento        -> suscribe/baja del desafío diario de Adviento
+  /cuaresma        -> suscribe/baja del desafío diario de Cuaresma
+  /semanasanta     -> suscribe/baja del desafío diario de Semana Santa
   /cumpleaños      -> inicia flujo para registrar cumpleaños/onomástico
   /cumple          -> alias corto
   /mis_cumpleaños  -> lista los cumpleaños guardados del usuario
   /borrar_cumple <id> -> borra un cumpleaños propio
+  /ayuda           -> lista de comandos
 
 Ejecución:
   - Puede correrse como webhook (Edge Function) o polling (workflow programado).
@@ -42,6 +47,8 @@ COMANDOS = {
     "borrar_cumpleaños": "borrar_cumple",
     "adviento": "desafio_adviento",
     "cuaresma": "desafio_cuaresma",
+    "semanasanta": "desafio_semanasanta",
+    "semana_santa": "desafio_semanasanta",
     "ayuda": "ayuda",
     "help": "ayuda",
 }
@@ -141,14 +148,20 @@ def baja(chat_id: int) -> str:
 def ayuda() -> str:
     return (
         "📖 <b>Comandos disponibles</b>\n\n"
-        "• /suscribir — recibir saludos diarios\n"
-        "• /baja — dejar de recibirlos\n"
-        "• /cumpleaños — registrar un cumpleaños, onomástico o aniversario\n"
+        "Para los saludos diarios:\n"
+        "• /start (o /suscribir) — suscribirte a los saludos diarios\n"
+        "• /baja — darte de baja de los saludos diarios\n\n"
+        "Para los desafíos del tiempo litúrgico:\n"
+        "• /adviento — desafío diario de Adviento\n"
+        "• /cuaresma — desafío diario de Cuaresma\n"
+        "• /semanasanta — desafío diario de Semana Santa\n"
+        "  (escribe el mismo comando otra vez para darte de baja)\n\n"
+        "Para cumpleaños y onomásticos:\n"
+        "• /cumpleaños — registrar uno (cumpleaños, onomástico o aniversario)\n"
         "• /mis_cumpleaños — ver los tuyos\n"
-        "• /borrar_cumple &lt;id&gt; — eliminar uno\n"
-        "• /adviento — suscribirte al desafío diario de Adviento\n"
-        "• /cuaresma — suscribirte al desafío diario de Cuaresma\n"
+        "• /borrar_cumple &lt;id&gt; — eliminar uno\n\n"
         "• /ayuda — esta ayuda\n\n"
+        "Los saludos y los desafíos llegan cada día a tu chat privado y al canal. "
         "Los cumpleaños/onomásticos se envían automáticamente el día correspondiente."
     )
 
@@ -175,11 +188,17 @@ def desafio_toggle(chat_id: int, tipo: str, forzar: bool = False) -> str:
         params={"on_conflict": "clave"},
         timeout=30,
     )
-    emoji, nombre = ("🕯️", "Adviento") if tipo == "adviento" else ("🌿", "Cuaresma")
+    emoji, nombre = {
+        "adviento": ("🕯️", "Adviento"),
+        "cuaresma": ("🌿", "Cuaresma"),
+        "semanasanta": ("✝️", "Semana Santa"),
+    }.get(tipo, ("🔔", tipo))
     if nuevo:
         return (f"{emoji} <b>¡Suscrito al desafío de {nombre}!</b>\n\n"
-                f"Cada día recibirás el desafío en tu chat y en el canal.\n"
-                f"Vuelve a escribir /{tipo} para darte de baja.")
+                f"Cada día recibirás el desafío en tu chat privado y en el canal.\n"
+                f"Para darte de baja escribe de nuevo /{tipo}.\n"
+                f"(También puedes escribir /start para suscribirte a los saludos "
+                f"diarios y /baja para darte de baja de ellos.)")
     return f"Dado de baja del desafío de {nombre}. 👋 Escribe /{tipo} si lo quieres de nuevo."
 
 
@@ -382,9 +401,9 @@ def main() -> int:
             api_telegram("sendMessage", {"chat_id": chat_id, "text": ayuda(), "parse_mode": "HTML"})
 
         elif cmd in ("suscribir", "start"):
-            # Deep-link desde la web: /start adviento | /start cuaresma
+            # Deep-link desde la web: /start adviento | cuaresma | semanasanta
             # suscribe al desafío directamente (un toque desde la página).
-            if args and args[0].lower() in ("adviento", "cuaresma"):
+            if args and args[0].lower() in ("adviento", "cuaresma", "semanasanta"):
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, args[0].lower(), forzar=True), "parse_mode": "HTML"})
             else:
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": suscribir(chat_id, username, first_name), "parse_mode": "HTML"})
@@ -404,8 +423,8 @@ def main() -> int:
             else:
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": borrar_cumple(chat_id, args[0]), "parse_mode": "HTML"})
 
-        elif cmd in ("adviento", "cuaresma"):
-            tipo = "adviento" if cmd == "adviento" else "cuaresma"
+        elif cmd in ("adviento", "cuaresma", "semanasanta", "semana_santa"):
+            tipo = "semanasanta" if cmd in ("semanasanta", "semana_santa") else cmd
             api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, tipo), "parse_mode": "HTML"})
 
         else:
