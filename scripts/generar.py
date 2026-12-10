@@ -39,15 +39,30 @@ HISTORIA_DIAS_JPG = 90
 
 FUENTE = ASSETS / "fuente.ttf"
 FUENTE_BOLD = ASSETS / "fuente-bold.ttf"
+FUENTE_SEMIBOLD = ASSETS / "fuente-semibold.ttf"
+FUENTE_ITALIC = ASSETS / "fuente-semibold-italic.ttf"
 
 ENCABEZADO = "Buenos días familia y amigos"
 CIERRE = "Bendecido día para todos"
 TIPOS = ["lectura", "salmo", "evangelio", "santo"]
 
 # Fuentes católicas oficiales
-EVANGELIO_PRIMARY = "https://evangelium.manuelsanchez.dev/api/es/days/{fecha}"
+# 1ª: evangelizacion.org.mx — calendario y Leccionario de México (CEM).
+# 2ª: evangeli.net — textos completos en español (respaldo estable).
+# 3ª: CatéGPT — último recurso (valida que el salmo no venga en francés).
+EVANGELIZACION = "https://www.evangelizacion.org.mx/lecturas/{seccion}/{ddmm}"
+EVANGELI = "https://evangeli.net/evangelio/dia/{fecha}"
 EVANGELIO_FALLBACK = "https://categpt.chat/api/v1/feast?locale=es&date={fecha}"
 LITURCAL = "https://liturcal.org/api/v1/es/days/{fecha}.json"
+
+# Marcadores de texto en francés (CatéGPT mezcla refranes franceses con
+# versículos en español; eso es el "salmo en dos idiomas" que se reportó).
+_MARCAS_FRANCESAS = (
+    "tendresse", "pitié", "bénis", "bénir", "mon âme", "à jamais", "chantons",
+    "cantique", "gloire à", "éternel", "Seigneur est ", "Le Seigneur ",
+    "louez", "proclame ta", "merveilles", "éternelle", "ô mon", "cantons",
+    "la louange", "bénissons", "exaltez", "célébrons",
+)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
@@ -57,7 +72,7 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 
 ANCHO = 1080
 ALTO = 1350
-BANDA_Y = 940
+BANDA_Y = 680  # el arte neón ocupa arriba; el texto (saludo…pie) abajo
 
 COLOR_TEMPORADA = {
     "adviento": "#6d4c9b",
@@ -73,6 +88,19 @@ def log(msg: str) -> None:
 
 
 # ------------------------------------------------------------------ lecturas
+_UA = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept-Language": "es-MX,es;q=0.9",
+}
+
+
+def _get(url: str, timeout: int = 30) -> str:
+    r = requests.get(url, timeout=timeout, headers=_UA)
+    r.raise_for_status()
+    return r.text
+
+
 def _get_json(url: str, timeout: int = 30) -> dict:
     r = requests.get(url, timeout=timeout, headers={"User-Agent": "saludos-diarios/1.0"})
     r.raise_for_status()
@@ -100,8 +128,106 @@ def _limpiar_html(s: str) -> str:
     return html.unescape(re.sub(r"\s+", " ", s)).strip()
 
 
+def _en_frances(texto: str) -> bool:
+    """Detecta salmos/lecturas en francés (problema reportado: 'dos idiomas')."""
+    bajo = f" {(texto or '').lower()} "
+    return any(m in bajo for m in _MARCAS_FRANCESAS)
+
+
+def _vacio(res: dict) -> bool:
+    return not any(res[t]["texto"] for t in ("lectura", "salmo", "evangelio"))
+
+
+# --- fuente 1: evangelizacion.org.mx (Leccionario de México / CEM) ---------
+def _fuente_evangelizacion(fecha: str) -> dict:
+    ddmm = f"{fecha[8:10]}-{fecha[5:7]}-{fecha[0:4]}"
+    secciones = {"lectura": "primera-lectura", "salmo": "salmo", "evangelio": "evangelio"}
+    out = {t: {"texto": "", "referencia": ""} for t in secciones}
+    for tipo, seccion in secciones.items():
+        try:
+            t = _get(EVANGELIZACION.format(seccion=seccion, ddmm=ddmm))
+        except Exception as e:
+            log(f"[lecturas] evangelizacion/{seccion} falló: {e}")
+            continue
+        m = re.search(r'data-component="lecturas-liturgia-contenido"[^>]*>([\s\S]*?)</div>', t)
+        if not m:
+            continue
+        texto = _limpiar_html(m.group(1))
+        if not texto:
+            continue
+        if tipo == "salmo" and _en_frances(texto):
+            log("[lecturas] evangelizacion: salmo en francés, se descarta")
+            continue
+        m2 = re.search(r"<h2[^>]*>[\s\S]*?</h2>\s*<p[^>]*>([\s\S]*?)</p>", t)
+        ref = _limpiar_html(m2.group(1)) if m2 else ""
+        out[tipo] = {"texto": texto, "referencia": ref}
+    return out
+
+
+# --- fuente 2: evangeli.net (textos completos, respaldo estable) -----------
+def _fuente_evangeli(fecha: str) -> dict:
+    out = {t: {"texto": "", "referencia": ""} for t in ("lectura", "salmo", "evangelio")}
+    try:
+        t = _get(EVANGELI.format(fecha=fecha))
+    except Exception as e:
+        log(f"[lecturas] evangeli falló: {e}")
+        return out
+
+    m = re.search(r'<div class="first_reading">(.*?)</div>', t, re.S)
+    if m:
+        bruto = m.group(1)
+        ref = ""
+        mr = re.search(r"<strong>([\s\S]*?):</strong>", bruto)
+        if mr:
+            ref = _limpiar_html(mr.group(1)).replace("1ª Lectura", "").strip(" ():")
+        cuerpo = re.sub(r"^[\s\S]*?</strong>", "", bruto)
+        out["lectura"] = {"texto": _limpiar_html(cuerpo), "referencia": ref}
+
+    m = re.search(r'<div class="salm_response">(.*?)</div>', t, re.S)
+    m2 = re.search(r'<div class="salm_text">(.*?)</div>', t, re.S)
+    m3 = re.search(r'<div class="salm_verscicle">(.*?)</div>', t, re.S)
+    if m:
+        respuesta = _limpiar_html(m.group(1))
+        versiculos = _limpiar_html(m2.group(1)) if m2 else ""
+        salmo = f"{respuesta} {versiculos}".strip()
+        ref = _limpiar_html(m3.group(1)).replace("Salmo responsorial:", "").strip() if m3 else ""
+        if not _en_frances(salmo):
+            out["salmo"] = {"texto": salmo, "referencia": ref or "Salmo responsorial"}
+
+    m = re.search(r'<div class="evangeli_text">([\s\S]*?)<span id="gospel_norm">([\s\S]*?)</span>', t, re.S)
+    if m:
+        ref = _limpiar_html(re.sub(r"^[\s\S]*?</strong>", "", m.group(1)))
+        ref = ref.replace("Texto del Evangelio", "").strip(" ():")
+        out["evangelio"] = {"texto": _limpiar_html(m.group(2)), "referencia": ref}
+    return out
+
+
+# --- fuente 3: CatéGPT (último recurso, con filtro de francés) ------------
+def _fuente_categpt(fecha: str) -> dict:
+    out = {t: {"texto": "", "referencia": ""} for t in ("lectura", "salmo", "evangelio")}
+    try:
+        d = _get_json(EVANGELIO_FALLBACK.format(fecha=fecha))
+    except Exception as e:
+        log(f"[lecturas] categpt falló: {e}")
+        return out
+    for tipo, clave in (("lectura", "first_reading"), ("salmo", "psalm"), ("evangelio", "gospel")):
+        e = _buscar_por_clave(d, clave)
+        if not e:
+            continue
+        texto = _limpiar_html(e.get("text", ""))
+        if tipo == "salmo" and _en_frances(texto):
+            log("[lecturas] categpt: salmo en francés, se descarta")
+            continue
+        out[tipo] = {"texto": texto, "referencia": _limpiar_html(e.get("ref", ""))}
+    return out
+
+
 def obtener_lecturas(fecha: str) -> dict:
-    """Devuelve las tres lecturas + metadatos litúrgicos."""
+    """Devuelve las tres lecturas + metadatos litúrgicos.
+
+    Cadena de fuentes (todas católicas): Leccionario de México primero,
+    luego respaldos en español validando que nada venga en francés.
+    """
     res = {
         "lectura": {"texto": "", "referencia": ""},
         "salmo": {"texto": "", "referencia": ""},
@@ -110,30 +236,26 @@ def obtener_lecturas(fecha: str) -> dict:
         "color": "",
         "celebracion": "",
     }
-    claves = {"lectura": "first_reading", "salmo": "psalm", "evangelio": "gospel"}
 
-    # Fuente principal: textos completos.
-    try:
-        d = _get_json(EVANGELIO_PRIMARY.format(fecha=fecha))
-        for tipo, clave in claves.items():
-            g = d.get(clave) or {}
-            if g.get("text"):
-                res[tipo]["texto"] = g["text"].strip()
-                res[tipo]["referencia"] = (g.get("reference_displayed") or "").strip()
-    except Exception as e:
-        log(f"[lecturas] principal falló: {e}")
-
-    # Respaldo: CatéGPT.
-    if not res["evangelio"]["texto"]:
+    for nombre, fuente in (
+        ("mexico", _fuente_evangelizacion),
+        ("evangeli", _fuente_evangeli),
+        ("categpt", _fuente_categpt),
+    ):
+        if not _vacio(res) and res["lectura"]["texto"] and res["salmo"]["texto"] and res["evangelio"]["texto"]:
+            break
         try:
-            d = _get_json(EVANGELIO_FALLBACK.format(fecha=fecha))
-            for tipo, clave in claves.items():
-                e = _buscar_por_clave(d, clave)
-                if e:
-                    res[tipo]["texto"] = _limpiar_html(e.get("text", ""))
-                    res[tipo]["referencia"] = _limpiar_html(e.get("ref", ""))
+            datos = fuente(fecha)
         except Exception as e:
-            log(f"[lecturas] respaldo falló: {e}")
+            log(f"[lecturas] {nombre} falló: {e}")
+            continue
+        for tipo in ("lectura", "salmo", "evangelio"):
+            if not res[tipo]["texto"] and datos[tipo]["texto"]:
+                res[tipo] = datos[tipo]
+        log(f"[lecturas] {nombre}: "
+            f"{'lectura✓' if res['lectura']['texto'] else 'lectura✗'} "
+            f"{'salmo✓' if res['salmo']['texto'] else 'salmo✗'} "
+            f"{'evangelio✓' if res['evangelio']['texto'] else 'evangelio✗'}")
 
     # Metadatos litúrgicos.
     try:
@@ -188,6 +310,11 @@ def _cuerpo_valido(cuerpo: str) -> bool:
     return 25 <= _n_palabras(cuerpo) <= 70
 
 
+def _tarjeta_valida(texto: str) -> bool:
+    """Mensaje de la tarjeta: 25-40 palabras (especificación del usuario)."""
+    return 25 <= _n_palabras(texto) <= 40
+
+
 def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
     frases = {
         "lectura": ["La palabra de hoy ilumina el camino que recorremos juntos"],
@@ -220,6 +347,11 @@ def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
     idx = int(fecha.replace("-", "")) % 5
     return {
         "frase": frases[tipo][0],
+        "tarjeta": (
+            "Recibe este pensamiento de fe como una luz para tu día. "
+            "Déjate acompañar por la Palabra de hoy y comparte un gesto de amor "
+            "con quienes te rodean, porque la fe se vive en obras concretas."
+        ),
         "cuerpo": cuerpos[tipo],
         "referencia": lectura.get("referencia", ""),
         "motivo": "esperanza",
@@ -243,6 +375,9 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str,
         '- "frase": una frase corta y poderosa TOMADA de la lectura, de EXACTAMENTE 8 a 10 '
         'palabras, para usar en una imagen. Sin comillas ni emojis, con mayúscula inicial y '
         'tildes correctas.\n'
+        '- "tarjeta": el mensaje para la tarjeta devocional, de entre 25 y 40 palabras, '
+        'inspirado en la lectura y pensado para leerse cómodo en una pantalla de teléfono. '
+        'Sin el saludo ni el cierre, sin emojis, con tildes correctas.\n'
         '- "cuerpo": un pensamiento de máximo 5 líneas (entre 55 y 70 palabras) que mencione '
         'una frase de la lectura y la relacione con acciones concretas que podamos aplicar en '
         'lo individual, en familia y en la sociedad. NO repitas el saludo ("Buenos días...") '
@@ -261,20 +396,24 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str,
             break
         frase = str(datos.get("frase", "")).strip().strip('"“”')
         cuerpo = str(datos.get("cuerpo", "")).strip()
+        tarjeta = str(datos.get("tarjeta", "")).strip().strip('"“”')
         ok = (
             _frase_valida(frase)
             and _cuerpo_valido(cuerpo)
+            and _tarjeta_valida(tarjeta)
             and not re.match(r"^\s*¡?\s*buenos d[ií]as", cuerpo, re.I)
             and "bendecido d" not in cuerpo.lower()
         )
         if ok:
             return {
                 "frase": frase,
+                "tarjeta": tarjeta,
                 "cuerpo": cuerpo,
                 "referencia": str(datos.get("referencia") or lectura.get("referencia", "")).strip(),
                 "motivo": str(datos.get("motivo") or "esperanza").strip(),
             }
-        log(f"[texto:{tipo}] inválida ({intento + 1}/3): frase={frase!r} cuerpo={_n_palabras(cuerpo)}p")
+        log(f"[texto:{tipo}] inválida ({intento + 1}/3): frase={frase!r} "
+            f"cuerpo={_n_palabras(cuerpo)}p tarjeta={_n_palabras(tarjeta)}p")
     log(f"[texto:{tipo}] usando respaldo determinista")
     return _fallback_texto(tipo, lectura, fecha)
 
@@ -299,13 +438,22 @@ def _color_temporada(temporada: str, color: str) -> str:
 
 def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
     prompt = (
-        "Genera un SVG de 1080x1350 px con fondo blanco puro, estilo ilustración plana "
-        f"realista con líneas a color, que represente el siguiente tema: {motivo}. "
-        f"Temporada litúrgica: {temporada or 'tiempo ordinario'}. "
-        f"Usa una paleta inspirada en el color {color_hex} combinado con tonos neón contrastantes con el fondo. "
-        "IMPORTANTE: NO incluyas texto, letras, palabras ni números en la imagen. "
-        "Solo arte gráfico limpio y elegante, centrado. Imagen debe estar relacionada con el saludo. "
-        "Devuelve únicamente el código SVG entre <svg>...</svg>, sin explicaciones."
+        "Crea una tarjeta devocional católica en SVG vectorial, inspirada en el Evangelio del día "
+        f"(tema: {motivo}, temporada litúrgica: {temporada or 'tiempo ordinario'}). "
+        "Representa su mensaje central mediante una escena o símbolo principal, con un tono "
+        "reverente, sereno y esperanzador.\n\n"
+        "Formato y composición: lienzo vertical de 1080 × 1350 px (proporción 4:5). "
+        "Usa fondo blanco, márgenes interiores de al menos 70 px (la mitad inferior queda RESERVADA "
+        "para texto que se agregará después: NO la ocupes) y una composición sencilla, equilibrada y "
+        "legible en la pantalla de un teléfono. Mantén los elementos importantes alejados de los bordes.\n\n"
+        "Estilo visual: líneas vectoriales tipo neón, nítidas y contrastantes, en azul eléctrico, "
+        "cian y magenta, con pequeños acentos dorados. Conserva suficiente espacio blanco y evita "
+        "fondos recargados, sombras excesivas o detalles demasiado finos.\n\n"
+        "IMPORTANTE: NO incluyas texto, letras, palabras ni números en la imagen (el saludo, el "
+        "mensaje, la cita y el pie se agregan aparte). Usa un color de acento inspirado en {color_hex} "
+        "solo como detalle, sin competir con la paleta neón.\n\n"
+        "Devuelve únicamente el código SVG entre <svg>...</svg>, sin explicaciones, sin filtros ni "
+        "efectos que dificulten su visualización en teléfonos."
     )
     if not GEMINI_API_KEY:
         return None
@@ -336,9 +484,9 @@ def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
 def _svg_respaldario(color_hex: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{ANCHO}" height="{ALTO}" viewBox="0 0 {ANCHO} {ALTO}">
   <rect width="{ANCHO}" height="{ALTO}" fill="#ffffff"/>
-  <circle cx="540" cy="470" r="300" fill="{color_hex}" opacity="0.12"/>
-  <circle cx="540" cy="470" r="210" fill="{color_hex}" opacity="0.18"/>
-  <g transform="translate(540,470)">
+  <circle cx="540" cy="360" r="290" fill="{color_hex}" opacity="0.12"/>
+  <circle cx="540" cy="360" r="205" fill="{color_hex}" opacity="0.18"/>
+  <g transform="translate(540,360)">
     <rect x="-16" y="-150" width="32" height="300" rx="8" fill="{color_hex}" opacity="0.9"/>
     <rect x="-95" y="-70" width="190" height="32" rx="8" fill="{color_hex}" opacity="0.9"/>
   </g>
@@ -359,7 +507,13 @@ def renderizar_svg(svg: str) -> Image.Image:
 
 
 # -------------------------------------------------------------- composición
-def _dibujar_centrado(draw, texto, font, y, fill, ancho_max, alto_max=None):
+def _dibujar_centrado(draw, texto, font, y, fill, ancho_max, alto_max=None,
+                      interlineado=1.3):
+    """Escribe texto centrado con salto de línea y lo devuelve en `y` final.
+
+    interlineado: factor sobre el tamaño de fuente (1.25–1.4 pide la guía).
+    alto_max: recorta si no cabe en el espacio disponible.
+    """
     palabras = texto.split()
     lineas, actual = [], ""
     for p in palabras:
@@ -373,7 +527,7 @@ def _dibujar_centrado(draw, texto, font, y, fill, ancho_max, alto_max=None):
     if actual:
         lineas.append(actual)
     bbox = draw.textbbox((0, 0), "Ay", font=font)
-    alto_linea = (bbox[3] - bbox[1]) + 22
+    alto_linea = max((bbox[3] - bbox[1]) + 6, int(font.size * interlineado))
     if alto_max and len(lineas) * alto_linea > alto_max:
         lineas = lineas[: max(1, int(alto_max // alto_linea))]
     for linea in lineas:
@@ -383,31 +537,100 @@ def _dibujar_centrado(draw, texto, font, y, fill, ancho_max, alto_max=None):
     return y
 
 
+def _separador(draw, y: float) -> None:
+    """Línea fina y discreta con un pequeño acento neón al centro."""
+    largo, cx = 360, ANCHO / 2
+    draw.line([(cx - largo / 2, y), (cx + largo / 2, y)], fill=(228, 231, 235), width=2)
+    seg, x = 26, cx - (3 * 26 + 2 * 5) / 2
+    for color in ((0, 191, 255), (255, 0, 200), (70, 90, 255)):  # cian, magenta, azul
+        draw.line([(x, y), (x + seg, y)], fill=color, width=3)
+        x += seg + 5
+
+
+def _fuente_corazon(tam: int):
+    """Fuente con glifo ♥ (Lato no lo incluye). DejaVu viene en los runners."""
+    for ruta in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf",
+    ):
+        if os.path.exists(ruta):
+            try:
+                return ImageFont.truetype(ruta, tam)
+            except Exception:
+                continue
+    return None
+
+
 def componer_imagen(img: Image.Image, datos: dict) -> Image.Image:
+    """Tarjeta devocional: arte neón arriba + texto con jerarquía definida.
+
+    Jerarquía (lienzo 1080×1350): saludo 54 seminegrita · mensaje 34 regular
+    (25–40 palabras, interlineado 1.32) · cita 28 y fecha 26 · pie itálico 22.
+    """
     if img.size != (ANCHO, ALTO):
         img = img.resize((ANCHO, ALTO))
     img = img.convert("RGB")
     draw = ImageDraw.Draw(img)
     draw.rectangle([0, BANDA_Y, ANCHO, ALTO], fill="#ffffff")
-    draw.line([(120, BANDA_Y), (ANCHO - 120, BANDA_Y)], fill=(229, 231, 235), width=3)
 
     margen = 70
     ancho_max = ANCHO - 2 * margen
-    y = BANDA_Y + 55
-    font_frase = ImageFont.truetype(str(FUENTE_BOLD), 52)
-    font_ref = ImageFont.truetype(str(FUENTE), 34)
-    font_fecha = ImageFont.truetype(str(FUENTE), 29)
-    font_pie = ImageFont.truetype(str(FUENTE_BOLD), 27)
+    y = BANDA_Y + 46
 
-    y = _dibujar_centrado(draw, datos["frase"], font_frase, y, (31, 41, 55), ancho_max, alto_max=170)
+    font_saludo = ImageFont.truetype(str(FUENTE_SEMIBOLD), 54)
+    font_mensaje = ImageFont.truetype(str(FUENTE), 34)
+    font_cita = ImageFont.truetype(str(FUENTE), 28)
+    font_ref = ImageFont.truetype(str(FUENTE), 25)
+    font_fecha = ImageFont.truetype(str(FUENTE), 26)
+    font_pie = ImageFont.truetype(str(FUENTE_ITALIC), 22)
+
+    # 1) Título o saludo (52–60 px, seminegrita)
+    saludo = datos.get("saludo") or "Buenos días familia y amigos"
+    y = _dibujar_centrado(draw, saludo, font_saludo, y, (31, 41, 55),
+                          ancho_max, alto_max=70, interlineado=1.15)
     y += 14
-    y = _dibujar_centrado(draw, datos["referencia"], font_ref, y, (107, 114, 128), ancho_max)
-    y += 10
-    y = _dibujar_centrado(draw, datos["fecha_larga"], font_fecha, y, (156, 163, 175), ancho_max)
+    _separador(draw, y)
+    y += 26
 
-    pie = "Hecho con fe por ♥ JJ Genial Labs"
-    w = draw.textlength(pie, font=font_pie)
-    draw.text(((ANCHO - w) / 2, ALTO - 62), pie, font=font_pie, fill=(75, 85, 99))
+    # 2) Mensaje principal (32–38 px, 25–40 palabras, interlineado 1.25–1.4)
+    mensaje = (datos.get("mensaje") or datos.get("frase") or "").strip()
+    y = _dibujar_centrado(draw, mensaje, font_mensaje, y, (55, 65, 81),
+                          ancho_max, alto_max=226, interlineado=1.32)
+    y += 16
+    _separador(draw, y)
+    y += 24
+
+    # 3) Cita bíblica (26–30 px) y referencia
+    frase = (datos.get("frase") or "").strip()
+    if frase:
+        y = _dibujar_centrado(draw, f"«{frase}»", font_cita, y, (75, 85, 99),
+                              ancho_max, alto_max=76, interlineado=1.3)
+    referencia = (datos.get("referencia") or "").strip()
+    if referencia:
+        y = _dibujar_centrado(draw, referencia, font_ref, y, (107, 114, 128),
+                              ancho_max, interlineado=1.25)
+    y += 8
+
+    # 4) Fecha (26–30 px)
+    y = _dibujar_centrado(draw, datos.get("fecha_larga", ""), font_fecha,
+                          y, (156, 163, 175), ancho_max, interlineado=1.2)
+
+    # 5) Pie en itálica (20–24 px); el ♥ se dibuja con fuente que sí lo tiene
+    pie_izq, pie_der = "Hecho con fe por ", " JJ Genial Labs · © 2026"
+    font_corazon = _fuente_corazon(20)
+    w_izq = draw.textlength(pie_izq, font=font_pie)
+    w_cor = draw.textlength("♥", font=font_corazon) if font_corazon else 0.0
+    w_der = draw.textlength(pie_der, font=font_pie)
+    x = (ANCHO - (w_izq + w_cor + w_der)) / 2
+    y_pie = ALTO - 100
+    relleno = (100, 110, 125)
+    draw.text((x, y_pie), pie_izq, font=font_pie, fill=relleno)
+    x += w_izq
+    if font_corazon:
+        draw.text((x, y_pie + 1), "♥", font=font_corazon, fill=relleno)
+        x += w_cor
+    draw.text((x, y_pie), pie_der, font=font_pie, fill=relleno)
     return img
 
 
@@ -520,7 +743,13 @@ def main() -> int:
         texto = generar_texto(tipo, lectura, fecha, lecturas.get("temporada", ""), tono, estilo_preferido)
         svg = generar_svg(texto.get("motivo", "fe"), lecturas.get("temporada", ""), color_hex)
         img = renderizar_svg(svg)
-        datos = {"frase": texto["frase"], "referencia": texto["referencia"], "fecha_larga": fecha_larga}
+        datos = {
+            "saludo": ENCABEZADO,
+            "mensaje": texto.get("tarjeta") or texto["frase"],
+            "frase": texto["frase"],
+            "referencia": texto["referencia"],
+            "fecha_larga": fecha_larga,
+        }
         final = componer_imagen(img, datos)
 
         final.save(carpeta / f"{tipo}.png", optimize=True)
