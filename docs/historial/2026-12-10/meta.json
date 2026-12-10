@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-10",
+  "fecha_larga": "Jueves, 10 de diciembre de 2026",
+  "mensajes": [
+    {
+      "fecha": "2026-12-10",
+      "tipo": "lectura",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Hermanos, el profeta nos invita a preparar los caminos del Señor en este Adviento. En nuestra vida individual, limpiemos el corazón del rencor; en familia, abracemos la paciencia; y en la sociedad, seamos constructores de paz y justicia para acoger con alegría la llegada del Salvador.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Is 40,3",
+      "frase": "Preparen el camino del Señor y allanen sus sendas",
+      "fuente": "",
+      "motivo": "camino",
+      "celebracion": "Jueves de la II semana de Adviento",
+      "imagen": "historial/2026-12-10/lectura.png",
+      "jpg": "historial/2026-12-10/lectura.jpg",
+      "svg": "historial/2026-12-10/lectura.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "salmo",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Recordemos que El Señor es tendresse et pitié, lento a la cólera y lleno de amor. Vivamos esta ternura divina perdonando hoy en nuestro hogar con un abrazo sincero y siendo constructores de paz en la sociedad, defendiendo siempre a los más vulnerables y desamparados con gestos concretos de cercanía fraterna.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Sal 145,8-13",
+      "frase": "La bondad del Señor es para todas sus obras",
+      "fuente": "Le Seigneur est tendresse et pitié, lent à la colère et plein d’amour. Te exaltaré, mi Dios, mi Rey, ¡bendeciré tu nombre por siempre jamás! La bondad del Señor es para todos, su ternura para todas sus obras, Que tus obras, Señor, te den gracias y que tus fieles te bendigan. Proclamarán la gloria de tu reino, hablarán de tus hazañas, Anunciarán a los hombres tus hazañas, la gloria y el esplendor de tu reino: tu reino, un reino eterno, tu imperio, por los siglos de los siglos.",
+      "motivo": "ternura",
+      "celebracion": "Jueves de la II semana de Adviento",
+      "imagen": "historial/2026-12-10/salmo.png",
+      "jpg": "historial/2026-12-10/salmo.jpg",
+      "svg": "historial/2026-12-10/salmo.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "evangelio",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Jesús nos recuerda que el Reino de los Cielos exige de nosotros una santa pasión. Vivamos este Adviento esforzándonos por acoger su gracia con valentía. En familia, elijamos construir la paz sobre el rencor, y en la sociedad, seamos constructores incansables de justicia y de un amor audaz.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "Mt 11,11-15",
+      "frase": "El mas pequeño en el Reino de los Cielos",
+      "fuente": "En aquel tiempo, Jesús decía a las multitudes: « En verdad os digo: Entre los nacidos de mujer, nadie ha surgido mayor que Juan el Bautista; y sin embargo, el más pequeño en el Reino de los Cielos es mayor que él. Desde los días de Juan el Bautista hasta ahora, el Reino de los Cielos sufre violencia, y los violentos intentan arrebatarlo. Todos los Profetas, así como la Ley, profetizaron hasta Juan. Y, si queréis entenderlo, él es Elías, el profeta que ha de venir. El que tenga oídos, ¡que oiga! » – Aclamemos la Palabra de Dios.",
+      "motivo": "fuerza",
+      "celebracion": "Jueves de la II semana de Adviento",
+      "imagen": "historial/2026-12-10/evangelio.png",
+      "jpg": "historial/2026-12-10/evangelio.jpg",
+      "svg": "historial/2026-12-10/evangelio.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "santo",
+      "encabezado": "Buenos días familia y amigos",
+      "cuerpo": "Queridos hermanos, inspirados en la memoria de los santos, recordemos que nuestra fe se sostiene con obras concretas. Hoy podemos abrazar la paciencia en el hogar y ser constructores de paz en la sociedad, intercediendo con amor por nuestra Iglesia y por todo el mundo necesitado de esperanza.",
+      "cierre": "Bendecido día para todos",
+      "referencia": "St 2,17",
+      "frase": "Vivamos hoy la fe con obras santas y amor",
+      "fuente": "Memoria del día: Jueves de la II semana de Adviento. El católico es llamado a seguir el ejemplo de los santos, a vivir la fe con obras y a interceder por la Iglesia y por el mundo.",
+      "motivo": "esperanza",
+      "celebracion": "Jueves de la II semana de Adviento",
+      "imagen": "historial/2026-12-10/santo.png",
+      "jpg": "historial/2026-12-10/santo.jpg",
+      "svg": "historial/2026-12-10/santo.svg",
+      "estado": "borrador"
+    }
+  ],
+  "temporada": "Adviento",
+  "color": "Morado"
+}

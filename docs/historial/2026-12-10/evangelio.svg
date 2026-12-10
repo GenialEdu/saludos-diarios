@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <!-- Definiciones y Estilos -->
+  <defs>
+    <!-- Gradientes principales basados en #6d4c9b y neones -->
+    <linearGradient id="deepPlum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a63bc" />
+      <stop offset="100%" stop-color="#4e3470" />
+    </linearGradient>
+
+    <linearGradient id="neonCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+
+    <linearGradient id="neonMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0844" />
+      <stop offset="100%" stop-color="#ffb199" />
+    </linearGradient>
+
+    <linearGradient id="neonLime" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff87" />
+      <stop offset="100%" stop-color="#60efff" />
+    </linearGradient>
+
+    <!-- Filtro de Resplandor Neón -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo Blanco Puro -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- Geometría de fondo sutil (Adviento / Estructura) -->
+  <g opacity="0.15" stroke="#6d4c9b" stroke-width="2" fill="none">
+    <circle cx="540" cy="675" r="450" stroke-dasharray="10 15" />
+    <circle cx="540" cy="675" r="350" />
+    <path d="M540 125 L540 1225 M40 675 L1040 675" stroke-width="1" />
+  </g>
+
+  <!-- Grupo Principal Centrado: Fuerza y Adviento -->
+  <g transform="translate(540, 675)">
+
+    <!-- Anillos Orbitales de Fuerza (Neón Cyan y Magenta) -->
+    <ellipse cx="0" cy="0" rx="320" ry="120" fill="none" stroke="url(#neonCyan)" stroke-width="4" transform="rotate(-30)" filter="url(#glow)" />
+    <ellipse cx="0" cy="0" rx="320" ry="120" fill="none" stroke="url(#neonMagenta)" stroke-width="4" transform="rotate(30)" filter="url(#glow)" />
+    <ellipse cx="0" cy="0" rx="360" ry="150" fill="none" stroke="#6d4c9b" stroke-width="2" stroke-dasharray="8 12" transform="rotate(90)" />
+
+    <!-- Estructura Central: Corona de Adviento reinterpretada como Pilares de Fuerza -->
+    <!-- Cuatro pilares/velas abstractas ascendentes con gradiente #6d4c9b y líneas de contorno coloridas -->
+    
+    <!-- Pilar Izquierda Extrema -->
+    <g transform="translate(-210, 150)">
+      <path d="M -25 50 L -25 -150 C -25 -200 25 -200 25 -150 L 25 50 Z" fill="#6d4c9b" opacity="0.8" />
+      <path d="M -25 -150 C -25 -200 25 -200 25 -150" fill="none" stroke="url(#neonCyan)" stroke-width="5" filter="url(#glow)" />
+      <!-- Llama / Chispa de Fuerza -->
+      <path d="M 0 -220 C 25 -180 15 -140 0 -120 C -15 -140 -25 -180 0 -220 Z" fill="url(#neonCyan)" filter="url(#glow)" />
+    </g>
+
+    <!-- Pilar Izquierda Centro -->
+    <g transform="translate(-70, 80)">
+      <path d="M -25 50 L -25 -220 C -25 -270 25 -270 25 -220 L 25 50 Z" fill="url(#deepPlum)" />
+      <path d="M -25 -220 C -25 -270 25 -270 25 -220" fill="none" stroke="url(#neonMagenta)" stroke-width="5" filter="url(#glow)" />
+      <!-- Llama -->
+      <path d="M 0 -300 C 30 -250 20 -200 0 -170 C -20 -200 -30 -250 0 -300 Z" fill="url(#neonMagenta)" filter="url(#glow)" />
+    </g>
+
+    <!-- Pilar Derecha Centro -->
+    <g transform="translate(70, 80)">
+      <path d="M -25 50 L -25 -220 C -25 -270 25 -270 25 -220 L 25 50 Z" fill="url(#deepPlum)" />
+      <path d="M -25 -220 C -25 -270 25 -270 25 -220" fill="none" stroke="url(#neonLime)" stroke-width="5" filter="url(#glow)" />
+      <!-- Llama -->
+      <path d="M 0 -300 C 30 -250 20 -200 0 -170 C -20 -200 -30 -250 0 -300 Z" fill="url(#neonLime)" filter="url(#glow)" />
+    </g>
+
+    <!-- Pilar Derecha Extrema -->
+    <g transform="translate(210, 150)">
+      <path d="M -25 50 L -25 -150 C -25 -200 25 -200 25 -150 L 25 50 Z" fill="#6d4c9b" opacity="0.8" />
+      <path d="M -25 -150 C -25 -200 25 -200 25 -150" fill="none" stroke="url(#neonCyan)" stroke-width="5" filter="url(#glow)" />
+      <!-- Llama -->
+      <path d="M 0 -220 C 25 -180 15 -140 0 -120 C -15 -140 -25 -180 0 -220 Z" fill="url(#neonCyan)" filter="url(#glow)" />
+    </g>
+
+    <!-- Base Sólida de Fuerza (Simbiosis de la corona y cimientos firmes) -->
+    <path d="M -280 80 C -280 200 280 200 280 80 C 280 120 230 180 0 180 C -230 180 -280 120 -280 80 Z" fill="#6d4c9b" />
+    <path d="M -280 80 C -280 200 280 200 280 80" fill="none" stroke="url(#neonMagenta)" stroke-width="4" filter="url(#glow)" />
+
+    <!-- Núcleo de Energía Central (Representando la fuerza inquebrantable de la espera/advenimiento) -->
+    <circle cx="0" cy="-30" r="60" fill="#ffffff" stroke="#6d4c9b" stroke-width="8" />
+    <circle cx="0" cy="-30" r="40" fill="url(#deepPlum)" />
+    <circle cx="0" cy="-30" r="20" fill="url(#neonLime)" filter="url(#glow)" />
+
+    <!-- Rayos de Luz / Fuerza Ascendente y Convergente -->
+    <g stroke-width="3" stroke-linecap="round">
+      <line x1="0" y1="-320" x2="0" y2="-380" stroke="url(#neonCyan)" filter="url(#glow)" />
+      <line x1="-120" y1="-260" x2="-170" y2="-310" stroke="url(#neonMagenta)" filter="url(#glow)" />
+      <line x1="120" y1="-260" x2="170" y2="-310" stroke="url(#neonLime)" filter="url(#glow)" />
+      
+      <line x1="-250" y1="-20" x2="-320" y2="-20" stroke="#6d4c9b" stroke-width="5" />
+      <line x1="250" y1="-20" x2="320" y2="-20" stroke="#6d4c9b" stroke-width="5" />
+    </g>
+
+    <!-- Elementos orgánicos estilizados (Brotes de Adviento / Fortaleza) -->
+    <path d="M -230 110 Q -280 50 -240 0" fill="none" stroke="url(#neonCyan)" stroke-width="4" filter="url(#glow)" />
+    <path d="M 230 110 Q 280 50 240 0" fill="none" stroke="url(#neonLime)" stroke-width="4" filter="url(#glow)" />
+
+  </g>
+</svg>
