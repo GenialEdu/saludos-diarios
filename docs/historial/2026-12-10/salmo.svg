@@ -1,193 +1,99 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
-    <!-- Gradientes para dar volumen plano con estilo moderno -->
-    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8a63be" />
-      <stop offset="100%" stop-color="#6d4c9b" />
-    </linearGradient>
-    <linearGradient id="darkPurple" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#523677" />
-      <stop offset="100%" stop-color="#3b2556" />
-    </linearGradient>
-    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffedd0" />
-      <stop offset="100%" stop-color="#f5d0ab" />
-    </linearGradient>
+    <!-- Neon Glow Filters -->
+    <filter id="neon-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
     
-    <!-- Filtro de brillo neón sutil -->
-    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <filter id="neon-magenta" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
     </filter>
 
-    <!-- Patrón de estrellas geométricas de Adviento -->
-    <g id="star">
-      <path d="M 0,-25 Q 3,-7 20,-20 Q 7,-3 25,0 Q 7,3 20,20 Q 3,7 0,25 Q -3,7 -20,20 Q -7,3 -25,0 Q -7,-3 -20,-20 Q -3,-7 0,-25 Z" fill="#6d4c9b" />
-    </g>
-    <g id="neonStar">
-      <path d="M 0,-18 Q 2,-5 15,-14 Q 5,-2 18,0 Q 5,2 15,14 Q 2,5 0,18 Q -2,5 -15,14 Q -5,2 -18,0 Q -5,-2 -15,-14 Q -2,-5 0,-18 Z" fill="#ff2a8d" />
-    </g>
+    <filter id="neon-blue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE57F" />
+      <stop offset="50%" stop-color="#FFD700" />
+      <stop offset="100%" stop-color="#FFA000" />
+    </linearGradient>
   </defs>
 
-  <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" fill="#ffffff" />
+  <!-- Background -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
 
-  <!-- Elementos decorativos de fondo (Adviento / Neón) -->
-  <g opacity="0.15">
-    <circle cx="540" cy="675" r="420" fill="none" stroke="#6d4c9b" stroke-width="2" stroke-dasharray="10 15" />
-    <circle cx="540" cy="675" r="350" fill="none" stroke="#ff2a8d" stroke-width="1.5" />
-    <circle cx="540" cy="675" r="490" fill="none" stroke="#00f0ff" stroke-width="1" />
-  </g>
+  <!-- Subtle Advent/Liturgical structural frame (clean geometric border) -->
+  <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.3" />
+  <rect x="85" y="85" width="910" height="1180" rx="12" fill="none" stroke="#2979FF" stroke-width="1" opacity="0.2" />
 
-  <!-- Estrellas y destellos de fondo -->
-  <use href="#star" x="300" y="350" transform="scale(0.8)" opacity="0.6"/>
-  <use href="#star" x="900" y="300" transform="scale(1.2)" opacity="0.4"/>
-  <use href="#star" x="200" y="850" transform="scale(0.6)" opacity="0.5"/>
-  <use href="#star" x="880" y="950" transform="scale(1)" opacity="0.7"/>
+  <!-- RESERVED BOTTOM AREA (Clean whitespace, no heavy elements below Y=750) -->
 
-  <!-- Neón Stars Background -->
-  <use href="#neonStar" x="380" y="240" filter="url(#neonGlow)" />
-  <use href="#neonStar" x="720" y="880" filter="url(#neonGlow)" />
-  <use href="#neonStar" x="250" y="700" filter="url(#neonGlow)" opacity="0.8" />
-  <use href="#neonStar" x="850" y="450" filter="url(#neonGlow)" opacity="0.8" />
-
-  <!-- Corona de Adviento abstracta flotante (Aro base) -->
-  <g transform="translate(540, 675)">
-    <!-- Hojas de la corona (estilizadas en tonos #6d4c9b y acentos neón) -->
-    <path d="M -320,0 C -320,180 -180,320 0,320 C 180,320 320,180 320,0 C 320,-180 180,-320 0,-320 C -180,-320 -320,-180 -320,0 Z" 
-          fill="none" stroke="url(#purpleGrad)" stroke-width="24" stroke-dasharray="40 20" opacity="0.3"/>
+  <!-- UPPER COMPOSITION AREA (Y: 100 to 700) -->
+  <g transform="translate(0, 40)">
     
-    <!-- Anillo neón cian brillante -->
-    <circle cx="0" cy="0" r="280" fill="none" stroke="#00f0ff" stroke-width="3" filter="url(#neonGlow)" opacity="0.7" />
-    <circle cx="0" cy="0" r="275" fill="none" stroke="#6d4c9b" stroke-width="4" opacity="0.8" />
-  </g>
+    <!-- Advent Wreath / Circle of Hope (Abstract Neon Rings) -->
+    <circle cx="540" cy="360" r="180" fill="none" stroke="#2979FF" stroke-width="2" opacity="0.4" filter="url(#neon-blue)" stroke-dasharray="8 6" />
+    <circle cx="540" cy="360" r="210" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.3" />
 
-  <!-- ILUSTRACIÓN CENTRAL: TERNURA (Madre/Padre abrazando a un niño - Estilo plano con líneas a color) -->
-  <g transform="translate(0, 50)">
-    
-    <!-- Aura / Resplandor de ternura tras las figuras -->
-    <circle cx="540" cy="630" r="220" fill="#ffedd0" opacity="0.6" />
-    <circle cx="540" cy="630" r="190" fill="none" stroke="#ff2a8d" stroke-width="3" stroke-dasharray="12 8" filter="url(#neonGlow)" />
-
-    <!-- Capa / Manto exterior (#6d4c9b) -->
-    <path d="M 340,850 C 340,680 420,580 540,580 C 660,580 740,680 740,850 C 740,920 680,950 540,950 C 400,950 340,920 340,850 Z" 
-          fill="url(#purpleGrad)" stroke="#3b2556" stroke-width="6" stroke-linejoin="round" />
-
-    <!-- Ropa interior / Detalles del manto -->
-    <path d="M 400,880 C 420,740 470,680 540,680 C 610,680 660,740 680,880 Z" 
-          fill="url(#darkPurple)" />
-
-    <!-- Brazo protector exterior -->
-    <path d="M 370,820 C 420,890 500,910 570,870 C 620,840 650,780 650,780" 
-          fill="none" stroke="#3b2556" stroke-width="6" stroke-linecap="round" />
-    <path d="M 370,820 C 420,890 500,910 570,870 C 620,840 650,780 650,780" 
-          fill="none" stroke="#ff2a8d" stroke-width="2" opacity="0.8" />
-
-    <!-- Figura del Niño (centro, acurrucado) -->
-    <g transform="translate(0, -10)">
-      <!-- Cuerpo del niño -->
-      <path d="M 460,760 C 460,690 500,650 540,650 C 580,650 620,690 620,760 C 620,810 580,830 540,830 C 500,830 460,810 460,760 Z" 
-            fill="#ffedd0" stroke="#3b2556" stroke-width="5" />
+    <!-- Radiant Star of Bethlehem / Coming of Christ (Center Focal Point) -->
+    <g transform="translate(540, 360)">
+      <!-- Outer rays -->
+      <path d="M0 -150 L15 0 L0 150 L-15 0 Z" fill="none" stroke="#00E5FF" stroke-width="2" filter="url(#neon-cyan)" />
+      <path d="M-150 0 L0 15 150 0 L0 -15 Z" fill="none" stroke="#00E5FF" stroke-width="2" filter="url(#neon-cyan)" />
       
-      <!-- Manto del niño con borde neón -->
-      <path d="M 450,730 C 470,660 510,640 540,640 C 570,640 610,660 630,730 C 630,770 600,790 540,790 C 480,790 450,770 450,730 Z" 
-            fill="#00f0ff" opacity="0.2" stroke="#00f0ff" stroke-width="3" filter="url(#neonGlow)" />
+      <!-- Diagonal rays (Magenta accent for Advent expectation/praise) -->
+      <path d="M-90 -90 L0 -10 L90 -90 L10 0 L90 90 L0 10 L-90 90 L-10 0 Z" fill="none" stroke="#FF007F" stroke-width="1.5" filter="url(#neon-magenta)" />
 
-      <!-- Cabeza del niño -->
-      <circle cx="540" cy="610" r="45" fill="url(#skinGrad)" stroke="#3b2556" stroke-width="5" />
-      
-      <!-- Cabello tierno del niño -->
-      <path d="M 495,600 C 500,565 530,555 550,565 C 575,565 585,590 585,610 C 560,590 520,590 495,600 Z" 
-            fill="#6d4c9b" />
-
-      <!-- Rostro perfil / cerrado en paz (líneas minimalistas) -->
-      <path d="M 525,612 Q 532,618 538,612" fill="none" stroke="#3b2556" stroke-width="3" stroke-linecap="round" />
-      <path d="M 555,615 Q 558,620 562,617" fill="none" stroke="#3b2556" stroke-width="2.5" stroke-linecap="round" />
-      <!-- Sonrisa sutil -->
-      <path d="M 542,628 Q 547,632 552,628" fill="none" stroke="#3b2556" stroke-width="2.5" stroke-linecap="round" />
-
-      <!-- Manita pequeña asomando -->
-      <circle cx="500" cy="720" r="14" fill="url(#skinGrad)" stroke="#3b2556" stroke-width="4" />
+      <!-- Central Golden Star (The Light / Incarnation) -->
+      <path d="M0 -70 L18 -18 L70 0 L18 18 L0 70 L-18 18 L-70 0 L-18 -18 Z" fill="url(#gold-grad)" filter="url(#gold-glow)" />
+      <circle cx="0" cy="0" r="12" fill="#FFFFFF" filter="url(#gold-glow)" />
     </g>
 
-    <!-- Cabeza del Adulto (inclinada con ternura hacia el niño) -->
-    <g transform="translate(0, -20)">
-      <circle cx="540" cy="490" r="65" fill="url(#skinGrad)" stroke="#3b2556" stroke-width="6" />
+    <!-- Ascending Praising Elements (Vertical motion symbolizing prayer, hope, and advent awakening) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left side ascending light trails -->
+      <path d="M380 480 C 360 420, 420 380, 400 300" fill="none" stroke="#2979FF" stroke-width="3" filter="url(#neon-blue)" />
+      <path d="M320 520 C 300 460, 360 420, 340 320" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.7" filter="url(#neon-cyan)" />
       
-      <!-- Cabello elegante fluyendo -->
-      <path d="M 475,480 C 475,410 520,380 570,400 C 610,420 615,480 615,520 C 590,460 550,440 500,470 Z" 
-            fill="url(#purpleGrad)" stroke="#3b2556" stroke-width="5" stroke-linejoin="round" />
-
-      <!-- Rostro inclinado (ojos cerrados contemplando con amor) -->
-      <!-- Ojo cerrado con pestañas -->
-      <path d="M 520,490 Q 532,502 545,492" fill="none" stroke="#3b2556" stroke-width="3.5" stroke-linecap="round" />
-      <path d="M 525,500 L 522,506" stroke="#3b2556" stroke-width="2.5" stroke-linecap="round" />
-      <path d="M 533,504 L 533,510" stroke="#3b2556" stroke-width="2.5" stroke-linecap="round" />
-      <path d="M 541,500 L 544,506" stroke="#3b2556" stroke-width="2.5" stroke-linecap="round" />
-
-      <!-- Nariz suave -->
-      <path d="M 552,508 Q 558,515 554,520" fill="none" stroke="#3b2556" stroke-width="3" stroke-linecap="round" />
-      <!-- Labios con sonrisa dulce y tierna -->
-      <path d="M 540,535 Q 550,542 560,536" fill="none" stroke="#3b2556" stroke-width="3" stroke-linecap="round" />
-
-      <!-- Rubor tierno en la mejilla -->
-      <circle cx="530" cy="520" r="12" fill="#ff2a8d" opacity="0.3" filter="url(#neonGlow)" />
+      <!-- Right side ascending light trails -->
+      <path d="M700 480 C 720 420, 660 380, 680 300" fill="none" stroke="#FF007F" stroke-width="3" filter="url(#neon-magenta)" />
+      <path d="M760 520 C 780 460, 720 420, 740 320" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.7" filter="url(#neon-blue)" />
     </g>
 
-    <!-- Manos protectoras sosteniendo -->
-    <g>
-      <!-- Mano izquierda -->
-      <path d="M 580,750 C 610,750 630,780 620,810 C 610,830 580,820 570,800 Z" 
-            fill="url(#skinGrad)" stroke="#3b2556" stroke-width="5" stroke-linejoin="round" />
-      <!-- Mano derecha -->
-      <path d="M 500,750 C 470,750 450,780 460,810 C 470,830 500,820 510,800 Z" 
-            fill="url(#skinGrad)" stroke="#3b2556" stroke-width="5" stroke-linejoin="round" />
+    <!-- Floating Minimalist Doves/Sparks of Hope (Symbol of Advent Joy) -->
+    <g fill="none" stroke-width="2" filter="url(#gold-glow)">
+      <!-- Small golden cross/star sparkles -->
+      <path d="M 450 180 L 450 200 M 440 190 L 460 190" stroke="url(#gold-grad)" stroke-width="3" />
+      <path d="M 630 160 L 630 176 M 622 168 L 638 168" stroke="url(#gold-grad)" stroke-width="2" />
+      <path d="M 540 120 L 540 134 M 533 127 L 547 127" stroke="url(#gold-grad)" stroke-width="2" />
     </g>
+
+    <!-- Minimalist Stylized Mountain / Earth expecting the dawn -->
+    <path d="M 250 560 L 400 440 L 540 520 L 680 430 L 830 560" fill="none" stroke="#2979FF" stroke-width="3" filter="url(#neon-blue)" opacity="0.8" />
+    <path d="M 320 580 L 450 490 L 540 550 L 630 480 L 760 580" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.5" />
+
   </g>
-
-  <!-- Elementos de luz de Adviento flotantes (Velas / Estrellas guía estilizadas) -->
-  <g transform="translate(540, 180)">
-    <!-- Gran Estrella de Adviento Superior con brillo neón -->
-    <path d="M 0,-60 Q 6,-15 45,-45 Q 15,-6 60,0 Q 15,6 45,45 Q 6,15 0,60 Q -6,15 -45,45 Q -15,6 -60,0 Q -15,-6 -45,-45 Q -6,-15 0,-60 Z" 
-          fill="#ff2a8d" filter="url(#neonGlow)" />
-    <path d="M 0,-60 Q 6,-15 45,-45 Q 15,-6 60,0 Q 15,6 45,45 Q 6,15 0,60 Q -6,15 -45,45 Q -15,6 -60,0 Q -15,-6 -45,-45 Q -6,-15 0,-60 Z" 
-          fill="#ffffff" stroke="#3b2556" stroke-width="4" />
-    <circle cx="0" cy="0" r="10" fill="#00f0ff" filter="url(#neonGlow)" />
-  </g>
-
-  <!-- Pequeños detalles lumínicos flotantes (Destellos neón y morados) -->
-  <g>
-    <!-- Destello izquierdo -->
-    <path d="M 280,480 L 280,520 M 260,500 L 300,500" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" filter="url(#neonGlow)" />
-    <circle cx="280" cy="500" r="4" fill="#ffffff" />
-
-    <!-- Destello derecho -->
-    <path d="M 800,580 L 800,620 M 780,600 L 820,600" stroke="#ff2a8d" stroke-width="4" stroke-linecap="round" filter="url(#neonGlow)" />
-    <circle cx="800" cy="600" r="4" fill="#ffffff" />
-
-    <!-- Destello inferior izquierdo -->
-    <path d="M 350,1000 L 350,1030 M 335,1015 L 365,1015" stroke="#6d4c9b" stroke-width="3" stroke-linecap="round" />
-    
-    <!-- Destello inferior derecho -->
-    <path d="M 750,1050 L 750,1080 M 735,1065 L 765,1065" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" filter="url(#neonGlow)" />
-  </g>
-
-  <!-- Rayos de luz cenitales sutiles (Adviento: La luz en la oscuridad) -->
-  <g opacity="0.08" stroke="#00f0ff" stroke-width="3">
-    <line x1="540" y1="180" x2="340" y2="600" />
-    <line x1="540" y1="180" x2="440" y2="600" />
-    <line x1="540" y1="180" x2="640" y2="600" />
-    <line x1="540" y1="180" x2="740" y2="600" />
-  </g>
-
-  <!-- Marco interior elegante con líneas a color y esquinas neón -->
-  <g>
-    <rect x="70" y="70" width="940" height="1210" fill="none" stroke="#6d4c9b" stroke-width="3" stroke-dasharray="20 15" opacity="0.5" />
-    <!-- Esquinas neón acentuadas -->
-    <path d="M 70,120 L 70,70 L 120,70" fill="none" stroke="#ff2a8d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)" />
-    <path d="M 1010,120 L 1010,70 L 960,70" fill="none" stroke="#00f0ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)" />
-    <path d="M 70,1230 L 70,1280 L 120,1280" fill="none" stroke="#00f0ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)" />
-    <path d="M 1010,1230 L 1010,1280 L 960,1280" fill="none" stroke="#ff2a8d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)" />
-  </g>
-
 </svg>

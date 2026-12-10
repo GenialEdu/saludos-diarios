@@ -1,212 +1,145 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
-    <!-- Gradientes de Adviento (Morados y Neones) -->
-    <linearGradient id="deepPlum" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4a326c"/>
-      <stop offset="100%" stop-color="#2c1d42"/>
-    </linearGradient>
-
-    <linearGradient id="adventViolet" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6d4c9b"/>
-      <stop offset="100%" stop-color="#9575cd"/>
-    </linearGradient>
-
-    <!-- Neones contrastantes para la Esperanza -->
-    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00ffff"/>
-      <stop offset="100%" stop-color="#00bcd4"/>
-    </linearGradient>
-
-    <linearGradient id="neonLime" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#aeea00"/>
-      <stop offset="100%" stop-color="#64dd17"/>
-    </linearGradient>
-
-    <linearGradient id="neonMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff00ff"/>
-      <stop offset="100%" stop-color="#ff4081"/>
-    </linearGradient>
-
-    <linearGradient id="flameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
-      <stop offset="0%" stop-color="#ff9100"/>
-      <stop offset="40%" stop-color="#ffea00"/>
-      <stop offset="100%" stop-color="#ffffff"/>
-    </linearGradient>
-
-    <!-- Filtros de brillo (Glow) para efectos neón -->
-    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+    <!-- Glow Filters -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
       <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
 
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="25" result="blur"/>
-      <feComponentTransfer>
-        <feFuncA type="linear" slope="0.3"/>
-      </feComponentTransfer>
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="18" result="blur2" />
       <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
+    
+    <filter id="neon-glow-gold" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur stdDeviation="12" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE57F" />
+      <stop offset="50%" stop-color="#FFC107" />
+      <stop offset="100%" stop-color="#FFA000" />
+    </linearGradient>
+
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA" />
+      <stop offset="100%" stop-color="#00E5FF" />
+    </linearGradient>
+
+    <linearGradient id="magentaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8BBD0" />
+      <stop offset="100%" stop-color="#FF007F" />
+    </linearGradient>
   </defs>
 
-  <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" fill="#ffffff"/>
+  <!-- Clean White Background -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
 
-  <!-- Halo de luz ambiental (Esperanza) -->
-  <circle cx="540" cy="580" r="350" fill="url(#adventViolet)" opacity="0.08" filter="url(#softGlow)"/>
-  <circle cx="540" cy="580" r="200" fill="url(#neonCyan)" opacity="0.06" filter="url(#softGlow)"/>
+  <!-- Subtle Geometric Frame (Safe margins: >70px, upper half focused) -->
+  <g fill="none" stroke-width="2" opacity="0.8">
+    <!-- Outer thin border -->
+    <rect x="75" y="75" width="930" height="1200" rx="16" stroke="#00E5FF" opacity="0.3" />
+    <!-- Inner corner accents (Advent/Testimony focus) -->
+    <path d="M 115 135 L 115 115 L 135 115" stroke="#00E5FF" filter="url(#neon-glow-cyan)" />
+    <path d="M 965 135 L 965 115 L 945 115" stroke="#00E5FF" filter="url(#neon-glow-cyan)" />
+    <path d="M 115 700 L 115 720 L 135 720" stroke="#FF007F" opacity="0.5" />
+    <path d="M 965 700 L 965 720 L 945 720" stroke="#FF007F" opacity="0.5" />
+  </g>
 
-  <!-- Grupo Principal Centrado -->
-  <g transform="translate(0, 40)">
-    
-    <!-- Corona de Adviento Estilizada (Geometría Plana) -->
-    <!-- Hojas de laurel/abeto abstractas con tonos #6d4c9b y acentos neón -->
-    <g id="adventWreath">
-      <!-- Círculo base de la corona -->
-      <path d="M 340,750 A 220,220 0 1,1 740,750 A 220,220 0 1,1 340,750 Z" 
-            fill="none" stroke="url(#adventViolet)" stroke-width="48" stroke-linecap="round" opacity="0.9"/>
+  <!-- Central Visual Group (Advent Testimony: The Lamp/Witness Light & Morning Star) -->
+  <g transform="translate(540, 390)">
+
+    <!-- Background radiating Advent rays -->
+    <g stroke-width="1.5" opacity="0.4">
+      <line x1="0" y1="0" x2="0" y2="-240" stroke="#00E5FF" filter="url(#neon-glow-cyan)" />
+      <line x1="0" y1="0" x2="170" y2="-170" stroke="#FF007F" filter="url(#neon-glow-magenta)" />
+      <line x1="0" y1="0" x2="-170" y2="-170" stroke="#FF007F" filter="url(#neon-glow-magenta)" />
+      <line x1="0" y1="0" x2="240" y2="0" stroke="#FFC107" filter="url(#neon-glow-gold)" />
+      <line x1="0" y1="0" x2="-240" y2="0" stroke="#FFC107" filter="url(#neon-glow-gold)" />
+      <line x1="0" y1="0" x2="170" y2="120" stroke="#00E5FF" opacity="0.5" />
+      <line x1="0" y1="0" x2="-170" y2="120" stroke="#00E5FF" opacity="0.5" />
+    </g>
+
+    <!-- The Morning Star (Symbol of Christ, the true Light / Testimony) -->
+    <g transform="translate(0, -170)" filter="url(#neon-glow-gold)">
+      <path d="M 0 -35 L 8 -8 L 35 0 L 8 8 L 0 35 L -8 8 L -35 0 L -8 -8 Z" fill="url(#goldGrad)" />
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+
+    <!-- Testimonial Flame / Lamp of Witness (Heralding Advent) -->
+    <g transform="translate(0, -30)">
+      <!-- Outer Flame (Cyan Neon) -->
+      <path d="M 0 -110 C 45 -60, 55 -10, 30 30 C 15 50, -15 50, -30 30 C -55 -10, -45 -60, 0 -110 Z" 
+            fill="none" stroke="#00E5FF" stroke-width="4" filter="url(#neon-glow-cyan)" />
       
-      <!-- Anillo interno de contraste neón cian -->
-      <path d="M 360,750 A 200,200 0 1,0 720,750 A 200,200 0 1,0 360,750 Z" 
-            fill="none" stroke="url(#neonCyan)" stroke-width="3" stroke-dasharray="12,18" opacity="0.7"/>
+      <!-- Inner Flame (Magenta Neon) -->
+      <path d="M 0 -80 C 30 -40, 35 -5, 20 20 C 10 35, -10 35, -20 20 C -35 -5, -30 -40, 0 -80 Z" 
+            fill="none" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)" />
 
-      <!-- Hojas estilizadas y brotes de esperanza (Patrón circular) -->
-      <!-- Par 1 (Superior) -->
-      <path d="M 540,510 C 510,480 470,490 490,520 C 510,550 540,530 540,510 Z" fill="url(#neonLime)" opacity="0.85"/>
-      <path d="M 540,510 C 570,480 610,490 590,520 C 570,550 540,530 540,510 Z" fill="url(#adventViolet)"/>
-
-      <!-- Par 2 (Derecha Superior) -->
-      <path d="M 680,600 C 700,570 740,590 730,620 C 720,650 680,630 680,600 Z" fill="url(#neonMagenta)" opacity="0.8"/>
-      <path d="M 660,650 C 690,630 710,660 690,680 C 670,700 650,670 660,650 Z" fill="url(#neonLime)"/>
-
-      <!-- Par 3 (Derecha Inferior) -->
-      <path d="M 720,770 C 750,770 770,810 740,820 C 710,830 700,790 720,770 Z" fill="url(#adventViolet)"/>
-      <path d="M 670,850 C 700,870 710,910 680,900 C 650,890 650,850 670,850 Z" fill="url(#neonCyan)" opacity="0.9"/>
-
-      <!-- Par 4 (Izquierda Superior) -->
-      <path d="M 400,600 C 380,570 340,590 350,620 C 360,650 400,630 400,600 Z" fill="url(#neonCyan)" opacity="0.85"/>
-      <path d="M 420,650 C 390,630 370,660 390,680 C 410,700 430,670 420,650 Z" fill="url(#adventViolet)"/>
-
-      <!-- Par 5 (Izquierda Inferior) -->
-      <path d="M 360,770 C 330,770 310,810 340,820 C 370,830 380,790 360,770 Z" fill="url(#neonLime)"/>
-      <path d="M 410,850 C 380,870 370,910 400,900 C 430,890 430,850 410,850 Z" fill="url(#neonMagenta)" opacity="0.8"/>
-
-      <!-- Detalles botánicos geométricos (Líneas finas a color) -->
-      <g fill="none" stroke-width="3" stroke-linecap="round">
-        <path d="M 540,530 L 540,460" stroke="url(#neonCyan)" filter="url(#neonGlow)"/>
-        <path d="M 700,680 L 750,650" stroke="url(#neonMagenta)" filter="url(#neonGlow)"/>
-        <path d="M 380,680 L 330,650" stroke="url(#neonLime)"/>
-        <path d="M 690,830 L 740,860" stroke="url(#neonLime)"/>
-        <path d="M 390,830 L 340,860" stroke="url(#neonCyan)" filter="url(#neonGlow)"/>
-      </g>
+      <!-- Core Flame (Gold Accent) -->
+      <path d="M 0 -45 C 15 -20, 18 0, 10 12 C 5 20, -5 20, -10 12 C -18 0, -15 -20, 0 -45 Z" 
+            fill="url(#goldGrad)" opacity="0.9" filter="url(#neon-glow-gold)" />
     </g>
 
-    <!-- Las Cuatro Velas de Adviento (Estilo Plano Realista con Líneas Definidas) -->
-    <g id="candles">
-      <!-- Vela 1 (Izquierda Extrema - Morada) -->
-      <g transform="translate(390, 560)">
-        <rect x="-18" y="0" width="36" height="150" rx="4" fill="url(#deepPlum)" stroke="#2c1d42" stroke-width="3"/>
-        <line x1="-18" y1="30" x2="18" y2="30" stroke="url(#neonMagenta)" stroke-width="2" opacity="0.5"/>
-        <line x1="-18" y1="90" x2="18" y2="90" stroke="url(#neonMagenta)" stroke-width="2" opacity="0.5"/>
-        <!-- Mecha -->
-        <line x1="0" y1="0" x2="0" y2="-12" stroke="#2c1d42" stroke-width="3" stroke-linecap="round"/>
-        <!-- Llama (Esperanza encendida) -->
-        <path d="M 0,-12 C -12,-30 0,-50 0,-60 C 0,-50 12,-30 0,-12 Z" fill="url(#flameGrad)" filter="url(#neonGlow)"/>
-        <path d="M 0,-18 C -6,-28 0,-40 0,-48 C 0,-40 6,-28 0,-18 Z" fill="#ffffff" opacity="0.8"/>
-      </g>
+    <!-- The Lamp Stand / Witness Pillar -->
+    <g transform="translate(0, 45)">
+      <!-- Lamp Bowl -->
+      <path d="M -55 0 L 55 0 C 65 30, 40 55, 0 55 C -40 55, -65 30, -55 0 Z" 
+            fill="none" stroke="#00E5FF" stroke-width="3.5" filter="url(#neon-glow-cyan)" />
+      <ellipse cx="0" cy="0" rx="55" ry="12" fill="none" stroke="#FF007F" stroke-width="2.5" filter="url(#neon-glow-magenta)" />
 
-      <!-- Vela 2 (Izquierda Centro - Morada) -->
-      <g transform="translate(465, 480)">
-        <rect x="-18" y="0" width="36" height="150" rx="4" fill="url(#adventViolet)" stroke="#4a326c" stroke-width="3"/>
-        <line x1="-18" y1="40" x2="18" y2="40" stroke="url(#neonCyan)" stroke-width="2" opacity="0.6"/>
-        <line x1="-18" y1="100" x2="18" y2="100" stroke="url(#neonCyan)" stroke-width="2" opacity="0.6"/>
-        <line x1="0" y1="0" x2="0" y2="-12" stroke="#2c1d42" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 0,-12 C -12,-30 0,-50 0,-60 C 0,-50 12,-30 0,-12 Z" fill="url(#flameGrad)" filter="url(#neonGlow)"/>
-        <path d="M 0,-18 C -6,-28 0,-40 0,-48 C 0,-40 6,-28 0,-18 Z" fill="#ffffff" opacity="0.8"/>
-      </g>
+      <!-- Stem -->
+      <rect x="-8" y="55" width="16" height="70" rx="4" 
+            fill="none" stroke="#00E5FF" stroke-width="3" filter="url(#neon-glow-cyan)" />
 
-      <!-- Vela 3 (Derecha Centro - Rosa/Magenta Neón - Gaudete) -->
-      <g transform="translate(615, 480)">
-        <rect x="-18" y="0" width="36" height="150" rx="4" fill="url(#neonMagenta)" stroke="#b50066" stroke-width="3"/>
-        <line x1="-18" y1="50" x2="18" y2="50" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
-        <line x1="-18" y1="110" x2="18" y2="110" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
-        <line x1="0" y1="0" x2="0" y2="-12" stroke="#660033" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 0,-12 C -12,-30 0,-50 0,-60 C 0,-50 12,-30 0,-12 Z" fill="url(#flameGrad)" filter="url(#neonGlow)"/>
-        <path d="M 0,-18 C -6,-28 0,-40 0,-48 C 0,-40 6,-28 0,-18 Z" fill="#ffffff" opacity="0.8"/>
-      </g>
-
-      <!-- Vela 4 (Derecha Extrema - Morada) -->
-      <g transform="translate(690, 560)">
-        <rect x="-18" y="0" width="36" height="150" rx="4" fill="url(#deepPlum)" stroke="#2c1d42" stroke-width="3"/>
-        <line x1="-18" y1="30" x2="18" y2="30" stroke="url(#neonCyan)" stroke-width="2" opacity="0.5"/>
-        <line x1="-18" y1="90" x2="18" y2="90" stroke="url(#neonCyan)" stroke-width="2" opacity="0.5"/>
-        <line x1="0" y1="0" x2="0" y2="-12" stroke="#2c1d42" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 0,-12 C -12,-30 0,-50 0,-60 C 0,-50 12,-30 0,-12 Z" fill="url(#flameGrad)" filter="url(#neonGlow)"/>
-        <path d="M 0,-18 C -6,-28 0,-40 0,-48 C 0,-40 6,-28 0,-18 Z" fill="#ffffff" opacity="0.8"/>
-      </g>
+      <!-- Base -->
+      <path d="M -60 125 L 60 125 C 70 145, 45 155, 0 155 C -45 155, -70 145, -60 125 Z" 
+            fill="none" stroke="#FF007F" stroke-width="3.5" filter="url(#neon-glow-magenta)" />
+      <ellipse cx="0" cy="125" rx="60" ry="10" fill="none" stroke="#00E5FF" stroke-width="2" />
     </g>
 
-    <!-- Elemento Central de Luz / Estrella de la Esperanza (The Dawn / Luz Radiante) -->
-    <g id="hopeStar" transform="translate(540, 260)">
-      <!-- Rayos de luz geométrica de fondo -->
-      <g stroke="url(#neonCyan)" stroke-width="2" opacity="0.5">
-        <line x1="0" y1="-120" x2="0" y2="120" />
-        <line x1="-120" y1="0" x2="120" y2="0" />
-        <line x1="-85" y1="-85" x2="85" y2="85" />
-        <line x1="-85" y1="85" x2="85" y2="-85" />
-      </g>
-
-      <!-- Resplandor central -->
-      <circle cx="0" cy="0" r="60" fill="url(#adventViolet)" opacity="0.2" filter="url(#softGlow)"/>
-
-      <!-- Estrella de Belén / Esperanza de 8 puntas (Estilo Plano con Líneas a Color) -->
-      <path d="M 0,-80 
-               C 8,-30 30,-8 80,0 
-               C 30,8 8,30 0,80 
-               C -8,30 -30,8 -80,0 
-               C -30,-8 -8,-30 0,-80 Z" 
-            fill="url(#neonCyan)" filter="url(#neonGlow)" stroke="#ffffff" stroke-width="2"/>
-
-      <!-- Núcleo brillante de la estrella -->
-      <path d="M 0,-40 
-               C 4,-15 15,-4 40,0 
-               C 15,4 4,15 0,40 
-               C -4,15 -15,4 -40,0 
-               C -15,-4 -4,-15 0,-40 Z" 
-            fill="#ffffff"/>
-            
-      <!-- Anillos concéntricos de luz expansiva -->
-      <circle cx="0" cy="0" r="110" fill="none" stroke="url(#neonLime)" stroke-width="2" opacity="0.6" stroke-dasharray="8,12"/>
-      <circle cx="0" cy="0" r="140" fill="none" stroke="url(#adventViolet)" stroke-width="1.5" opacity="0.4"/>
+    <!-- Floating Witness Sparks (Faith / Light spreading) -->
+    <g fill="url(#goldGrad)" filter="url(#neon-glow-gold)">
+      <circle cx="-110" cy="-60" r="4" />
+      <circle cx="120" cy="-40" r="5" />
+      <circle cx="-90" cy="40" r="3" />
+      <circle cx="105" cy="50" r="4.5" />
+      <circle cx="-130" cy="-10" r="2.5" />
+      <circle cx="135" cy="-10" r="3" />
     </g>
 
-    <!-- Rayos de Esperanza Descendentes (Líneas finas diagonales elegantes) -->
-    <g stroke-width="2" stroke-linecap="round" opacity="0.7">
-      <line x1="540" y1="420" x2="540" y2="480" stroke="url(#neonCyan)" filter="url(#neonGlow)"/>
-      <line x1="480" y1="420" x2="420" y2="480" stroke="url(#neonLime)" />
-      <line x1="600" y1="420" x2="660" y2="480" stroke="url(#neonMagenta)" filter="url(#neonGlow)"/>
-    </g>
-
-    <!-- Partículas flotantes de luz (Destellos de Adviento) -->
-    <g id="sparkles">
-      <circle cx="300" cy="350" r="4" fill="url(#neonCyan)" filter="url(#neonGlow)"/>
-      <circle cx="780" cy="320" r="5" fill="url(#neonMagenta)" filter="url(#neonGlow)"/>
-      <circle cx="220" cy="650" r="3" fill="url(#neonLime)"/>
-      <circle cx="860" cy="620" r="4" fill="url(#neonCyan)" filter="url(#neonGlow)"/>
-      <circle cx="270" cy="850" r="5" fill="url(#adventViolet)"/>
-      <circle cx="810" cy="880" r="3" fill="url(#neonLime)"/>
-      
-      <!-- Pequeñas cruces estelares decorativas -->
-      <path d="M 250,480 L 250,500 M 240,490 L 260,490" stroke="url(#neonCyan)" stroke-width="2" opacity="0.8"/>
-      <path d="M 830,460 L 830,480 M 820,470 L 840,470" stroke="url(#neonMagenta)" stroke-width="2" opacity="0.8"/>
-      <path d="M 340,300 L 340,316 M 332,308 L 348,308" stroke="url(#neonLime)" stroke-width="2" opacity="0.8"/>
-      <path d="M 740,280 L 740,296 M 732,288 L 748,288" stroke="url(#neonCyan)" stroke-width="2" opacity="0.8"/>
+    <!-- Subtle cross watermark behind the flame -->
+    <g stroke="#00E5FF" stroke-width="1.5" opacity="0.25">
+      <line x1="0" y1="-180" x2="0" y2="120" />
+      <line x1="-70" y1="-40" x2="70" y2="-40" />
     </g>
 
   </g>
+
+  <!-- Bottom transition line separating visual area from the RESERVED text area -->
+  <line x1="140" y1="780" x2="940" y2="780" stroke="#00E5FF" stroke-width="1.5" opacity="0.3" filter="url(#neon-glow-cyan)" />
+
+  <!-- Small ornamental anchor at the bottom center of the visual section -->
+  <g transform="translate(540, 780)" fill="url(#goldGrad)" filter="url(#neon-glow-gold)">
+    <circle cx="0" cy="0" r="5" />
+    <path d="M -15 0 L 0 -10 L 15 0 L 0 10 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" />
+  </g>
+
 </svg>

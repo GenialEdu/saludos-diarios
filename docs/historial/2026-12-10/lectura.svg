@@ -1,138 +1,162 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
-  <!-- Definiciones de estilos y gradientes -->
   <defs>
-    <!-- Gradientes neón combinados con la base #6d4c9b -->
-    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#b17eff" />
-      <stop offset="100%" stop-color="#6d4c9b" />
-    </linearGradient>
-    
-    <linearGradient id="neonCyan" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f2fe" />
-      <stop offset="100%" stop-color="#4facfe" />
+    <!-- Brillos y gradientes estilo neón -->
+    <radialGradient id="bgGlow" cx="50%" cy="32%" r="50%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.08"/>
+      <stop offset="60%" stop-color="#3b00ff" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#0066ff"/>
     </linearGradient>
 
-    <linearGradient id="neonPink" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ff007f" />
-      <stop offset="100%" stop-color="#6d4c9b" />
+    <linearGradient id="neonMagenta" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff007f"/>
+      <stop offset="50%" stop-color="#ff33cc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
     </linearGradient>
 
-    <linearGradient id="pathGrad" x1="50% " y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#f3ebff" />
-      <stop offset="100%" stop-color="#e2ccff" />
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffdf73"/>
+      <stop offset="100%" stop-color="#cca13b"/>
     </linearGradient>
 
-    <!-- Filtro de brillo suave para efecto neón -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="8" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <!-- Filtro de brillo suave para simular luz de neón -->
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
   </defs>
 
-  <!-- Fondo blanco puro -->
-  <rect width="1080" height="1350" fill="#ffffff" />
+  <!-- Fondo blanco puro (requisito) -->
+  <rect width="1080" height="1350" fill="#ffffff"/>
 
-  <!-- Elementos de fondo / Atmósfera de Adviento (Círculos concéntricos sutiles y estrellas minimalistas) -->
-  <g opacity="0.15">
-    <circle cx="540" cy="550" r="450" fill="none" stroke="#6d4c9b" stroke-width="2" stroke-dasharray="10 15" />
-    <circle cx="540" cy="550" r="350" fill="none" stroke="#6d4c9b" stroke-width="1.5" />
-    <circle cx="540" cy="550" r="250" fill="none" stroke="#6d4c9b" stroke-width="1" />
-  </g>
+  <!-- Luminosidad ambiental superior (Adviento / esperanza) -->
+  <circle cx="540" cy="430" r="450" fill="url(#bgGlow)"/>
 
-  <!-- Estrellas / Luces de Adviento superiores -->
-  <g filter="url(#glow)">
-    <!-- Estrella principal superior -->
-    <path d="M540 120 L555 170 L605 185 L555 200 L540 250 L525 200 L475 185 L525 170 Z" fill="url(#neonCyan)" />
-    <circle cx="540" cy="185" r="8" fill="#ffffff" />
-
-    <!-- Estrellas secundarias -->
-    <path d="M300 250 L308 275 L333 283 L308 291 L300 316 L292 291 L267 283 L292 275 Z" fill="url(#neonPink)" opacity="0.8" />
-    <path d="M780 250 L788 275 L813 283 L788 291 L780 316 L772 291 L747 283 L772 275 Z" fill="url(#neonPink)" opacity="0.8" />
-  </g>
-
-  <!-- Paisaje de colinas estilizadas (Ilustración plana) -->
+  <!-- MARCO GEOMÉTRICO SAGRADO (Líneas finas, limpias, alejadas de los bordes) -->
   <g>
-    <!-- Colina lejana izquierda -->
-    <path d="M -50 850 Q 250 650 540 750 Q 830 850 1130 700 L 1130 1350 L -50 1350 Z" fill="#f8f4ff" />
-    <!-- Colina media -->
-    <path d="M -50 950 Q 300 750 650 900 Q 950 1050 1130 850 L 1130 1350 L -50 1350 Z" fill="#ede1ff" />
-    <!-- Colina cercana -->
-    <path d="M -50 1100 Q 400 900 800 1050 Q 1000 1120 1130 1020 L 1130 1350 L -50 1350 Z" fill="#dfccff" opacity="0.6" />
-  </g>
-
-  <!-- El Camino (Elemento central) -->
-  <g>
-    <!-- Sombra del camino -->
-    <path d="M 500 1350 C 510 1100 520 950 535 750 C 545 600 520 400 540 185" fill="none" stroke="#d0bfff" stroke-width="120" stroke-linecap="round" opacity="0.4" />
-    <!-- Camino principal -->
-    <path d="M 500 1350 C 510 1100 520 950 535 750 C 545 600 520 400 540 185" fill="none" stroke="url(#pathGrad)" stroke-width="100" stroke-linecap="round" />
+    <!-- Marco exterior -->
+    <rect x="80" y="80" width="920" height="1190" rx="16" fill="none" stroke="#00f3ff" stroke-width="1.5" stroke-opacity="0.3"/>
+    <!-- Marco interior superior (reserva la mitad inferior libre de líneas densas) -->
+    <rect x="110" y="110" width="860" height="600" rx="8" fill="none" stroke="#ff007f" stroke-width="1" stroke-opacity="0.2"/>
     
-    <!-- Líneas de color y neón que guían el camino (Ribetes contrastantes) -->
-    <!-- Borde izquierdo del camino (Neón Cian) -->
-    <path d="M 450 1350 C 460 1100 470 950 485 750 C 495 600 470 400 490 185" fill="none" stroke="url(#neonCyan)" stroke-width="4" stroke-linecap="round" filter="url(#glow)" />
+    <!-- Esquinas ornamentales discretas -->
+    <path d="M 80 140 L 80 80 L 140 80" fill="none" stroke="#cca13b" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 1000 140 L 1000 80 L 940 80" fill="none" stroke="#cca13b" stroke-width="2" stroke-opacity="0.7"/>
+    <path d="M 80 680 L 80 740 L 140 740" fill="none" stroke="#cca13b" stroke-width="2" stroke-opacity="0.4"/>
+    <path d="M 1000 680 L 1000 740 L 940 740" fill="none" stroke="#cca13b" stroke-width="2" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- SÍMBOLO PRINCIPAL DE ADVIENTO Y ESPERANZA: 
+       La Corona de Adviento integrada con la Estrella de Belén y la Luz Creciente -->
+  <g transform="translate(540, 420)">
     
-    <!-- Borde derecho del camino (Neón Rosa) -->
-    <path d="M 550 1350 C 560 1100 570 950 585 750 C 595 600 570 400 590 185" fill="none" stroke="url(#neonPink)" stroke-width="4" stroke-linecap="round" filter="url(#glow)" />
+    <!-- Aura de la Estrella (Cian Neón) -->
+    <circle cx="0" cy="-60" r="120" fill="none" stroke="#00f3ff" stroke-width="1" stroke-opacity="0.4" filter="url(#softGlow)"/>
+    <circle cx="0" cy="-60" r="80" fill="none" stroke="#00f3ff" stroke-width="2" stroke-opacity="0.6"/>
 
-    <!-- Línea central punteada de guía (Estilo elegante) -->
-    <path d="M 500 1350 C 510 1100 520 950 535 750 C 545 600 520 400 540 185" fill="none" stroke="#6d4c9b" stroke-width="3" stroke-dasharray="16 24" stroke-linecap="round" />
-  </g>
-
-  <!-- Elementos laterales: Abetos/Pinos estilizados (Tradicionales de invierno/Adviento) -->
-  <!-- Grupo izquierdo -->
-  <g stroke="#6d4c9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Pinho 1 -->
-    <polygon points="200,950 170,1020 230,1020" fill="#f3ebff" />
-    <polygon points="200,900 160,970 240,970" fill="#e2ccff" />
-    <line x1="200" y1="1020" x2="200" y2="1050" />
-
-    <!-- Pinho 2 (Más grande, con acento neón) -->
-    <polygon points="120,1050 80,1130 160,1130" fill="#f3ebff" />
-    <polygon points="120,980 70,1060 170,1060" fill="#ede1ff" />
-    <polygon points="120,910 60,990 180,990" fill="#dfccff" />
-    <line x1="120" y1="1130" x2="120" y2="1170" stroke-width="4" />
-    <!-- Brillo neón en pino -->
-    <path d="M 120 910 L 180 990" stroke="url(#neonCyan)" stroke-width="3" filter="url(#glow)" />
-
-    <!-- Grupo derecho -->
-    <!-- Pino 3 -->
-    <polygon points="880,900 840,980 920,980" fill="#e2ccff" />
-    <polygon points="880,840 820,915 940,915" fill="#f3ebff" />
-    <line x1="880" y1="980" x2="880" y2="1020" />
-
-    <!-- Pino 4 -->
-    <polygon points="960,1020 920,1100 1000,1100" fill="#f3ebff" />
-    <polygon points="960,950 900,1030 1020,1030" fill="#ede1ff" />
-    <line x1="960" y1="1100" x2="960" y2="1140" stroke-width="4" />
-    <!-- Brillo neón en pino -->
-    <path d="M 960 950 L 1020 1030" stroke="url(#neonPink)" stroke-width="3" filter="url(#glow)" />
-  </g>
-
-  <!-- Luces / Farolillos flotantes de Adviento a lo largo del camino (Simbolizando la espera y la luz) -->
-  <g filter="url(#glow)">
-    <!-- Farolillo 1 -->
-    <g transform="translate(420, 750)">
-      <line x1="0" y1="-40" x2="0" y2="0" stroke="#6d4c9b" stroke-width="3" />
-      <circle cx="0" cy="0" r="16" fill="url(#neonCyan)" />
-      <circle cx="0" cy="0" r="6" fill="#ffffff" />
+    <!-- La Estrella de Belén (Guía de Esperanza) -->
+    <g filter="url(#neonGlow)">
+      <!-- Rayos principales -->
+      <path d="M 0 -160 L 15 -60 L 110 -60 L 25 -15 L 55 75 L 0 20 L -55 75 L -25 -15 L -110 -60 L -15 -60 Z" fill="url(#neonCyan)"/>
+      <!-- Rayos secundarios dorados -->
+      <path d="M 0 -110 L 8 -50 L 70 -50 L 18 -15 L 38 45 L 0 10 L -38 45 L -18 -15 L -70 -50 L -8 -50 Z" fill="url(#goldAcc)" opacity="0.9"/>
     </g>
 
-    <!-- Farolillo 2 -->
-    <g transform="translate(640, 500)">
-      <line x1="0" y1="-40" x2="0" y2="0" stroke="#6d4c9b" stroke-width="3" />
-      <circle cx="0" cy="0" r="20" fill="url(#neonPink)" />
-      <circle cx="0" cy="0" r="8" fill="#ffffff" />
-    </g>
+    <!-- Haz de luz descendente (Esperanza que llega) -->
+    <polygon points="-30,30 30,30 90,260 -90,260" fill="url(#bgGlow)"/>
+    <line x1="0" y1="20" x2="0" y2="280" stroke="#00f3ff" stroke-width="2" stroke-dasharray="8 8" stroke-opacity="0.6"/>
 
-    <!-- Farolillo 3 -->
-    <g transform="translate(440, 320)">
-      <line x1="0" y1="-40" x2="0" y2="0" stroke="#6d4c9b" stroke-width="3" />
-      <circle cx="0" cy="0" r="24" fill="url(#neonPurple)" />
-      <circle cx="0" cy="0" r="10" fill="#ffffff" />
+    <!-- Corona de Adviento (Anillo base de hojas estilizadas) -->
+    <g transform="translate(0, 220)">
+      <!-- Anillo base cian/magenta -->
+      <ellipse cx="0" cy="0" rx="220" ry="60" fill="none" stroke="#ff007f" stroke-width="3" filter="url(#neonGlow)" stroke-opacity="0.7"/>
+      <ellipse cx="0" cy="0" rx="200" ry="50" fill="none" stroke="#00f3ff" stroke-width="2" stroke-opacity="0.5"/>
+
+      <!-- Cuatro Velas de Adviento (3 Magenta/Esperanza y 1 Cian/Gaudete o Luz) -->
+      <!-- Vela 1 (Izquierda extrema) -->
+      <g transform="translate(-150, -35)">
+        <rect x="-12" y="-50" width="24" height="60" rx="3" fill="#ffffff" stroke="#ff007f" stroke-width="2"/>
+        <ellipse cx="0" cy="-50" rx="12" ry="4" fill="#ff007f"/>
+        <!-- Llama neón -->
+        <path d="M 0 -55 C -8 -75 0 -95 0 -105 C 0 -95 8 -75 0 -55 Z" fill="url(#neonCyan)" filter="url(#neonGlow)"/>
+        <path d="M 0 -60 C -4 -72 0 -85 0 -90 C 0 -85 4 -72 0 -60 Z" fill="#ffffff"/>
+      </g>
+
+      <!-- Vela 2 (Izquierda centro) -->
+      <g transform="translate(-50, -15)">
+        <rect x="-12" y="-60" width="24" height="70" rx="3" fill="#ffffff" stroke="#ff007f" stroke-width="2"/>
+        <ellipse cx="0" cy="-60" rx="12" ry="4" fill="#ff007f"/>
+        <!-- Llama neón -->
+        <path d="M 0 -65 C -8 -85 0 -105 0 -115 C 0 -105 8 -85 0 -65 Z" fill="url(#neonCyan)" filter="url(#neonGlow)"/>
+        <path d="M 0 -70 C -4 -82 0 -95 0 -100 C 0 -95 4 -82 0 -70 Z" fill="#ffffff"/>
+      </g>
+
+      <!-- Vela 3 (Derecha centro - Acento Dorado/Cian) -->
+      <g transform="translate(50, -15)">
+        <rect x="-12" y="-60" width="24" height="70" rx="3" fill="#ffffff" stroke="#00f3ff" stroke-width="2"/>
+        <ellipse cx="0" cy="-60" rx="12" ry="4" fill="#00f3ff"/>
+        <!-- Llama neón -->
+        <path d="M 0 -65 C -8 -85 0 -105 0 -115 C 0 -105 8 -85 0 -65 Z" fill="url(#goldAcc)" filter="url(#neonGlow)"/>
+        <path d="M 0 -70 C -4 -82 0 -95 0 -100 C 0 -95 4 -82 0 -70 Z" fill="#ffffff"/>
+      </g>
+
+      <!-- Vela 4 (Derecha extrema) -->
+      <g transform="translate(150, -35)">
+        <rect x="-12" y="-50" width="24" height="60" rx="3" fill="#ffffff" stroke="#ff007f" stroke-width="2"/>
+        <ellipse cx="0" cy="-50" rx="12" ry="4" fill="#ff007f"/>
+        <!-- Llama neón -->
+        <path d="M 0 -55 C -8 -75 0 -95 0 -105 C 0 -95 8 -75 0 -55 Z" fill="url(#neonCyan)" filter="url(#neonGlow)"/>
+        <path d="M 0 -60 C -4 -72 0 -85 0 -90 C 0 -85 4 -72 0 -60 Z" fill="#ffffff"/>
+      </g>
     </g>
   </g>
 
-  <!-- Marco estético perimetral sutil -->
-  <rect x="40" y="40" width="1000" height="1270" fill="none" stroke="#6d4c9b" stroke-width="2" opacity="0.3" rx="20" />
-  <rect x="55" y="55" width="970" height="1240" fill="none" stroke="url(#neonCyan)" stroke-width="1" opacity="0.2" rx="15" />
+  <!-- Cruz Estilizada Superior (Símbolo de Fe y Salvación) -->
+  <g transform="translate(540, 150)" filter="url(#neonGlow)">
+    <line x1="0" y1="-25" x2="0" y2="25" stroke="url(#neonCyan)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-15" y1="-8" x2="15" y2="-8" stroke="url(#neonCyan)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="-8" r="3" fill="#ffdf73"/>
+  </g>
+
+  <!-- Destellos y Estrellas Menores (Equilibrio visual y toque celestial) -->
+  <g stroke="#00f3ff" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+    <!-- Estrella 1 -->
+    <path d="M 220 280 L 220 320 M 200 300 L 240 300" />
+    <circle cx="220" cy="300" r="2" fill="#ffffff" />
+    
+    <!-- Estrella 2 -->
+    <path d="M 860 320 L 860 360 M 840 340 L 880 340" stroke="#ff007f"/>
+    <circle cx="860" cy="340" r="2" fill="#ffffff" />
+
+    <!-- Estrella 3 -->
+    <path d="M 180 520 L 180 550 M 165 535 L 195 535" stroke="#cca13b"/>
+    
+    <!-- Estrella 4 -->
+    <path d="M 900 500 L 900 530 M 885 515 L 915 515" stroke="#00f3ff"/>
+  </g>
+
+  <!-- LÍNEA DIVISORIA SUTIL (Separa la zona visual superior de la zona inferior reservada para texto) -->
+  <g transform="translate(540, 780)" opacity="0.4">
+    <line x1="-350" y1="0" x2="-30" y2="0" stroke="url(#neonCyan)" stroke-width="1"/>
+    <circle cx="0" cy="0" r="4" fill="#cca13b" filter="url(#neonGlow)"/>
+    <line x1="30" y1="0" x2="350" y2="0" stroke="url(#neonMagenta)" stroke-width="1"/>
+  </g>
+
 </svg>
