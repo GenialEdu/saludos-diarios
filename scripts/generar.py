@@ -43,7 +43,7 @@ FUENTE_SEMIBOLD = ASSETS / "fuente-semibold.ttf"
 FUENTE_ITALIC = ASSETS / "fuente-semibold-italic.ttf"
 
 ENCABEZADO = "Buenos días familia y amigos"
-CIERRE = "Bendecido día para todos"
+CIERRE = "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu"
 TIPOS = ["lectura", "salmo", "evangelio", "santo"]
 
 # Fuentes católicas oficiales
