@@ -252,22 +252,35 @@ def enviar_telegram(chat_id: str | int, texto: str) -> bool:
 
 
 # ------------------------------------------------------- guardia anti-reenvío
-def _envios_de_hoy(fecha: str) -> dict:
-    """{'canal': [...], 'suscriptores': [...]} enviados hoy (vacío si no hay)."""
+def _envios_de_hoy(fecha: str) -> dict | None:
+    """{'canal': [...], 'suscriptores': [...]} enviados hoy.
+
+    Devuelve None si no se pudo CONSULTAR el estado: en ese caso el llamador
+    no envía nada (mejor un desafío de más tarde que un duplicado en el canal).
+    """
     if not (SUPABASE_URL and SUPABASE_KEY):
-        return {"canal": [], "suscriptores": []}
+        return None
     try:
         r = requests.get(
             f"{SUPABASE_URL}/rest/v1/preferencias?clave=eq.{CLAVE_ULTIMO}&select=valor",
             headers=headers(), timeout=30)
-        if r.ok and r.json():
-            d = json.loads(r.json()[0].get("valor") or "{}")
-            if d.get("fecha") == fecha:
-                return {"canal": list(d.get("canal") or []),
-                        "suscriptores": list(d.get("suscriptores") or [])}
+        if not r.ok:
+            log(f"[desafios] estado de envíos ilegible (HTTP {r.status_code})")
+            return None
+        filas = r.json()
     except Exception as e:
-        log(f"[desafios] no se pudo leer el estado de envíos: {e}")
-    return {"canal": [], "suscriptores": []}
+        log(f"[desafios] estado de envíos ilegible: {e}")
+        return None
+    if not filas:
+        return {"canal": [], "suscriptores": []}
+    try:
+        d = json.loads(filas[0].get("valor") or "{}")
+    except Exception:
+        return {"canal": [], "suscriptores": []}
+    if d.get("fecha") != fecha:
+        return {"canal": [], "suscriptores": []}
+    return {"canal": list(d.get("canal") or []),
+            "suscriptores": list(d.get("suscriptores") or [])}
 
 
 def _guardar_envio(fecha: str, canal: list[str], suscriptores: list[str]) -> None:
@@ -276,14 +289,18 @@ def _guardar_envio(fecha: str, canal: list[str], suscriptores: list[str]) -> Non
     try:
         r = requests.post(
             f"{SUPABASE_URL}/rest/v1/preferencias",
-            headers={**headers(), "Content-Type": "application/json"},
+            # resolution=merge-duplicates es lo que hace efectivo on_conflict;
+            # return=minimal evita el 409 si el RETURNING no es visible por RLS.
+            headers={**headers(),
+                     "Prefer": "return=minimal, resolution=merge-duplicates"},
             params={"on_conflict": "clave"},
             json={"clave": CLAVE_ULTIMO,
                   "valor": json.dumps({"fecha": fecha, "canal": canal,
                                        "suscriptores": suscriptores})},
             timeout=30)
         if not r.ok:
-            log(f"[desafios] no se pudo guardar el estado de envíos: {r.status_code}")
+            log(f"[desafios] no se pudo guardar el estado de envíos: {r.status_code} "
+                f"{r.text[:200]}")
     except Exception as e:
         log(f"[desafios] error guardando estado de envíos: {e}")
 
@@ -301,6 +318,9 @@ def main() -> int:
 
     fecha = hoy.isoformat()
     estado = _envios_de_hoy(fecha)
+    if estado is None:
+        log("[desafios] sin estado verificable; NO se envía nada hoy para evitar duplicados")
+        return 0
     enviados_canal = list(estado["canal"])
     enviados_priv = list(estado["suscriptores"])
 
