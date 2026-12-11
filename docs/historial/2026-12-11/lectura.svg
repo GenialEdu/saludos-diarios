@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Gradientes para efectos de brillo neón -->
+    <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#0066ff"/>
+    </linearGradient>
+
+    <linearGradient id="neonMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff00aa"/>
+      <stop offset="100%" stop-color="#9900ff"/>
+    </linearGradient>
+
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#ffaa00"/>
+    </linearGradient>
+
+    <!-- Filtros sutiles para el resplandor tipo neón -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo blanco puro (según instrucción) -->
+  <rect width="1080" height="1350" fill="#ffffff"/>
+
+  <!-- ELEMENTOS DECORATIVOS SUPERIORES Y MARGENES -->
+  <!-- Marco sutil delimitador superior y lateral (respetando margen > 70px) -->
+  <rect x="70" y="70" width="940" height="1210" fill="none" stroke="#f0f4f8" stroke-width="2"/>
+
+  <!-- ZONA SUPERIOR / CENTRAL: ESCENA PRINCIPAL (Adviento y El Camino) -->
+  <!-- Se restringe estrictamente a la mitad superior (Y: 70 a 675 aprox) para dejar la mitad inferior libre -->
+  
+  <g id="scene" transform="translate(0, 20)">
+    
+    <!-- Guía celestial / Estrella de Adviento (Arriba al centro) -->
+    <g transform="translate(540, 160)" filter="url(#glow)">
+      <!-- Destello principal -->
+      <path d="M 0 -70 L 15 -15 L 70 0 L 15 15 L 0 70 L -15 15 L -70 0 L -15 -15 Z" fill="url(#neonBlue)" opacity="0.9"/>
+      <path d="M 0 -45 L 8 -8 L 45 0 L 8 8 L 0 45 L -8 8 L -45 0 L -8 -8 Z" fill="#ffffff"/>
+      <!-- Acento dorado en el núcleo de la estrella -->
+      <circle cx="0" cy="0" r="6" fill="url(#goldAcc)"/>
+    </g>
+
+    <!-- Rayos de luz guía descendentes (El Camino iluminado) -->
+    <g opacity="0.4" filter="url(#glowSoft)">
+      <polygon points="540,230 420,580 440,580 540,240" fill="url(#neonBlue)"/>
+      <polygon points="540,230 660,580 640,580 540,240" fill="url(#neonMagenta)"/>
+    </g>
+
+    <!-- El Camino (Perspectiva hacia el horizonte de Adviento) -->
+    <g id="path-perspective">
+      <!-- Líneas del camino en neón cian y azul -->
+      <path d="M 540 450 L 320 660" stroke="url(#neonBlue)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M 540 450 L 760 660" stroke="url(#neonMagenta)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+      
+      <!-- Huellas / Escalones simbólicos sobre el camino -->
+      <ellipse cx="540" cy="630" rx="14" ry="5" fill="none" stroke="url(#goldAcc)" stroke-width="3" filter="url(#glow)"/>
+      <ellipse cx="540" cy="580" rx="11" ry="4" fill="none" stroke="url(#neonBlue)" stroke-width="2"/>
+      <ellipse cx="540" cy="535" rx="8" ry="3" fill="none" stroke="url(#neonMagenta)" stroke-width="2"/>
+      <ellipse cx="540" cy="495" rx="6" ry="2" fill="none" stroke="url(#goldAcc)" stroke-width="2"/>
+    </g>
+
+    <!-- Símbolo central de Adviento: Corona abstracta / Lazos de espera -->
+    <g transform="translate(540, 430)">
+      <!-- Anillo del camino espiritual / Corona -->
+      <ellipse cx="0" cy="20" rx="120" ry="25" fill="none" stroke="url(#neonBlue)" stroke-width="3" opacity="0.6" filter="url(#glow)"/>
+      
+      <!-- Destellos de luz (Velas de Adviento representadas como puntos de luz neón) -->
+      <!-- Vela 1 (Magenta) -->
+      <circle cx="-80" cy="10" r="7" fill="url(#neonMagenta)" filter="url(#glow)"/>
+      <path d="M -80 3 L -80 -15" stroke="url(#neonMagenta)" stroke-width="2"/>
+      
+      <!-- Vela 2 (Cian) -->
+      <circle cx="-25" cy="25" r="7" fill="url(#neonBlue)" filter="url(#glow)"/>
+      <path d="M -25 18 L -25 0" stroke="url(#neonBlue)" stroke-width="2"/>
+
+      <!-- Vela 3 (Magenta) -->
+      <circle cx="25" cy="25" r="7" fill="url(#neonMagenta)" filter="url(#glow)"/>
+      <path d="M 25 18 L 25 0" stroke="url(#neonMagenta)" stroke-width="2"/>
+
+      <!-- Vela 4 (Cian / Oro - Adviento) -->
+      <circle cx="80" cy="10" r="8" fill="url(#goldAcc)" filter="url(#glow)"/>
+      <path d="M 80 3 L 80 -18" stroke="url(#goldAcc)" stroke-width="2"/>
+    </g>
+
+    <!-- Cruz estelar sutil flotando sobre el camino -->
+    <g transform="translate(540, 330)" filter="url(#glow)">
+      <path d="M 0 -25 L 0 25 M -15 -10 L 15 -10" stroke="url(#goldAcc)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+  </g>
+
+  <!-- LÍNEA DIVISORIA DE SEGURIDAD (Separa la zona visual de la zona reservada para texto) -->
+  <!-- Ayuda a mantener la limpieza visual, situada holgadamente por encima de la mitad inferior -->
+  <line x1="140" y1="720" x2="940" y2="720" stroke="#f0f4f8" stroke-dasharray="8 8" stroke-width="2"/>
+
+  <!-- DETALLE DECORATIVO INFERIOR (Geometría sacra mínima, muy sutil y fuera de la zona central de lectura) -->
+  <g transform="translate(540, 700)" opacity="0.5">
+    <circle cx="0" cy="0" r="4" fill="url(#goldAcc)"/>
+    <circle cx="-30" cy="0" r="2" fill="url(#neonBlue)"/>
+    <circle cx="30" cy="0" r="2" fill="url(#neonMagenta)"/>
+  </g>
+
+</svg>
