@@ -1,133 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" style="background-color: #FFFFFF;">
   <defs>
-    <!-- Gradientes para efectos de brillo neón -->
-    <linearGradient id="cyanMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00ffff" />
-      <stop offset="100%" stop-color="#ff00ff" />
-    </linearGradient>
-    
-    <linearGradient id="blueCyan" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#00ffff" />
-      <stop offset="100%" stop-color="#0055ff" />
+    <!-- Gradientes de neón -->
+    <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0055FF" />
+      <stop offset="100%" stop-color="#00FFFF" />
     </linearGradient>
 
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffe600" />
-      <stop offset="100%" stop-color="#ffaa00" />
+    <linearGradient id="neonMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF007F" />
+      <stop offset="100%" stop-color="#FF66B2" />
     </linearGradient>
 
-    <!-- Filtros de brillo (Glow) optimizados para legibilidad móvil -->
-    <filter id="neonGlowCyan" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700" />
+      <stop offset="100%" stop-color="#FFA500" />
+    </linearGradient>
 
-    <filter id="neonGlowMagenta" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-    
-    <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <!-- Filtro de brillo sutil estilo neón -->
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="6" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
   </defs>
 
-  <!-- Fondo blanco puro requerido -->
-  <rect width="1080" height="1350" fill="#ffffff" />
+  <!-- Fondo Blanco Puro (según requerimiento) -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
 
-  <!-- MARCO Y ELEMENTOS DECORATIVOS SUPERIORES (Manteniendo márgenes >70px y zona inferior libre) -->
-  <g id="frame-and-decor">
-    <!-- Marco exterior minimalista -->
-    <rect x="70" y="70" width="940" height="1210" rx="20" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.4" />
-    <rect x="85" y="85" width="910" height="1180" rx="15" fill="none" stroke="#ff00ff" stroke-width="1" opacity="0.2" />
-
-    <!-- Guías sutiles de Adviento (estrellas/destellos superiores) -->
-    <g filter="url(#goldGlow)" fill="url(#goldGrad)">
-      <path d="M 540,140 L 548,165 L 573,173 L 548,181 L 540,206 L 532,181 L 507,173 L 532,165 Z" transform="scale(0.8) translate(135, 40)" />
-      <circle cx="300" cy="200" r="3" />
-      <circle cx="780" cy="220" r="4" />
-      <circle cx="220" cy="350" r="2" />
-      <circle cx="860" cy="330" r="3" />
-    </g>
-  </g>
-
-  <!-- ESCENA PRINCIPAL: Símbolo de la Sabiduría en Adviento (Luz que brota de la Roca/Camino)
-       Zona vertical aproximada: Y: 150 a 700 (dejando limpio de Y: 750 en adelante) -->
-  <g id="main-scene" transform="translate(0, 40)">
+  <!-- MARCO Y GUÍAS GEOMÉTRICAS (Adviento: Espera y Orden) -->
+  <g filter="url(#neonGlow)" stroke-width="2" fill="none">
+    <!-- Marco exterior sutil cian -->
+    <rect x="70" y="70" width="940" height="1210" rx="16" stroke="#00FFFF" stroke-opacity="0.3" />
     
-    <!-- Rayos de luz descendentes (Esperanza / Sabiduría) -->
-    <g opacity="0.25">
-      <polygon points="540,180 380,680 440,680" fill="url(#blueCyan)" />
-      <polygon points="540,180 640,680 700,680" fill="url(#cyanMagenta)" />
-      <polygon points="540,180 480,690 600,690" fill="url(#goldGrad)" opacity="0.5" />
+    <!-- Esquinas ornamentadas minimalistas -->
+    <path d="M 90 120 L 90 90 L 120 90" stroke="url(#neonBlue)" />
+    <path d="M 990 120 L 990 90 L 960 90" stroke="url(#neonBlue)" />
+    <path d="M 90 1230 L 90 1260 L 120 1260" stroke="url(#neonBlue)" />
+    <path d="M 990 1230 L 990 1260 L 960 1260" stroke="url(#neonBlue)" />
+  </g>
+
+  <!-- LÍNEA DE CORTE / ZONA RESERVADA (mitad inferior para texto posterior) -->
+  <!-- Se mantiene completamente limpia de elementos gráficos densos -->
+  <line x1="70" y1="800" x2="1010" y2="800" stroke="#FF007F" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.2" />
+
+  <!-- GRUPO PRINCIPAL: ESCENA CENTRAL (Símbolo de la Sabiduría en Adviento) -->
+  <!-- Ubicado estrictamente en la mitad superior para dejar la mitad inferior libre -->
+  <g transform="translate(540, 420)">
+    
+    <!-- Aura de fondo (Estrella de Adviento / Luz de Sabiduría) -->
+    <g filter="url(#softGlow)" opacity="0.15">
+      <circle cx="0" cy="0" r="180" fill="url(#neonBlue)" />
     </g>
 
-    <!-- La Roca Sólida / Cimiento de la Sabiduría (Líneas vectoriales neón) -->
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Montículo / Roca base -->
-      <path d="M 340,680 L 400,620 L 490,650 L 540,600 L 610,640 L 700,610 L 740,680 Z" 
-            stroke="#00ffff" stroke-width="3" filter="url(#neonGlowCyan)" opacity="0.8"/>
-      <path d="M 380,680 L 430,640 L 480,660 L 540,620 L 630,670 L 700,680" 
-            stroke="#ff00ff" stroke-width="2" opacity="0.5"/>
-
-      <!-- Camino ascendente (Símbolo de sabiduría y guía) -->
-      <path d="M 540,600 C 540,550 480,500 500,440 C 520,380 600,350 540,280" 
-            stroke="url(#cyanMagenta)" stroke-width="4" filter="url(#neonGlowMagenta)" />
-      <path d="M 540,600 C 540,550 480,500 500,440 C 520,380 600,350 540,280" 
-            stroke="#ffffff" stroke-width="1.5" />
+    <!-- Rayos de luz geométrica (Sabiduría que orienta) -->
+    <g stroke="url(#neonBlue)" stroke-width="1.5" opacity="0.4">
+      <line x1="0" y1="-220" x2="0" y2="220" />
+      <line x1="-220" y1="0" x2="220" y2="0" />
+      <line x1="-155" y1="-155" x2="155" y2="155" />
+      <line x1="-155" y1="155" x2="155" y2="-155" />
     </g>
 
-    <!-- Símbolo Central: La Lámpara de la Sabiduría / Siete dones / Estrella de Belén -->
-    <g id="wisdom-symbol" transform="translate(540, 260)">
-      <!-- Anillos concéntricos de resplandor -->
-      <circle cx="0" cy="0" r="90" fill="none" stroke="#00ffff" stroke-width="1" opacity="0.3" />
-      <circle cx="0" cy="0" r="120" fill="none" stroke="#ff00ff" stroke-width="0.7" opacity="0.2" />
+    <!-- LA ESTRELLA DE ADVIENTO (Núcleo de 8 puntas) -->
+    <g filter="url(#neonGlow)" fill="none" stroke-width="3">
+      <!-- Estrella base grande -->
+      <path d="M 0 -140 L 35 -35 L 140 0 L 35 35 L 0 140 L -35 35 L -140 0 L -35 -35 Z" 
+            stroke="url(#neonBlue)" fill="#FFFFFF" fill-opacity="0.9" />
       
-      <!-- Corona / Llama central estilizada (Abstracción geométrica reverente) -->
-      <g filter="url(#neonGlowCyan)" fill="none" stroke-width="3">
-        <!-- Haz central -->
-        <path d="M 0,-70 L 0,70" stroke="#00ffff" />
-        <path d="M -40,0 L 40,0" stroke="#00ffff" />
-        
-        <!-- Rombo de luz principal -->
-        <polygon points="0,-60 35,0 0,60 -35,0" stroke="url(#cyanMagenta)" stroke-width="3" fill="#ffffff" fill-opacity="0.1" />
-        
-        <!-- Geometría sagrada complementaria -->
-        <circle cx="0" cy="0" r="45" stroke="#ff00ff" stroke-width="2" opacity="0.8" />
-      </g>
-
-      <!-- Acentos Dorados (Corona de Adviento / Luz Eterna) -->
-      <g filter="url(#goldGlow)" fill="url(#goldGrad)">
-        <circle cx="0" cy="0" r="10" />
-        <circle cx="0" cy="-60" r="5" />
-        <circle cx="60" cy="0" r="5" />
-        <circle cx="0" cy="60" r="5" />
-        <circle cx="-60" cy="0" r="5" />
-      </g>
+      <!-- Estrella interna rotada (Magenta) -->
+      <path d="M 0 -90 L 22 -22 L 90 0 L 22 22 L 0 90 L -22 22 L -90 0 L -22 -22 Z" 
+            stroke="url(#neonMagenta)" />
+      
+      <!-- Pequeño núcleo central Dorado -->
+      <circle cx="0" cy="0" r="12" fill="url(#goldAcc)" stroke="url(#goldAcc)" />
     </g>
 
-    <!-- Detalles flotantes de contrapeso (Estética neón sobria) -->
-    <g stroke-linecap="round" opacity="0.7">
-      <line x1="200" y1="300" x2="240" y2="300" stroke="#00ffff" stroke-width="2" filter="url(#neonGlowCyan)" />
-      <line x1="220" y1="280" x2="220" y2="320" stroke="#00ffff" stroke-width="2" filter="url(#neonGlowCyan)" />
+    <!-- SÍMBOLO DE LA SABIDURÍA: EL LIBRO ABIETO / LA Lámpara (Estilizado en Neón) -->
+    <!-- Representa la Palabra y la Sabiduría del Evangelio del día -->
+    <g transform="translate(0, 190)" filter="url(#neonGlow)">
+      <!-- Libro abierto / Cimientos -->
+      <path d="M -90 20 C -40 0, 0 15, 0 35 C 0 15, 40 0, 90 20 L 90 60 C 40 40, 0 55, 0 75 C 0 55, -40 40, -90 60 Z" 
+            fill="none" stroke="url(#neonMagenta)" stroke-width="3" stroke-linejoin="round" />
+      
+      <!-- Páginas / Líneas de sabiduría -->
+      <path d="M -70 30 C -35 15, -15 25, -15 40" stroke="#00FFFF" stroke-width="2" fill="none" />
+      <path d="M -50 36 C -25 22, -10 30, -10 44" stroke="#00FFFF" stroke-width="1.5" fill="none" opacity="0.7" />
 
-      <line x1="840" y1="450" x2="870" y2="450" stroke="#ff00ff" stroke-width="2" filter="url(#neonGlowMagenta)" />
-      <line x1="855" y1="435" x2="855" y2="465" stroke="#ff00ff" stroke-width="2" filter="url(#neonGlowMagenta)" />
+      <path d="M 70 30 C 35 15, 15 25, 15 40" stroke="#00FFFF" stroke-width="2" fill="none" />
+      <path d="M 50 36 C 25 22, 10 30, 10 44" stroke="#00FFFF" stroke-width="1.5" fill="none" opacity="0.7" />
+
+      <!-- Marcapáginas colgante en Oro -->
+      <path d="M 0 35 L 0 85 L -8 95 L 0 105 L 8 95 L 0 85" fill="url(#goldAcc)" stroke="url(#goldAcc)" stroke-width="1" />
+    </g>
+
+    <!-- Elementos flotantes de luz (Esperanza y Gracia) -->
+    <g filter="url(#neonGlow)">
+      <!-- Puntos y destellos dorados y cian -->
+      <circle cx="-160" cy="-60" r="4" fill="url(#goldAcc)" />
+      <circle cx="160" cy="-60" r="4" fill="url(#goldAcc)" />
+      <circle cx="-120" cy="80" r="3" fill="#00FFFF" />
+      <circle cx="120" cy="80" r="3" fill="#00FFFF" />
+      
+      <circle cx="0" cy="-190" r="5" fill="url(#neonMagenta)" />
+      
+      <!-- Pequeñas cruces sutiles de neón (Identidad Católica) -->
+      <path d="M -180 10 L -180 30 M -190 15 L -170 15" stroke="url(#neonBlue)" stroke-width="2" />
+      <path d="M 180 10 L 180 30 M 170 15 L 190 15" stroke="url(#neonBlue)" stroke-width="2" />
     </g>
 
   </g>
-
-  <!-- LÍNEA DIVISORIA SUTIL (Delimita visualmente la zona reservada para texto en la mitad inferior) -->
-  <line x1="140" y1="780" x2="940" y2="780" stroke="#00ffff" stroke-width="1" opacity="0.2" stroke-dasharray="8 8" />
 
 </svg>

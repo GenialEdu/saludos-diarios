@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" style="background-color: #ffffff;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
   <defs>
-    <!-- Filtros de brillo neón -->
-    <filter id="neon-glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+    <!-- Neon Glow Filters -->
+    <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="6" result="blur1" />
-      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feGaussianBlur stdDeviation="16" result="blur2" />
       <feMerge>
         <feMergeNode in="blur2" />
         <feMergeNode in="blur1" />
@@ -11,7 +11,17 @@
       </feMerge>
     </filter>
 
-    <filter id="neon-glow-blue" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="16" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glow-blue" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="8" result="blur1" />
       <feGaussianBlur stdDeviation="20" result="blur2" />
       <feMerge>
@@ -21,18 +31,8 @@
       </feMerge>
     </filter>
 
-    <filter id="neon-glow-magenta" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="6" result="blur1" />
-      <feGaussianBlur stdDeviation="18" result="blur2" />
-      <feMerge>
-        <feMergeNode in="blur2" />
-        <feMergeNode in="blur1" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
-    <filter id="neon-glow-gold" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5" result="blur1" />
+    <filter id="glow-gold" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
       <feGaussianBlur stdDeviation="12" result="blur2" />
       <feMerge>
         <feMergeNode in="blur2" />
@@ -40,129 +40,116 @@
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
-
-    <!-- Degradados para el río y acentos -->
-    <linearGradient id="riverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00ffff" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#0055ff" stop-opacity="0.2"/>
-    </linearGradient>
   </defs>
 
-  <!-- Fondo blanco puro (mitad inferior reservada para texto) -->
-  <rect width="1080" height="1350" fill="#ffffff" />
+  <!-- Fondo Blanco Puro -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
 
-  <!-- MARCO DECORATIVO SUTIL (respetando márgenes) -->
-  <g id="border-frame" opacity="0.4">
-    <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#0055ff" stroke-width="2" />
-    <rect x="82" y="82" width="916" height="1186" rx="12" fill="none" stroke="#00ffff" stroke-width="1" stroke-dasharray="8 12" />
-    <!-- Esquinas ornamentales -->
-    <path d="M 70 120 L 70 70 L 120 70" fill="none" stroke="#00ffff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
-    <path d="M 1010 120 L 1010 70 L 960 70" fill="none" stroke="#00ffff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
-    <path d="M 70 1230 L 70 1280 L 120 1280" fill="none" stroke="#00ffff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
-    <path d="M 1010 1230 L 1010 1280 L 960 1280" fill="none" stroke="#00ffff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
-  </g>
-
-  <!-- ESCENA PRINCIPAL (Concentrada en la mitad superior: Y: 100 a 700) -->
-  <g id="scene" transform="translate(0, 30)">
+  <!-- MARCO GEOMÉTRICO SUTIL (Respetando márgenes y dejando la mitad inferior libre) -->
+  <g>
+    <!-- Marco Exterior -->
+    <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#00F0FF" stroke-width="1.5" opacity="0.4" />
+    <rect x="86" y="86" width="908" height="1178" rx="12" fill="none" stroke="#0044FF" stroke-width="1" opacity="0.3" />
     
-    <!-- CIELO Y ESTRELLA DE ADVIENTO (Esperanza) -->
-    <g id="advent-star" transform="translate(540, 160)">
-      <!-- Resplandor de la estrella -->
-      <circle cx="0" cy="0" r="60" fill="#ff00ff" opacity="0.1" filter="url(#neon-glow-magenta)" />
-      <!-- Estrella de 8 puntas Estilo Neón Dorado/Cian -->
-      <path d="M 0 -45 Q 0 0 45 0 Q 0 0 0 45 Q 0 0 -45 0 Q 0 0 0 -45 Z" fill="#ffd700" filter="url(#neon-glow-gold)" />
-      <path d="M -30 -30 Q 0 0 30 -30 Q 0 0 30 30 Q 0 0 -30 30 Q 0 0 -30 -30 Z" fill="#00ffff" filter="url(#neon-glow-cyan)" opacity="0.8" />
-      <circle cx="0" cy="0" r="6" fill="#ffffff" filter="url(#neon-glow-gold)" />
-    </g>
-
-    <!-- RÍO DE AGUA VIVA (Simbolizando la gracia y la corriente del Evangelio) -->
-    <g id="river">
-      <!-- Banco del río izquierdo -->
-      <path d="M 150 680 C 350 640, 450 500, 480 380 C 490 340, 500 300, 540 300" fill="none" stroke="#ff00ff" stroke-width="3" opacity="0.3" filter="url(#neon-glow-magenta)" />
-      
-      <!-- Cauce del río fluyendo hacia abajo y ensanchándose -->
-      <path d="M 400 680 C 450 580, 480 480, 500 380 C 510 330, 530 300, 540 300 C 570 300, 590 330, 620 380 C 660 480, 700 580, 750 680 Z" fill="url(#riverGrad)" />
-      
-      <!-- Líneas de corriente neón cian y azul -->
-      <path d="M 480 680 C 510 590, 530 490, 540 400" fill="none" stroke="#00ffff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
-      <path d="M 520 680 C 540 600, 560 500, 570 420" fill="none" stroke="#0055ff" stroke-width="3" stroke-linecap="round" filter="url(#neon-glow-blue)" />
-      <path d="M 440 680 C 470 580, 500 480, 520 390" fill="none" stroke="#ff00ff" stroke-width="2" stroke-linecap="round" opacity="0.7" filter="url(#neon-glow-magenta)" />
-      
-      <!-- Ondas/Destellos en el río -->
-      <path d="M 490 530 Q 510 520 530 530" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-      <path d="M 530 460 Q 550 450 570 460" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-      <path d="M 460 610 Q 480 600 500 610" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-    </g>
-
-    <!-- EL ÁRBOL JUNTO AL RÍO (Símbolo central del justo, arraigado en la Palabra) -->
-    <g id="tree">
-      <!-- Raíces profundas bebiendo del río (Azul eléctrico y Magenta) -->
-      <g id="roots" filter="url(#neon-glow-blue)">
-        <path d="M 490 380 C 460 400, 430 430, 400 450" fill="none" stroke="#0055ff" stroke-width="5" stroke-linecap="round" />
-        <path d="M 500 380 C 470 420, 450 460, 430 500" fill="none" stroke="#00ffff" stroke-width="4" stroke-linecap="round" />
-        <path d="M 520 380 C 510 420, 500 450, 480 480" fill="none" stroke="#ff00ff" stroke-width="3" stroke-linecap="round" />
-        <path d="M 530 380 C 550 420, 580 450, 610 470" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" />
-      </g>
-
-      <!-- Tronco robusto y elegante (Magenta vibrante y Azul) -->
-      <g id="trunk" filter="url(#neon-glow-magenta)">
-        <path d="M 480 380 C 490 340, 495 300, 490 260 L 550 260 C 545 300, 550 340, 560 380 Z" fill="#110022" stroke="#ff00ff" stroke-width="4" stroke-linejoin="round" />
-        <!-- Líneas de textura del tronco -->
-        <path d="M 510 370 C 512 330, 515 300, 515 265" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.6" />
-        <path d="M 530 375 C 532 330, 535 300, 535 265" fill="none" stroke="#0055ff" stroke-width="2" opacity="0.6" />
-      </g>
-
-      <!-- Copa del Árbol (Estructura geométrica sagrada / nubes de hojas en Neón Cian y Magenta con frutos dorados) -->
-      <g id="foliage">
-        <!-- Resplandor general de la copa -->
-        <circle cx="520" cy="190" r="110" fill="#00ffff" opacity="0.08" filter="url(#neon-glow-cyan)" />
-        <circle cx="450" cy="220" r="80" fill="#ff00ff" opacity="0.08" filter="url(#neon-glow-magenta)" />
-        <circle cx="590" cy="220" r="80" fill="#ff00ff" opacity="0.08" filter="url(#neon-glow-magenta)" />
-
-        <!-- Ramas principales -->
-        <path d="M 500 270 C 450 240, 400 250, 390 220" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
-        <path d="M 540 270 C 590 240, 640 250, 650 220" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
-        <path d="M 520 260 C 520 200, 520 150, 520 110" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
-
-        <!-- Círculos entrelazados de follaje (Estilo Neón nítido) -->
-        <circle cx="520" cy="130" r="70" fill="none" stroke="#00ffff" stroke-width="3" filter="url(#neon-glow-cyan)" />
-        <circle cx="440" cy="200" r="60" fill="none" stroke="#ff00ff" stroke-width="3" filter="url(#neon-glow-magenta)" />
-        <circle cx="600" cy="200" r="60" fill="none" stroke="#ff00ff" stroke-width="3" filter="url(#neon-glow-magenta)" />
-        <circle cx="490" cy="230" r="50" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.8" />
-        <circle cx="550" cy="230" r="50" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.8" />
-
-        <!-- Frutos de Adviento / Destellos dorados (Gracia y Esperanza) -->
-        <g id="golden-fruits" filter="url(#neon-glow-gold)">
-          <circle cx="520" cy="80" r="6" fill="#ffd700" />
-          <circle cx="460" cy="130" r="5" fill="#ffd700" />
-          <circle cx="580" cy="130" r="5" fill="#ffd700" />
-          <circle cx="390" cy="215" r="5" fill="#ffd700" />
-          <circle cx="650" cy="215" r="5" fill="#ffd700" />
-          <circle cx="430" cy="250" r="4" fill="#ffd700" />
-          <circle cx="610" cy="250" r="4" fill="#ffd700" />
-          <circle cx="520" cy="180" r="6" fill="#ffd700" />
-        </g>
-      </g>
-    </g>
-
-    <!-- SUELO / ORILLA DEL RÍO -->
-    <g id="banks">
-      <path d="M 150 680 Q 300 660 400 680 T 680 680 T 930 680" fill="none" stroke="#00ffff" stroke-width="3" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
-      <!-- Pequeños brotes de vegetación junto al árbol -->
-      <path d="M 420 680 L 425 660 L 430 680" fill="none" stroke="#ff00ff" stroke-width="2" filter="url(#neon-glow-magenta)" />
-      <path d="M 430 680 L 436 655 L 442 680" fill="none" stroke="#00ffff" stroke-width="2" filter="url(#neon-glow-cyan)" />
-      <path d="M 610 680 L 615 655 L 620 680" fill="none" stroke="#00ffff" stroke-width="2" filter="url(#neon-glow-cyan)" />
-      <path d="M 620 680 L 627 660 L 634 680" fill="none" stroke="#ff00ff" stroke-width="2" filter="url(#neon-glow-magenta)" />
-    </g>
-
-    <!-- SÍMBOLO LITÚRGICO FLOTANTE: Cruz discreta sobre el árbol -->
-    <g id="cross" transform="translate(520, 35)" filter="url(#neon-glow-gold)">
-      <path d="M 0 -15 L 0 15 M -10 -5 L 10 -5" fill="none" stroke="#ffd700" stroke-width="3" stroke-linecap="round" />
-    </g>
-
+    <!-- Esquinas ornamentales minimalistas -->
+    <path d="M 70 140 L 70 70 L 140 70" fill="none" stroke="#FF007F" stroke-width="3" filter="url(#glow-magenta)" />
+    <path d="M 1010 140 L 1010 70 L 940 70" fill="none" stroke="#FF007F" stroke-width="3" filter="url(#glow-magenta)" />
+    <path d="M 70 1210 L 70 1280 L 140 1280" fill="none" stroke="#00F0FF" stroke-width="3" filter="url(#glow-cyan)" />
+    <path d="M 1010 1210 L 1010 1280 L 940 1280" fill="none" stroke="#00F0FF" stroke-width="3" filter="url(#glow-cyan)" />
   </g>
 
-  <!-- LÍNEA DIVISORIA SUTIL PARA SEPARAR EL ÁREA GRÁFICA DE LA RESERVADA PARA TEXTO -->
-  <line x1="120" y1="760" x2="960" y2="760" stroke="#00ffff" stroke-width="1" stroke-dasharray="4 8" opacity="0.3" />
+  <!-- ZONA SUPERIOR: ESCENA PRINCIPAL (Árbol de Jesé / Adviento) -->
+  <!-- Upper boundary y <= 725 para dejar la mitad inferior despejada -->
+  <g transform="translate(0, 40)">
+    
+    <!-- Círculo de Luz / Resplandor de Fondo -->
+    <circle cx="540" cy="380" r="180" fill="none" stroke="#00F0FF" stroke-width="1" opacity="0.2" />
+    <circle cx="540" cy="380" r="220" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.15" />
+
+    <!-- Estrella de Adviento / Esperanza (En lo alto del árbol) -->
+    <g filter="url(#glow-gold)">
+      <path d="M 540 160 L 548 200 L 588 208 L 548 216 L 540 256 L 532 216 L 492 208 L 532 200 Z" fill="#FFD700" />
+      <path d="M 540 175 L 545 203 L 573 208 L 545 213 L 540 241 L 535 213 L 507 208 L 535 203 Z" fill="#FFFFFF" />
+    </g>
+    <!-- Rayos de la Estrella -->
+    <line x1="540" y1="130" x2="540" y2="160" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+    <line x1="540" y1="256" x2="540" y2="280" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+    <line x1="460" y1="208" x2="492" y2="208" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+    <line x1="588" y1="208" x2="620" y2="208" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+
+    <!-- TRONCO DEL ÁRBOL (Símbolo de la raíz de Jesé / Fortaleza) -->
+    <path d="M 520 540 Q 530 450 535 340 L 545 340 Q 550 450 560 540 Z" fill="none" stroke="#0044FF" stroke-width="4" filter="url(#glow-blue)" />
+    <path d="M 520 540 Q 530 450 535 340 L 545 340 Q 550 450 560 540 Z" fill="#001133" opacity="0.3" />
+
+    <!-- RAMAS DEL ÁRBOL / CIRCUITOS DE VIDA (Neón Cyan y Magenta entrelazados) -->
+    <!-- Nivel Inferior -->
+    <path d="M 535 480 Q 440 460 380 400" fill="none" stroke="#00F0FF" stroke-width="4" stroke-linecap="round" filter="url(#glow-cyan)" />
+    <path d="M 545 480 Q 640 460 700 400" fill="none" stroke="#FF007F" stroke-width="4" stroke-linecap="round" filter="url(#glow-magenta)" />
+
+    <!-- Nivel Medio -->
+    <path d="M 538 420 Q 460 380 430 320" fill="none" stroke="#FF007F" stroke-width="4" stroke-linecap="round" filter="url(#glow-magenta)" />
+    <path d="M 542 420 Q 620 380 650 320" fill="none" stroke="#00F0FF" stroke-width="4" stroke-linecap="round" filter="url(#glow-cyan)" />
+
+    <!-- Nivel Superior -->
+    <path d="M 538 360 Q 490 320 470 270" fill="none" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" filter="url(#glow-cyan)" />
+    <path d="M 542 360 Q 590 320 610 270" fill="none" stroke="#FF007F" stroke-width="3" stroke-linecap="round" filter="url(#glow-magenta)" />
+
+    <!-- BROTES / FRUTOS DE ESPERANZA (Pequeños círculos brillantes / Nodos) -->
+    <g filter="url(#glow-cyan)">
+      <circle cx="380" cy="400" r="8" fill="#00F0FF" />
+      <circle cx="650" cy="320" r="8" fill="#00F0FF" />
+      <circle cx="470" cy="270" r="6" fill="#00F0FF" />
+    </g>
+
+    <g filter="url(#glow-magenta)">
+      <circle cx="700" cy="400" r="8" fill="#FF007F" />
+      <circle cx="430" cy="320" r="8" fill="#FF007F" />
+      <circle cx="610" cy="270" r="6" fill="#FF007F" />
+    </g>
+
+    <!-- Acentos dorados en los frutos/brotes -->
+    <circle cx="380" cy="400" r="3" fill="#FFFFFF" />
+    <circle cx="700" cy="400" r="3" fill="#FFFFFF" />
+    <circle cx="430" cy="320" r="3" fill="#FFFFFF" />
+    <circle cx="650" cy="320" r="3" fill="#FFFFFF" />
+    <circle cx="470" cy="270" r="2.5" fill="#FFFFFF" />
+    <circle cx="610" cy="270" r="2.5" fill="#FFFFFF" />
+
+    <!-- RAÍCES / BASE DEL ÁRBOL (Tierra firme) -->
+    <path d="M 530 540 Q 480 560 420 580" fill="none" stroke="#0044FF" stroke-width="3" stroke-linecap="round" filter="url(#glow-blue)" />
+    <path d="M 550 540 Q 600 560 660 580" fill="none" stroke="#0044FF" stroke-width="3" stroke-linecap="round" filter="url(#glow-blue)" />
+    <path d="M 535 540 Q 535 570 510 590" fill="none" stroke="#FF007F" stroke-width="2" stroke-linecap="round" filter="url(#glow-magenta)" />
+    <path d="M 545 540 Q 545 570 570 590" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" filter="url(#glow-cyan)" />
+
+    <!-- Línea de horizonte sutil (Suelo) -->
+    <line x1="320" y1="590" x2="760" y2="590" stroke="#00F0FF" stroke-width="2" opacity="0.6" filter="url(#glow-cyan)" />
+    <line x1="380" y1="596" x2="700" y2="596" stroke="#FF007F" stroke-width="1" opacity="0.4" />
+
+    <!-- Destellos / Partículas flotantes de Adviento (Esperanza) -->
+    <g filter="url(#glow-gold)">
+      <circle cx="480" cy="460" r="2.5" fill="#FFD700" />
+      <circle cx="600" cy="440" r="2" fill="#FFD700" />
+      <circle cx="450" cy="360" r="2" fill="#FFD700" />
+      <circle cx="630" cy="370" r="2.5" fill="#FFD700" />
+      <circle cx="510" cy="300" r="2" fill="#FFD700" />
+      <circle cx="570" cy="280" r="2.5" fill="#FFD700" />
+    </g>
+
+    <!-- Pequeñas cruces estelares decorativas -->
+    <g stroke="#00F0FF" stroke-width="1.5" opacity="0.7">
+      <line x1="340" y1="320" x2="340" y2="340" />
+      <line x1="330" y1="330" x2="350" y2="330" />
+
+      <line x1="740" y1="320" x2="740" y2="340" />
+      <line x1="730" y1="330" x2="750" y2="330" />
+    </g>
+  </g>
+
+  <!-- SEPARADOR DISCRETO (Delimitador visual antes de la zona de texto inferior) -->
+  <g transform="translate(0, 680)">
+    <line x1="200" y1="0" x2="450" y2="0" stroke="#0044FF" stroke-width="1" opacity="0.3" />
+    <circle cx="540" cy="0" r="3" fill="#FF007F" filter="url(#glow-magenta)" />
+    <line x1="630" y1="0" x2="880" y2="0" stroke="#0044FF" stroke-width="1" opacity="0.3" />
+  </g>
 
 </svg>
