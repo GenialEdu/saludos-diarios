@@ -42,7 +42,7 @@ FUENTE_BOLD = ASSETS / "fuente-bold.ttf"
 FUENTE_SEMIBOLD = ASSETS / "fuente-semibold.ttf"
 FUENTE_ITALIC = ASSETS / "fuente-semibold-italic.ttf"
 
-ENCABEZADO = "Buenos días familia y amigos"
+ENCABEZADO = "Alégrense en el Señor, familia y amigos"
 CIERRE = "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu"
 TIPOS = ["lectura", "salmo", "evangelio", "santo"]
 
