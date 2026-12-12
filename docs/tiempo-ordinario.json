@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-12T04:36:43+00:00",
+ "actualizado": "2026-12-12T04:38:39+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -343,6 +343,33 @@
    "original": "Vengan a ver y quédense con él hoy.",
    "explanation": "Hermano, hoy Jesús te pregunta qué buscas en tu vida. Acoge su invitación dedicando un momento de oración en silencio, comparte esta paz con tu familia en casa y sé testigo alegre del amor de Dios en tu trabajo.",
    "referencia": "Jn 1, 35-42"
+  },
+  "2027-01-03": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "⭐",
+   "title": "Adora",
+   "original": "Hemos venido a adorarlo",
+   "explanation": "Hoy busca un momento de silencio para entregarle a Jesús lo mejor de ti. En familia, contempla el pesebre y ofrécele tus talentos. En la sociedad, sé esa estrella que guía a otros hacia su amor con gestos tiernos.",
+   "referencia": "Mt 2, 1-12"
+  },
+  "2027-01-05": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🍞",
+   "title": "Comparte",
+   "original": "Denles ustedes de comer",
+   "explanation": "Hermano, hoy Jesús te invita a multiplicar lo poco que tienes. Comparte un momento, un consejo o tu pan con quien más lo necesita a tu alrededor, viviendo la generosidad en tu familia y extendiendo la misericordia en la sociedad.",
+   "referencia": "Mc 6, 37"
+  },
+  "2027-01-06": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "⚓",
+   "title": "Confía",
+   "original": "¡Ánimo! Soy yo; no teman.",
+   "explanation": "Hermano, hoy Jesús te invita a calmar tus miedos en medio de la tormenta. En tu hogar, regala una palabra de paz ante las dificultades, y en la calle, ofrece una sonrisa a quien sufre. ¡Deja que Él suba a tu barca!",
+   "referencia": "Mc 6, 45-52"
   }
  }
 }

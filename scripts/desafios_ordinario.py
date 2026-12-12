@@ -46,8 +46,8 @@ PROMPT = (
     "Devuelve SOLO un objeto JSON con estas claves exactas:\n"
     '- "icon": UN solo emoji que represente la acción, sin texto.\n'
     '- "title": un imperativo corto de 1 o 2 palabras (ej. "Perdona", "Sirve", "Confía").\n'
-    '- "original": una frase corta y poderosa TOMADA del Evangelio, de 6 a 10 palabras '
-    'como máximo (si la cita es más larga, recórtala con "…"), sin comillas ni emojis, '
+    '- "original": una frase corta y poderosa TOMADA del Evangelio, de 3 a 10 palabras '
+    '(si la cita es más larga, recórtala con "…"), sin comillas ni emojis, '
     'con mayúscula inicial y tildes correctas.\n'
     '- "explanation": la acción concreta, en 2 o 3 frases y entre 25 y 45 palabras, que se '
     'pueda vivir HOY en lo individual, en familia y en la sociedad. Sin emojis.\n'
@@ -90,7 +90,7 @@ def _valido(d: dict) -> bool:
     return bool(
         0 < len(icon) <= 8
         and 1 <= len(titulo.split()) <= 3 and len(titulo) <= 32
-        and 6 <= _n_palabras(original) <= 12
+        and 3 <= _n_palabras(original) <= 12
         and 25 <= _n_palabras(accion) <= 45
         and ref
     )
