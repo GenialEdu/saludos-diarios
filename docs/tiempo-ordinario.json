@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-12T04:15:43+00:00",
+ "actualizado": "2026-12-12T04:36:43+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -154,6 +154,195 @@
    "original": "Estén alerta y hagan oración continuamente para escapar.",
    "explanation": "Hoy cuida tu corazón alejando distracciones mundanas. En familia, dedica unos minutos a rezar el rosario juntos y, en sociedad, ofrece una palabra de esperanza a quien viva agobiado por el futuro.",
    "referencia": "Lc 21, 34-36"
+  },
+  "2026-12-19": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-20": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-21": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-22": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-23": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-24": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-25": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "✨",
+   "title": "Ilumina",
+   "original": "Aquel que es la Palabra se hizo hombre y habitó entre nosotros",
+   "explanation": "Hoy, en familia y con quienes te rodean, comparte una palabra de aliento que refleje el amor de Dios. Sé luz en tus ambientes siendo cercano y agradeciendo el gran regalo de la encarnación en este día santo.",
+   "referencia": "Jn 1, 1-18"
+  },
+  "2026-12-26": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🕊️",
+   "title": "Persevera",
+   "original": "El que persevere hasta el fin se salvará",
+   "explanation": "Confía hoy en la fuerza del Espíritu Santo ante las dificultades cotidianas. Permite que Dios hable a través de ti en tu familia y sé un testimonio vivo de su amor incondicional en medio de la sociedad.",
+   "referencia": "Mt 10, 17-22"
+  },
+  "2026-12-27": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🕊️",
+   "title": "Conságrete",
+   "original": "Mis ojos han visto a tu Salvador",
+   "explanation": "Hoy presenta tu vida y tu familia al Señor en la oración silenciosa. En la sociedad, sé luz para quienes caminan en la oscuridad, llevando la paz y la esperanza de Jesús con una sonrisa sincera y un servicio generoso.",
+   "referencia": "Lc 2, 30"
+  },
+  "2026-12-28": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🛡️",
+   "title": "Protege",
+   "original": "Levántate, toma al niño y a su madre, y huye",
+   "explanation": "Hoy cuidaremos de los más indefensos en nuestra familia y sociedad. Ofrece una palabra de aliento a alguien vulnerable y defiende la vida en cada espacio donde te muevas, siendo un refugio seguro para tu prójimo.",
+   "referencia": "Mt 2, 13-14"
+  },
+  "2026-12-29": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🕯️",
+   "title": "Conságrare",
+   "original": "Mis ojos han visto a tu Salvador",
+   "explanation": "Hoy presenta tu vida y tu familia al Señor en la oración. Deja que el Espíritu Santo guíe tus pasos hacia el templo, lleva luz a quienes te rodean y acoge con paz los desafíos cotidianos.",
+   "referencia": "Lc 2, 22-35"
+  },
+  "2026-12-30": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🙏",
+   "title": "Alaba",
+   "original": "Dando gracias a Dios y hablando del niño a todos",
+   "explanation": "Hoy dedica un momento para agradecer a Dios por sus bendiciones en tu hogar. Comparte su alegría con quienes te rodean y lleva esperanza a los demás mediante una palabra amable y llena de fe.",
+   "referencia": "Lc 2, 36-40"
+  },
+  "2026-12-31": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "✨",
+   "title": "Ilumina",
+   "original": "Aquel que es la Palabra se hizo hombre y habitó entre nosotros",
+   "explanation": "Hoy acoge la luz de Jesús en tu hogar compartiendo una palabra de aliento con alguien solitario. Sé un testigo alegre de su amor transformador en medio de las sombras de nuestra sociedad.",
+   "referencia": "Jn 1, 1-18"
+  },
+  "2027-01-01": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🕊️",
+   "title": "Medita",
+   "original": "María guardaba todas estas cosas y las meditaba en su corazón.",
+   "explanation": "Hoy, en familia y en la sociedad, haz silencio unos minutos para contemplar la acción de Dios en tu vida. Anota una gracia recibida y agradécesela al Señor con alabanza sincera.",
+   "referencia": "Lc 2, 16-21"
+  },
+  "2027-01-02": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🗣️",
+   "title": "Testifica",
+   "original": "Yo soy la voz que grita en el desierto",
+   "explanation": "Hoy sé eco de la verdad en tu familia y trabajo sin buscar protagonismos. Deja que Jesús brille en tus acciones cotidianas siendo un puente humilde que guía a otros hacia su amor y su infinita misericordia.",
+   "referencia": "Jn 1, 19-28"
+  },
+  "2027-01-04": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "💡",
+   "title": "Ilumina",
+   "original": "El pueblo que caminaba en tinieblas vio una gran luz",
+   "explanation": "Sé hoy esa luz de esperanza para alguien triste en tu familia o trabajo. Acoge con una sonrisa a los que sufren y lleva la alegría del Señor a tu entorno con gestos sencillos de amor fraterno.",
+   "referencia": "Mt 4, 12-17"
+  },
+  "2027-01-07": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🔥",
+   "title": "Actúa",
+   "original": "El Espíritu del Señor está sobre mí, porque me ha ungido",
+   "explanation": "Hermano, hoy sé instrumento del amor de Dios llevando una palabra de aliento a alguien triste, ayudando en casa sin que te lo pidan y consolando a un necesitado en la calle. ¡Deja que el Espíritu actúe hoy a través de tus manos!",
+   "referencia": "Lc 4, 14-22"
+  },
+  "2027-01-08": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🤲",
+   "title": "Toca",
+   "original": "Quiero. Queda limpio. Y al momento desapareció la lepra",
+   "explanation": "Hoy imita a Jesús venciendo los prejuicios. Acércate con amor a alguien marginado en tu familia o trabajo, escúchale sin juzgar y ofrece un gesto de cercanía sincera que devuelva la dignidad y la esperanza a su corazón.",
+   "referencia": "Lc 5, 12-16"
+  },
+  "2027-01-09": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🔥",
+   "title": "Decrecer",
+   "original": "Es necesario que él crezca y que yo venga a menos",
+   "explanation": "Hermanos, hoy renunciemos al protagonismo personal cediendo el primer lugar a Jesús. En casa, escucha a los demás sin imponerte, y en la sociedad, celebra los logros ajenos con alegría sincera, permitiendo que Cristo brille en cada uno de tus actos.",
+   "referencia": "Jn 3, 22-30"
+  },
+  "2027-01-10": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🕊️",
+   "title": "Abre",
+   "original": "Tú eres mi Hijo amado yo tengo en ti mis complacencias",
+   "explanation": "Hoy deja que el Espíritu Santo renueve tu bautismo. En familia, comparte una palabra de aliento que refleje el amor de Dios, y en la sociedad, sé un instrumento de paz para quien hoy se siente solo.",
+   "referencia": "Mc 1, 7-11"
+  },
+  "2027-01-11": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🔥",
+   "title": "Sígueme",
+   "original": "El Reino de Dios ya está cerca, arrepiéntanse y crean",
+   "explanation": "Hoy dejamos nuestras seguridades para responder con alegría al llamado del Señor. En familia, compartamos una palabra de aliento y, en la sociedad, seamos testigos cercanos del amor de Dios con gestos concretos de servicio.",
+   "referencia": "Mc 1, 14-20"
+  },
+  "2027-01-12": {
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🗣️",
+   "title": "Anuncia",
+   "original": "Enseñaba como quien tiene autoridad y no como los escribas",
+   "explanation": "Hermanos, hoy dejen que la palabra de Jesús transforme sus labios. Hablen con verdad y bondad en su hogar, y defiendan la justicia con valentía en la sociedad. Que nuestra vida refleje la autoridad del amor de Dios.",
+   "referencia": "Mc 1, 21-28"
+  },
+  "2027-01-17": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "👣",
+   "title": "Síguele",
+   "original": "Vengan a ver y quédense con él hoy.",
+   "explanation": "Hermano, hoy Jesús te pregunta qué buscas en tu vida. Acoge su invitación dedicando un momento de oración en silencio, comparte esta paz con tu familia en casa y sé testigo alegre del amor de Dios en tu trabajo.",
+   "referencia": "Jn 1, 35-42"
   }
  }
 }
