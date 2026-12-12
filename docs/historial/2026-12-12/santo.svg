@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Resplandores Neón -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes sutiles -->
+    <radialGradient id="bg-glow" cx="50%" cy="38%" r="50%">
+      <stop offset="0%" stop-color="#00ffff" stop-opacity="0.04"/>
+      <stop offset="50%" stop-color="#ff00ff" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo Blanco Puro -->
+  <rect width="1080" height="1350" fill="#ffffff"/>
+
+  <!-- Resplandor ambiental suave en la zona superior -->
+  <rect width="1080" height="1350" fill="url(#bg-glow)"/>
+
+  <!-- ==========================================
+       MARCO Y CONTENEDOR DE LA COMPOSICIÓN
+       ========================================== -->
+  <!-- Marco exterior geométrico simple y limpio (Adviento/Esperanza) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Marco exterior Cyan sutil -->
+    <rect x="70" y="70" width="940" height="1210" rx="16" stroke="#00e5ff" stroke-width="1.5" opacity="0.4"/>
+    <!-- Esquinas de precisión -->
+    <path d="M 90 110 L 90 90 L 110 90" stroke="#00e5ff" stroke-width="3" filter="url(#neon-glow-cyan)"/>
+    <path d="M 990 110 L 990 90 L 970 90" stroke="#00e5ff" stroke-width="3" filter="url(#neon-glow-cyan)"/>
+    <path d="M 90 1240 L 90 1260 L 110 1260" stroke="#00e5ff" stroke-width="3" filter="url(#neon-glow-cyan)"/>
+    <path d="M 990 1240 L 990 1260 L 970 1260" stroke="#00e5ff" stroke-width="3" filter="url(#neon-glow-cyan)"/>
+  </g>
+
+  <!-- ==========================================
+       ELEMENTO CENTRAL: ESTRELLA DE ADVIENTO
+       ========================================== -->
+  <g transform="translate(540, 200)">
+    <!-- Rayos de luz de fondo -->
+    <g stroke="#00ffff" stroke-width="1" opacity="0.3">
+      <line x1="0" y1="-100" x2="0" y2="100"/>
+      <line x1="-100" y1="0" x2="100" y2="0"/>
+      <line x1="-70" y1="-70" x2="70" y2="70"/>
+      <line x1="-70" y1="70" x2="70" y2="-70"/>
+    </g>
+    <!-- Estrella principal de 8 puntas (Adviento) -->
+    <path d="M 0 -50 L 12 -12 L 50 0 L 12 12 L 0 50 L -12 12 L -50 0 L -12 -12 Z" 
+          fill="none" stroke="#ffd700" stroke-width="2.5" filter="url(#neon-glow-cyan)"/>
+    <circle cx="0" cy="0" r="4" fill="#ffd700" filter="url(#neon-glow-cyan)"/>
+  </g>
+
+  <!-- ==========================================
+       ESCENA PRINCIPAL: VIRGEN DE GUADALUPE (ESTILIZADA NEÓN)
+       Área dedicada: Superior e intermedia (Y: 260 a 750)
+       ========================================== -->
+  <g transform="translate(540, 480)">
+    
+    <!-- 1. Aura / Merkabah / Rayos del Sol (Silueta ovalada radiante) -->
+    <ellipse cx="0" cy="30" rx="140" ry="240" fill="none" stroke="#ffd700" stroke-width="2" opacity="0.7" filter="url(#neon-glow-cyan)"/>
+    <ellipse cx="0" cy="30" rx="120" ry="210" fill="none" stroke="#00ffff" stroke-width="1" opacity="0.5"/>
+
+    <!-- Rayos solares geométricos detrás de la Virgen -->
+    <g stroke="#ffd700" stroke-width="1.5" opacity="0.6">
+      <line x1="0" y1="-210" x2="0" y2="270" />
+      <line x1="-120" y1="-180" x2="120" y2="240" />
+      <line x1="120" y1="-180" x2="-120" y2="240" />
+      <line x1="-140" y1="30" x2="140" y2="30" />
+    </g>
+
+    <!-- 2. Luna Crescentre (Base) -->
+    <path d="M -50 250 C -20 280 20 280 50 250 C 20 270 -20 270 -50 250 Z" 
+          fill="none" stroke="#00e5ff" stroke-width="3" filter="url(#neon-glow-cyan)"/>
+
+    <!-- 3. Manto Sagrado (Forma exterior en Azul Eléctreo Neón) -->
+    <path d="M 0 -130 
+             C -45 -130 -75 -80 -85 20
+             C -95 120 -80 230 -60 255
+             C -40 230 -30 180 -25 100
+             C -20 50 -10 20 0 10
+             C 10 20 20 50 25 100
+             C 30 180 40 230 60 255
+             C 80 230 95 120 85 20
+             C 75 -80 45 -130 0 -130 Z" 
+          fill="none" stroke="#0044ff" stroke-width="3.5" filter="url(#neon-glow-blue)"/>
+
+    <!-- Manto - Línea interior de contraste Cyan -->
+    <path d="M 0 -115 
+             C -35 -115 -60 -70 -70 20
+             C -78 110 -65 200 -50 235
+             C -35 200 -25 150 -20 90
+             C -15 40 -8 15 0 8
+             C 8 15 15 40 20 90
+             C 25 150 35 200 50 235
+             C 65 200 78 110 70 20
+             C 60 -70 35 -115 0 -115 Z" 
+          fill="none" stroke="#00ffff" stroke-width="1.5" opacity="0.8"/>
+
+    <!-- 4. Vestún / Túnica Rosa/Magenta con motivos geométricos sutiles -->
+    <path d="M -25 100 
+             C -30 150 -40 210 -50 240
+             C -20 255 20 255 50 240
+             C 40 210 30 150 25 100
+             C 15 90 -15 90 -25 100 Z" 
+          fill="none" stroke="#ff00ff" stroke-width="2.5" filter="url(#neon-glow-magenta)"/>
+
+    <!-- Estrellas en el manto (Patrón Guadalupe clásico reinterpretado en neón) -->
+    <g fill="#ffd700" filter="url(#neon-glow-cyan)">
+      <!-- Lado izquierdo -->
+      <circle cx="-50" cy="-40" r="2.5"/>
+      <circle cx="-65" cy="20" r="2"/>
+      <circle cx="-55" cy="90" r="2.5"/>
+      <circle cx="-40" cy="150" r="2"/>
+      <!-- Lado derecho -->
+      <circle cx="50" cy="-40" r="2.5"/>
+      <circle cx="65" cy="20" r="2"/>
+      <circle cx="55" cy="90" r="2.5"/>
+      <circle cx="40" cy="150" r="2"/>
+      <!-- Centro superior -->
+      <circle cx="0" cy="-80" r="2.5"/>
+    </g>
+
+    <!-- 5. Rostro y Manos (Sereno, inclinado en oración, trazo cian/blanco puro) -->
+    <!-- Cabeza / Halo interno -->
+    <circle cx="0" cy="-105" r="18" fill="none" stroke="#ffffff" stroke-width="2" filter="url(#neon-glow-cyan)"/>
+    <!-- Inclinación del rostro (perfil devoto estilizado) -->
+    <path d="M -4 -115 C 2 -115 6 -105 4 -95" fill="none" stroke="#00ffff" stroke-width="2"/>
+    
+    <!-- Manos juntas en oración -->
+    <path d="M -6 65 C -10 60 -4 50 0 45 C 4 50 10 60 6 65 C 2 70 -2 70 -6 65 Z" 
+          fill="none" stroke="#ffffff" stroke-width="2" filter="url(#neon-glow-cyan)"/>
+          
+    <!-- Detalle de color de acento ({color_hex} -> Usamos un coral/ámbar elegante y cálido para la vida/corazón) -->
+    <path d="M 0 100 C -4 110 4 110 0 120" fill="none" stroke="#ff7b54" stroke-width="2" opacity="0.9"/>
+  </g>
+
+  <!-- ==========================================
+       ELEMENTOS DECORATIVOS INFERIORES (ARRIBA DEL ÁREA DE TEXTO)
+       ========================================== -->
+  <!-- Línea divisoria elegante y un ancla visual para separar la ilustración del espacio de texto futuro -->
+  <g transform="translate(540, 830)">
+    <!-- Destello central inferior -->
+    <circle cx="0" cy="0" r="3" fill="#00ffff" filter="url(#neon-glow-cyan)"/>
+    <circle cx="-60" cy="0" r="2" fill="#ff00ff" filter="url(#neon-glow-magenta)"/>
+    <circle cx="60" cy="0" r="2" fill="#ff00ff" filter="url(#neon-glow-magenta)"/>
+
+    <!-- Líneas simétricas desvaneciéndose hacia los márgenes -->
+    <path d="M -300 0 L -20 0" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.6"/>
+    <path d="M 20 0 L 300 0" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.6"/>
+    
+    <!-- Pequeños rombos decorativos -->
+    <path d="M -300 0 L -304 -4 L -300 -8 L -296 -4 Z" fill="#ffd700" opacity="0.8"/>
+    <path d="M 300 0 L 296 -4 L 300 -8 L 304 -4 Z" fill="#ffd700" opacity="0.8"/>
+  </g>
+
+  <!-- ==========================================
+       ZONA INFERIOR RESERVADA (Y: 900 a 1350)
+       Completamente limpia, libre de elementos gráficos
+       para inserción tipográfica posterior.
+       ========================================== -->
+
+</svg>

@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-12T04:38:39+00:00",
+ "actualizado": "2026-12-12T06:03:48+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -370,6 +370,15 @@
    "original": "¡Ánimo! Soy yo; no teman.",
    "explanation": "Hermano, hoy Jesús te invita a calmar tus miedos en medio de la tormenta. En tu hogar, regala una palabra de paz ante las dificultades, y en la calle, ofrece una sonrisa a quien sufre. ¡Deja que Él suba a tu barca!",
    "referencia": "Mc 6, 45-52"
+  },
+  "2027-01-18": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🍷",
+   "title": "Renuévate",
+   "original": "A vino nuevo, odres nuevos",
+   "explanation": "Abre hoy tu corazón a la gracia del Espíritu Santo permitiendo que transforme tus rutinas y actitudes. En tu familia y entorno social, sé flexible ante los cambios y lleva una alegría fresca que contagie el amor de Dios.",
+   "referencia": "Mc 2, 22"
   }
  }
 }

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Gradientes para los efectos de neón -->
+    <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff" />
+      <stop offset="100%" stop-color="#0066ff" />
+    </linearGradient>
+    
+    <linearGradient id="neonMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff007f" />
+      <stop offset="100%" stop-color="#9900ff" />
+    </linearGradient>
+    
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd700" />
+      <stop offset="100%" stop-color="#ffaa00" />
+    </linearGradient>
+
+    <!-- Filtros de brillo neón (suaves para visualización móvil) -->
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowMagenta" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo blanco puro (requisito) -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- MARCO Y GUÍAS GEOMÉTRICAS (Respetando márgenes y dejando la mitad inferior libre) -->
+  <g id="frame" stroke-width="2" fill="none" opacity="0.6">
+    <!-- Marco exterior sutil cian -->
+    <rect x="70" y="70" width="940" height="1210" rx="16" stroke="#00f3ff" stroke-width="1.5" />
+    <!-- Esquinas ornamentales minimalistas -->
+    <path d="M 70 120 L 70 70 L 120 70" stroke="#ff007f" stroke-width="3" />
+    <path d="M 1010 120 L 1010 70 L 960 70" stroke="#ff007f" stroke-width="3" />
+    <path d="M 70 630 L 70 680 L 120 680" stroke="#ff007f" stroke-width="3" opacity="0.3"/>
+    <path d="M 1010 630 L 1010 680 L 960 680" stroke="#ff007f" stroke-width="3" opacity="0.3"/>
+  </g>
+
+  <!-- ESCENA CENTRAL DE ADVIENTO (Esperanza / Luz en la oscuridad) -->
+  <!-- Posicionada en la mitad superior (Y: 150 a 650) -->
+  <g id="advent-scene" transform="translate(0, 40)">
+    
+    <!-- Círculo de Adviento / Halo de Luz de fondo -->
+    <circle cx="540" cy="380" r="180" fill="none" stroke="url(#neonBlue)" stroke-width="2" opacity="0.2" />
+    <circle cx="540" cy="380" r="150" fill="none" stroke="url(#neonMagenta)" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.4" />
+
+    <!-- Estrella de Belén (Símbolo de Esperanza) -->
+    <g id="star-of-hope" filter="url(#glowGold)">
+      <!-- Rayos principales -->
+      <path d="M 540 180 L 540 320" stroke="url(#goldAcc)" stroke-width="3" />
+      <path d="M 470 250 L 610 250" stroke="url(#goldAcc)" stroke-width="3" />
+      <!-- Rayos diagonales -->
+      <path d="M 490 200 L 590 300" stroke="url(#goldAcc)" stroke-width="1.5" />
+      <path d="M 490 300 L 590 200" stroke="url(#goldAcc)" stroke-width="1.5" />
+      <!-- Núcleo de la estrella -->
+      <circle cx="540" cy="250" r="6" fill="#ffffff" />
+    </g>
+
+    <!-- Destellos de luz descendentes (La Gracia / Esperanza que llega) -->
+    <g stroke="url(#neonBlue)" stroke-width="2" filter="url(#glowCyan)" opacity="0.8">
+      <line x1="540" y1="330" x2="540" y2="430" />
+      <line x1="500" y1="340" x2="470" y2="410" />
+      <line x1="580" y1="340" x2="610" y2="410" />
+    </g>
+
+    <!-- Corona de Adviento / Base Estilizada (Líneas Neón Minimalistas) -->
+    <g id="advent-wreath">
+      <!-- Aro base -->
+      <ellipse cx="540" cy="520" rx="180" ry="45" fill="none" stroke="url(#neonMagenta)" stroke-width="3" filter="url(#glowMagenta)" />
+      
+      <!-- Velas de Adviento (4 velas representadas con líneas puras de neón) -->
+      <!-- Vela 1 (Izquierda) -->
+      <rect x="390" y="440" width="16" height="70" rx="4" fill="none" stroke="#00f3ff" stroke-width="2" filter="url(#glowCyan)" />
+      <path d="M 398 440 Q 398 420 398 410" stroke="url(#goldAcc)" stroke-width="2" filter="url(#glowGold)" />
+      
+      <!-- Vela 2 (Centro-Izquierda) -->
+      <rect x="470" y="455" width="16" height="70" rx="4" fill="none" stroke="#00f3ff" stroke-width="2" filter="url(#glowCyan)" />
+      <path d="M 478 455 Q 478 435 478 425" stroke="url(#goldAcc)" stroke-width="2" filter="url(#glowGold)" />
+
+      <!-- Vela 3 (Centro-Derecha - Rosa/Magenta para Gaudete) -->
+      <rect x="594" y="455" width="16" height="70" rx="4" fill="none" stroke="#ff007f" stroke-width="2" filter="url(#glowMagenta)" />
+      <path d="M 602 455 Q 602 435 602 425" stroke="url(#goldAcc)" stroke-width="2" filter="url(#glowGold)" />
+
+      <!-- Vela 4 (Derecha) -->
+      <rect x="674" y="440" width="16" height="70" rx="4" fill="none" stroke="#00f3ff" stroke-width="2" filter="url(#glowCyan)" />
+      <path d="M 682 440 Q 682 420 682 410" stroke="url(#goldAcc)" stroke-width="2" filter="url(#glowGold)" />
+    </g>
+
+    <!-- Cruz central sutil flotando sobre la corona (Símbolo de Cristo que viene) -->
+    <g id="central-cross" filter="url(#glowCyan)">
+      <line x1="540" y1="360" x2="540" y2="470" stroke="url(#neonBlue)" stroke-width="4" stroke-linecap="round" />
+      <line x1="510" y1="395" x2="570" y2="395" stroke="url(#neonBlue)" stroke-width="4" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- ELEMENTOS DECORATIVOS SECUNDARIOS (Líneas de enfoque y equilibrio) -->
+  <g id="accents" opacity="0.5">
+    <!-- Puntos guía minimalistas superiores -->
+    <circle cx="540" cy="110" r="3" fill="#ff007f" filter="url(#glowMagenta)" />
+    <circle cx="500" cy="110" r="2" fill="#00f3ff" />
+    <circle cx="580" cy="110" r="2" fill="#00f3ff" />
+  </g>
+
+</svg>

@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-12",
+  "fecha_larga": "Sábado, 12 de diciembre de 2026",
+  "mensajes": [
+    {
+      "fecha": "2026-12-12",
+      "tipo": "lectura",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "Recordemos que Dios-con-nosotros camina siempre a nuestro lado. Individualmente, cultivemos la confianza en sus promesas; en familia, seamos refugio de escucha y paciencia; y en la sociedad, llevemos esperanza a quienes sufren soledad. Que nuestra vida refleje la cercanía del Señor.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Is 7,10-14",
+      "frase": "El Señor mismo les dará por eso una señal",
+      "fuente": "En aquellos tiempos, el Señor le habló a Ajaz diciendo: «Pide al Señor, tu Dios, una señal de abajo, en lo profundo o de arriba, en lo alto». Contestó Ajaz: «No la pediré. No tentaré al Señor». Entonces dijo Isaías: «Oye, pues, casa de David: ¿No satisfechos con cansar a los hombres, quieren cansar también a mi Dios? Pues bien, el Señor mismo les dará por eso una señal: He aquí que la virgen concebirá y dará a luz un hijo y le pondrán el nombre de Emmanuel, que quiere decir Dios-con-nosotros».",
+      "motivo": "esperanza",
+      "celebracion": "Nuestra Señora de Guadalupe, Patrona de las Américas",
+      "imagen": "historial/2026-12-12/lectura.png",
+      "jpg": "historial/2026-12-12/lectura.jpg",
+      "svg": "historial/2026-12-12/lectura.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "salmo",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "El salmo de hoy nos confía en la ternura de Dios. Vivámoslo hoy: en lo individual, confiando; en familia, orando juntos; en la sociedad, sembrando paz y justicia con obras concretas.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Salmo 66",
+      "frase": "El Señor es mi pastor y nada me falta hoy",
+      "fuente": "R. Que te alaben, Señor, todos los pueblos. Aleluya. Ten piedad de nosotros y bendícenos; vuelve, Señor, tus ojos a nosotros. Que conozca la tierra tu bondad y los pueblos tu obra salvadora. R. Las naciones con júbilo te canten, porque juzgas al mundo con justicia; con equidad tú juzgas a los pueblos y riges en la tierra a las naciones. R. Que te alaben, Señor, todos los pueblos que los pueblos te aclamen todos juntos. Que nos bendiga Dios y que le rinda honor el mundo entero. R.",
+      "motivo": "esperanza",
+      "celebracion": "Nuestra Señora de Guadalupe, Patrona de las Américas",
+      "imagen": "historial/2026-12-12/salmo.png",
+      "jpg": "historial/2026-12-12/salmo.jpg",
+      "svg": "historial/2026-12-12/salmo.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "evangelio",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "Al leer que Maria se encamino presurosa a visitar a Isabel, comprendemos que la fe verdadera nos impulsa a salir al encuentro del hermano. Hoy podemos aplicar esto en lo individual cultivando la alegria, en familia escuchando con ternura a los nuestros y en la sociedad tendiendo puentes de paz con quienes mas sufren, recordando siempre que llevar a Cristo es nuestra mision primordial.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Lc 1,39-47",
+      "frase": "Mi alma glorifica al Señor y mi espíritu se llena",
+      "fuente": "En aquellos días, María se encaminó presurosa a un pueblo de las montañas de Judea, y entrando en la casa de Zacarías, saludó a Isabel. En cuanto ésta oyó el saludo de María, la creatura saltó en su seno. Entonces Isabel quedó llena del Espíritu Santo, y levantando la voz, exclamó: \"¡Bendita tú entre las mujeres y bendito el fruto de tu vientre! ¿Quién soy yo, para que la madre de mi Señor venga a verme? Apenas llegó tu saludo a mis oídos, el niño saltó de gozo en mi seno. Dichosa tú, que has creído, porque se cumplirá cuanto te fue anunciado de parte del Señor\". Entonces dijo María: \"Mi alma glorifica al Señor y mi espíritu se llena de júbilo en Dios mi salvador, porque puso sus ojos en la humildad de su esclava\".",
+      "motivo": "alegria",
+      "celebracion": "Nuestra Señora de Guadalupe, Patrona de las Américas",
+      "imagen": "historial/2026-12-12/evangelio.png",
+      "jpg": "historial/2026-12-12/evangelio.jpg",
+      "svg": "historial/2026-12-12/evangelio.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "santo",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "Recordemos hoy que el católico es llamado a seguir el ejemplo de los santos, viviendo la fe con obras. En lo personal, regalemos una palabra de aliento; en familia, cuidemos a los más vulnerables; y en la sociedad, seamos constructores de paz y esperanza, intercediendo siempre por nuestra Iglesia y por el mundo entero.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Lc 1,39-47",
+      "frase": "Vivamos siempre la fe con obras de amor sincero",
+      "fuente": "Memoria del día: Nuestra Señora de Guadalupe, Patrona de las Américas. El católico es llamado a seguir el ejemplo de los santos, a vivir la fe con obras y a interceder por la Iglesia y por el mundo.",
+      "motivo": "Virgen de Guadalupe",
+      "celebracion": "Nuestra Señora de Guadalupe, Patrona de las Américas",
+      "imagen": "historial/2026-12-12/santo.png",
+      "jpg": "historial/2026-12-12/santo.jpg",
+      "svg": "historial/2026-12-12/santo.svg",
+      "estado": "borrador"
+    }
+  ],
+  "temporada": "Adviento",
+  "color": "Blanco"
+}

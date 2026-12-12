@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Resplandores -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo Blanco Puro (Margen superior y laterales respetados) -->
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+
+  <!-- Geometría Sagrada de Fondo (Sutiles líneas guía de Adviento) -->
+  <g stroke="#00E5FF" stroke-width="1.5" fill="none" opacity="0.25">
+    <circle cx="540" cy="380" r="280" stroke-dasharray="6, 6"/>
+    <circle cx="540" cy="380" r="320"/>
+    <path d="M 540 60 L 540 700 M 220 380 L 860 380"/>
+  </g>
+
+  <!-- Rayos de Esperanza / Corona de Adviento abstracta -->
+  <g fill="none" stroke-width="2" opacity="0.4">
+    <path d="M 540 380 L 300 180" stroke="#00E5FF" />
+    <path d="M 540 380 L 780 180" stroke="#FF007F" />
+    <path d="M 540 380 L 260 460" stroke="#FF007F" />
+    <path d="M 540 380 L 820 460" stroke="#00E5FF" />
+  </g>
+
+  <!-- Simbolismo Central: La Estrella de Adviento y la Luz Naciente -->
+  <g id="Advent-Star" transform="translate(540, 360)">
+    
+    <!-- Aura de Luz Externa (Azul Eléctrico) -->
+    <path d="M 0 -180 L 45 -45 L 180 0 L 45 45 L 0 180 L -45 45 L -180 0 L -45 -45 Z" 
+          fill="none" stroke="#0044FF" stroke-width="4" filter="url(#neon-glow-blue)" opacity="0.6"/>
+
+    <!-- Estrella Principal (Cian Neón nítido) -->
+    <path d="M 0 -150 L 35 -35 L 150 0 L 35 35 L 0 150 L -35 35 L -150 0 L -35 -35 Z" 
+          fill="#FFFFFF" stroke="#00E5FF" stroke-width="4" filter="url(#neon-glow-cyan)"/>
+
+    <!-- Estrella Intermedia Rotada (Magenta Neón) -->
+    <path d="M 0 -100 L 25 -25 L 100 0 L 25 25 L 0 100 L -25 25 L -100 0 L -25 -25 Z" 
+          fill="none" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)"/>
+
+    <!-- Núcleo Dorado (Acento cálido litúrgico) -->
+    <circle cx="0" cy="0" r="18" fill="#FFD700" stroke="#FFFFFF" stroke-width="3" filter="url(#gold-glow)"/>
+    <circle cx="0" cy="0" r="8" fill="#FFFFFF"/>
+    
+    <!-- Rayos estelares menores -->
+    <g stroke="#FFD700" stroke-width="2" filter="url(#gold-glow)">
+      <line x1="0" y1="-190" x2="0" y2="-165" />
+      <line x1="0" y1="165" x2="0" y2="190" />
+      <line x1="-190" y1="0" x2="-165" y2="0" />
+      <line x1="165" y1="0" x2="190" y2="0" />
+    </g>
+  </g>
+
+  <!-- Camino de Esperanza (Líneas ascendentes hacia la luz, respetando el límite inferior de texto) -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <!-- Senderos laterales en degradé visual (Cian a Magenta) -->
+    <path d="M 380 620 C 450 560, 480 480, 520 400" stroke="#00E5FF" filter="url(#neon-glow-cyan)"/>
+    <path d="M 700 620 C 630 560, 600 480, 560 400" stroke="#FF007F" filter="url(#neon-glow-magenta)"/>
+    
+    <!-- Lazos de guía inferiores -->
+    <path d="M 300 670 Q 540 550 780 670" stroke="#0044FF" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- Detalles de Estrellas Guía Secundarias (Brillos flotantes) -->
+  <g fill="#00E5FF" filter="url(#neon-glow-cyan)">
+    <circle cx="320" cy="220" r="4"/>
+    <circle cx="760" cy="180" r="3"/>
+    <circle cx="240" cy="400" r="3"/>
+  </g>
+  <g fill="#FF007F" filter="url(#neon-glow-magenta)">
+    <circle cx="780" cy="360" r="4"/>
+    <circle cx="280" cy="140" r="3"/>
+    <circle cx="820" cy="480" r="4"/>
+  </g>
+  <g fill="#FFD700" filter="url(#gold-glow)">
+    <circle cx="540" cy="130" r="5"/>
+    <circle cx="420" cy="280" r="3"/>
+    <circle cx="660" cy="260" r="3"/>
+  </g>
+
+  <!-- Línea divisoria decorativa sutil que marca el inicio de la zona segura inferior reservada para texto -->
+  <line x1="140" y1="740" x2="940" y2="740" stroke="#00E5FF" stroke-width="1" stroke-dasharray="4, 12" opacity="0.3"/>
+
+</svg>
