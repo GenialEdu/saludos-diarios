@@ -73,6 +73,9 @@
     if (ins) ins.textContent = hito ? hito[1] : "aún sin insignia";
   }
 
+  // Las páginas con selector de fecha llaman a esto al cambiar de día.
+  window.actualizarRecompensas = actualizar;
+
   var avisoTimer = null;
   function aviso(html, ms) {
     var el = document.querySelector(".aviso-recompensa");

@@ -9,8 +9,13 @@
 - Semana Santa: challenge con `offset` = (hoy - Domingo de Pascua), de -7 a 0.
   El Domingo de Ramos es a la vez el día 40 de Cuaresma y el día 1 de
   Semana Santa: ese día salen LOS DOS desafíos (cada uno a sus suscriptores).
+- Tiempo Ordinario: reto del día leído de docs/tiempo-ordinario.json (lo
+  genera scripts/desafios_ordinario.py cada mañana con el Evangelio del día).
+  En Adviento/Cuaresma/Semana Santa ese archivo solo trae un marcador con
+  enlace a la página de la temporada, así que no se duplica el mensaje.
 - Suscripciones en `preferencias` con clave `desafio_{chat_id}` y valor
-  JSON como {"adviento": true, "cuaresma": true, "semanasanta": true}.
+  JSON como {"adviento": true, "cuaresma": true, "semanasanta": true,
+  "ordinario": true}.
 - Envío: SIEMPRE al canal (para revisión) + en privado a cada suscriptor
   activo de ese desafío.
 - Guardia anti-reenvío: `preferencias.clave = desafio_ultimo` guarda qué se
@@ -23,7 +28,7 @@ import json
 import os
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import requests
@@ -37,6 +42,7 @@ BASE = Path(__file__).resolve().parent.parent
 PAGINA_ADVIENTO = BASE / "docs" / "adviento.html"
 PAGINA_CUARESMA = BASE / "docs" / "cuaresma.html"
 PAGINA_SEMANASANTA = BASE / "docs" / "semanasanta.html"
+JSON_ORDINARIO = BASE / "docs" / "tiempo-ordinario.json"
 SITE = "https://genialedu.github.io/saludos-diarios"
 
 CLAVE_ULTIMO = "desafio_ultimo"  # estado de envíos de hoy (guardia anti-duplicados)
@@ -46,6 +52,7 @@ TIPOS_DESAFIO = {
     "adviento": ("Adviento", "🕯️", f"{SITE}/adviento.html"),
     "cuaresma": ("Cuaresma", "🌿", f"{SITE}/cuaresma.html"),
     "semanasanta": ("Semana Santa", "✝️", f"{SITE}/semanasanta.html"),
+    "ordinario": ("Tiempo Ordinario", "📅", f"{SITE}/tiempo-ordinario.html"),
 }
 
 
@@ -182,7 +189,31 @@ def desafios_hoy(hoy: date) -> list[tuple[str, dict, int]]:
                 encontrados.append(("semanasanta", ch, idx))
                 break
 
+    # Tiempo Ordinario (y fiestas sin página propia): reto del JSON
+    ord_ = reto_ordinario(hoy)
+    if ord_:
+        encontrados.append(ord_)
+
     return encontrados
+
+
+def reto_ordinario(hoy: date) -> tuple[str, dict, int] | None:
+    """Reto de tiempo ordinario del día, leído de tiempo-ordinario.json.
+
+    Devuelve None si el día no tiene reto propio (Adviento, Cuaresma y
+    Semana Santa guardan ahí un marcador con enlace a su checklist).
+    """
+    try:
+        datos = json.loads(JSON_ORDINARIO.read_text(encoding="utf-8"))
+        reto = (datos.get("retos") or {}).get(hoy.isoformat())
+    except Exception as e:
+        log(f"[desafios] no se pudo leer {JSON_ORDINARIO.name}: {e}")
+        return None
+    if not isinstance(reto, dict) or reto.get("tipo") != "reto":
+        return None
+    ch = dict(reto)
+    ch["fecha"] = hoy.isoformat()
+    return ("ordinario", ch, 0)
 
 
 def desafio_hoy(hoy: date) -> tuple[str, dict, int] | None:
@@ -213,9 +244,23 @@ def suscriptores_de(tipo: str) -> list[int]:
     return chats
 
 
+def _fecha_larga(iso: str) -> str:
+    try:
+        d = datetime.strptime(iso, "%Y-%m-%d")
+    except ValueError:
+        return iso
+    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+             "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+    dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    return f"{dias[d.weekday()]}, {d.day} de {meses[d.month - 1]}"
+
+
 def formatear(tipo: str, ch: dict, idx: int) -> str:
     nombre, emoji, pagina = TIPOS_DESAFIO.get(tipo, (tipo, "🔔", SITE))
-    if tipo == "semanasanta":
+    if tipo == "ordinario":
+        cabecera = (f"{emoji} <b>Desafío de {nombre} · "
+                    f"{_fecha_larga(str(ch.get('fecha', '')))}</b>")
+    elif tipo == "semanasanta":
         # El título ya trae el día ("Domingo de Ramos", "Viernes Santo"…)
         cabecera = f"{emoji} <b>Desafío de Semana Santa · {ch.get('title', '')}</b>"
     else:
@@ -229,6 +274,10 @@ def formatear(tipo: str, ch: dict, idx: int) -> str:
         "",
         f"🤲 {ch.get('explanation', '')}",
         "",
+    ]
+    if ch.get("referencia"):
+        lineas += [f"📖 Evangelio del día: {ch['referencia']}", ""]
+    lineas += [
         f"✅ Marca tu progreso: {pagina}",
         "",
         "— Hecho con fe por ♥ JJ Genial Labs",

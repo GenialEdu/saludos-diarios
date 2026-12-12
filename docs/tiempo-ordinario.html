@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f5f3f" />
+    <title>Tiempo Ordinario — Desafío del día</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --verde: #2e7d4f;
+        --verde-oscuro: #1b5133;
+        --crema: #f4fbf6;
+        --oro: #e5c33f;
+        --tinta: #332a27;
+        --papel: #fffdf8;
+        --sombra: 0 8px 24px #29120f16;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f1eee9;
+        color: var(--tinta);
+        font:
+          16px/1.55 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        padding: 2.5rem 1rem 2rem;
+        color: var(--crema);
+        text-align: center;
+        background:
+          radial-gradient(ellipse at 80% 10%, #3fa06e 0, transparent 45%),
+          linear-gradient(135deg, var(--verde-oscuro), var(--verde));
+      }
+      header .eyebrow {
+        margin: 0 0 0.5rem;
+        color: var(--oro);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 7vw, 4rem);
+        line-height: 1.05;
+      }
+      header blockquote {
+        margin: 1rem auto 0;
+        max-width: 42rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+      }
+      main {
+        width: min(1150px, 100%);
+        margin: auto;
+        padding: 1.2rem;
+      }
+      .panel {
+        margin: 0 0 1rem;
+        padding: 1rem;
+        border: 1px solid #e3d9ce;
+        border-radius: 16px;
+        background: var(--papel);
+        box-shadow: var(--sombra);
+      }
+      .selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: end;
+      }
+      .field-label {
+        display: grid;
+        gap: 0.35rem;
+        font-weight: 700;
+        flex: 1 1 220px;
+      }
+      input[type="date"] {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid #cfc2b7;
+        border-radius: 10px;
+        background: white;
+        color: var(--tinta);
+        font: inherit;
+      }
+      button {
+        min-height: 44px;
+        padding: 0.55rem 0.95rem;
+        border: 0;
+        border-radius: 10px;
+        background: var(--verde);
+        color: white;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #e6ddd2;
+        color: var(--tinta);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .progress-area {
+        margin-top: 1rem;
+      }
+      .progress-copy {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.4rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+      progress {
+        width: 100%;
+        height: 12px;
+        accent-color: var(--verde);
+      }
+      .nota {
+        margin: 0.8rem 0 0;
+        color: #76685f;
+        font-size: 0.85rem;
+      }
+      .suscripcion {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        margin: 0 0 1rem;
+        padding: 0.9rem 1rem;
+        border: 1px dashed var(--verde);
+        border-radius: 16px;
+        background: #eef8f1;
+      }
+      .suscripcion p {
+        margin: 0;
+        font-weight: 700;
+      }
+      .suscripcion small {
+        display: block;
+        margin-top: 0.2rem;
+        font-weight: 400;
+        opacity: 0.85;
+      }
+      .suscripcion a {
+        display: inline-block;
+        min-height: 42px;
+        padding: 0.6rem 1.1rem;
+        border-radius: 10px;
+        background: var(--verde);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .suscripcion a:hover {
+        background: var(--verde-oscuro);
+      }
+      .days {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .day-card {
+        padding: 1.1rem 1.2rem;
+        border: 1px solid #e4d9ce;
+        border-left: 5px solid var(--verde);
+        border-radius: 14px;
+        background: var(--papel);
+        box-shadow: var(--sombra);
+      }
+      .day-card.done {
+        border-left-color: var(--oro);
+        background: #fffdf3;
+      }
+      .day-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.7rem;
+        align-items: flex-start;
+      }
+      .date {
+        margin: 0;
+        color: #76685f;
+        font-size: 0.8rem;
+        font-weight: 800;
+      }
+      .day-card h2 {
+        margin: 0.2rem 0 0.55rem;
+        color: var(--verde-oscuro);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.4rem;
+      }
+      .day-icon {
+        flex: 0 0 auto;
+        font-size: 1.9rem;
+        line-height: 1;
+      }
+      .tag {
+        display: inline-block;
+        margin: 0.1rem 0 0.5rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background: #e4f1e9;
+        color: #1b5133;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+      .tag.hoy {
+        background: #f4dfa8;
+        color: #4e3912;
+      }
+      .frase {
+        margin: 0.4rem 0 0.9rem;
+        padding: 0.7rem 0.9rem;
+        border-left: 3px solid var(--oro);
+        background: #fffbef;
+        border-radius: 0 10px 10px 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+      }
+      .description {
+        margin: 0 0 0.5rem;
+      }
+      .referencia {
+        margin: 0;
+        color: #76685f;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .check-row {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        margin-top: 0.9rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid #eee5db;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .check-row input {
+        width: 1.2rem;
+        height: 1.2rem;
+        margin: 0.15rem 0 0;
+        accent-color: var(--verde);
+        flex: 0 0 auto;
+      }
+      .vacio {
+        padding: 1.4rem 1.2rem;
+        border: 1px dashed #cfc2b7;
+        border-radius: 14px;
+        background: var(--papel);
+        color: #64554d;
+        text-align: center;
+      }
+      .vacio a {
+        color: var(--verde);
+        font-weight: 700;
+      }
+      footer {
+        padding: 2rem 1rem;
+        color: #695e57;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --tinta: #ece4f1;
+        --papel: #24182b;
+        --sombra: 0 8px 24px #00000055;
+      }
+      html[data-theme="dark"] body {
+        background: #151018;
+        color: var(--tinta);
+      }
+      html[data-theme="dark"] .panel,
+      html[data-theme="dark"] .day-card,
+      html[data-theme="dark"] .vacio {
+        background: var(--papel);
+        border-color: #3d5c4a;
+      }
+      html[data-theme="dark"] input[type="date"],
+      html[data-theme="dark"] button.secondary {
+        background: #2f2236;
+        color: var(--tinta);
+        border-color: #5a4563;
+      }
+      html[data-theme="dark"] .date,
+      html[data-theme="dark"] .nota,
+      html[data-theme="dark"] footer,
+      html[data-theme="dark"] .referencia {
+        color: #cfc0d6;
+      }
+      html[data-theme="dark"] .day-card h2 {
+        color: #b6f0cd;
+      }
+      html[data-theme="dark"] .tag {
+        background: #1f3028;
+        color: #b6f0cd;
+      }
+      @media (max-width: 520px) {
+        .selector button {
+          flex: 1;
+        }
+      }
+      @media print {
+        .selector,
+        .suscripcion,
+        .progress-area,
+        .check-row {
+          display: none;
+        }
+      }
+    </style>
+    <script src="recompensas.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Tiempo Litúrgico</p>
+      <h1>Tiempo Ordinario</h1>
+      <blockquote>
+        «La palabra de Dios es viva y eficaz y penetra hasta lo más profundo»<br />(Hebreos
+        4, 12)
+      </blockquote>
+    </header>
+    <main>
+      <section class="panel" aria-label="Elegir fecha">
+        <div class="selector">
+          <button
+            id="anterior"
+            type="button"
+            aria-label="Día anterior"
+            disabled
+          >
+            ← Anterior
+          </button>
+          <label class="field-label" for="fecha"
+            >Fecha
+            <input id="fecha" type="date" />
+          </label>
+          <button
+            id="siguiente"
+            type="button"
+            aria-label="Día siguiente"
+            disabled
+          >
+            Siguiente →
+          </button>
+          <button id="hoy" class="secondary" type="button">Hoy</button>
+        </div>
+        <div class="progress-area">
+          <div class="progress-copy">
+            <span>Tu avance</span><span id="progressText">0 de 0 desafíos</span>
+          </div>
+          <progress
+            id="progressBar"
+            value="0"
+            max="0"
+            aria-label="Progreso de desafíos completados"
+          ></progress>
+        </div>
+        <p class="nota" id="nota"></p>
+      </section>
+
+      <section class="suscripcion" aria-label="Suscripción al desafío diario">
+        <p>
+          🔔 Recibe el desafío de cada día en tu chat de Telegram
+          <small
+            >Suscripción gratuita por el bot; el desafío también se publica en
+            el canal. Escribe /ordinario cuando quieras darte de baja.</small
+          >
+        </p>
+        <a href="https://t.me/JJGeniallabsCatolicosBot?start=ordinario"
+          >Suscribirme al desafío diario</a
+        >
+      </section>
+
+      <section id="days" class="days">
+        <div id="completados" hidden></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Un reto concreto cada día, a partir del Evangelio.</p>
+      <p>Hecho con fe por ♥ JJ Genial Labs · © 2026</p>
+      <p>El avance se guarda en este navegador y dispositivo.</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        const NOMBRES = {
+          ordinario: "Tiempo ordinario",
+          navidad: "Tiempo de Navidad",
+          pascua: "Tiempo de Pascua",
+        };
+        const STORAGE = "tiempo-ordinario-v1";
+        const days = document.getElementById("days");
+        const ocultos = document.getElementById("completados");
+        const fechaInput = document.getElementById("fecha");
+        const btnAnterior = document.getElementById("anterior");
+        const btnSiguiente = document.getElementById("siguiente");
+        const btnHoy = document.getElementById("hoy");
+        const progressBar = document.getElementById("progressBar");
+        const progressText = document.getElementById("progressText");
+        const nota = document.getElementById("nota");
+
+        let retos = {},
+          inicio = "",
+          fechaSel = "",
+          hoyISO = "";
+        let completados = {};
+
+        function iso(d) {
+          return (
+            d.getFullYear() +
+            "-" +
+            String(d.getMonth() + 1).padStart(2, "0") +
+            "-" +
+            String(d.getDate()).padStart(2, "0")
+          );
+        }
+        function desdeISO(s) {
+          const p = s.split("-").map(Number);
+          return new Date(p[0], p[1] - 1, p[2], 12);
+        }
+        function sumar(s, n) {
+          const d = desdeISO(s);
+          d.setDate(d.getDate() + n);
+          return iso(d);
+        }
+        function fechaLarga(s, mayus) {
+          const t = new Intl.DateTimeFormat("es", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(desdeISO(s));
+          return mayus ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+        }
+
+        function cargarProgreso() {
+          try {
+            const d = JSON.parse(localStorage.getItem(STORAGE) || "{}");
+            completados =
+              (d && typeof d.completados === "object" && d.completados) || {};
+          } catch (e) {
+            completados = {};
+          }
+        }
+        function guardarProgreso() {
+          try {
+            localStorage.setItem(
+              STORAGE,
+              JSON.stringify({ completados: completados }),
+            );
+          } catch (e) {}
+        }
+
+        function totalRetos() {
+          return Object.keys(retos).filter((k) => retos[k].tipo === "reto")
+            .length;
+        }
+        function totalCompletados() {
+          return Object.keys(completados).filter(
+            (k) => completados[k] && retos[k] && retos[k].tipo === "reto",
+          ).length;
+        }
+
+        function pintarCompletados() {
+          ocultos.innerHTML = "";
+          Object.keys(completados).forEach((k) => {
+            if (!completados[k] || k === fechaSel) return;
+            if (!retos[k] || retos[k].tipo !== "reto") return;
+            const i = document.createElement("input");
+            i.type = "checkbox";
+            i.checked = true;
+            i.disabled = true;
+            i.hidden = true;
+            ocultos.append(i);
+          });
+        }
+
+        function actualizarProgreso() {
+          const total = totalRetos(),
+            hechos = totalCompletados();
+          progressBar.max = total;
+          progressBar.value = hechos;
+          progressText.textContent = hechos + " de " + total + " desafíos";
+          if (typeof window.actualizarRecompensas === "function")
+            window.actualizarRecompensas();
+        }
+
+        function tarjetaVacia(mensaje, enlace) {
+          const c = document.createElement("div");
+          c.className = "vacio";
+          c.textContent = mensaje + " ";
+          if (enlace) {
+            const a = document.createElement("a");
+            a.href = enlace.pagina;
+            a.textContent = "Ir al checklist de " + enlace.titulo;
+            c.append(a);
+          }
+          return c;
+        }
+
+        function render() {
+          days.innerHTML = "";
+          days.append(ocultos);
+          const entrada = retos[fechaSel];
+          const esHoy = fechaSel === hoyISO;
+
+          if (!entrada) {
+            if (inicio && fechaSel < inicio) {
+              days.append(
+                tarjetaVacia(
+                  "Los retos inician el " + fechaLarga(inicio) + ".",
+                  null,
+                ),
+              );
+            } else if (fechaSel > hoyISO) {
+              days.append(
+                tarjetaVacia(
+                  "Este reto se publica cada mañana; todavía no existe para esa fecha.",
+                  null,
+                ),
+              );
+            } else {
+              days.append(
+                tarjetaVacia(
+                  "Todavía no hay reto para esta fecha; se genera cada mañana.",
+                  null,
+                ),
+              );
+            }
+          } else if (entrada.tipo === "temporada") {
+            const c = document.createElement("article");
+            c.className = "day-card";
+            const top = document.createElement("div");
+            top.className = "day-top";
+            const hg = document.createElement("div");
+            const dl = document.createElement("p");
+            dl.className = "date";
+            dl.textContent = fechaLarga(fechaSel, true);
+            const h2 = document.createElement("h2");
+            h2.textContent = entrada.titulo || entrada.temporada;
+            hg.append(dl, h2);
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent =
+              "Esta fecha pertenece a " + (entrada.titulo || entrada.temporada);
+            hg.append(tag);
+            const icon = document.createElement("span");
+            icon.className = "day-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent =
+              entrada.temporada === "adviento"
+                ? "🕯️"
+                : entrada.temporada === "cuaresma"
+                  ? "🌿"
+                  : "✝️";
+            top.append(hg, icon);
+            const p = document.createElement("p");
+            p.className = "description";
+            p.textContent =
+              "Este día tiene su propio checklist con retos diarios. Ábrelo para marcar tu avance.";
+            const a = document.createElement("a");
+            a.href = entrada.pagina;
+            a.className = "tag";
+            a.style.cssText =
+              "display:inline-block;margin-top:.6rem;padding:.5rem .9rem;border-radius:10px;background:var(--verde);color:#fff;text-decoration:none;font-weight:700";
+            a.textContent = "Abrir " + (entrada.titulo || entrada.temporada);
+            c.append(top, p, a);
+            days.append(c);
+          } else {
+            const c = document.createElement("article");
+            c.className = "day-card";
+            const hecho = Boolean(completados[fechaSel]);
+            if (hecho) c.classList.add("done");
+            const top = document.createElement("div");
+            top.className = "day-top";
+            const hg = document.createElement("div");
+            const dl = document.createElement("p");
+            dl.className = "date";
+            dl.textContent = fechaLarga(fechaSel, true);
+            const h2 = document.createElement("h2");
+            h2.textContent = entrada.title;
+            hg.append(dl, h2);
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = NOMBRES[entrada.temporada] || "Tiempo ordinario";
+            hg.append(tag);
+            if (esHoy) {
+              const t = document.createElement("span");
+              t.className = "tag hoy";
+              t.textContent = "Hoy · tu desafío";
+              hg.append(t);
+            }
+            const icon = document.createElement("span");
+            icon.className = "day-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = entrada.icon || "🕊️";
+            top.append(hg, icon);
+            const frase = document.createElement("p");
+            frase.className = "frase";
+            frase.textContent = "«" + entrada.original + "»";
+            const desc = document.createElement("p");
+            desc.className = "description";
+            desc.textContent = entrada.explanation;
+            const ref = document.createElement("p");
+            ref.className = "referencia";
+            ref.textContent = "Evangelio del día: " + entrada.referencia;
+            const label = document.createElement("label");
+            label.className = "check-row";
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = hecho;
+            const st = document.createElement("span");
+            st.textContent = hecho
+              ? "Desafío completado"
+              : "Marcar como completado";
+            cb.addEventListener("change", function () {
+              if (cb.checked) completados[fechaSel] = true;
+              else delete completados[fechaSel];
+              guardarProgreso();
+              st.textContent = cb.checked
+                ? "Desafío completado"
+                : "Marcar como completado";
+              c.classList.toggle("done", cb.checked);
+              pintarCompletados();
+              actualizarProgreso();
+            });
+            label.append(cb, st);
+            c.append(top, frase, desc, ref, label);
+            days.append(c);
+          }
+
+          pintarCompletados();
+          actualizarProgreso();
+          btnAnterior.disabled = Boolean(inicio && fechaSel <= inicio);
+          btnSiguiente.disabled = fechaSel >= hoyISO;
+          btnHoy.disabled = esHoy;
+          nota.textContent =
+            "Los retos se publican cada mañana. " +
+            (inicio ? "Hay retos desde el " + fechaLarga(inicio) + "." : "");
+        }
+
+        function irA(fecha) {
+          if (fecha > hoyISO) fecha = hoyISO;
+          if (inicio && fecha < inicio) fecha = inicio;
+          fechaSel = fecha;
+          fechaInput.value = fecha;
+          render();
+        }
+
+        btnAnterior.addEventListener("click", function () {
+          irA(sumar(fechaSel, -1));
+        });
+        btnSiguiente.addEventListener("click", function () {
+          irA(sumar(fechaSel, 1));
+        });
+        btnHoy.addEventListener("click", function () {
+          irA(hoyISO);
+        });
+        fechaInput.addEventListener("change", function () {
+          if (fechaInput.value) irA(fechaInput.value);
+        });
+
+        function hoyLocal() {
+          const d = new Date();
+          return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12));
+        }
+
+        // Tema: el guardado o el del sistema (igual que los demás checklists)
+        try {
+          const savedTheme = localStorage.getItem(STORAGE + "-theme");
+          if (savedTheme === "dark" || savedTheme === "light") {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+
+        fetch("tiempo-ordinario.json", { cache: "no-cache" })
+          .then((r) => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then((data) => {
+            retos = (data && data.retos) || {};
+            inicio = (data && data.inicio) || "";
+            hoyISO = hoyLocal();
+            fechaInput.min = inicio || "";
+            fechaInput.max = hoyISO;
+            cargarProgreso();
+            irA(hoyISO);
+          })
+          .catch((err) => {
+            hoyISO = hoyLocal();
+            days.innerHTML = "";
+            days.append(
+              tarjetaVacia(
+                "No se pudieron cargar los retos (" +
+                  err.message +
+                  "). Recarga la página.",
+                null,
+              ),
+            );
+            nota.textContent = "";
+          });
+      })();
+    </script>
+  </body>
+</html>

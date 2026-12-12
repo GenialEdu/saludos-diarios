@@ -1,0 +1,159 @@
+{
+ "inicio": "2026-11-26",
+ "actualizado": "2026-12-12T04:15:43+00:00",
+ "retos": {
+  "2026-12-04": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-05": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-06": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-07": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-08": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-09": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-10": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-11": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-12": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-13": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-14": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-15": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-16": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-17": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-18": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2027-01-14": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤝",
+   "title": "Toca",
+   "original": "Extendiendo la mano, lo tocó y le dijo",
+   "explanation": "Hoy acerca tu corazón a quien todos evitan. Escucha con paciencia a un familiar difícil, sonríe al mendigo en la calle y rompe prejuicios en tu trabajo. Toca el dolor ajeno con la compasión de Jesús.",
+   "referencia": "Mc 1, 40-45"
+  },
+  "2027-01-15": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤝",
+   "title": "Ayuda",
+   "original": "Viendo Jesús la fe de aquellos hombres le dijo",
+   "explanation": "Hoy seremos camilla para alguien que sufre. Ayuda a cargar los problemas de un familiar con paciencia y lleva la esperanza de Dios a un amigo que se sienta paralizado por las dificultades de la vida.",
+   "referencia": "Mc 2, 1-12"
+  },
+  "2027-01-13": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤲",
+   "title": "Sirve",
+   "original": "Tomándola de la mano, la levantó",
+   "explanation": "Hoy imitemos a Jesús levantando a quienes sufren en casa o en la calle. Acércate a alguien cansado con una palabra de aliento y un gesto generoso, recordando que el amor auténtico siempre nos impulsa a entregarnos.",
+   "referencia": "Mc 1, 29-39"
+  },
+  "2027-01-16": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤝",
+   "title": "Acoge",
+   "original": "No he venido a llamar a los justos sino a los pecadores.",
+   "explanation": "Acoge hoy a quien se sienta excluido en tu trabajo o familia. Comparte una palabra de aliento sin juzgar su pasado, mostrando la cercanía sanadora del amor de Dios en cada encuentro cotidiano.",
+   "referencia": "Mc 2, 17"
+  },
+  "2026-11-26": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🙌",
+   "title": "Anima",
+   "original": "Levanten la cabeza, porque se acerca la hora de su liberación",
+   "explanation": "Hoy, en medio de tus preocupaciones diarias y dificultades familiares, elige mirar al cielo con esperanza. Comparte una palabra de aliento con alguien angustiado en la sociedad, recordando que nuestra verdadera redención ya se acerca.",
+   "referencia": "Lc 21, 20-28"
+  },
+  "2026-11-27": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🌱",
+   "title": "Observa",
+   "original": "El Reino de Dios está cerca",
+   "explanation": "Hermanos, hoy descubramos la presencia amorosa de Dios en los pequeños detalles de nuestra familia y trabajo. Vivamos atentos a su gracia actuando en nuestro entorno con la certeza de que su Palabra nos sostiene cada día.",
+   "referencia": "Lc 21, 29-33"
+  },
+  "2026-11-28": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🛡️",
+   "title": "Vela",
+   "original": "Estén alerta y hagan oración continuamente para escapar.",
+   "explanation": "Hoy cuida tu corazón alejando distracciones mundanas. En familia, dedica unos minutos a rezar el rosario juntos y, en sociedad, ofrece una palabra de esperanza a quien viva agobiado por el futuro.",
+   "referencia": "Lc 21, 34-36"
+  }
+ }
+}

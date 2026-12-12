@@ -72,6 +72,11 @@ jobs:
           VOZ: es-MX-DaliaNeural
         run: python scripts/generar_audio.py
 
+      - name: Retos de tiempo ordinario
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/desafios_ordinario.py
+
       - name: Desafío del día (Adviento/Cuaresma)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
