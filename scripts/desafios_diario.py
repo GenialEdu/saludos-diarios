@@ -15,7 +15,11 @@
   enlace a la página de la temporada, así que no se duplica el mensaje.
 - Suscripciones en `preferencias` con clave `desafio_{chat_id}` y valor
   JSON como {"adviento": true, "cuaresma": true, "semanasanta": true,
-  "ordinario": true}.
+  "ordinario": true}. Dos formas más de estar suscrito:
+  - "liturgico": secuencia continua (comando /liturgico) — el desafío de
+    cualquier temporada, sin cambiar nada cuando una termina y empieza otra;
+  - "fin_temporada": "YYYY-MM-DD" tope pedido con /fin_temporada; pasado
+    ese día las suscripciones se dan de bajas solas (_limpiar_vencidos).
 - Envío: SIEMPRE al canal (para revisión) + en privado a cada suscriptor
   activo de ese desafío.
 - Guardia anti-reenvío: `preferencias.clave = desafio_ultimo` guarda qué se
@@ -46,6 +50,11 @@ JSON_ORDINARIO = BASE / "docs" / "tiempo-ordinario.json"
 SITE = "https://genialedu.github.io/saludos-diarios"
 
 CLAVE_ULTIMO = "desafio_ultimo"  # estado de envíos de hoy (guardia anti-duplicados)
+
+# flags de suscripción que viven en preferencias.desafio_{chat_id}
+CLAVES_DESAFIO = ("adviento", "cuaresma", "semanasanta", "ordinario")
+CLAVE_LITURGICO = "liturgico"      # secuencia continua: todo el año
+CLAVE_FIN = "fin_temporada"        # fecha tope pedida con /fin_temporada
 
 # tipo -> (nombre para mostrar, emoji, página)
 TIPOS_DESAFIO = {
@@ -161,6 +170,50 @@ def miercoles_ceniza(year: int) -> date:
     return pascua(year) - timedelta(days=46)
 
 
+def temporada_de(f: date) -> tuple[str, str | None]:
+    """(etiqueta, página) de una fecha.
+
+    `pagina` es None cuando el día NO tiene checklist propia (esas temporadas
+    se cubren con un reto generado en scripts/desafios_ordinario.py).
+    """
+    if (f.month == 11 and f.day >= 30) or (f.month == 12 and f.day <= 24):
+        # Mismas fechas que recorre docs/adviento.html (30 nov – 24 dic).
+        return "adviento", "adviento.html"
+    if (f.month == 12 and f.day >= 25) or (f.month == 1 and f.day <= 12):
+        return "navidad", None
+    ceniza, pascua_dia = miercoles_ceniza(f.year), pascua(f.year)
+    if ceniza <= f <= pascua_dia - timedelta(days=8):
+        return "cuaresma", "cuaresma.html"
+    if pascua_dia - timedelta(days=7) <= f <= pascua_dia:
+        return "semanasanta", "semanasanta.html"
+    if pascua_dia < f <= pascua_dia + timedelta(days=49):
+        return "pascua", None
+    return "ordinario", None
+
+
+def fin_temporada(f: date) -> date:
+    """Último día en que se envía el desafío de la temporada en curso.
+
+    Se usa para la suscripción `/fin_temporada`: el alta sigue viva hasta
+    esa fecha y a partir del día siguiente se da de baja sola.
+
+    Caso especial: el Domingo de Ramos es a la vez día 40 de Cuaresma y día 1
+    de Semana Santa, así que durante Cuaresma se incluye hasta Ramos.
+    """
+    etiqueta, _ = temporada_de(f)
+    d = f
+    for _ in range(400):
+        d += timedelta(days=1)
+        et, _ = temporada_de(d)
+        if et == etiqueta:
+            continue
+        if etiqueta == "cuaresma" and et == "semanasanta" \
+                and (d - miercoles_ceniza(f.year)).days < 40:
+            continue  # Domingo de Ramos: último día de la checklist de Cuaresma
+        return d - timedelta(days=1)
+    return d
+
+
 def desafios_hoy(hoy: date) -> list[tuple[str, dict, int]]:
     """Retos del día: puede haber DOS (Ramos: último de Cuaresma + 1º de Semana Santa)."""
     encontrados: list[tuple[str, dict, int]] = []
@@ -223,8 +276,63 @@ def desafio_hoy(hoy: date) -> tuple[str, dict, int] | None:
 
 
 # ------------------------------------------------------------------ envío
-def suscriptores_de(tipo: str) -> list[int]:
-    """chat_ids con suscripción activa a ese desafío."""
+def suscripcion_activa(estado: dict, tipo: str, fecha: str) -> bool:
+    """¿Este suscriptor debe recibir el desafío `tipo` en `fecha`?
+
+    - `fin_temporada` (pedido con /fin_temporada): pasado ese día, nada llega.
+    - `liturgico`: secuencia continua — el desafío de CUALQUIER temporada.
+    - si no, el flag propio del tipo (adviento/cuaresma/semanasanta/ordinario).
+    """
+    fin = str(estado.get(CLAVE_FIN) or "")
+    if fin and fecha and fecha > fin:
+        return False
+    if estado.get(CLAVE_LITURGICO):
+        return True
+    return bool(estado.get(tipo))
+
+
+def _guardar_suscripcion(clave: str, estado: dict) -> None:
+    if not (SUPABASE_URL and SUPABASE_KEY):
+        return
+    try:
+        requests.post(
+            f"{SUPABASE_URL}/rest/v1/preferencias",
+            headers={**headers(),
+                     "Prefer": "return=minimal, resolution=merge-duplicates"},
+            params={"on_conflict": "clave"},
+            json={"clave": clave, "valor": json.dumps(estado)},
+            timeout=30)
+    except Exception as e:
+        log(f"[desafios] no se pudo actualizar {clave}: {e}")
+
+
+def _limpiar_vencidos(filas: list[dict], fecha: str) -> None:
+    """Da de baja solo a quien pidió `/fin_temporada` y ya pasó esa fecha."""
+    if not fecha:
+        return
+    for row in filas:
+        try:
+            estado = json.loads(row.get("valor") or "{}")
+        except Exception:
+            continue
+        fin = str(estado.get(CLAVE_FIN) or "")
+        if not fin or fecha <= fin:
+            continue
+        if not (estado.get(CLAVE_LITURGICO)
+                or any(estado.get(k) for k in CLAVES_DESAFIO)):
+            continue  # ya estaba inactiva: nada que limpiar
+        nuevo = dict(estado)
+        nuevo.pop(CLAVE_FIN, None)
+        for k in CLAVES_DESAFIO + (CLAVE_LITURGICO,):
+            if k in nuevo:
+                nuevo[k] = False
+        log(f"[desafios] fin de temporada cumplido ({fin}); "
+            f"baja automática de {row.get('clave')}")
+        _guardar_suscripcion(str(row.get("clave", "")), nuevo)
+
+
+def suscriptores_de(tipo: str, fecha: str = "") -> list[int]:
+    """chat_ids con suscripción activa a ese desafío en `fecha`."""
     try:
         r = requests.get(
             f"{SUPABASE_URL}/rest/v1/preferencias?clave=like.desafio_*&select=clave,valor",
@@ -233,11 +341,13 @@ def suscriptores_de(tipo: str) -> list[int]:
     except Exception as e:
         log(f"[desafios] error leyendo suscripciones: {e}")
         return []
+    filas = r.json()
+    _limpiar_vencidos(filas, fecha)
     chats = []
-    for row in r.json():
+    for row in filas:
         try:
             estado = json.loads(row["valor"] or "{}")
-            if estado.get(tipo):
+            if suscripcion_activa(estado, tipo, fecha):
                 chats.append(int(row["clave"].split("_", 1)[1]))
         except Exception:
             continue
@@ -391,7 +501,7 @@ def main() -> int:
         if tipo in enviados_priv:
             log(f"[desafios] {tipo}: ya enviado hoy a suscriptores, se omite")
             continue
-        chats = suscriptores_de(tipo)
+        chats = suscriptores_de(tipo, fecha)
         ok = 0
         for chat in chats:
             if enviar_telegram(chat, texto):

@@ -21,7 +21,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from desafios_diario import miercoles_ceniza, pascua
+from desafios_diario import temporada_de
 from generar import _fecha_larga, _gemini_json, _n_palabras, log, obtener_lecturas
 
 BASE = Path(__file__).resolve().parent.parent
@@ -56,28 +56,6 @@ PROMPT = (
     "Temporada litúrgica: {etiqueta}\n"
     "Evangelio: {evangelio}\n"
 )
-
-
-# ------------------------------------------------------------- temporada
-def temporada_de(f: date) -> tuple[str, str | None]:
-    """(etiqueta, página) de una fecha.
-
-    `pagina` es None cuando el día NO tiene checklist propia (esas temporadas
-    se cubren con un reto generado aquí).
-    """
-    if (f.month == 11 and f.day >= 30) or (f.month == 12 and f.day <= 24):
-        # Mismas fechas que recorre docs/adviento.html (30 nov – 24 dic).
-        return "adviento", "adviento.html"
-    if (f.month == 12 and f.day >= 25) or (f.month == 1 and f.day <= 12):
-        return "navidad", None
-    ceniza, pascua_dia = miercoles_ceniza(f.year), pascua(f.year)
-    if ceniza <= f <= pascua_dia - timedelta(days=8):
-        return "cuaresma", "cuaresma.html"
-    if pascua_dia - timedelta(days=7) <= f <= pascua_dia:
-        return "semanasanta", "semanasanta.html"
-    if pascua_dia < f <= pascua_dia + timedelta(days=49):
-        return "pascua", None
-    return "ordinario", None
 
 
 # ------------------------------------------------------------ generación

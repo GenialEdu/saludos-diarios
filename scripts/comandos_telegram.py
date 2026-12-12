@@ -10,6 +10,9 @@ Comandos:
   /cuaresma        -> suscribe/baja del desafío diario de Cuaresma
   /semanasanta     -> suscribe/baja del desafío diario de Semana Santa
   /ordinario       -> suscribe/baja del desafío diario de Tiempo Ordinario
+  /liturgico       -> suscribe/baja a la secuencia continua: el desafío de
+                      cualquier temporada, todo el año
+  /fin_temporada   -> dejar de recibir cuando termine la temporada en curso
   /cumpleaños      -> inicia flujo para registrar cumpleaños/onomástico
   /cumple          -> alias corto
   /mis_cumpleaños  -> lista los cumpleaños guardados del usuario
@@ -29,6 +32,22 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 
 import requests
+
+from desafios_diario import (
+    CLAVES_DESAFIO,
+    _fecha_larga,
+    fin_temporada,
+    temporada_de,
+)
+
+NOMBRES_TEMPORADA = {
+    "adviento": "Adviento",
+    "navidad": "tiempo de Navidad",
+    "cuaresma": "Cuaresma",
+    "semanasanta": "Semana Santa",
+    "pascua": "tiempo de Pascua",
+    "ordinario": "tiempo ordinario",
+}
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
@@ -51,6 +70,9 @@ COMANDOS = {
     "semanasanta": "desafio_semanasanta",
     "semana_santa": "desafio_semanasanta",
     "ordinario": "desafio_ordinario",
+    "liturgico": "desafio_liturgico",
+    "fin_temporada": "fin_temporada",
+    "fin": "fin_temporada",
     "ayuda": "ayuda",
     "help": "ayuda",
 }
@@ -137,14 +159,60 @@ def suscribir(chat_id: int, username: str | None, first_name: str | None) -> str
             "• /ayuda — ver esta ayuda")
 
 
+def _leer_estado_desafios(chat_id: int) -> dict:
+    """JSON de preferencias `desafio_{chat_id}` (flags de suscripción)."""
+    pref = db_select("preferencias", f"clave=eq.desafio_{chat_id}&select=valor")
+    if not pref:
+        return {}
+    try:
+        return json.loads(pref[0]["valor"] or "{}")
+    except Exception:
+        return {}
+
+
+def _guardar_estado_desafios(chat_id: int, estado: dict) -> None:
+    requests.post(
+        f"{SUPABASE_URL}/rest/v1/preferencias",
+        headers={**headers(), "Prefer": "resolution=merge-duplicates"},
+        json={"clave": f"desafio_{chat_id}", "valor": json.dumps(estado)},
+        params={"on_conflict": "clave"},
+        timeout=30,
+    )
+
+
 def baja(chat_id: int) -> str:
+    """Baja total: saludos diarios + todos los desafíos (secuencia incluida)."""
+    lineas = []
+
+    # 1. Saludos diarios
     existente = db_select("suscriptores", f"chat_id=eq.{chat_id}&select=id,activo")
     if not existente:
-        return "No estabas suscrito."
-    if not existente[0]["activo"]:
-        return "Ya estabas dado de baja."
-    db_patch("suscriptores", f"chat_id=eq.{chat_id}", {"activo": False, "actualizado_en": datetime.now(timezone.utc).isoformat()})
-    return "Te has dado de baja. 👋 Si cambias de idea, usa /suscribir."
+        lineas.append("No estabas suscrito a los saludos diarios.")
+    elif not existente[0]["activo"]:
+        lineas.append("Los saludos diarios ya estaban dados de baja.")
+    else:
+        db_patch("suscriptores", f"chat_id=eq.{chat_id}",
+                 {"activo": False,
+                  "actualizado_en": datetime.now(timezone.utc).isoformat()})
+        lineas.append("Te has dado de baja de los saludos diarios. 👋")
+
+    # 2. Desafíos: secuencia litúrgica y suscripciones por temporada
+    estado = _leer_estado_desafios(chat_id)
+    activos = [k for k in CLAVES_DESAFIO + ("liturgico",) if estado.get(k)]
+    if activos:
+        for k in activos:
+            estado[k] = False
+        estado.pop("fin_temporada", None)
+        _guardar_estado_desafios(chat_id, estado)
+        lineas.append("También dejé de enviarte los desafíos del tiempo litúrgico "
+                      "(Adviento, Cuaresma, Semana Santa, tiempo ordinario…).")
+    else:
+        lineas.append("No tenías ningún desafío suscrito.")
+
+    lineas.append("")
+    lineas.append("Si cambias de idea: /suscribir (saludos) y /liturgico "
+                  "(desafíos todo el año).")
+    return "\n".join(lineas)
 
 
 def ayuda() -> str:
@@ -152,13 +220,17 @@ def ayuda() -> str:
         "📖 <b>Comandos disponibles</b>\n\n"
         "Para los saludos diarios:\n"
         "• /start (o /suscribir) — suscribirte a los saludos diarios\n"
-        "• /baja — darte de baja de los saludos diarios\n\n"
+        "• /baja — darte de baja de todo (saludos y desafíos)\n\n"
         "Para los desafíos del tiempo litúrgico:\n"
         "• /adviento — desafío diario de Adviento\n"
         "• /cuaresma — desafío diario de Cuaresma\n"
         "• /semanasanta — desafío diario de Semana Santa\n"
         "• /ordinario — desafío diario de Tiempo Ordinario\n"
         "  (escribe el mismo comando otra vez para darte de baja)\n\n"
+        "Secuencia continua, todo el año:\n"
+        "• /liturgico — el desafío de cada temporada, uno tras otro, sin cambiar "
+        "de comando\n"
+        "• /fin_temporada — dejar de recibir cuando acabe la temporada en curso\n\n"
         "Para cumpleaños y onomásticos:\n"
         "• /cumpleaños — registrar uno (cumpleaños, onomástico o aniversario)\n"
         "• /mis_cumpleaños — ver los tuyos\n"
@@ -170,27 +242,14 @@ def ayuda() -> str:
 
 
 def desafio_toggle(chat_id: int, tipo: str, forzar: bool = False) -> str:
-    """Alta/baja de suscripción al desafío diario ('adviento' o 'cuaresma').
+    """Alta/baja de suscripción a un desafío por temporada.
 
     forzar=True (deep-link desde la web): siempre da de alta, nunca baja.
     """
-    clave = f"desafio_{chat_id}"
-    pref = db_select("preferencias", f"clave=eq.{clave}&select=valor")
-    estado = {}
-    if pref:
-        try:
-            estado = json.loads(pref[0]["valor"] or "{}")
-        except Exception:
-            estado = {}
+    estado = _leer_estado_desafios(chat_id)
     nuevo = True if forzar else not estado.get(tipo)
     estado[tipo] = nuevo
-    requests.post(
-        f"{SUPABASE_URL}/rest/v1/preferencias",
-        headers={**headers(), "Prefer": "resolution=merge-duplicates"},
-        json={"clave": clave, "valor": json.dumps(estado)},
-        params={"on_conflict": "clave"},
-        timeout=30,
-    )
+    _guardar_estado_desafios(chat_id, estado)
     emoji, nombre = {
         "adviento": ("🕯️", "Adviento"),
         "cuaresma": ("🌿", "Cuaresma"),
@@ -204,6 +263,48 @@ def desafio_toggle(chat_id: int, tipo: str, forzar: bool = False) -> str:
                 f"(También puedes escribir /start para suscribirte a los saludos "
                 f"diarios y /baja para darte de baja de ellos.)")
     return f"Dado de baja del desafío de {nombre}. 👋 Escribe /{tipo} si lo quieres de nuevo."
+
+
+def liturgico_toggle(chat_id: int, forzar: bool = False) -> str:
+    """Alta/baja de la secuencia continua del tiempo litúrgico (/liturgico)."""
+    estado = _leer_estado_desafios(chat_id)
+    nuevo = True if forzar else not estado.get("liturgico")
+    estado["liturgico"] = nuevo
+    estado.pop("fin_temporada", None)  # una suscripción nueva empieza sin tope
+    _guardar_estado_desafios(chat_id, estado)
+    if nuevo:
+        return (
+            "🕯️ <b>¡Secuencia litúrgica activada!</b>\n\n"
+            "Cada mañana recibirás el desafío del día sin importar la temporada:\n"
+            "Adviento → Navidad → tiempo ordinario → Cuaresma → Semana Santa → "
+            "tiempo de Pascua → tiempo ordinario → Adviento… y así, solo.\n\n"
+            "• /fin_temporada — dejar de recibir cuando acabe la temporada en curso\n"
+            "• /liturgico — otra vez, para darte de baja ya\n"
+            "• /baja — baja total (saludos y desafíos)"
+        )
+    return ("Dado de baja de la secuencia litúrgica. 👋 "
+            "Escribe /liturgico si la quieres de nuevo.")
+
+
+def fin_temporada_hoy(chat_id: int) -> str:
+    """Fija el tope de la suscripción al último día de la temporada actual."""
+    estado = _leer_estado_desafios(chat_id)
+    if not (estado.get("liturgico")
+            or any(estado.get(k) for k in CLAVES_DESAFIO)):
+        return ("No tienes ningún desafío suscrito. Escribe /liturgico para "
+                "recibir el desafío de cada día durante todo el año.")
+    hoy = date.today()
+    fin = fin_temporada(hoy)
+    estado["fin_temporada"] = fin.isoformat()
+    _guardar_estado_desafios(chat_id, estado)
+    nombre = NOMBRES_TEMPORADA.get(temporada_de(hoy)[0], "la temporada en curso")
+    return (
+        f"✅ <b>Hasta que termine el {nombre}</b>\n\n"
+        f"Último día con desafío: {_fecha_larga(fin.isoformat())}.\n"
+        "Después la suscripción se dará de baja sola (los saludos diarios "
+        "siguen igual).\n\n"
+        "Si te arrepientes antes: /liturgico"
+    )
 
 
 def mis_cumpleanos(chat_id: int) -> str:
@@ -405,10 +506,13 @@ def main() -> int:
             api_telegram("sendMessage", {"chat_id": chat_id, "text": ayuda(), "parse_mode": "HTML"})
 
         elif cmd in ("suscribir", "start"):
-            # Deep-link desde la web: /start adviento | cuaresma | semanasanta | ordinario
-            # suscribe al desafío directamente (un toque desde la página).
-            if args and args[0].lower() in ("adviento", "cuaresma", "semanasanta", "ordinario"):
-                api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, args[0].lower(), forzar=True), "parse_mode": "HTML"})
+            # Deep-link desde la web: /start adviento | cuaresma | semanasanta |
+            # ordinario | liturgico — suscribe al desafío con un toque.
+            arg = args[0].lower() if args else ""
+            if arg == "liturgico":
+                api_telegram("sendMessage", {"chat_id": chat_id, "text": liturgico_toggle(chat_id, forzar=True), "parse_mode": "HTML"})
+            elif arg in ("adviento", "cuaresma", "semanasanta", "ordinario"):
+                api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, arg, forzar=True), "parse_mode": "HTML"})
             else:
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": suscribir(chat_id, username, first_name), "parse_mode": "HTML"})
 
@@ -430,6 +534,12 @@ def main() -> int:
         elif cmd in ("adviento", "cuaresma", "semanasanta", "semana_santa", "ordinario"):
             tipo = "semanasanta" if cmd in ("semanasanta", "semana_santa") else cmd
             api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, tipo), "parse_mode": "HTML"})
+
+        elif cmd == "liturgico":
+            api_telegram("sendMessage", {"chat_id": chat_id, "text": liturgico_toggle(chat_id), "parse_mode": "HTML"})
+
+        elif cmd in ("fin_temporada", "fin"):
+            api_telegram("sendMessage", {"chat_id": chat_id, "text": fin_temporada_hoy(chat_id), "parse_mode": "HTML"})
 
         else:
             api_telegram("sendMessage", {"chat_id": chat_id, "text": "Comando no reconocido. Usa /ayuda.", "parse_mode": "HTML"})
