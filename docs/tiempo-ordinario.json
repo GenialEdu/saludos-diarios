@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-12T06:03:48+00:00",
+ "actualizado": "2026-12-12T12:25:41+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -379,6 +379,15 @@
    "original": "A vino nuevo, odres nuevos",
    "explanation": "Abre hoy tu corazón a la gracia del Espíritu Santo permitiendo que transforme tus rutinas y actitudes. En tu familia y entorno social, sé flexible ante los cambios y lleva una alegría fresca que contagie el amor de Dios.",
    "referencia": "Mc 2, 22"
+  },
+  "2027-01-19": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🍞",
+   "title": "Misericordia",
+   "original": "El sábado se hizo para el hombre",
+   "explanation": "Hoy mira las necesidades de quienes te rodean antes que cumplir normas rígidas. En familia, sé comprensivo con las debilidades ajenas, y en la sociedad, tiende una mano generosa al hambriento y al que sufre sin juzgarlo.",
+   "referencia": "Mc 2, 27"
   }
  }
 }
