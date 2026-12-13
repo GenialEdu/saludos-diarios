@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-12T12:25:41+00:00",
+ "actualizado": "2026-12-13T04:49:45+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -388,6 +388,15 @@
    "original": "El sábado se hizo para el hombre",
    "explanation": "Hoy mira las necesidades de quienes te rodean antes que cumplir normas rígidas. En familia, sé comprensivo con las debilidades ajenas, y en la sociedad, tiende una mano generosa al hambriento y al que sufre sin juzgarlo.",
    "referencia": "Mc 2, 27"
+  },
+  "2027-01-20": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤲",
+   "title": "Actúa",
+   "original": "Extiende tu mano y queda sano",
+   "explanation": "Hoy vencemos la indiferencia haciendo el bien sin mirar a quién. En casa, ayuda a alguien sin que te lo pida. En la calle, regala una sonrisa y una palabra de aliento a quien sufre soledad.",
+   "referencia": "Mc 3, 1-6"
   }
  }
 }
