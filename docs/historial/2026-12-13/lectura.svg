@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" style="background-color: #ffffff;">
+  <defs>
+    <!-- Filtros de brillo neón sutiles -->
+    <filter id="neon-glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700" />
+      <stop offset="100%" stop-color="#FFA500" />
+    </linearGradient>
+    
+    <linearGradient id="magentaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff00ff" />
+      <stop offset="100%" stop-color="#d90368" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo limpio -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- MARCO GEOMÉTRICO SAGRADO (Adviento / 4 semanas - Estilo Neón) -->
+  <g transform="translate(540, 360)">
+    <!-- Marco exterior sutil -->
+    <rect x="-420" y="-270" width="840" height="540" rx="20" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.3" />
+    
+    <!-- Esquinas ornamentales neón azul -->
+    <path d="M -400 -230 L -400 -250 L -380 -250" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+    <path d="M 400 -230 L 400 -250 L 380 -250" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+    <path d="M -400 230 L -400 250 L -380 250" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+    <path d="M 400 230 L 400 250 L 380 250" fill="none" stroke="#0055ff" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+  </g>
+
+  <!-- SÍMBOLO PRINCIPAL: Corona de Adviento y Estrella de la Alegría (Gaudete) -->
+  <g transform="translate(540, 340)">
+    
+    <!-- Anillo base de la corona (Círculo de Adviento) -->
+    <ellipse cx="0" cy="50" rx="220" ry="70" fill="none" stroke="#0055ff" stroke-width="3" opacity="0.4" stroke-dasharray="12 8" />
+
+    <!-- Rayos de luz de fondo (Esperanza/Alegría) -->
+    <g stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.5">
+      <line x1="0" y1="-120" x2="0" y2="-220" />
+      <line x1="-80" y1="-100" x2="-150" y2="-180" />
+      <line x1="80" y1="-100" x2="150" y2="-180" />
+      <line x1="-150" y1="0" x2="-250" y2="0" />
+      <line x1="150" y1="0" x2="250" y2="0" />
+    </g>
+
+    <!-- LA ESTRELLA CENTRAL DE BELÉN (NEÓN CIAN Y MAGENTA) -->
+    <!-- Estrella de 8 puntas principal -->
+    <g filter="url(#neon-glow-cyan)">
+      <path d="M 0 -160 L 15 -35 L 135 -35 L 35 15 L 75 125 L 0 50 L -75 125 L -35 15 L -135 -35 L -15 -35 Z" 
+            fill="none" stroke="#00ffff" stroke-width="4" stroke-linejoin="round" />
+    </g>
+
+    <g filter="url(#neon-glow-magenta)">
+      <path d="M 0 -120 L 10 -25 L 100 -25 L 25 10 L 55 95 L 0 40 L -55 95 L -25 10 L -100 -25 L -10 -25 Z" 
+            fill="none" stroke="#ff00ff" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    <!-- Centro dorado brillante -->
+    <circle cx="0" cy="5" r="8" fill="url(#goldGrad)" filter="url(#neon-glow-cyan)" />
+
+    <!-- LAS CUATRO VELAS DE ADVIENTO (Estilizadas en líneas neón) -->
+    <!-- Vela 1 (Azul) -->
+    <g transform="translate(-160, 20)">
+      <line x1="0" y1="-40" x2="0" y2="30" stroke="#0055ff" stroke-width="8" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+      <!-- Llamas -->
+      <path d="M 0 -45 Q -10 -65 0 -80 Q 10 -65 0 -45" fill="#00ffff" filter="url(#neon-glow-cyan)" />
+    </g>
+
+    <!-- Vela 2 (Azul) -->
+    <g transform="translate(-60, 60)">
+      <line x1="0" y1="-40" x2="0" y2="30" stroke="#0055ff" stroke-width="8" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+      <!-- Llamas -->
+      <path d="M 0 -45 Q -10 -65 0 -80 Q 10 -65 0 -45" fill="#00ffff" filter="url(#neon-glow-cyan)" />
+    </g>
+
+    <!-- Vela 3 (Rosa/Magenta - Domingo Gaudete / Alegría) -->
+    <g transform="translate(60, 60)">
+      <line x1="0" y1="-40" x2="0" y2="30" stroke="url(#magentaGrad)" stroke-width="9" stroke-linecap="round" filter="url(#neon-glow-magenta)" />
+      <!-- Llamas más prominentes (Alegría) -->
+      <path d="M 0 -45 Q -12 -70 0 -90 Q 12 -70 0 -45" fill="#ff77ff" filter="url(#neon-glow-magenta)" />
+      <circle cx="0" cy="-65" r="3" fill="#ffffff" />
+    </g>
+
+    <!-- Vela 4 (Azul) -->
+    <g transform="translate(160, 20)">
+      <line x1="0" y1="-40" x2="0" y2="30" stroke="#0055ff" stroke-width="8" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+      <!-- Llamas -->
+      <path d="M 0 -45 Q -10 -65 0 -80 Q 10 -65 0 -45" fill="#00ffff" filter="url(#neon-glow-cyan)" />
+    </g>
+
+    <!-- Hojas de Adviento /lazos geométricos minimalistas en la base -->
+    <path d="M -180 50 Q -200 90 -230 70" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.6"/>
+    <path d="M 180 50 Q 200 90 230 70" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.6"/>
+    
+    <!-- Acentos dorados estelares (Chispas de alegría) -->
+    <g fill="url(#goldGrad)">
+      <circle cx="-110" cy="-70" r="4" />
+      <circle cx="110" cy="-70" r="4" />
+      <circle cx="0" cy="-190" r="5" />
+      <circle cx="-210" cy="-20" r="3" />
+      <circle cx="210" cy="-20" r="3" />
+    </g>
+  </g>
+
+  <!-- LÍNEA DIVISORIA SUTIL (Delimita la zona superior gráfica de la zona inferior de texto reservada) -->
+  <line x1="100" y1="680" x2="980" y2="680" stroke="#00ffff" stroke-width="1" opacity="0.2" stroke-dasharray="6 6" />
+  
+  <!-- Sutil acento central inferior en la zona gráfica -->
+  <circle cx="540" cy="680" r="4" fill="#ff00ff" opacity="0.5" filter="url(#neon-glow-magenta)" />
+</svg>

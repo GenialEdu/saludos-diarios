@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Resplandores Neón -->
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="24" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo Blanco Puro -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
+
+  <!-- MARCO Y GUIAS DE COMPOSICIÓN -->
+  <!-- Margen interior de seguridad (70px mínimo, mitad inferior reservada para texto) -->
+  
+  <!-- Marco Sutil Neón Cyan -->
+  <rect x="70" y="70" width="940" height="1210" rx="20" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-opacity="0.3" />
+
+  <!-- ZONA SUPERIOR: ESCENA CENTRAL (Voz en el Desierto / Adviento) -->
+  <!-- Se concentra en la mitad superior (y: 70 a 675) -->
+
+  <g transform="translate(0, 30)">
+    <!-- Sol/Luz de Adviento (Esperanza amaneciendo) con acento dorado -->
+    <circle cx="540" cy="270" r="110" fill="none" stroke="#FFD700" stroke-width="2" stroke-opacity="0.4" />
+    <circle cx="540" cy="270" r="90" fill="none" stroke="#FFD700" stroke-width="3" filter="url(#gold-glow)" />
+    
+    <!-- Rayos de luz estilizados (Voz que clama) -->
+    <path d="M540 150 L540 120" stroke="#FFD700" stroke-width="3" stroke-linecap="round" filter="url(#gold-glow)" />
+    <path d="M630 180 L650 160" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+    <path d="M450 180 L430 160" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+    <path d="M670 270 L700 270" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+    <path d="M410 270 L380 270" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Dunas del Desierto (Líneas vectoriales minimalistas y elegantes) -->
+    <!-- Duna 1 (Fondo - Magenta Neón suave) -->
+    <path d="M 120 450 Q 340 380 560 440 T 960 420" fill="none" stroke="#FF007F" stroke-width="2.5" stroke-opacity="0.4" filter="url(#neon-glow-magenta)" />
+
+    <!-- Duna 2 (Medio - Azul Eléctrico) -->
+    <path d="M 90 510 Q 300 440 580 500 T 990 480" fill="none" stroke="#0047AB" stroke-width="3" stroke-linecap="round" />
+    
+    <!-- Duna 3 (Primer Plano - Cian Vibrante) -->
+    <path d="M 150 580 Q 420 500 700 560 T 930 550" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
+
+    <!-- SÍMBOLO CENTRAL: Camino en el desierto enderezándose hacia la luz / Cruz estilizada de Adviento -->
+    <!-- Camino / Sendero de preparación -->
+    <path d="M 540 600 L 540 480" fill="none" stroke="#FFD700" stroke-width="4" stroke-dasharray="8 8" filter="url(#gold-glow)" />
+
+    <!-- Símbolo de la Voz (Ondas sonoras ascendentes / Espíritu) en Azul Eléctrico y Magenta -->
+    <path d="M 480 370 Q 510 350 540 370 Q 570 390 600 370" fill="none" stroke="#0047AB" stroke-width="3" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+    <path d="M 460 340 Q 500 315 540 340 Q 580 365 620 340" fill="none" stroke="#FF007F" stroke-width="3.5" stroke-linecap="round" filter="url(#neon-glow-magenta)" />
+    <path d="M 440 310 Q 490 280 540 310 Q 590 340 640 310" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" filter="url(#neon-glow-cyan)" />
+
+    <!-- Estrella de Adviento / Guía (Lo alto) -->
+    <g transform="translate(540, 200)">
+      <path d="M 0 -25 L 6 -6 L 25 0 L 6 6 L 0 25 L -6 6 L -25 0 L -6 -6 Z" fill="#FFD700" filter="url(#gold-glow)" />
+      <circle cx="0" cy="0" r="3" fill="#FFFFFF" />
+    </g>
+
+  </g>
+
+  <!-- SEPARADOR VISUAL SUTIL (Delimitador de la zona superior e inferior reservada para texto) -->
+  <line x1="240" y1="675" x2="840" y2="675" stroke="#0047AB" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="6 6" />
+  <circle cx="540" cy="675" r="4" fill="#FFD700" />
+
+</svg>

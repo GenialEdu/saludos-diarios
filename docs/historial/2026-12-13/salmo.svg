@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Neon Glow Filters -->
+    <filter id="neon-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-magenta" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-blue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <filter id="neon-gold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
+
+  <!-- Outer Decorative Border (Keeping well within margins, leaving bottom half free) -->
+  <rect x="80" y="80" width="920" height="550" rx="16" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.3" />
+  <rect x="95" y="95" width="890" height="520" rx="12" fill="none" stroke="#2979FF" stroke-width="1.5" opacity="0.2" />
+
+  <!-- Advent Wreath / Joy Theme: Radiant Star of Bethlehem & Emerging Dawn -->
+  <!-- Top decorative rays / Advent Hope -->
+  <g filter="url(#neon-blue)">
+    <line x1="540" y1="140" x2="540" y2="240" stroke="#2979FF" stroke-width="3" stroke-linecap="round" />
+    <line x1="490" y1="160" x2="515" y2="210" stroke="#2979FF" stroke-width="2" stroke-linecap="round" />
+    <line x1="590" y1="160" x2="565" y2="210" stroke="#2979FF" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Central Motif: The Joyful Star (Gaudete Sunday / Advent Dawn) -->
+  <g transform="translate(540, 310)">
+    <!-- Outer Cyan Glow Rings representing Joy/Circles of the Wreath -->
+    <circle cx="0" cy="0" r="160" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.15" stroke-dasharray="6 6" />
+    <circle cx="0" cy="0" r="130" fill="none" stroke="#FF007F" stroke-width="1.5" opacity="0.2" />
+    <circle cx="0" cy="0" r="95" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.4" filter="url(#neon-cyan)" />
+
+    <!-- 4 Advent Candle Flames / Points of Light in a Diamond Formation -->
+    <!-- Top Flame -->
+    <path d="M 0,-115 C 10,-90 15,-70 0,-50 C -15,-70 -10,-90 0,-115 Z" fill="#00E5FF" filter="url(#neon-cyan)" />
+    <!-- Bottom Flame (Rose/Magenta for Gaudete Sunday Joy) -->
+    <path d="M 0,115 C 10,90 15,70 0,50 C -15,70 -10,90 0,115 Z" fill="#FF007F" filter="url(#neon-magenta)" />
+    <!-- Left Flame -->
+    <path d="M -115,0 C -90,-10 -70,-15 -50,0 C -70,15 -90,10 -115,0 Z" fill="#2979FF" filter="url(#neon-blue)" />
+    <!-- Right Flame -->
+    <path d="M 115,0 C 90,-10 70,-15 50,0 C 70,15 90,10 115,0 Z" fill="#00E5FF" filter="url(#neon-cyan)" />
+
+    <!-- Central Eight-Pointed Star of Bethlehem (Joy & Dawn) -->
+    <g filter="url(#neon-gold)">
+      <!-- Vertical/Horizontal Diamond -->
+      <path d="M 0,-65 L 18,-18 L 65,0 L 18,18 L 0,65 L -18,18 L -65,0 L -18,-18 Z" fill="#FFD700" stroke="#FFFFFF" stroke-width="1.5" />
+      <!-- Diagonal Rays -->
+      <path d="M -35,-35 L 0,-12 L 35,-35 L 12,0 L 35,35 L 0,12 L -35,35 L -12,0 Z" fill="#FFEA75" opacity="0.8" />
+    </g>
+
+    <!-- Center Core of the Star -->
+    <circle cx="0" cy="0" r="6" fill="#FFFFFF" filter="url(#neon-cyan)" />
+  </g>
+
+  <!-- Stylized Hills / Earth receiving the light of Advent -->
+  <g filter="url(#neon-magenta)">
+    <path d="M 120,480 Q 300,430 540,470 T 960,450" fill="none" stroke="#FF007F" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+  </g>
+  <g filter="url(#neon-blue)">
+    <path d="M 150,510 Q 380,470 540,500 T 930,480" fill="none" stroke="#2979FF" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+  </g>
+  <g filter="url(#neon-cyan)">
+    <path d="M 180,535 Q 420,500 540,525 T 900,510" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+  </g>
+
+  <!-- Subtle Accent Detail using requested {color_hex} concept (Deep Violet/Liturgical Advent Purple tone as a restrained structural anchor) -->
+  <circle cx="540" cy="310" r="210" fill="none" stroke="#4A148C" stroke-width="1" stroke-dasharray="4 12" opacity="0.3" />
+
+  <!-- Floating Joyful Sparks / Minimalist Stars -->
+  <g stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round" filter="url(#neon-cyan)">
+    <line x1="260" y1="200" x2="260" y2="220" />
+    <line x1="250" y1="210" x2="270" y2="210" />
+
+    <line x1="820" y1="240" x2="820" y2="260" />
+    <line x1="810" y1="250" x2="830" y2="250" />
+
+    <line x1="320" y1="390" x2="320" y2="404" />
+    <line x1="313" y1="397" x2="327" y2="397" />
+
+    <line x1="760" y1="370" x2="760" y2="384" />
+    <line x1="753" y1="377" x2="767" y2="377" />
+  </g>
+
+  <!-- Gold Accent Sparks -->
+  <g stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" filter="url(#neon-gold)">
+    <line x1="540" y1="190" x2="540" y2="202" />
+    <line x1="534" y1="196" x2="546" y2="196" />
+
+    <line x1="680" y1="220" x2="680" y2="230" />
+    <line x1="675" y1="225" x2="685" y2="225" />
+    
+    <line x1="400" y1="240" x2="400" y2="250" />
+    <line x1="395" y1="245" x2="405" y2="245" />
+  </g>
+
+</svg>

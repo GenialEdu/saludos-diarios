@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-13T04:49:45+00:00",
+ "actualizado": "2026-12-13T12:27:42+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -397,6 +397,15 @@
    "original": "Extiende tu mano y queda sano",
    "explanation": "Hoy vencemos la indiferencia haciendo el bien sin mirar a quién. En casa, ayuda a alguien sin que te lo pida. En la calle, regala una sonrisa y una palabra de aliento a quien sufre soledad.",
    "referencia": "Mc 3, 1-6"
+  },
+  "2027-01-21": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤲",
+   "title": "Acércate",
+   "original": "Se le echaban encima para tocarlo",
+   "explanation": "Hoy busca tocar el corazón de Cristo a través de la oración sincera. Lleva luego esa cercanía sanadora a tu hogar y entorno, consolando con paciencia a quien atraviesa un momento de dolor o sufrimiento. Sé presencia viva de Jesús.",
+   "referencia": "Mc 3, 7-12"
   }
  }
 }
