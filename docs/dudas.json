@@ -1,7 +1,7 @@
 {
  "inicio": "2026-12-13",
  "cadencia": 2,
- "actualizado": "2026-12-14T01:22:57+00:00",
+ "actualizado": "2026-12-14T22:46:28+00:00",
  "dudas": [
   {
    "fecha": "2026-12-13",
@@ -138,6 +138,42 @@
    "referencia": "CCC 1640, 1650; Mt 19, 6",
    "tema": "matrimonio",
    "fuente": null
+  },
+  {
+   "fecha": "2027-01-06",
+   "pregunta": "¿Por qué no hay mujeres sacerdotes en la Iglesia católica?",
+   "respuesta": "Entiendo perfectamente que esta pregunta cause curiosidad o inquietud hoy en día, ya que valoramos mucho la igualdad y el papel fundamental de la mujer en la sociedad y en la Iglesia. Cuando Jesús instituyó el sacramento del orden en la última cena, llamó exclusivamente a varones para formar parte del colegio apostólico, siguiendo además una tradición bíblica muy concreta y significativa.\n\nLa Iglesia no tiene la autoridad del Señor para cambiar esta forma esencial de los sacramentos, porque el sacerdote actúa in persona Christi, es decir, representando a Cristo esposo en su entrega total a la Iglesia esposa. Esto no significa de ninguna manera que las mujeres tengan menor dignidad o importancia, pues la santidad de María y de tantas doctoras de la Iglesia supera con creces cualquier jerarquía ministerial dentro de nuestra comunidad.",
+   "referencia": "Ordinatio Sacerdotalis 1-4; CCC 1577",
+   "tema": "ministerio",
+   "fuente": {
+    "titulo": "La Transmisión del sacerdocio y la jerarquía eclesiástica en el Nuevo Testamento",
+    "url": "https://apologeticacatolica.org/iglesia/la-transmision-del-sacerdocio-y-la-jerarquia-eclesiastica-en-el-nuevo-testamento/",
+    "busqueda": "ministerio ordenado mujeres"
+   }
+  },
+  {
+   "fecha": "2027-01-08",
+   "pregunta": "¿Los protestantes pueden salvarse si no están en la Iglesia católica?",
+   "respuesta": "Es una pregunta muy comprensible y nos duele pensar en la división de los cristianos, por eso te agradezco que la hagas con el corazón abierto.\n\nLa Iglesia católica enseña con claridad que aquellos hermanos que han crecido en comunidades protestantes, bautizados válidamente en el nombre del Padre y del Hijo y del Espíritu Santo, y que buscan a Dios con sinceridad, pueden alcanzar la salvación eterna.\n\nEsto no significa que todas las religiones sean iguales, sino que la gracia de Dios es tan grande que obra también fuera de los límites visibles de nuestra Iglesia, uniendo a todos los bautizados por medio del Espíritu Santo.",
+   "referencia": "LG 15; CCC 817-819",
+   "tema": "ecumenismo",
+   "fuente": {
+    "titulo": "¿Hay salvación fuera de la Iglesia?",
+    "url": "https://apologeticacatolica.org/iglesia/%c2%bfHay-salvacion-fuera-de-la-Iglesia/",
+    "busqueda": "ecumenismo salvación"
+   }
+  },
+  {
+   "fecha": "2027-01-10",
+   "pregunta": "¿Qué fue el Concilio Vaticano II y cambió la doctrina de la Iglesia?",
+   "respuesta": "Hola hermano, entiendo perfectamente tu inquietud porque a veces se piensa que la Iglesia cambia de rumbo cada cierto tiempo, pero qué bueno que lo platicamos con calma. El Concilio Vaticano II fue una gran asamblea de todos los obispos del mundo con el Papa, celebrada en los años sesenta, para reflexionar sobre cómo anunciar el Evangelio de una manera más cercana al hombre moderno.\n\nPara nada cambió la doctrina ni inventó verdades nuevas, sino que profundizó en el tesoro de la fe y renovó la forma de celebrarla y vivirla. Es como cuando una familia se reúne para limpiar la casa y abrir las ventanas, dejando entrar aire fresco sin cambiar los cimientos ni las paredes del hogar.",
+   "referencia": "Catecismo de la Iglesia Católica, 884; Pablo VI, Discurso de clausura del Concilio Vaticano II",
+   "tema": "vaticano ii",
+   "fuente": {
+    "titulo": "Carta del Pbro. Basilio Méramo sobre la autoridad doctrinal del Concilio Vaticano II",
+    "url": "https://apologeticacatolica.org/lefebvrismo/carta-del-pbro-basilio-meramo-sobre-la-autoridad-doctrinal-del-concilio-vaticano-ii/",
+    "busqueda": "concilio vaticano ii"
+   }
   }
  ]
 }
