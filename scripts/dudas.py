@@ -299,6 +299,37 @@ def _puntuar(titulo: str, url: str, excerpt: str,
     return puntos
 
 
+HEADERS_LECTURAS = {
+    "User-Agent": ("Mozilla/5.0 (compatible; JJGenialLabs-DudasBot/1.0; "
+                   "+https://genialedu.github.io/saludos-diarios/dudas/)"),
+    "Accept": "application/json",
+}
+
+
+def _get_posts(params: dict, origen: str) -> list | None:
+    """GET a la API de lecturas con reintento; None si no llega JSON."""
+    for intento in range(2):
+        try:
+            r = requests.get(API, params=params, headers=HEADERS_LECTURAS,
+                             timeout=30)
+            if r.ok:
+                try:
+                    datos = r.json()
+                    if isinstance(datos, list):
+                        return datos
+                except ValueError:
+                    log(f"[dudas] API lecturas sin JSON ({origen}): "
+                        f"HTTP {r.status_code} "
+                        f"{r.headers.get('Content-Type', '?')}")
+            else:
+                log(f"[dudas] API lecturas HTTP {r.status_code} ({origen})")
+        except Exception as e:
+            log(f"[dudas] API lecturas falló ({origen}): {e}")
+        if intento == 0:
+            time.sleep(3)
+    return None
+
+
 def buscar_articulo(claves: list[str], evitar: set[str] | None = None,
                     categoria: int | None = None) -> dict | None:
     """Busca un artículo en español y a tema en apologeticacatolica.org.
@@ -329,34 +360,21 @@ def buscar_articulo(claves: list[str], evitar: set[str] | None = None,
                                "busqueda": origen})
 
     for clave in claves[:2]:
-        try:
-            r = requests.get(
-                API,
-                params={"search": clave, "per_page": 20,
-                        "_fields": "link,title,excerpt"},
-                timeout=30)
-            if not r.ok:
-                log(f"[dudas] API lecturas HTTP {r.status_code} ({clave})")
-                continue
-            considerar(r.json(), clave)
-        except Exception as e:
-            log(f"[dudas] API lecturas falló ({clave}): {e}")
+        posts = _get_posts({"search": clave, "per_page": 20,
+                            "_fields": "link,title,excerpt"}, clave)
+        if posts:
+            considerar(posts, clave)
         time.sleep(PAUSA_API)
 
     if mejor is None and categoria:
-        try:
-            r = requests.get(
-                API,
-                params={"categories": categoria, "per_page": 20,
-                        "_fields": "link,title,excerpt",
-                        "orderby": "date", "order": "desc"},
-                timeout=30)
-            if r.ok:
-                considerar(r.json(), f"categoría {categoria}")
-        except Exception as e:
-            log(f"[dudas] API lecturas por categoría falló: {e}")
+        posts = _get_posts({"categories": categoria, "per_page": 20,
+                            "_fields": "link,title,excerpt",
+                            "orderby": "date", "order": "desc"},
+                           f"categoría {categoria}")
+        if posts:
+            considerar(posts, f"categoría {categoria}")
 
-    if mejor is None or mejor[0] < 3:
+    if mejor is None or mejor[0] < 6:
         log("[dudas] sin artículo de lectura pertinente para esta pregunta")
         return None
     log(f"[dudas] lectura «{mejor[1]['titulo'][:55]}…» (pts {mejor[0]})")
