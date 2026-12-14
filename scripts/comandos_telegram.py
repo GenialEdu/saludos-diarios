@@ -13,6 +13,8 @@ Comandos:
   /liturgico       -> suscribe/baja a la secuencia continua: el desafío de
                       cualquier temporada, todo el año
   /fin_temporada   -> dejar de recibir cuando termine la temporada en curso
+  /dudas           -> suscribe/baja de las «Dudas de fe» (apologética, una
+                      cada dos días)
   /cumpleaños      -> inicia flujo para registrar cumpleaños/onomástico
   /cumple          -> alias corto
   /mis_cumpleaños  -> lista los cumpleaños guardados del usuario
@@ -73,6 +75,7 @@ COMANDOS = {
     "liturgico": "desafio_liturgico",
     "fin_temporada": "fin_temporada",
     "fin": "fin_temporada",
+    "dudas": "dudas",
     "ayuda": "ayuda",
     "help": "ayuda",
 }
@@ -209,9 +212,18 @@ def baja(chat_id: int) -> str:
     else:
         lineas.append("No tenías ningún desafío suscrito.")
 
+    # 3. Dudas de fe (apologética)
+    dudas = _leer_dudas(chat_id)
+    if dudas.get("activo"):
+        dudas["activo"] = False
+        _guardar_dudas(chat_id, dudas)
+        lineas.append("También dejé de enviarte las Dudas de fe.")
+    else:
+        lineas.append("No tenías las Dudas de fe activas.")
+
     lineas.append("")
-    lineas.append("Si cambias de idea: /suscribir (saludos) y /liturgico "
-                  "(desafíos todo el año).")
+    lineas.append("Si cambias de idea: /suscribir (saludos), /liturgico "
+                  "(desafíos todo el año) y /dudas (apologética).")
     return "\n".join(lineas)
 
 
@@ -231,6 +243,9 @@ def ayuda() -> str:
         "• /liturgico — el desafío de cada temporada, uno tras otro, sin cambiar "
         "de comando\n"
         "• /fin_temporada — dejar de recibir cuando acabe la temporada en curso\n\n"
+        "Para las Dudas de fe (apologética):\n"
+        "• /dudas — una duda con su respuesta cada dos días\n"
+        "  (escribe el mismo comando otra vez para darte de baja)\n\n"
         "Para cumpleaños y onomásticos:\n"
         "• /cumpleaños — registrar uno (cumpleaños, onomástico o aniversario)\n"
         "• /mis_cumpleaños — ver los tuyos\n"
@@ -305,6 +320,51 @@ def fin_temporada_hoy(chat_id: int) -> str:
         "siguen igual).\n\n"
         "Si te arrepientes antes: /liturgico"
     )
+
+
+def _leer_dudas(chat_id: int) -> dict:
+    """JSON de preferencias `dudas_{chat_id}` (suscripción a Dudas de fe)."""
+    pref = db_select("preferencias", f"clave=eq.dudas_{chat_id}&select=valor")
+    if not pref:
+        return {}
+    try:
+        return json.loads(pref[0]["valor"] or "{}")
+    except Exception:
+        return {}
+
+
+def _guardar_dudas(chat_id: int, estado: dict) -> None:
+    requests.post(
+        f"{SUPABASE_URL}/rest/v1/preferencias",
+        headers={**headers(), "Prefer": "resolution=merge-duplicates"},
+        json={"clave": f"dudas_{chat_id}", "valor": json.dumps(estado)},
+        params={"on_conflict": "clave"},
+        timeout=30,
+    )
+
+
+def dudas_toggle(chat_id: int, forzar: bool = False) -> str:
+    """Alta/baja de las «Dudas de fe» (apologética, una cada dos días).
+
+    forzar=True (deep-link desde la web): siempre da de alta, nunca baja.
+    """
+    estado = _leer_dudas(chat_id)
+    nuevo = True if forzar else not estado.get("activo")
+    estado["activo"] = nuevo
+    _guardar_dudas(chat_id, estado)
+    if nuevo:
+        return (
+            "❓ <b>¡Suscrito a las Dudas de fe!</b>\n\n"
+            "Cada dos días recibirás en tu chat una pregunta de apologética "
+            "con su respuesta, su referencia y una lectura recomendada. "
+            "La misma duda se publica en el canal.\n\n"
+            "• /dudas — otra vez, para darte de baja\n"
+            "• /baja — baja total (saludos, desafíos y dudas)\n\n"
+            "Puedes leerlas todas en:\n"
+            "https://genialedu.github.io/saludos-diarios/dudas/"
+        )
+    return ("Dado de baja de las Dudas de fe. 👋 "
+            "Escribe /dudas si las quieres de nuevo.")
 
 
 def mis_cumpleanos(chat_id: int) -> str:
@@ -507,9 +567,11 @@ def main() -> int:
 
         elif cmd in ("suscribir", "start"):
             # Deep-link desde la web: /start adviento | cuaresma | semanasanta |
-            # ordinario | liturgico — suscribe al desafío con un toque.
+            # ordinario | liturgico | dudas — suscribe con un toque.
             arg = args[0].lower() if args else ""
-            if arg == "liturgico":
+            if arg == "dudas":
+                api_telegram("sendMessage", {"chat_id": chat_id, "text": dudas_toggle(chat_id, forzar=True), "parse_mode": "HTML"})
+            elif arg == "liturgico":
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": liturgico_toggle(chat_id, forzar=True), "parse_mode": "HTML"})
             elif arg in ("adviento", "cuaresma", "semanasanta", "ordinario"):
                 api_telegram("sendMessage", {"chat_id": chat_id, "text": desafio_toggle(chat_id, arg, forzar=True), "parse_mode": "HTML"})
@@ -540,6 +602,9 @@ def main() -> int:
 
         elif cmd in ("fin_temporada", "fin"):
             api_telegram("sendMessage", {"chat_id": chat_id, "text": fin_temporada_hoy(chat_id), "parse_mode": "HTML"})
+
+        elif cmd == "dudas":
+            api_telegram("sendMessage", {"chat_id": chat_id, "text": dudas_toggle(chat_id), "parse_mode": "HTML"})
 
         else:
             api_telegram("sendMessage", {"chat_id": chat_id, "text": "Comando no reconocido. Usa /ayuda.", "parse_mode": "HTML"})

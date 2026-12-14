@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f6f78" />
+    <title>Dudas de fe — Preguntas y respuestas</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --teal: #1f6f78;
+        --teal-oscuro: #12454b;
+        --crema: #f2fbfc;
+        --oro: #e5c33f;
+        --tinta: #26333a;
+        --papel: #fffdfb;
+        --sombra: 0 8px 24px #12333a16;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eef3f4;
+        color: var(--tinta);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        padding: 2.5rem 1rem 2rem;
+        color: var(--crema);
+        text-align: center;
+        background:
+          radial-gradient(ellipse at 80% 10%, #2f98a4 0, transparent 45%),
+          linear-gradient(135deg, var(--teal-oscuro), var(--teal));
+      }
+      header .eyebrow {
+        margin: 0 0 0.5rem;
+        color: var(--oro);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 7vw, 4rem);
+        line-height: 1.05;
+      }
+      header blockquote {
+        margin: 1rem auto 0;
+        max-width: 42rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+      }
+      main {
+        width: min(900px, 100%);
+        margin: auto;
+        padding: 1.2rem;
+      }
+      .panel {
+        margin: 0 0 1rem;
+        padding: 1rem;
+        border: 1px solid #dce7e9;
+        border-radius: 16px;
+        background: var(--papel);
+        box-shadow: var(--sombra);
+      }
+      .buscador {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: end;
+      }
+      .field-label {
+        display: grid;
+        gap: 0.35rem;
+        font-weight: 700;
+        flex: 1 1 240px;
+      }
+      input[type="search"] {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid #c6d6d9;
+        border-radius: 10px;
+        background: white;
+        color: var(--tinta);
+        font: inherit;
+      }
+      .contador {
+        margin: 0.7rem 0 0;
+        color: #6b7b82;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .suscripcion {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        margin: 0 0 1rem;
+        padding: 0.9rem 1rem;
+        border: 1px dashed var(--teal);
+        border-radius: 16px;
+        background: #ecf7f8;
+      }
+      .suscripcion p {
+        margin: 0;
+        font-weight: 700;
+      }
+      .suscripcion small {
+        display: block;
+        margin-top: 0.2rem;
+        font-weight: 400;
+        opacity: 0.85;
+      }
+      .suscripcion a {
+        display: inline-block;
+        min-height: 42px;
+        padding: 0.6rem 1.1rem;
+        border-radius: 10px;
+        background: var(--teal);
+        color: white;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .suscripcion a:hover {
+        background: var(--teal-oscuro);
+      }
+      .duda-card {
+        padding: 1.2rem 1.3rem;
+        border: 1px solid #dce7e9;
+        border-left: 5px solid var(--teal);
+        border-radius: 14px;
+        background: var(--papel);
+        box-shadow: var(--sombra);
+      }
+      .duda-card.leida {
+        border-left-color: var(--oro);
+        background: #fffdf5;
+      }
+      .duda-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.7rem;
+        align-items: flex-start;
+      }
+      .fecha {
+        margin: 0;
+        color: #6b7b82;
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-transform: capitalize;
+      }
+      .duda-card h2 {
+        margin: 0.3rem 0 0.7rem;
+        color: var(--teal-oscuro);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.25rem, 4vw, 1.6rem);
+        line-height: 1.25;
+      }
+      .icono {
+        flex: 0 0 auto;
+        font-size: 1.9rem;
+        line-height: 1;
+      }
+      .tag {
+        display: inline-block;
+        margin: 0.1rem 0 0.5rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background: #dff0f2;
+        color: var(--teal-oscuro);
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+      .tag.hoy {
+        background: #f7e7a6;
+        color: #4e3912;
+      }
+      .respuesta {
+        margin: 0 0 0.9rem;
+        white-space: pre-line;
+      }
+      .referencia {
+        margin: 0;
+        padding: 0.6rem 0.8rem;
+        border-left: 3px solid var(--oro);
+        background: #fffbef;
+        border-radius: 0 10px 10px 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+      .leer-mas {
+        display: block;
+        margin-top: 0.9rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid #e6eef0;
+        font-size: 0.92rem;
+      }
+      .leer-mas a {
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .leer-mas .origen {
+        display: block;
+        color: #7b8a91;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .marcar {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        margin-top: 0.9rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid #e6eef0;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .marcar input {
+        width: 1.2rem;
+        height: 1.2rem;
+        accent-color: var(--teal);
+      }
+      .archivo-titulo {
+        margin: 1.6rem 0 0.7rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+        color: var(--teal-oscuro);
+      }
+      details {
+        margin: 0 0 0.6rem;
+        border: 1px solid #dce7e9;
+        border-radius: 12px;
+        background: var(--papel);
+        box-shadow: var(--sombra);
+      }
+      details[open] {
+        background: #fbfefe;
+      }
+      summary {
+        display: flex;
+        gap: 0.6rem;
+        align-items: baseline;
+        padding: 0.85rem 1rem;
+        cursor: pointer;
+        font-weight: 700;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary .mini-fecha {
+        flex: 0 0 auto;
+        color: #7b8a91;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+      .detalle {
+        padding: 0 1rem 1rem;
+      }
+      .detalle p {
+        margin: 0 0 0.7rem;
+        white-space: pre-line;
+      }
+      .vacio {
+        padding: 1.4rem 1.2rem;
+        border: 1px dashed #c6d6d9;
+        border-radius: 14px;
+        background: var(--papel);
+        color: #64757c;
+        text-align: center;
+      }
+      footer {
+        padding: 2rem 1rem;
+        color: #6b7b82;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --tinta: #e4eef0;
+        --papel: #17252a;
+        --sombra: 0 8px 24px #00000055;
+      }
+      html[data-theme="dark"] body {
+        background: #0f181b;
+      }
+      html[data-theme="dark"] .panel,
+      html[data-theme="dark"] .duda-card,
+      html[data-theme="dark"] details,
+      html[data-theme="dark"] .vacio {
+        background: var(--papel);
+        border-color: #2c454b;
+      }
+      html[data-theme="dark"] details[open] {
+        background: #1b2d33;
+      }
+      html[data-theme="dark"] input[type="search"] {
+        background: #21353b;
+        color: var(--tinta);
+        border-color: #3c5a61;
+      }
+      html[data-theme="dark"] .fecha,
+      html[data-theme="dark"] footer,
+      html[data-theme="dark"] .contador,
+      html[data-theme="dark"] summary .mini-fecha {
+        color: #a9bcc2;
+      }
+      html[data-theme="dark"] .duda-card h2,
+      html[data-theme="dark"] .archivo-titulo {
+        color: #8fe0ea;
+      }
+      html[data-theme="dark"] .tag {
+        background: #1c3b41;
+        color: #8fe0ea;
+      }
+      html[data-theme="dark"] .referencia,
+      html[data-theme="dark"] .duda-card.leida {
+        background: #2a2a1c;
+      }
+      @media (max-width: 520px) {
+        .suscripcion {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .suscripcion a {
+          text-align: center;
+        }
+      }
+      @media print {
+        .buscador,
+        .suscripcion,
+        .marcar,
+        .archivo-titulo {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Apologética · Preguntas y respuestas</p>
+      <h1>Dudas de fe</h1>
+      <blockquote>
+        «Estad siempre preparados para dar respuesta a todo el que os pida razón
+        de la esperanza que hay en vosotros»<br />(1 Pedro 3, 15)
+      </blockquote>
+    </header>
+    <main>
+      <section class="suscripcion" aria-label="Suscripción a las dudas de fe">
+        <p>
+          ❓ Recibe una duda de fe cada dos días en tu chat de Telegram
+          <small
+            >Suscripción gratuita por el bot; la misma duda se publica en el
+            canal. Escribe /dudas cuando quieras darte de baja.</small
+          >
+        </p>
+        <a href="https://t.me/JJGeniallabsCatolicosBot?start=dudas"
+          >Suscribirme a las dudas de fe</a
+        >
+      </section>
+
+      <section class="panel" aria-label="Buscar una duda">
+        <div class="buscador">
+          <label class="field-label" for="buscar"
+            >Buscar
+            <input
+              id="buscar"
+              type="search"
+              placeholder="Ej. purgatorio, María, imágenes…"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+        <p class="contador" id="contador"></p>
+      </section>
+
+      <section id="hoy" aria-live="polite"></section>
+
+      <h2 class="archivo-titulo" id="titulo-archivo">Archivo de dudas</h2>
+      <section id="archivo"></section>
+    </main>
+
+    <footer>
+      <p>Una pregunta cada dos días, con su fuente y su lectura recomendada.</p>
+      <p>Hecho con fe por ♥ JJ Genial Labs · © 2026</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        const STORAGE = "dudas-fe-v1";
+        const hoy = document.getElementById("hoy");
+        const archivo = document.getElementById("archivo");
+        const buscar = document.getElementById("buscar");
+        const contador = document.getElementById("contador");
+        const tituloArchivo = document.getElementById("titulo-archivo");
+
+        let dudas = [];
+        let leidas = {};
+
+        function iso(d) {
+          return (
+            d.getFullYear() +
+            "-" +
+            String(d.getMonth() + 1).padStart(2, "0") +
+            "-" +
+            String(d.getDate()).padStart(2, "0")
+          );
+        }
+        function hoyISO() {
+          const d = new Date();
+          return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12));
+        }
+        function fechaLarga(s, mayus) {
+          const p = s.split("-").map(Number);
+          const t = new Intl.DateTimeFormat("es", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(new Date(p[0], p[1] - 1, p[2], 12));
+          return mayus ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+        }
+        function fechaCorta(s) {
+          const p = s.split("-");
+          return p[2] + "/" + p[1] + "/" + p[0];
+        }
+
+        function cargarLeidas() {
+          try {
+            const d = JSON.parse(localStorage.getItem(STORAGE) || "{}");
+            leidas = (d && typeof d === "object" && d.leidas) || {};
+          } catch (e) {
+            leidas = {};
+          }
+        }
+        function guardarLeidas() {
+          try {
+            localStorage.setItem(STORAGE, JSON.stringify({ leidas: leidas }));
+          } catch (e) {}
+        }
+
+        function normaliza(s) {
+          return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function tarjeta(d, esHoy) {
+          const c = document.createElement("article");
+          c.className = "duda-card";
+          const hecho = Boolean(leidas[d.fecha]);
+          if (hecho) c.classList.add("leida");
+
+          const top = document.createElement("div");
+          top.className = "duda-top";
+          const info = document.createElement("div");
+          const f = document.createElement("p");
+          f.className = "fecha";
+          f.textContent = fechaLarga(d.fecha, true);
+          const h2 = document.createElement("h2");
+          h2.textContent = d.pregunta;
+          info.append(f, h2);
+
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = d.tema || "duda de fe";
+          info.append(tag);
+          if (esHoy) {
+            const t = document.createElement("span");
+            t.className = "tag hoy";
+            t.textContent = "Duda de hoy";
+            info.append(t);
+          }
+          const icono = document.createElement("span");
+          icono.className = "icono";
+          icono.setAttribute("aria-hidden", "true");
+          icono.textContent = "❓";
+          top.append(info, icono);
+
+          const rta = document.createElement("p");
+          rta.className = "respuesta";
+          rta.textContent = d.respuesta;
+
+          const ref = document.createElement("p");
+          ref.className = "referencia";
+          ref.textContent = "📖 " + d.referencia;
+
+          c.append(top, rta, ref);
+
+          const fuente = d.fuente;
+          if (fuente && fuente.url) {
+            const lm = document.createElement("span");
+            lm.className = "leer-mas";
+            const a = document.createElement("a");
+            a.href = fuente.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = "🔍 Leer más: " + fuente.titulo;
+            const origen = document.createElement("span");
+            origen.className = "origen";
+            origen.textContent = "Fuente externa · apologeticacatolica.org";
+            lm.append(a, origen);
+            c.append(lm);
+          }
+
+          const label = document.createElement("label");
+          label.className = "marcar";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = hecho;
+          const st = document.createElement("span");
+          st.textContent = hecho ? "Ya la leíste" : "Marcar como leída";
+          cb.addEventListener("change", function () {
+            if (cb.checked) leidas[d.fecha] = true;
+            else delete leidas[d.fecha];
+            guardarLeidas();
+            st.textContent = cb.checked ? "Ya la leíste" : "Marcar como leída";
+            c.classList.toggle("leida", cb.checked);
+            actualizarContador();
+          });
+          label.append(cb, st);
+          c.append(label);
+          return c;
+        }
+
+        function actualizarContador() {
+          const total = dudas.length;
+          const hechas = dudas.filter(function (d) {
+            return leidas[d.fecha];
+          }).length;
+          contador.textContent =
+            hechas + " de " + total + " dudas leídas · una cada dos días";
+        }
+
+        function pintarHoy() {
+          hoy.innerHTML = "";
+          const f = hoyISO();
+          let d = dudas.find(function (x) {
+            return x.fecha === f;
+          });
+          let esHoy = true;
+          if (!d) {
+            const pasadas = dudas.filter(function (x) {
+              return x.fecha <= f;
+            });
+            d = pasadas[pasadas.length - 1];
+            esHoy = false;
+          }
+          if (!d) {
+            const v = document.createElement("div");
+            v.className = "vacio";
+            v.textContent =
+              "La primera duda se publica pronto. Suscríbete para recibirla.";
+            hoy.append(v);
+            return;
+          }
+          hoy.append(tarjeta(d, esHoy));
+        }
+
+        function pintarArchivo() {
+          const q = normaliza(buscar.value.trim());
+          const lista = dudas
+            .slice()
+            .sort(function (a, b) {
+              return a.fecha < b.fecha ? 1 : -1;
+            })
+            .filter(function (d) {
+              if (!q) return true;
+              return normaliza(
+                d.pregunta + " " + d.respuesta + " " + (d.tema || ""),
+              ).includes(q);
+            });
+
+          archivo.innerHTML = "";
+          if (!lista.length) {
+            const v = document.createElement("div");
+            v.className = "vacio";
+            v.textContent =
+              "No hay dudas que coincidan con «" + buscar.value + "».";
+            archivo.append(v);
+            return;
+          }
+          lista.forEach(function (d) {
+            const det = document.createElement("details");
+            const sum = document.createElement("summary");
+            const mf = document.createElement("span");
+            mf.className = "mini-fecha";
+            mf.textContent = fechaCorta(d.fecha);
+            const tx = document.createElement("span");
+            tx.textContent = d.pregunta;
+            sum.append(mf, tx);
+            const cuerpo = document.createElement("div");
+            cuerpo.className = "detalle";
+            const p = document.createElement("p");
+            p.textContent = d.respuesta;
+            const r = document.createElement("p");
+            r.className = "referencia";
+            r.textContent = "📖 " + d.referencia;
+            cuerpo.append(p, r);
+            if (d.fuente && d.fuente.url) {
+              const lm = document.createElement("span");
+              lm.className = "leer-mas";
+              const a = document.createElement("a");
+              a.href = d.fuente.url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.textContent = "🔍 Leer más: " + d.fuente.titulo;
+              lm.append(a);
+              cuerpo.append(lm);
+            }
+            det.append(sum, cuerpo);
+            archivo.append(det);
+          });
+          tituloArchivo.textContent = "Archivo de dudas (" + lista.length + ")";
+        }
+
+        buscar.addEventListener("input", pintarArchivo);
+
+        try {
+          const savedTheme = localStorage.getItem(STORAGE + "-theme");
+          if (savedTheme === "dark" || savedTheme === "light") {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+
+        fetch("../dudas.json", { cache: "no-cache" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            dudas = (data && data.dudas) || [];
+            cargarLeidas();
+            pintarHoy();
+            pintarArchivo();
+            actualizarContador();
+          })
+          .catch(function (err) {
+            hoy.innerHTML = "";
+            const v = document.createElement("div");
+            v.className = "vacio";
+            v.textContent =
+              "No se pudieron cargar las dudas (" +
+              err.message +
+              "). Recarga la página.";
+            hoy.append(v);
+          });
+      })();
+    </script>
+  </body>
+</html>

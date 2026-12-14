@@ -1,0 +1,68 @@
+name: Dudas de fe
+
+# Apologética: genera (si faltan) y envía la duda de fe, una cada 2 días.
+# 14:00 UTC = 08:00 (hora del centro de México), para no pisar el saludo
+# (06:30) ni el recordatorio (07:00).
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      cuantas:
+        description: "Máximo de dudas nuevas a generar en esta corrida"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  dudas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Generar dudas que faltan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/dudas.py --cuantas "${{ github.event.inputs.cuantas || '6' }}"
+
+      - name: Enviar la duda de hoy
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/dudas_diario.py
+
+      - name: Commit y push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Sin cambios; nada que commitear."
+            exit 0
+          fi
+          git commit -m "Dudas de fe $(date -u +%F)"
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push rechazado (carrera); reintentando ($i)…"
+            git pull --rebase origin main
+            sleep 5
+          done
+          exit 1
