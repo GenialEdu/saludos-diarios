@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Neon Glow Filters -->
+    <filter id="neon-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feGaussianBlur stdDeviation="18" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feGaussianBlur stdDeviation="18" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1"/>
+      <feGaussianBlur stdDeviation="22" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur1"/>
+      <feGaussianBlur stdDeviation="12" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+
+  <!-- Subtle geometric background grid for structure -->
+  <g stroke="#F0F4F8" stroke-width="1" stroke-dasharray="4 8">
+    <line x1="540" y1="70" x2="540" y2="700"/>
+    <line x1="140" y1="385" x2="940" y2="385"/>
+  </g>
+
+  <!-- Border Frame -->
+  <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#00F0FF" stroke-width="2" opacity="0.4"/>
+  <rect x="86" y="86" width="908" height="1178" rx="12" fill="none" stroke="#FF007F" stroke-width="1" opacity="0.3"/>
+
+  <!-- ======================================================== -->
+  <!-- UPPER VISUAL AREA (Reserved strictly above Y = 750)      -->
+  <!-- Theme: Advent Authority (Rock/Foundation, Gates, Advent Star) -->
+  <!-- ======================================================== -->
+
+  <g transform="translate(0, -30)">
+    
+    <!-- Advent Star & Rays (Top Center) -->
+    <g transform="translate(540, 180)">
+      <!-- Outer radiating light (Cyan/Blue) -->
+      <path d="M0 -90 L12 -20 L90 0 L12 20 L0 90 L-12 20 L-90 0 L-12 -20 Z" fill="none" stroke="#00F0FF" stroke-width="1.5" filter="url(#neon-cyan)" opacity="0.7"/>
+      <path d="M0 -60 L8 -12 L60 0 L8 12 L0 60 L-8 12 L-60 0 L-8 -12 Z" fill="#00F0FF" opacity="0.2"/>
+      
+      <!-- Central Gold/Cyan Star -->
+      <path d="M0 -45 L6 -10 L45 0 L6 10 L0 45 L-6 10 L-45 0 L-6 -10 Z" fill="#FFD700" filter="url(#gold-glow)"/>
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF" filter="url(#gold-glow)"/>
+
+      <!-- Vertical Beam pointing down to the foundation -->
+      <line x1="0" y1="50" x2="0" y2="220" stroke="#00F0FF" stroke-width="3" stroke-dasharray="8 6" filter="url(#neon-cyan)" opacity="0.8"/>
+    </g>
+
+    <!-- The Solid Foundation (Rock / Mountain Motif representing Authority) -->
+    <g transform="translate(540, 480)">
+      <!-- Base tiers of the rock / mountain -->
+      <path d="M -220 220 L -160 120 L -90 150 L -30 70 L 40 100 L 110 50 L 180 130 L 240 220 Z" 
+            fill="none" stroke="#0055FF" stroke-width="3" filter="url(#neon-blue)" opacity="0.6"/>
+      
+      <path d="M -180 220 L -120 140 L -60 170 L 0 90 L 70 120 L 140 80 L 200 220 Z" 
+            fill="none" stroke="#FF007F" stroke-width="2" filter="url(#neon-magenta)" opacity="0.5"/>
+
+      <!-- Central Cornerstone (Symbol of Christ's Authority) -->
+      <polygon points="0,0 80,80 0,160 -80,80" 
+               fill="none" stroke="#FFD700" stroke-width="3" filter="url(#gold-glow)"/>
+      <polygon points="0,20 60,80 0,140 -60,80" 
+               fill="#00F0FF" fill-opacity="0.1" stroke="#00F0FF" stroke-width="2" filter="url(#neon-cyan)"/>
+               
+      <!-- Cross anchored in the cornerstone -->
+      <g transform="translate(0, 50)">
+        <line x1="0" y1="-30" x2="0" y2="50" stroke="#FFD700" stroke-width="4" filter="url(#gold-glow)"/>
+        <line x1="-20" y1="-10" x2="20" y2="-10" stroke="#FFD700" stroke-width="4" filter="url(#gold-glow)"/>
+        <!-- Cross glow -->
+        <line x1="0" y1="-30" x2="0" y2="50" stroke="#FFFFFF" stroke-width="1.5"/>
+        <line x1="-20" y1="-10" x2="20" y2="-10" stroke="#FFFFFF" stroke-width="1.5"/>
+      </g>
+    </g>
+
+    <!-- Radiating rings of Authority / Waves of Word (Cyan & Magenta) -->
+    <g transform="translate(540, 560)">
+      <ellipse cx="0" cy="0" rx="280" ry="70" fill="none" stroke="#00F0FF" stroke-width="1.5" filter="url(#neon-cyan)" opacity="0.5"/>
+      <ellipse cx="0" cy="0" rx="200" ry="50" fill="none" stroke="#FF007F" stroke-width="1.5" filter="url(#neon-magenta)" opacity="0.5"/>
+      <ellipse cx="0" cy="0" rx="120" ry="30" fill="none" stroke="#0055FF" stroke-width="1" filter="url(#neon-blue)" opacity="0.7"/>
+    </g>
+
+    <!-- Floating Advent Ornaments / Light Nodes -->
+    <g>
+      <!-- Left side nodes -->
+      <circle cx="240" cy="320" r="6" fill="#00F0FF" filter="url(#neon-cyan)"/>
+      <circle cx="280" cy="400" r="4" fill="#FFD700" filter="url(#gold-glow)"/>
+      <path d="M 240 320 L 280 400" stroke="#00F0FF" stroke-width="1" opacity="0.4"/>
+
+      <!-- Right side nodes -->
+      <circle cx="840" cy="320" r="6" fill="#FF007F" filter="url(#neon-magenta)"/>
+      <circle cx="800" cy="400" r="4" fill="#FFD700" filter="url(#gold-glow)"/>
+      <path d="M 840 320 L 800 400" stroke="#FF007F" stroke-width="1" opacity="0.4"/>
+    </g>
+
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- LOWER RESERVED AREA (Y = 750 to 1350)                    -->
+  <!-- COMPLETELY EMPTY AS REQUESTED FOR TEXT OVERLAY           -->
+  <!-- ======================================================== -->
+
+</svg>

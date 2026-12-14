@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y resplandores estilo neón -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo blanco puro (según instrucción) -->
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+
+  <!-- MARCO Y GUIAS ESTÉTICAS (Respetando márgenes de 70px y zona inferior libre) -->
+  <!-- Marco exterior sutil cian -->
+  <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#00F0FF" stroke-width="1.5" opacity="0.3"/>
+  <rect x="85" y="85" width="910" height="1180" rx="12" fill="none" stroke="#0044FF" stroke-width="1" opacity="0.15"/>
+
+  <!-- ZONA SUPERIOR / CENTRAL: ESCENA DE LA ESTRELLA Y ADVIENTO (Y=70 hasta Y=750 aprox) -->
+  
+  <!-- Círculo de luz ambiental tenue de fondo -->
+  <circle cx="540" cy="380" r="200" fill="#00F0FF" opacity="0.03"/>
+  <circle cx="540" cy="380" r="120" fill="#FF007F" opacity="0.02"/>
+
+  <!-- Detalles decorativos de Adviento: Líneas de perspectiva / Camino hacia la luz -->
+  <g opacity="0.4" stroke-width="1.5">
+    <line x1="540" y1="580" x2="300" y2="700" stroke="#0044FF" />
+    <line x1="540" y1="580" x2="420" y2="700" stroke="#0044FF" />
+    <line x1="540" y1="580" x2="540" y2="700" stroke="#0044FF" stroke-dasharray="6 6"/>
+    <line x1="540" y1="580" x2="660" y2="700" stroke="#0044FF" />
+    <line x1="540" y1="580" x2="780" y2="700" stroke="#0044FF" />
+  </g>
+
+  <!-- SÍMBOLO PRINCIPAL: LA ESTRELLA DE BELÉN / ADVIENTO -->
+  <g transform="translate(540, 360)">
+    
+    <!-- Estrellas secundarias / destellos de fondo (Cian) -->
+    <g filter="url(#neon-glow-cyan)" stroke="#00F0FF" stroke-width="2" fill="none" opacity="0.7">
+      <path d="M -180, -120 L -180, -100 M -190, -110 L -170, -110" />
+      <path d="M 190, -80 L 190, -64 M 182, -72 L 198, -72" />
+      <path d="M -150, 140 L -150, 156 M -158, 148 L -142, 148" />
+      <path d="M 160, 120 L 160, 138 M 151, 129 L 169, 129" />
+    </g>
+
+    <!-- Anillos concéntricos orbitales / espera activa (Magenta y Azul) -->
+    <ellipse cx="0" cy="20" rx="180" ry="60" fill="none" stroke="#FF007F" stroke-width="1.5" opacity="0.4" transform="rotate(-15)"/>
+    <ellipse cx="0" cy="10" rx="240" ry="80" fill="none" stroke="#0044FF" stroke-width="1" opacity="0.3" transform="rotate(10)"/>
+
+    <!-- Destellos dorados sutiles (Acento dorado) -->
+    <g filter="url(#gold-glow)" stroke="#D4AF37" stroke-width="2" fill="none">
+      <path d="M 0, -160 L 0, -130 M -15, -145 L 15, -145" />
+      <path d="M -140, 20 L -115, 20 M -127, 8 L -127, 32" />
+      <path d="M 130, 40 L 155, 40 M 142, 28 L 142, 52" />
+    </g>
+
+    <!-- Estrellas de cuatro puntas envolventes (Magenta Neón) -->
+    <g filter="url(#neon-glow-magenta)" fill="none" stroke="#FF007F" stroke-width="2.5">
+      <!-- Estrellita izquierda -->
+      <path d="M -110,-40 Q -110, -10 -140,-10 Q -110, -10 -110,20 Q -110, -10 -80,-10 Q -110, -10 -110,-40 Z" opacity="0.8"/>
+      <!-- Estrellita derecha -->
+      <path d="M 120,-20 Q 120, 5 150,5 Q 120, 5 120,30 Q 120, 5 90,5 Q 120, 5 120,-20 Z" opacity="0.8"/>
+    </g>
+
+    <!-- ESTRELLA CENTRAL PRINCIPAL (Estructura de Neón Ciclópeo / Multi-capa) -->
+    
+    <!-- Resplandor base grande (Azul Eléctrico) -->
+    <path d="M 0,-210 Q 0,0 -210,0 Q 0,0 0,210 Q 0,0 210,0 Q 0,0 0,-210 Z" fill="#0044FF" opacity="0.15" filter="url(#neon-glow-blue)"/>
+    
+    <!-- Resplandor medio (Cian) -->
+    <path d="M 0,-170 Q 0,0 -170,0 Q 0,0 0,170 Q 0,0 170,0 Q 0,0 0,-170 Z" fill="#00F0FF" opacity="0.25" filter="url(#neon-glow-cyan)"/>
+
+    <!-- Estructura geométrica de rayos de la estrella (Cian y Azul) -->
+    <g fill="none" stroke-linejoin="round">
+      <!-- Rayos diagonales de apoyo -->
+      <path d="M 0,0 L -70,-70 L 0,-130 L 70,-70 Z" stroke="#0044FF" stroke-width="2" opacity="0.5"/>
+      <path d="M 0,0 L -70,70 L 0,130 L 70,70 Z" stroke="#0044FF" stroke-width="2" opacity="0.5"/>
+      
+      <!-- Estrella principal de 4 puntas alargadas (Cian Neón nítido) -->
+      <path d="M 0,-190 
+               Q 12,-45  45,-12 
+               Q 190,0   45,12 
+               Q 12,45   0,190 
+               Q -12,45  -45,12 
+               Q -190,0  -45,-12 
+               Q -12,-45 0,-190 Z" 
+            fill="#FFFFFF" stroke="#00F0FF" stroke-width="4" filter="url(#neon-glow-cyan)"/>
+
+      <!-- Núcleo interior de la estrella (Magenta Neón y detalles dorados) -->
+      <path d="M 0,-90 
+               Q 6,-22  22,-6 
+               Q 90,0   22,6 
+               Q 6,22   0,90 
+               Q -6,22  -22,6 
+               Q -90,0  -22,-6 
+               Q -6,-22 0,-90 Z" 
+            fill="#0044FF" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)"/>
+            
+      <!-- Centro brillante con acento dorado -->
+      <circle cx="0" cy="0" r="8" fill="#D4AF37" filter="url(#gold-glow)"/>
+      <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Rayo de luz descendente (Guía / Esperanza hacia la tierra) -->
+    <polygon points="-8,190 8,190 3,550 -3,550" fill="url(#downward-beam)" opacity="0.25"/>
+    <line x1="0" y1="190" x2="0" y2="520" stroke="#00F0FF" stroke-width="2" stroke-dasharray="4 8" opacity="0.6" filter="url(#neon-glow-cyan)"/>
+  </g>
+
+  <!-- Gradiente para el rayo descendente -->
+  <defs>
+    <linearGradient id="downward-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FF007F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ELEMENTOS DECORATIVOS LATERALES (Equilibrio visual, fuera de zona de texto) -->
+  <!-- Líneas indicativas de pulso/frecuencia espiritual en los márgenes -->
+  <g stroke="#FF007F" stroke-width="1.5" opacity="0.4" fill="none" filter="url(#neon-glow-magenta)">
+    <path d="M 95, 250 L 95, 300 L 110, 325 L 95, 350 L 95, 400" />
+    <path d="M 985, 250 L 985, 300 L 970, 325 L 985, 350 L 985, 400" />
+  </g>
+  <g stroke="#00F0FF" stroke-width="1.5" opacity="0.4" fill="none" filter="url(#neon-glow-cyan)">
+    <path d="M 95, 420 L 95, 450 L 85, 465 L 95, 480 L 95, 510" />
+    <path d="M 985, 420 L 985, 450 L 995, 465 L 985, 480 L 985, 510" />
+  </g>
+
+  <!-- PUNTOS / NODOS DECORATIVOS SUPERIORES -->
+  <g fill="#D4AF37" filter="url(#gold-glow)">
+    <circle cx="540" cy="110" r="4"/>
+    <circle cx="480" cy="120" r="2.5" opacity="0.7"/>
+    <circle cx="600" cy="120" r="2.5" opacity="0.7"/>
+  </g>
+
+  <!-- ZONA INFERIOR RESERVADA (Y = 750 hasta 1350) 
+       Completamente limpia de elementos pesados, texto o distracciones. 
+       Solo se extiende sutilmente el margen y un fondo perfectamente blanco 
+       para recibir la tipografía externa. -->
+  <rect x="70" y="750" width="940" height="530" fill="#FFFFFF" opacity="1"/>
+
+  <!-- Línea divisoria muy fina y elegante que marca el inicio del espacio tipográfico reservado -->
+  <line x1="240" y1="770" x2="840" y2="770" stroke="#0044FF" stroke-width="1" opacity="0.2"/>
+  <circle cx="540" cy="770" r="3" fill="#FF007F" opacity="0.6"/>
+
+</svg>

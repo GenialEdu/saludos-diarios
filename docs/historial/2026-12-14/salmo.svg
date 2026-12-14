@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" style="background-color: #ffffff;">
+  <defs>
+    <!-- Brillos y Resplandores Neón -->
+    <filter id="neon-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo Blanco Puro -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- Marco Geométrico Sutil / Márgenes -->
+  <rect x="70" y="70" width="940" height="1210" fill="none" stroke="#e0e6ed" stroke-width="2" stroke-dasharray="8 8" />
+
+  <!-- 
+    ÁREA SUPERIOR (Y: 70 a 700) - Escena Principal 
+    Tema: Camino de Adviento, Estrella de Belén, Esperanza
+  -->
+  
+  <!-- Estrella de Adviento (Lo Alto / El Destino) -->
+  <g transform="translate(540, 190)">
+    <!-- Rayos de la estrella de fondo -->
+    <path d="M0,-80 L15,-15 L80,0 L15,15 L0,80 L-15,15 L-80,0 L-15,-15 Z" fill="none" stroke="#00ffff" stroke-width="2" filter="url(#neon-cyan)" opacity="0.6"/>
+    <path d="M0,-50 L10,-10 L50,0 L10,10 L0,50 L-10,10 L-50,0 L-10,-10 Z" fill="#ffffff" stroke="#ffd700" stroke-width="3" filter="url(#gold-glow)"/>
+    <!-- Destello central -->
+    <circle cx="0" cy="0" r="4" fill="#ffffff" filter="url(#neon-cyan)"/>
+  </g>
+
+  <!-- Destellos celestes de guía -->
+  <g stroke="#00ffff" stroke-width="2" opacity="0.8">
+    <line x1="540" y1="270" x2="540" y2="350" filter="url(#neon-cyan)" />
+    <circle cx="540" cy="310" r="3" fill="#00ffff" />
+    <circle cx="540" cy="350" r="2" fill="#00ffff" />
+  </g>
+
+  <!-- Camino en Perspectiva (El Camino de Adviento) -->
+  <!-- Líneas convergentes hacia el horizonte/estrella -->
+  <g filter="url(#neon-blue)">
+    <!-- Camino izquierdo (Azul eléctrico) -->
+    <path d="M 380,680 Q 460,500 520,380" fill="none" stroke="#0055ff" stroke-width="5" />
+    <path d="M 380,680 Q 460,500 520,380" fill="none" stroke="#00ffff" stroke-width="2" />
+
+    <!-- Camino derecho (Magenta / Adviento) -->
+    <path d="M 700,680 Q 620,500 560,380" fill="none" stroke="#ff00ff" stroke-width="5" filter="url(#neon-magenta)" />
+    <path d="M 700,680 Q 620,500 560,380" fill="none" stroke="#ff88ff" stroke-width="2" />
+  </g>
+
+  <!-- Piedras / Huellas / Escalanes simbólicas en el camino (Guía hacia adelante) -->
+  <g fill="none" stroke="#ffd700" stroke-width="2" filter="url(#gold-glow)">
+    <ellipse cx="540" cy="630" rx="25" ry="8" />
+    <ellipse cx="540" cy="560" rx="20" ry="6" />
+    <ellipse cx="540" cy="500" rx="15" ry="5" />
+    <ellipse cx="540" cy="450" rx="10" ry="3" />
+  </g>
+
+  <!-- Horizontes / Colinas estilizadas con líneas neón -->
+  <g>
+    <!-- Colina Izquierda -->
+    <path d="M 70,680 Q 300,580 540,680" fill="none" stroke="#0055ff" stroke-width="3" filter="url(#neon-blue)" />
+    <!-- Colina Derecha -->
+    <path d="M 540,680 Q 780,580 1010,680" fill="none" stroke="#ff00ff" stroke-width="3" filter="url(#neon-magenta)" />
+  </g>
+
+  <!-- Símbolo Central: Corona de Adviento abstracta / Anillo de Esperanza -->
+  <g transform="translate(540, 680)">
+    <!-- Base circular luminosa -->
+    <ellipse cx="0" cy="0" rx="120" ry="25" fill="none" stroke="#00ffff" stroke-width="3" filter="url(#neon-cyan)" />
+    
+    <!-- Pequeños acentos de luz (Velas estilizadas en el anillo) -->
+    <!-- Vela 1 -->
+    <line x1="-90" y1="-15" x2="-90" y2="-45" stroke="#ff00ff" stroke-width="4" filter="url(#neon-magenta)" />
+    <circle cx="-90" cy="-52" r="4" fill="#ffd700" filter="url(#gold-glow)" />
+
+    <!-- Vela 2 -->
+    <line x1="-30" y1="-22" x2="-30" y2="-52" stroke="#ff00ff" stroke-width="4" filter="url(#neon-magenta)" />
+    <circle cx="-30" cy="-59" r="4" fill="#ffd700" filter="url(#gold-glow)" />
+
+    <!-- Vela 3 -->
+    <line x1="30" y1="-22" x2="30" y2="-52" stroke="#ff00ff" stroke-width="4" filter="url(#neon-magenta)" />
+    <circle cx="30" cy="-59" r="4" fill="#ffd700" filter="url(#gold-glow)" />
+
+    <!-- Vela 4 (Encendida con más fuerza - Adviento tardío) -->
+    <line x1="90" y1="-15" x2="90" y2="-45" stroke="#00ffff" stroke-width="4" filter="url(#neon-cyan)" />
+    <circle cx="90" cy="-55" r="6" fill="#ffffff" stroke="#ffd700" stroke-width="2" filter="url(#gold-glow)" />
+  </g>
+
+  <!-- Elementos decorativos flotantes de esperanza (Estrellas menores / destellos) -->
+  <g fill="#00ffff" filter="url(#neon-cyan)">
+    <circle cx="200" cy="250" r="2" />
+    <circle cx="880" cy="300" r="3" />
+    <circle cx="250" cy="500" r="2" />
+    <circle cx="830" cy="480" r="2" />
+  </g>
+  <g fill="#ff00ff" filter="url(#neon-magenta)">
+    <circle cx="850" cy="180" r="2" />
+    <circle cx="180" cy="380" r="3" />
+    <circle cx="780" cy="600" r="2" />
+  </g>
+
+  <!-- 
+    LÍNEA DIVISORIA DE SEGURIDAD 
+    Separa visualmente la zona de la ilustración y la zona RESERVADA para texto.
+    (La parte inferior Y > 750 está estrictamente reservada para tipografía externa).
+  -->
+  <line x1="150" y1="750" x2="930" y2="750" stroke="#e0e6ed" stroke-width="1" stroke-dasharray="4 4" opacity="0.5" />
+
+</svg>

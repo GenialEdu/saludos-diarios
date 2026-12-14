@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Neons & Glows -->
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Gradients for subtle richness -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE57F"/>
+      <stop offset="50%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+
+    <linearGradient id="magentaGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FF007F"/>
+      <stop offset="100%" stop-color="#FF66B2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean White Background (as requested) -->
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+
+  <!-- Subtle geometric framing (Advent structure) avoiding bottom half -->
+  <g stroke="#00E5FF" stroke-width="1.5" fill="none" opacity="0.25">
+    <rect x="90" y="90" width="900" height="630" rx="16"/>
+    <circle cx="540" cy="405" r="320" stroke-dasharray="6 12"/>
+  </g>
+
+  <!-- Corner Accents (Cyan Neon) -->
+  <g stroke="#00E5FF" stroke-width="2.5" fill="none" filter="url(#neon-glow-cyan)">
+    <path d="M 90 150 L 90 90 L 150 90"/>
+    <path d="M 990 150 L 990 90 L 930 90"/>
+    <path d="M 90 660 L 90 720 L 150 720"/>
+    <path d="M 990 660 L 990 720 L 930 720"/>
+  </g>
+
+  <!-- MAIN SCENE: Advent Wreath & Spiritual Fire (Top half, strictly above y=750) -->
+  <g transform="translate(0, 40)">
+    
+    <!-- Outer Cyan Ring (Advent Expectation) -->
+    <ellipse cx="540" cy="450" rx="260" ry="100" 
+             stroke="#00E5FF" stroke-width="3" fill="none" 
+             filter="url(#neon-glow-cyan)" opacity="0.8"/>
+
+    <!-- Inner Electric Blue Ring -->
+    <ellipse cx="540" cy="450" rx="210" ry="80" 
+             stroke="#0044FF" stroke-width="2" fill="none" 
+             filter="url(#neon-glow-blue)" opacity="0.6"/>
+
+    <!-- Wreath Foliage (Stylized Minimalist Vector Lines in Cyan/Blue) -->
+    <g stroke="#0055FF" stroke-width="2" fill="none" opacity="0.5">
+      <path d="M 330 440 Q 320 420 300 430"/>
+      <path d="M 360 460 Q 350 440 330 450"/>
+      <path d="M 400 480 Q 390 460 370 470"/>
+      <path d="M 450 495 Q 440 475 420 485"/>
+      <path d="M 500 503 Q 490 483 470 493"/>
+      
+      <path d="M 750 440 Q 760 420 780 430"/>
+      <path d="M 720 460 Q 730 440 750 450"/>
+      <path d="M 680 480 Q 690 460 710 470"/>
+      <path d="M 630 495 Q 640 475 660 485"/>
+      <path d="M 580 503 Q 570 483 550 493"/>
+    </g>
+
+    <!-- Four Advent Candles (Minimalist vertical shafts) -->
+    <!-- Candle 1 (Left) -->
+    <rect x="360" y="380" width="24" height="90" rx="4" stroke="#00E5FF" stroke-width="2" fill="#F0F8FF" filter="url(#neon-glow-cyan)"/>
+    <!-- Candle 2 (Mid-Left) -->
+    <rect x="460" y="360" width="24" height="110" rx="4" stroke="#00E5FF" stroke-width="2" fill="#F0F8FF" filter="url(#neon-glow-cyan)"/>
+    <!-- Candle 3 (Mid-Right) -->
+    <rect x="596" y="360" width="24" height="110" rx="4" stroke="#00E5FF" stroke-width="2" fill="#F0F8FF" filter="url(#neon-glow-cyan)"/>
+    <!-- Candle 4 (Right) -->
+    <rect x="696" y="380" width="24" height="90" rx="4" stroke="#00E5FF" stroke-width="2" fill="#F0F8FF" filter="url(#neon-glow-cyan)"/>
+
+    <!-- CANDLE FLAMES (Spiritual Fire Theme - Magenta & Gold Neons) -->
+    <!-- Flame 1 -->
+    <path d="M 372 375 Q 360 350 372 325 Q 384 350 372 375 Z" fill="url(#magentaGrad)" stroke="#FF007F" stroke-width="2" filter="url(#neon-glow-magenta)"/>
+    <!-- Flame 2 -->
+    <path d="M 472 355 Q 460 330 472 305 Q 484 330 472 355 Z" fill="url(#magentaGrad)" stroke="#FF007F" stroke-width="2" filter="url(#neon-glow-magenta)"/>
+    <!-- Flame 3 -->
+    <path d="M 608 355 Q 596 330 608 305 Q 620 330 608 355 Z" fill="url(#magentaGrad)" stroke="#FF007F" stroke-width="2" filter="url(#neon-glow-magenta)"/>
+    <!-- Flame 4 (The Christ Candle / Central Hope Flame - Larger with Gold Accent) -->
+    <path d="M 708 375 Q 692 340 708 310 Q 724 340 708 375 Z" fill="url(#goldGrad)" stroke="#FFD700" stroke-width="2.5" filter="url(#gold-glow)"/>
+
+    <!-- CENTRAL SYMBOL: The Descending/Ascending Spiritual Fire & Cross -->
+    <g transform="translate(540, 210)">
+      <!-- Radiating Rays of Light (Cyan & Magenta) -->
+      <g stroke-width="2" opacity="0.7">
+        <line x1="0" y1="0" x2="0" y2="-90" stroke="#00E5FF" filter="url(#neon-glow-cyan)"/>
+        <line x1="0" y1="0" x2="-65" y2="-65" stroke="#FF007F" filter="url(#neon-glow-magenta)"/>
+        <line x1="0" y1="0" x2="65" y2="-65" stroke="#FF007F" filter="url(#neon-glow-magenta)"/>
+        <line x1="0" y1="0" x2="-90" y2="0" stroke="#00E5FF" filter="url(#neon-glow-cyan)"/>
+        <line x1="0" y1="0" x2="90" y2="0" stroke="#00E5FF" filter="url(#neon-glow-cyan)"/>
+      </g>
+
+      <!-- The Grand Central Flame (Spiritual Fire) -->
+      <path d="M 0 -110 C -45 -50 -50 0 0 50 C 50 0 45 -50 0 -110 Z" 
+            fill="none" stroke="#FF007F" stroke-width="4" filter="url(#neon-glow-magenta)"/>
+      
+      <!-- Inner Gold Core Flame -->
+      <path d="M 0 -75 C -25 -30 -30 10 0 35 C 30 10 25 -30 0 -75 Z" 
+            fill="none" stroke="url(#goldGrad)" stroke-width="2.5" filter="url(#gold-glow)"/>
+
+      <!-- Radiant Cross emerging from the Fire -->
+      <path d="M 0 -45 L 0 15 M -20 -25 L 20 -25" 
+            stroke="#00E5FF" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-cyan)"/>
+            
+      <!-- Extra Gold Spark/Cross Center -->
+      <circle cx="0" cy="-25" r="3" fill="#FFE57F" filter="url(#gold-glow)"/>
+    </g>
+
+    <!-- Floating Sparks / Divine Light Dots -->
+    <g fill="#00E5FF" filter="url(#neon-glow-cyan)">
+      <circle cx="430" cy="220" r="4"/>
+      <circle cx="650" cy="200" r="3"/>
+      <circle cx="350" cy="300" r="3"/>
+      <circle cx="730" cy="280" r="4"/>
+    </g>
+    <g fill="#FF007F" filter="url(#neon-glow-magenta)">
+      <circle cx="540" cy="110" r="5"/>
+      <circle cx="480" cy="270" r="3"/>
+      <circle cx="600" cy="250" r="3"/>
+    </g>
+    <g fill="#FFD700" filter="url(#gold-glow)">
+      <circle cx="540" cy="140" r="4"/>
+      <circle cx="505" cy="190" r="3"/>
+      <circle cx="575" cy="190" r="3"/>
+    </g>
+  </g>
+
+  <!-- Subtle Bottom Divider Line to visually separate image from the reserved text zone -->
+  <line x1="100" y1="750" x2="980" y2="750" stroke="#00E5FF" stroke-width="1.5" opacity="0.3" stroke-dasharray="8 8"/>
+  
+  <!-- Small Anchor Accent inspired by {color_hex} (#4A148C / Deep Purple liturgical accent) -->
+  <circle cx="540" cy="750" r="4" fill="#4A148C" opacity="0.8"/>
+
+</svg>

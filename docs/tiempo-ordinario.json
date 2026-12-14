@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-14T03:57:11+00:00",
+ "actualizado": "2026-12-14T12:26:37+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -415,6 +415,15 @@
    "original": "Jesús subió al monte, llamó a los que él quiso",
    "explanation": "Hoy Jesús te llama por tu nombre a estar con Él en la oración. Detente unos minutos en familia o en tu trabajo, escucha su voz con fe y compártela con alegría a quienes más lo necesitan.",
    "referencia": "Mc 3, 13-14"
+  },
+  "2027-01-23": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🔥",
+   "title": "Arriésgate",
+   "original": "Decían que se había vuelto loco.",
+   "explanation": "Hoy vive tu fe sin miedo al qué dirán. En familia, comparte con alegría tu amor por Dios y, en la sociedad, sé testigo valiente del Evangelio aunque el mundo no te comprenda.",
+   "referencia": "Mc 3, 20-21"
   }
  }
 }
