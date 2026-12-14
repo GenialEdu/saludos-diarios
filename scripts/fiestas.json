@@ -1,0 +1,28 @@
+{
+  "avisos_dias": [0, 1, 3, 7],
+  "fiestas": [
+    {
+      "mes": 1,
+      "dia": 1,
+      "nombre": "Santa María, Madre de Dios",
+      "descripcion": "misa obligatoria"
+    },
+    {
+      "corpus_christi": true,
+      "nombre": "Corpus Christi (Cuerpo y Sangre del Señor)",
+      "descripcion": "jueves · misa obligatoria"
+    },
+    {
+      "mes": 12,
+      "dia": 12,
+      "nombre": "Nuestra Señora de Guadalupe",
+      "descripcion": "misa obligatoria"
+    },
+    {
+      "mes": 12,
+      "dia": 25,
+      "nombre": "Natividad del Señor (Navidad)",
+      "descripcion": "misa obligatoria"
+    }
+  ]
+}

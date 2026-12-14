@@ -10,9 +10,9 @@ capa gratuita de Gemini. **Costo: $0.**
 ## Cómo funciona
 
 1. `scripts/generar.py` obtiene las tres lecturas del día y, por cada una, pide a Gemini:
-   - un **mensaje completo**: encabezado *"Buenos días familia y amigos"* → cuerpo de hasta
+   - un **mensaje completo**: encabezado _"Buenos días familia y amigos"_ → cuerpo de hasta
      4 líneas (frase de la lectura + acciones aplicables en lo individual, en familia y en
-     la sociedad) → cierre *"Bendecido día para todos"*;
+     la sociedad) → cierre _"Bendecido día para todos"_;
    - una **ilustración SVG** (sin texto) que se renderiza y compone con la frase clave,
      la referencia, la fecha y el pie.
 2. Se guarda en `docs/historial/AAAA-MM-DD/` (`lectura|salmo|evangelio` + `.png/.jpg/.svg`)
@@ -23,7 +23,7 @@ capa gratuita de Gemini. **Costo: $0.**
 5. Un cron de Actions lo lanza todos los días a las **06:30 (hora del centro de México)**.
 6. Tú abres **`revisar.html`**, eliges/editas el mensaje que más te guste y lo apruebas.
 7. El mensaje aprobado llega solo al **canal de Telegram** (automático cada 5 min, o al
-   instante con el botón *Enviar ahora*), y tú lo reenvías a WhatsApp.
+   instante con el botón _Enviar ahora_), y tú lo reenvías a WhatsApp.
 
 ## Estructura
 
@@ -43,9 +43,11 @@ docs/historial/AAAA-MM-DD/     # meta.json + lectura|salmo|evangelio.{png,jpg,sv
 ## Puesta en marcha
 
 ### 1. Clave de Gemini
+
 Crea una clave gratuita en [Google AI Studio](https://aistudio.google.com/) y guárdala.
 
 ### 2. Proyecto Supabase
+
 1. Crea un proyecto gratuito en [supabase.com](https://supabase.com/).
 2. En **SQL Editor** ejecuta:
 
@@ -99,6 +101,7 @@ grant select, insert, update, delete on public.mensajes to service_role;
    como expuestas.
 
 ### 3. Repositorio en GitHub
+
 ```bash
 cd saludos-diarios
 git init -b main
@@ -107,26 +110,31 @@ git commit -m "Saludos diarios"
 gh auth login
 gh repo create saludos-diarios --public --source=. --push
 ```
+
 Edita `docs/config.json` con la URL real del repositorio y los datos de Supabase.
 
 ### 4. Secretos de GitHub
+
 En **Settings → Secrets and variables → Actions** agrega:
 
-| Nombre | Valor |
-|---|---|
-| `GEMINI_API_KEY` | clave de Google AI Studio |
-| `SUPABASE_URL` | Project URL de Supabase |
-| `SUPABASE_KEY` | **Secret key** (`sb_secret_...`) de Supabase |
+| Nombre           | Valor                                        |
+| ---------------- | -------------------------------------------- |
+| `GEMINI_API_KEY` | clave de Google AI Studio                    |
+| `SUPABASE_URL`   | Project URL de Supabase                      |
+| `SUPABASE_KEY`   | **Secret key** (`sb_secret_...`) de Supabase |
 
 ### 5. GitHub Pages
-En **Settings → Pages** elige *Deploy from a branch* → rama `main` → carpeta `/docs`.
+
+En **Settings → Pages** elige _Deploy from a branch_ → rama `main` → carpeta `/docs`.
 El sitio queda en `https://TU-USUARIO.github.io/saludos-diarios/`.
 
 ### 6. Activar el workflow
+
 En la pestaña **Actions** habilita el workflow **Saludo diario**. Para probarlo, usa
 **Run workflow** (permite indicar fecha y regenerar).
 
 ## Revisar y elegir el mensaje
+
 Abre `revisar.html` (también desde el enlace del saludo del día):
 
 - Muestra los 3 mensajes con su imagen y sus campos editables
@@ -143,27 +151,31 @@ Abre `revisar.html` (también desde el enlace del saludo del día):
 ## Fase 2 — Canal de Telegram
 
 ### 1. Crear el bot y el canal
-1. En Telegram, habla con **@BotFather** → `/newbot` → nombre *JJ Genial Labs Católicos*
+
+1. En Telegram, habla con **@BotFather** → `/newbot` → nombre _JJ Genial Labs Católicos_
    → usuario `JJGeniallabsCatolicosBot` → copia el **token**.
-2. Crea un **canal privado** (p. ej. *JJ Genial Labs · Saludos*).
+2. Crea un **canal privado** (p. ej. _JJ Genial Labs · Saludos_).
 3. En los ajustes del canal → **Administradores** → añade al bot con permiso de
    **publicar mensajes**.
 4. Publica un mensaje de prueba en el canal y obtén el **chat id** (reenvía ese mensaje a
    **@getidsbot**; el id tiene forma `-100XXXXXXXXXX`).
 
 ### 2. Secretos de GitHub
-| Nombre | Valor |
-|---|---|
-| `TELEGRAM_BOT_TOKEN` | token de @BotFather |
-| `TELEGRAM_CHAT_ID` | id del canal (`-100...`) |
+
+| Nombre               | Valor                    |
+| -------------------- | ------------------------ |
+| `TELEGRAM_BOT_TOKEN` | token de @BotFather      |
+| `TELEGRAM_CHAT_ID`   | id del canal (`-100...`) |
 
 ### 3. Columna de control
+
 ```sql
 alter table public.mensajes add column if not exists enviado_en timestamptz;
 grant update (enviado_en) on public.mensajes to anon;
 ```
 
 ### 4. Envío
+
 - **Automático**: workflow `telegram.yml` corre **cada 5 minutos**, busca mensajes con
   `estado='aprobado'` y `enviado_en is null`, los envía (foto + texto) y los marca.
   También se puede disparar a mano desde **Actions → Enviar a Telegram**.
@@ -174,6 +186,7 @@ grant update (enviado_en) on public.mensajes to anon;
 ## Fase 3 — Tema unificado, lecturas y oraciones especiales
 
 ### 1. Diseño compartido
+
 `docs/estilos.css` usa la misma paleta que **reflexiones-catolicas**
 (`https://catolicos.likesyou.org/`): violeta `#4a2c5a`, oro `#c9a227`, crema
 `#f7f3ec`, títulos Georgia, tarjetas con radio 16px y cabecera con degradado.
@@ -181,17 +194,19 @@ grant update (enviado_en) on public.mensajes to anon;
 enlaces cruzados con Reflexiones.
 
 ### 2. Columna con la lectura en `revisar.html`
+
 A la derecha de la imagen aparece un panel con pestañas
 **Primera lectura · Salmo · Evangelio** y el texto completo de cada uno (campo
 `fuente` de Supabase), con botón **Copiar**. En móvil el panel baja debajo de la
 imagen. Al hacer clic en la cabecera de un mensaje se selecciona su lectura.
 
 ### 3. Oraciones especiales con IA
+
 En `revisar.html`, panel **🙏 Oración especial**:
 
 1. Elegir tipo (cumpleaños, salud, difunto, onomástico, boda, bautizo,
    comunión, graduación, trabajo, viaje, consuelo u **Otro**).
-2. Escribir el motivo (p. ej. *"cumpleaños de María, 15 años"*). Obligatorio en *Otro*.
+2. Escribir el motivo (p. ej. _"cumpleaños de María, 15 años"_). Obligatorio en _Otro_.
 3. **✨ Generar con IA** → Edge Function `generar-oracion` (Gemini), que guarda
    la oración en `public.oraciones` y la muestra lista para editar.
 4. **Guardar cambios / Aprobar y elegir / Copiar / 📤 Enviar ahora / 📱 WhatsApp**.
@@ -227,6 +242,7 @@ grant usage, select on sequence public.oraciones_id_seq to anon, service_role;
 ## Fase 4 — Audio, recordatorio, borrado y panel
 
 ### 1. 🔊 Audio con voz neuronal
+
 `scripts/generar_audio.py` usa **edge-tts** (voces neuronales gratuitas de
 Microsoft, `es-MX-DaliaNeural` por defecto — mucho más natural que las voces
 clásicas). El workflow `diario.yml` genera automáticamente un MP3 por lectura
@@ -236,11 +252,29 @@ Botones en `index.html` y `revisar.html`: **🔊 Escuchar audio** y
 **📱 Compartir audio** (nota de voz para WhatsApp).
 
 ### 2. ⏰ Recordatorio 07:00
+
 `scripts/recordatorio.py` + workflow `recordatorio.yml` (cron `0 13 * * *` =
 07:00 MX). Si no hay ningún mensaje aprobado sin enviar, el bot avisa al canal.
+También avisa de onomásticos/cumpleaños (1 y 7 días) y de las **fiestas de
+guardar** (misa obligatoria en México) según `scripts/fiestas.json`.
 También se puede disparar a mano en **Actions → Recordatorio 07:00**.
 
+#### Fiestas de guardar (`scripts/fiestas.json`)
+
+La CEM prescribe como días de precepto, además de los domingos: **1 de enero**
+(Santa María, Madre de Dios), **12 de diciembre** (Guadalupe), **25 de
+diciembre** (Navidad) y **Corpus Christi** (jueves móvil, se calcula con la
+Pascua). No son de precepto el 8 dic, 19 mar, 29 jun, 15 ago ni el 1 nov;
+Epifanía y Ascensión se trasladan al domingo.
+
+Para cambiar los avisos, edita `avisos_dias` (0 = el día mismo, 1-7 = días
+antes; el JSON acepta valores de 0 a 7). Para agregar una fiesta, añade un
+objeto con `mes` y `dia`, o `corpus_christi: true` para la del jueves
+pascual. Requiere que el archivo esté en el repo (lo lee el Actions al
+hacer checkout).
+
 ### 3. 🗑️ Borrar mensaje enviado por error
+
 Al enviar, `enviar-telegram` guarda `telegram_message_id` en `mensajes` /
 `oraciones`. El botón **🗑️ Borrar de Telegram** llama a la Edge Function
 `borrar-telegram` con `{fecha, tipo}` o `{oracion_id}`; borra el mensaje y
@@ -256,6 +290,7 @@ grant update (telegram_message_id, enviado_en) on public.oraciones to anon, serv
 ```
 
 ### 4. 📊 Panel único y estadísticas
+
 `docs/panel.html` reúne Saludo · Revisar · Historial en pestañas con un iframe.
 `historial.html` muestra tarjetas con **días con saludo, racha actual,
 mensajes aprobados y enviados a Telegram**.
@@ -263,55 +298,65 @@ mensajes aprobados y enviados a Telegram**.
 ## Fase 5 — Versiones, tono, santo, exportar, PWA y reacciones
 
 ### 6. 🕓 Versiones guardadas
+
 Antes de **Guardar cambios** o **Aprobar**, `revisar.html` inserta una copia del
 mensaje en `public.versiones`. El botón **🕓 Versiones** de cada tarjeta abre un
 modal con las últimas 20 versiones y permite **↩️ Restaurar** (guardando antes
 la versión actual). Tabla creada con RLS y grants `anon`/`service_role`.
 
 ### 7. 🎛️ Tono configurable
+
 - En oraciones especiales: selector **Cercano / Íntimo / Solemne / Juvenil**;
   el tono se envía a `generar-oracion` y se guarda en `oraciones.tono`.
 - En el saludo diario: el workflow `diario.yml` tiene el parámetro **tono** y lo
   pasa a `generar.py` como `TONO` (por defecto `cercano`).
 
 ### 8. ⛪ Santo del día
+
 `generar.py` añade una cuarta tarjeta (`tipo='santo'`) con la memoria del día
 (campo `celebracion` de la API litúrgica). Si no hay celebración, se omite.
 Tiene frase/imagen propia y fallback determinista; el sync y las páginas ya
 aceptan el cuarto tipo.
 
 ### 9. 📤 Exportar
+
 En `historial.html`: **📄 Exportar JSON** (todos los días en un archivo) y
 **🖨️ Exportar PDF / imprimir** (abre todos los detalles y usa la hoja de
 impresión de `estilos.css`).
 
 ### 10. 🌐 PWA
+
 `manifest.webmanifest`, `icon-192.png`, `icon-512.png` y `sw.js` (network-first:
 nunca muestra páginas viejas). Se registran desde `comun.js` en todas las
 páginas → **Instalar app** desde el navegador del teléfono.
 
 ### 11. 🔁 Reacciones ❤️
+
 `scripts/reacciones.py` (paso previo del workflow diario) consulta
 `getUpdates` del bot, guarda ❤️/👍/🙏 en `public.reacciones`, relaciona el
 mensaje más reaccionado con su tipo y escribe una pista de estilo en
 `public.preferencias`. `generar.py` la lee y la añade al prompt.
 
 ### 12. 📱 Más apps de compartir
+
 Botones **✈️ Telegram**, **✉️ Correo** y **📋 Copiar todo** en `index.html`,
 `revisar.html` y las oraciones especiales (además de WhatsApp y audio).
 
 ## Regenerar un día
+
 En `historial.html` o `revisar.html`, el botón **Regenerar este día** abre el workflow
-manual. Escribe la fecha y activa *Regenerar* (esto sí reemplaza el texto y limpia la
+manual. Escribe la fecha y activa _Regenerar_ (esto sí reemplaza el texto y limpia la
 edición). El upsert evita duplicados.
 
 ## Retención (no satura almacenamiento)
+
 - `*.png` (resolución completa): se elimina a los **30 días**.
 - `*.jpg` (comprimido): se elimina a los **90 días**.
 - `meta.json` + `*.svg`: se conservan **para siempre** (pesan pocos KB).
   El PNG siempre se puede regenerar desde el SVG.
 
 ## Notas
+
 - Sin clave de Gemini el sistema funciona igual, con textos y una ilustración de respaldo.
 - El envío a WhatsApp es manual desde la página (compartir imagen + texto juntos).
 - El bot de Telegram `@JJGeniallabsCatolicosBot` publica en el canal privado

@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Recordatorio 07:00 MX + recordatorios de onomásticos (1 y 7 días antes).
+"""Recordatorio 07:00 MX + onomásticos + fiestas de guardar (México).
 
 - 07:00 MX: si no hay mensajes aprobados, avisa con enlace a revisar.html
-- 07:00 MX: también avisa de onomásticos en 1 y 7 días (para que prepares oración)
+- 07:00 MX: avisa de onomásticos y cumpleaños en 1 y 7 días (para que prepares oración)
+- 07:00 MX: avisa de las próximas fiestas de guardar (misa obligatoria en México)
+  según `scripts/fiestas.json`; días de aviso configurables 1-7 (incluye 0 = hoy)
 - Solo se envía entre 06:00 y 11:00 MX; fuera de ventana se omite (el cron
   interno de GitHub a veces ejecuta de noche y una vez al día basta: guardia
   `recordatorio_ultimo` en preferencias).
+
+Fiestas de precepto en México según las «Normas CEM a luz del Nuevo CDC»
+(canon 1246 §2): domingos, 1 de enero, 12 de diciembre (Guadalupe),
+25 de diciembre (Navidad) y Corpus Christi. La CEM lista además como NO de
+precepto: 8 dic, 19 mar, 29 jun, 15 ago y 1 nov; Epifanía y Ascensión se
+trasladan al domingo.
 """
 from __future__ import annotations
 
 import json
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import requests
@@ -25,6 +33,8 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 TZ_MX = ZoneInfo("America/Mexico_City")  # hora del centro de México
 CLAVE_ULTIMO = "recordatorio_ultimo"     # guardia anti-reenvío del día
 VENTANA = (6, 11)  # solo avisar en la mañana MX; una corrida nocturna se omite
+ARCHIVO_FIESTAS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "fiestas.json")
 
 
 def log(msg: str) -> None:
@@ -95,6 +105,76 @@ def dias_hasta(fecha_iso: str, desde: date) -> int | None:
         return None
 
 
+def cargar_fiestas() -> dict:
+    """Lee `fiestas.json`: días de aviso (0-7) y lista de fiestas de guardar."""
+    try:
+        with open(ARCHIVO_FIESTAS, encoding="utf-8") as f:
+            cfg = json.load(f)
+        avisos = sorted({int(d) for d in cfg.get("avisos_dias", [1, 7])
+                         if 0 <= int(d) <= 7}, reverse=True)
+        return {"avisos_dias": avisos or [1],
+                "fiestas": cfg.get("fiestas", [])}
+    except Exception as e:
+        log(f"[recordatorio] error leyendo fiestas.json: {e}")
+        return {"avisos_dias": [1], "fiestas": []}
+
+
+def pascua(anio: int) -> date:
+    """Domingo de Pascua (algoritmo de Meeus/Jones/Butcher, gregoriano)."""
+    a = anio % 19
+    b, c = divmod(anio, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    dia = ((h + l - 7 * m + 114) % 31) + 1
+    return date(anio, mes, dia)
+
+
+def fecha_fiesta(f: dict, desde: date) -> date | None:
+    """Próxima ocurrencia de la fiesta a partir de `desde` (inclusive)."""
+    try:
+        if f.get("corpus_christi"):
+            # Corpus Christi = jueves, 60 días después del domingo de Pascua
+            base = pascua(desde.year) + timedelta(days=60)
+            if base < desde:
+                base = pascua(desde.year + 1) + timedelta(days=60)
+            return base
+        mes, dia = int(f["mes"]), int(f["dia"])
+        prox = date(desde.year, mes, dia)
+        if prox < desde:
+            prox = date(desde.year + 1, mes, dia)
+        return prox
+    except Exception as e:
+        log(f"[recordatorio] fecha inválida en fiesta {f}: {e}")
+        return None
+
+
+def avisos_fiestas(hoy: date) -> list[str]:
+    """Líneas HTML con las fiestas de guardar dentro de los días configurados."""
+    cfg = cargar_fiestas()
+    pendientes = []
+    for f in cfg["fiestas"]:
+        fecha = fecha_fiesta(f, hoy)
+        if not fecha:
+            continue
+        d = (fecha - hoy).days
+        if d not in cfg["avisos_dias"]:
+            continue
+        nombre = f.get("nombre", "Fiesta de guardar")
+        cuando = "¡HOY es fiesta de guardar!" if d == 0 else (
+            "mañana" if d == 1 else f"en {d} días")
+        linea = f"  • 📅 <b>{fecha:%d/%m/%Y}</b> — {nombre} — {cuando}"
+        if f.get("descripcion"):
+            linea += f" · {f['descripcion']}"
+        pendientes.append((fecha, linea))
+    return [linea for _, linea in sorted(pendientes)]
+
+
 def main() -> int:
     faltan = [k for k, v in {
         "SUPABASE_URL": SUPABASE_URL, "SUPABASE_KEY": SUPABASE_KEY,
@@ -133,7 +213,13 @@ def main() -> int:
     else:
         lineas.append(f"✅ Hay {len(pendientes)} mensaje(s) aprobado(s) listos para enviar.")
 
-    # 2. Recordatorios onomásticos Y CUMPLEAÑOS (1 y 7 días)
+    # 2. Fiestas de guardar (misa obligatoria en México) — ver fiestas.json
+    fiestas = avisos_fiestas(hoy)
+    if fiestas:
+        lineas.append("\n⛪ <b>Fiestas de guardar próximas (misa obligatoria):</b>")
+        lineas.extend(fiestas)
+
+    # 3. Recordatorios onomásticos Y CUMPLEAÑOS (1 y 7 días)
     onom = obtener_onomasticos()
     avisos = []
     for o in onom:
