@@ -2,27 +2,198 @@
   "avisos_dias": [0, 1, 3, 7],
   "fiestas": [
     {
+      "tipo": "precepto",
       "mes": 1,
       "dia": 1,
       "nombre": "Santa María, Madre de Dios",
-      "descripcion": "misa obligatoria"
+      "nota": "misa obligatoria (precepto CEM)"
     },
     {
-      "corpus_christi": true,
+      "tipo": "devocion",
+      "todos_los_meses": true,
+      "dia": 1,
+      "nombre": "Divina Providencia",
+      "nota": "primer día de cada mes"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 1,
+      "dia": 6,
+      "nombre": "Epifanía del Señor (Reyes Magos)",
+      "nota": "en México se celebra el domingo entre el 2 y 8 de enero"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 2,
+      "dia": 2,
+      "nombre": "Presentación del Señor (Candelaria)",
+      "nota": "no es de precepto"
+    },
+    {
+      "tipo": "penitencia",
+      "regla": "ceniza",
+      "nombre": "Miércoles de Ceniza",
+      "nota": "inicio de Cuaresma · ayuno y abstinencia"
+    },
+    {
+      "tipo": "fiesta",
+      "regla": "ramos",
+      "nombre": "Domingo de Ramos",
+      "nota": "inicio de Semana Santa"
+    },
+    {
+      "tipo": "fiesta",
+      "regla": "jueves_santo",
+      "nombre": "Jueves Santo",
+      "nota": "no es de precepto en México"
+    },
+    {
+      "tipo": "penitencia",
+      "regla": "viernes_santo",
+      "nombre": "Viernes Santo",
+      "nota": "ayuno y abstinencia · no se celebra Misa"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 3,
+      "dia": 19,
+      "nombre": "San José",
+      "nota": "no es de precepto en México (CEM)"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 3,
+      "dia": 25,
+      "nombre": "Anunciación del Señor",
+      "nota": "si cae en Semana Santa se traslada"
+    },
+    {
+      "tipo": "precepto",
+      "regla": "corpus_christi",
       "nombre": "Corpus Christi (Cuerpo y Sangre del Señor)",
-      "descripcion": "jueves · misa obligatoria"
+      "nota": "misa obligatoria (precepto CEM)"
     },
     {
+      "tipo": "devocion",
+      "regla": "ascension",
+      "nombre": "Ascensión del Señor",
+      "nota": "en México se celebra el domingo siguiente (CEM)"
+    },
+    {
+      "tipo": "fiesta",
+      "regla": "pentecostes",
+      "nombre": "Pentecostés",
+      "nota": "descendimiento del Espíritu Santo"
+    },
+    {
+      "tipo": "devocion",
+      "regla": "sagrado_corazon",
+      "nombre": "Sagrado Corazón de Jesús",
+      "nota": "viernes después de Corpus Christi"
+    },
+    {
+      "tipo": "devocion",
+      "mes": 5,
+      "dia": 13,
+      "nombre": "Virgen de Fátima",
+      "nota": "devoción popular"
+    },
+    {
+      "tipo": "devocion",
+      "mes": 6,
+      "dia": 13,
+      "nombre": "San Antonio de Padua",
+      "nota": "devoción popular"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 6,
+      "dia": 24,
+      "nombre": "San Juan Bautista",
+      "nota": "no es de precepto en México"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 6,
+      "dia": 29,
+      "nombre": "San Pedro y San Pablo",
+      "nota": "no es de precepto en México (CEM)"
+    },
+    {
+      "tipo": "devocion",
+      "mes": 7,
+      "dia": 16,
+      "nombre": "Virgen del Carmen",
+      "nota": "devoción popular"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 8,
+      "dia": 15,
+      "nombre": "Asunción de la Virgen María",
+      "nota": "no es de precepto en México (CEM)"
+    },
+    {
+      "tipo": "devocion",
+      "mes": 9,
+      "dia": 29,
+      "nombre": "San Miguel Arcángel",
+      "nota": "devoción popular"
+    },
+    {
+      "tipo": "devocion",
+      "mes": 10,
+      "dia": 7,
+      "nombre": "Virgen del Rosario",
+      "nota": "devoción popular"
+    },
+    {
+      "tipo": "devocion",
+      "mes": 10,
+      "dia": 28,
+      "nombre": "San Judas Tadeo",
+      "nota": "devoción popular"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 11,
+      "dia": 1,
+      "nombre": "Todos los Santos",
+      "nota": "no es de precepto en México (CEM)"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 11,
+      "dia": 2,
+      "nombre": "Fieles Difuntos (Día de Muertos)",
+      "nota": "no es de precepto"
+    },
+    {
+      "tipo": "fiesta",
+      "regla": "cristo_rey",
+      "nombre": "Cristo Rey",
+      "nota": "último domingo del año litúrgico"
+    },
+    {
+      "tipo": "fiesta",
+      "mes": 12,
+      "dia": 8,
+      "nombre": "Inmaculada Concepción",
+      "nota": "no es de precepto en México (CEM)"
+    },
+    {
+      "tipo": "precepto",
       "mes": 12,
       "dia": 12,
       "nombre": "Nuestra Señora de Guadalupe",
-      "descripcion": "misa obligatoria"
+      "nota": "misa obligatoria (precepto CEM)"
     },
     {
+      "tipo": "precepto",
       "mes": 12,
       "dia": 25,
       "nombre": "Natividad del Señor (Navidad)",
-      "descripcion": "misa obligatoria"
+      "nota": "misa obligatoria (precepto CEM)"
     }
   ]
 }

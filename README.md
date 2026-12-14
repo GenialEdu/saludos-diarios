@@ -255,23 +255,34 @@ Botones en `index.html` y `revisar.html`: **🔊 Escuchar audio** y
 
 `scripts/recordatorio.py` + workflow `recordatorio.yml` (cron `0 13 * * *` =
 07:00 MX). Si no hay ningún mensaje aprobado sin enviar, el bot avisa al canal.
-También avisa de onomásticos/cumpleaños (1 y 7 días) y de las **fiestas de
-guardar** (misa obligatoria en México) según `scripts/fiestas.json`.
+También avisa de onomásticos/cumpleaños (1 y 7 días) y de las **próximas
+celebraciones** (precepto, devociones y penitencia) según `scripts/fiestas.json`.
 También se puede disparar a mano en **Actions → Recordatorio 07:00**.
 
-#### Fiestas de guardar (`scripts/fiestas.json`)
+#### Celebraciones (`scripts/fiestas.json`)
 
-La CEM prescribe como días de precepto, además de los domingos: **1 de enero**
-(Santa María, Madre de Dios), **12 de diciembre** (Guadalupe), **25 de
-diciembre** (Navidad) y **Corpus Christi** (jueves móvil, se calcula con la
-Pascua). No son de precepto el 8 dic, 19 mar, 29 jun, 15 ago ni el 1 nov;
-Epifanía y Ascensión se trasladan al domingo.
+Cada línea del aviso lleva su nota: ⛪ **misa obligatoria**, 📿 **no es de
+precepto**, 🙏 **devoción** o 🕊️ **penitencia** (ayuno/abstinencia).
+
+Misa obligatoria en México según las «Normas CEM a luz del Nuevo CDC»
+(canon 1246 §2), además de los domingos: **1 de enero** (Santa María, Madre
+de Dios), **12 de diciembre** (Guadalupe), **25 de diciembre** (Navidad) y
+**Corpus Christi** (jueves móvil). La CEM lista como **no** de precepto: 8
+dic, 19 mar, 29 jun, 15 ago y 1 nov; Epifanía y Ascensión se trasladan al
+domingo.
+
+El archivo incluye además devociones populares (Virgen del Carmen, San Judas,
+San Antonio, Fátima…), penitencia (Ceniza, Viernes Santo) y el **1 de cada
+mes** (Divina Providencia, que cede si ese día ya hay otra celebración).
+Las fechas móviles (Ceniza, Semana Santa, Corpus, Pentecostés, Cristo Rey…)
+se calculan con la Pascua; el algoritmo está verificado contra los
+calendarios 2026-2027 publicados.
 
 Para cambiar los avisos, edita `avisos_dias` (0 = el día mismo, 1-7 = días
-antes; el JSON acepta valores de 0 a 7). Para agregar una fiesta, añade un
-objeto con `mes` y `dia`, o `corpus_christi: true` para la del jueves
-pascual. Requiere que el archivo esté en el repo (lo lee el Actions al
-hacer checkout).
+antes; acepta valores de 0 a 7). Para agregar una celebración, añade un
+objeto con `mes` y `dia`, `regla` (ver `REGLAS` en `recordatorio.py`) o
+`todos_los_meses: true`. El JSON se lee en el Actions al hacer checkout, así
+que hay que subirlo al repo.
 
 ### 3. 🗑️ Borrar mensaje enviado por error
 
