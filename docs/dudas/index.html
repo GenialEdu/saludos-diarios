@@ -109,6 +109,7 @@
         border: 1px dashed var(--teal);
         border-radius: 16px;
         background: #ecf7f8;
+        color: var(--tinta);
       }
       .suscripcion p {
         margin: 0;
@@ -326,6 +327,10 @@
       html[data-theme="dark"] .duda-card.leida {
         background: #2a2a1c;
       }
+      html[data-theme="dark"] .suscripcion {
+        background: #1c3338;
+        border-color: #2f98a4;
+      }
       @media (max-width: 520px) {
         .suscripcion {
           flex-direction: column;
@@ -450,7 +455,10 @@
         }
 
         function normaliza(s) {
-          return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          return s
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
         }
 
         function tarjeta(d, esHoy) {

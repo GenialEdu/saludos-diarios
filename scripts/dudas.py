@@ -14,6 +14,9 @@
 
 Uso:
   python scripts/dudas.py [--hasta YYYY-MM-DD] [--cuantas N]
+
+Para añadir preguntas propias sin tocar código, edita scripts/preguntas.txt
+(una por línea; instrucciones en scripts/COMO-AGREGAR-PREGUNTAS.txt).
 """
 from __future__ import annotations
 
@@ -47,6 +50,9 @@ from generar import _gemini_json, _n_palabras, log
 
 BASE = Path(__file__).resolve().parent.parent
 SALIDA = BASE / "docs" / "dudas.json"
+# Preguntas añadidas a mano (una por línea). Formato y ejemplos:
+# scripts/COMO-AGREGAR-PREGUNTAS.txt y la plantilla scripts/preguntas.txt.
+PREGUNTAS_TXT = BASE / "scripts" / "preguntas.txt"
 
 CADENCIA = 2    # días entre duda y duda
 ADELANTO = 28   # días por delante que se mantienen siempre generados
@@ -214,6 +220,55 @@ PREGUNTAS: list[dict] = [
     {"tema": "crisis", "pregunta": "¿Por qué la Iglesia tuvo papas malos y eso no demuestra que se equivocó?",
      "claves": ["papas malos historia iglesia"]},
 ]
+
+
+# ------------------------------------------------- preguntas desde .txt
+def cargar_preguntas_txt(ruta: Path | None = None) -> list[dict]:
+    """Lee preguntas añadidas a mano desde un archivo de texto.
+
+    Una pregunta por línea, en alguno de estos formatos:
+      ¿Pregunta completa?
+      ¿Pregunta completa? | tema
+      ¿Pregunta completa? | tema | palabra clave 1, palabra clave 2
+    Las líneas vacías y las que empiezan con # se ignoran. Sin claves se
+    derivan del tema y de las palabras largas de la pregunta. El tema y
+    las claves sirven para buscar la lectura recomendada en la API de
+    apologeticacatolica.org.
+    """
+    ruta = ruta or PREGUNTAS_TXT
+    try:
+        lineas = ruta.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    out: list[dict] = []
+    for cruda in lineas:
+        linea = cruda.strip()
+        if not linea or linea.startswith("#"):
+            continue
+        partes = [p.strip() for p in linea.split("|")]
+        pregunta = partes[0]
+        if _n_palabras(pregunta) < 4:
+            continue
+        tema = partes[1].lower() if len(partes) > 1 and partes[1] else "duda"
+        if len(partes) > 2 and partes[2]:
+            claves = [c.strip() for c in partes[2].split(",") if c.strip()]
+        else:
+            claves = [] if tema == "duda" else [tema]
+            largas = [w.strip("¿?¡!.,;:")
+                      for w in pregunta.split() if len(w) > 5]
+            for w in largas[:2]:
+                if w.lower() not in [c.lower() for c in claves]:
+                    claves.append(w.lower())
+        out.append({"tema": tema, "pregunta": pregunta, "claves": claves})
+    return out
+
+
+def banco_completo() -> list[dict]:
+    """Banco de preguntas: primero las del .txt (prioridad manual),
+    luego las incorporadas en PREGUNTAS, sin duplicados."""
+    extra = cargar_preguntas_txt()
+    vistas = {p["pregunta"] for p in extra}
+    return extra + [p for p in PREGUNTAS if p["pregunta"] not in vistas]
 
 
 # ------------------------------------------------------------ validación
@@ -453,7 +508,7 @@ def main() -> int:
 
     hechas = {d.get("fecha") for d in dudas}
     usadas = {d.get("pregunta") for d in dudas}
-    pendientes = [p for p in PREGUNTAS if p["pregunta"] not in usadas]
+    pendientes = [p for p in banco_completo() if p["pregunta"] not in usadas]
     if not pendientes:
         log("[dudas] se agotó el banco de preguntas")
         return 0

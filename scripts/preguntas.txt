@@ -1,0 +1,19 @@
+# Preguntas propias para las «Dudas de fe»
+# Instrucciones completas: scripts/COMO-AGREGAR-PREGUNTAS.txt
+#
+# Una pregunta por línea. Formatos aceptados:
+#   ¿Pregunta completa?
+#   ¿Pregunta completa? | tema
+#   ¿Pregunta completa? | tema | palabra clave 1, palabra clave 2
+#
+# - Las líneas que empiezan con # son comentarios y se ignoran.
+# - "tema": una o dos palabras en minúscula (ej. santos, eucaristía).
+# - "claves": palabras con las que se busca la lectura recomendada en
+#   apologeticacatolica.org; si se omiten, se derivan del tema y de la
+#   pregunta.
+# - Escribe la pregunta COMPLETA en una sola línea, con ¿...?
+#
+# Ejemplos (borra el # del inicio para activarlas):
+# ¿Por qué los católicos veneran las reliquias de los santos? | santos | reliquias, veneración
+# ¿Qué significa que la Iglesia es santa si sus miembros pecan? | iglesia
+# ¿Existe el limbo según la enseñanza actual de la Iglesia?

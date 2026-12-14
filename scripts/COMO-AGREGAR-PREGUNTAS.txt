@@ -1,0 +1,128 @@
+================================================================================
+DUDAS DE FE — CÓMO AGREGAR MÁS PREGUNTAS O TEMAS
+Guía para el administrador del proyecto (saludos-diarios)
+================================================================================
+
+QUÉ HACE EL SISTEMA (en una línea)
+------------------------------------
+scripts/dudas.py toma preguntas de un banco, la IA redacta la respuesta con
+una referencia obligatoria (Catecismo, Escritura, concilio…), busca un
+artículo real en apologeticacatolica.org como lectura recomendada, y guarda
+todo en docs/dudas.json en una rejilla de UNA duda cada 2 días. El envío por
+Telegram lo hace scripts/dudas_diario.py a las 08:00 (hora del centro de
+México). Las preguntas nuevas se asignan a las fechas LIBRES siguientes de la
+rejilla: nunca cambian una duda ya publicada.
+
+Hay tres maneras de añadir preguntas. La recomendada es la primera.
+
+
+MÉTODO 1 (RECOMENDADO): ARCHIVO DE TEXTO — sin tocar código
+-----------------------------------------------------------
+1. Abre el archivo scripts/preguntas.txt (ya trae una plantilla con ejemplos
+   comentados) y escribe UNA pregunta por línea, así:
+
+     ¿Pregunta completa?
+     ¿Pregunta completa? | tema
+     ¿Pregunta completa? | tema | palabra clave 1, palabra clave 2
+
+   Ejemplos listos para copiar:
+     ¿Por qué los católicos veneran las reliquias de los santos? | santos | reliquias, veneración
+     ¿Qué significa que la Iglesia es santa si sus miembros pecan? | iglesia
+     ¿Existe el limbo según la enseñanza actual de la Iglesia?
+
+2. Reglas del archivo:
+   - La pregunta COMPLETA debe ir en una sola línea, con ¿...? al final.
+   - Las líneas que empiezan con # son comentarios: el sistema las ignora.
+     Borra el # inicial para activar una pregunta de ejemplo.
+   - "tema": una o dos palabras en minúscula (santos, maría, eucaristía…).
+     Sirve para etiquetar la duda en la página web.
+   - "claves": las palabras con las que buscarías el tema en un buscador o
+     en apologeticacatolica.org (separadas por comas). Se usan para elegir
+     la lectura recomendada ("Leer más"). Si las omites, se derivan del
+     tema y de las palabras largas de la pregunta.
+   - Puedes pegar muchas preguntas de una vez; no importa el orden, el
+     sistema las va usando en las siguientes fechas libres.
+   - No dupliques preguntas que ya estén en el archivo o en la lista del
+     código: el sistema detecta duplicados exactos y los deja fuera.
+
+3. Genera las respuestas (en tu máquina o espera al workflow diario):
+     cd ~/Aplicaciones/Ubuntu/saludos-diarios
+     python3 scripts/dudas.py --cuantas 3
+
+   --cuantas N genera como máximo N dudas nuevas en esa corrida (y limita
+   también los intentos, para que una prueba no se alargue). Sin --cuantas
+   mantiene llenos los próximos 28 días de la rejilla. Necesita la clave de
+   Gemini: si no exportas GEMINI_API_KEY, el script la lee de
+   ~/.config/opencode/secrets/gemini.key automáticamente.
+
+   Las preguntas del .txt tienen PRIORIDAD: se usan antes que las del banco
+   incorporado en el código.
+
+4. Publica: haz commit y push incluyendo preguntas.txt y docs/dudas.json.
+   GitHub lo recogerá solo: el workflow dudas.yml corre cada día a las
+   08:00 MX, genera hasta 6 dudas por corrida y envía la del día. También
+   puedes dispararlo a mano desde la pestaña Actions → Dudas de fe.
+
+
+MÉTODO 2: A MANO EN EL CÓDIGO — lista PREGUNTAS de scripts/dudas.py
+---------------------------------------------------------------------
+Si prefieres dejar las preguntas dentro del programa, edita la lista
+PREGUNTAS al principio de scripts/dudas.py y añade entradas así:
+
+    {"tema": "santos", "pregunta": "¿Pregunta completa?",
+     "claves": ["reliquias", "veneración"]},
+
+Después genera y publica igual que en el método 1 (pasos 3 y 4). Este
+método y el del .txt se pueden mezclar sin problema.
+
+
+MÉTODO 3: DESDE UN PDF
+----------------------
+El sistema no lee PDF directamente; el PDF se convierte primero a texto y
+ese texto se limpia a una pregunta por línea:
+
+1. Convierte el PDF a texto. En Ubuntu, con poppler-utils:
+
+     pdftotext -layout tu-archivo.pdf salida.txt
+
+   (Si pdftotext no está instalado: sudo apt install poppler-utils.)
+   Alternativa sin instalar nada: abre el PDF, selecciona todo el texto
+   (Ctrl+A), cópialo (Ctrl+C) y pégalo en un editor de texto.
+
+2. Limpia el resultado en salida.txt:
+   - Quédate solo con las líneas que sean preguntas completas y deja cada
+     una en UNA sola línea (el PDF suele partir las preguntas en varios
+     renglones: hay que unirlos a mano).
+   - Quita encabezados, pies de página, números de página y viñetas.
+   - Añade el tema al final con el separador | si lo conoces.
+
+3. Guarda ese contenido en scripts/preguntas.txt (puedes anexarlo al final
+   del archivo existente cuidando de no duplicar preguntas) y sigue con el
+   método 1 desde el paso 3.
+
+   Nota: si el PDF es una imagen escaneada (sin texto seleccionable), la
+   conversión no funcionará; en ese caso hay que reconocer el texto con una
+   herramienta OCR antes de limpiar las líneas.
+
+
+QUÉ PASA SI ALGO FALLA
+----------------------
+- "la IA no respondió": falta la clave de Gemini o se agotó la cuota.
+  Revisa GEMINI_API_KEY / el archivo de secrets y vuelve a correr.
+- "pregunta descartada tras 3 intentos": la respuesta no pasó el validador
+  (muy corta/larga o sin referencia válida). Se prueba con la siguiente
+  pregunta; la descartada no se guarda y podrá reintentarse otro día.
+- "sin artículo de lectura pertinente": no se encontró una lectura con
+  suficiente relación con el tema. La duda se publica igual, solo sin el
+  enlace "Leer más". Mejora las "claves" para que la búsqueda acierte.
+- Las dudas ya publicadas o ya enviadas NO se modifican al añadir preguntas
+  nuevas: lo nuevo entra en las fechas futuras libres de la rejilla.
+
+
+RESUMEN RÁPIDO
+--------------
+1. Escribe tus preguntas en scripts/preguntas.txt (una por línea).
+2. python3 scripts/dudas.py --cuantas 3     (prueba local)
+3. Commit + push de preguntas.txt y docs/dudas.json.
+4. El workflow diario genera lo que falta y envía cada 2 días a las 08:00 MX.
+================================================================================
