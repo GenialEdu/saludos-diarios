@@ -646,7 +646,7 @@ def _fecha_larga(fecha: str) -> str:
 def limpiar_retencion() -> None:
     if not HIST.exists():
         return
-    hoy = date.today()
+    hoy = datetime.now(TZ).date()
     for carpeta in HIST.iterdir():
         if not carpeta.is_dir():
             continue

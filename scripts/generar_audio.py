@@ -13,7 +13,9 @@ from __future__ import annotations
 import asyncio
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import edge_tts
 import requests
@@ -69,7 +71,7 @@ async def main() -> int:
         try:
             fecha = __import__("json").loads((DOCS / "ultimo.json").read_text())["fecha"]
         except Exception:
-            fecha = __import__("datetime").date.today().isoformat()
+            fecha = datetime.now(ZoneInfo("America/Mexico_City")).date().isoformat()
 
     meta = DOCS / "historial" / fecha / "meta.json"
     if not meta.exists():

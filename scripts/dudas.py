@@ -31,6 +31,7 @@ import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -487,6 +488,11 @@ def guardar(datos: dict) -> None:
 
 
 # ---------------------------------------------------------------- main
+def hoy_mx() -> date:
+    """Hoy en hora del centro de México (los runners de CI van en UTC)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--hasta", default="", help="YYYY-MM-DD (por defecto hoy+28)")
@@ -498,13 +504,13 @@ def main() -> int:
     dudas = datos["dudas"]
 
     if not datos.get("inicio"):
-        datos["inicio"] = date.today().isoformat()
+        datos["inicio"] = hoy_mx().isoformat()
         log(f"[dudas] primera corrida: la rejilla arranca hoy "
             f"({datos['inicio']}, una cada {CADENCIA} días)")
 
     inicio = date.fromisoformat(datos["inicio"])
     hasta = date.fromisoformat(args.hasta) if args.hasta \
-        else date.today() + timedelta(days=ADELANTO)
+        else hoy_mx() + timedelta(days=ADELANTO)
 
     hechas = {d.get("fecha") for d in dudas}
     usadas = {d.get("pregunta") for d in dudas}

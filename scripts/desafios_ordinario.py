@@ -20,6 +20,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from desafios_diario import temporada_de
 from generar import _fecha_larga, _gemini_json, _n_palabras, log, obtener_lecturas
@@ -129,6 +130,11 @@ def guardar(datos: dict) -> None:
                       encoding="utf-8")
 
 
+def hoy_mx() -> date:
+    """Hoy en hora del centro de México (los runners de CI van en UTC)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
+
+
 # ---------------------------------------------------------------- main
 def main() -> int:
     parser = argparse.ArgumentParser()
@@ -136,7 +142,7 @@ def main() -> int:
     parser.add_argument("--hasta", default="")
     args = parser.parse_args()
 
-    hoy = date.today()
+    hoy = hoy_mx()
     datos = cargar()
     retos = datos["retos"]
 

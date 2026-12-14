@@ -34,6 +34,7 @@ import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -464,12 +465,18 @@ def _guardar_envio(fecha: str, canal: list[str], suscriptores: list[str]) -> Non
         log(f"[desafios] error guardando estado de envíos: {e}")
 
 
+def hoy_mx() -> date:
+    """Hoy en hora del centro de México (los runners de CI van en UTC:
+    de noche ya es «mañana» en UTC y se enviaba el desafío equivocado)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
+
+
 def main() -> int:
     if not all([SUPABASE_URL, SUPABASE_KEY, TELEGRAM_TOKEN]):
         log("[desafios] faltan variables de entorno")
         return 0
 
-    hoy = date.today()
+    hoy = hoy_mx()
     pendientes = desafios_hoy(hoy)
     if not pendientes:
         log(f"[desafios] {hoy.isoformat()}: sin desafío hoy")

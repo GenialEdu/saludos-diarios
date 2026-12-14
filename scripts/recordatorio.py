@@ -3,12 +3,17 @@
 
 - 07:00 MX: si no hay mensajes aprobados, avisa con enlace a revisar.html
 - 07:00 MX: también avisa de onomásticos en 1 y 7 días (para que prepares oración)
+- Solo se envía entre 06:00 y 11:00 MX; fuera de ventana se omite (el cron
+  interno de GitHub a veces ejecuta de noche y una vez al día basta: guardia
+  `recordatorio_ultimo` en preferencias).
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -17,7 +22,9 @@ SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-MX_OFFSET = -6  # Hora centro México (invierno)
+TZ_MX = ZoneInfo("America/Mexico_City")  # hora del centro de México
+CLAVE_ULTIMO = "recordatorio_ultimo"     # guardia anti-reenvío del día
+VENTANA = (6, 11)  # solo avisar en la mañana MX; una corrida nocturna se omite
 
 
 def log(msg: str) -> None:
@@ -29,7 +36,39 @@ def headers() -> dict:
 
 
 def hoy_mx() -> date:
-    return datetime.now(timezone(timedelta(hours=MX_OFFSET))).date()
+    return datetime.now(TZ_MX).date()
+
+
+def _ya_enviado(hoy: date) -> bool:
+    """¿Ya se mandó el recordatorio de esta fecha MX? (guardia anti-duplicados)."""
+    try:
+        r = requests.get(
+            f"{SUPABASE_URL}/rest/v1/preferencias"
+            f"?clave=eq.{CLAVE_ULTIMO}&select=valor",
+            headers=headers(), timeout=30)
+        r.raise_for_status()
+        filas = r.json()
+        if filas:
+            valor = json.loads(filas[0].get("valor") or "{}")
+            return valor.get("fecha") == hoy.isoformat()
+    except Exception as e:
+        log(f"[recordatorio] error verificando guardia: {e}")
+    return False
+
+
+def _marcar_enviado(hoy: date) -> None:
+    try:
+        requests.post(
+            f"{SUPABASE_URL}/rest/v1/preferencias",
+            # resolution=merge-duplicates hace efectivo on_conflict (upsert)
+            headers={**headers(),
+                     "Prefer": "return=minimal, resolution=merge-duplicates"},
+            params={"on_conflict": "clave"},
+            json={"clave": CLAVE_ULTIMO,
+                  "valor": json.dumps({"fecha": hoy.isoformat()})},
+            timeout=30)
+    except Exception as e:
+        log(f"[recordatorio] error marcando guardia: {e}")
 
 
 def obtener_onomasticos() -> list[dict]:
@@ -66,6 +105,13 @@ def main() -> int:
         return 0
 
     hoy = hoy_mx()
+    ahora_mx = datetime.now(TZ_MX)
+    if not (VENTANA[0] <= ahora_mx.hour < VENTANA[1]):
+        log(f"[recordatorio] fuera de ventana ({ahora_mx:%H:%M} MX); no se envía")
+        return 0
+    if _ya_enviado(hoy):
+        log("[recordatorio] ya enviado hoy; se omite")
+        return 0
     hoy_str = hoy.strftime("%d/%m/%Y")
 
     # 1. Recordatorio saludo diario
@@ -118,6 +164,7 @@ def main() -> int:
             json={"chat_id": TELEGRAM_CHAT_ID, "text": texto, "parse_mode": "HTML"}, timeout=30)
         r.raise_for_status()
         log("[recordatorio] aviso enviado ✅")
+        _marcar_enviado(hoy)
     except Exception as e:
         log(f"[recordatorio] falló envío: {e}")
         return 1

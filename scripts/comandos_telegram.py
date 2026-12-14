@@ -32,6 +32,7 @@ import os
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -41,6 +42,11 @@ from desafios_diario import (
     fin_temporada,
     temporada_de,
 )
+
+def hoy_mx() -> date:
+    """Hoy en hora del centro de México (los runners de CI van en UTC)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
+
 
 NOMBRES_TEMPORADA = {
     "adviento": "Adviento",
@@ -308,7 +314,7 @@ def fin_temporada_hoy(chat_id: int) -> str:
             or any(estado.get(k) for k in CLAVES_DESAFIO)):
         return ("No tienes ningún desafío suscrito. Escribe /liturgico para "
                 "recibir el desafío de cada día durante todo el año.")
-    hoy = date.today()
+    hoy = hoy_mx()
     fin = fin_temporada(hoy)
     estado["fin_temporada"] = fin.isoformat()
     _guardar_estado_desafios(chat_id, estado)
@@ -486,7 +492,7 @@ def procesar_estado_cumple(chat_id: int, texto: str) -> str | None:
         desc = "" if texto.strip() == "-" else texto.strip()
         datos["descripcion"] = desc
         # Guardar en cumpleanos
-        año_ref = date.today().year
+        año_ref = hoy_mx().year
         try:
             fecha_obj = date(año_ref, datos["fecha_mes"], datos["fecha_dia"])
         except ValueError:

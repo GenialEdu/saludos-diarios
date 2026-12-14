@@ -14,8 +14,9 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -159,8 +160,13 @@ def enviar_telegram(chat_id: str | int, texto: str) -> bool:
         return False
 
 
+def hoy_mx() -> date:
+    """Hoy en hora del centro de México (los runners de CI van en UTC)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
+
+
 def main() -> int:
-    hoy = date.today()
+    hoy = hoy_mx()
     duda = duda_de(hoy)
     if not duda:
         log(f"[dudas] {hoy.isoformat()}: hoy no toca duda (rejilla cada 2 días)")

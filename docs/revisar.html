@@ -513,18 +513,24 @@ async function accion(accion, card, fecha, btn) {
     const fila = MENSAJES.find(x => x.tipo === tipo);
     if (fila) Object.assign(fila, body);
     const badge = card.querySelector('.badge');
-    badge.className = 'badge ' + estado;
-    badge.textContent = estado;
+    if (badge) {
+      badge.className = 'badge ' + estado;
+      badge.textContent = estado;
+    }
     flash(btn, accion === 'aprobar' ? '¡Aprobado! ✅' : 'Guardado ✓');
 
     if (accion === 'aprobar') {
-      document.querySelectorAll('.panel[data-tipo]').forEach(c => {
+      // Solo tarjetas de mensajes (#lista): el panel de lecturas también
+      // tiene data-tipo pero no badge, y no debe entrar en este bucle.
+      document.querySelectorAll('#lista .panel[data-tipo]').forEach(c => {
         if (c !== card) {
           const b = c.querySelector('.badge');
           const f = MENSAJES.find(x => x.tipo === c.dataset.tipo);
           if (f && f.estado === 'aprobado') f.estado = 'borrador';
-          b.className = 'badge borrador';
-          b.textContent = 'borrador';
+          if (b) {
+            b.className = 'badge borrador';
+            b.textContent = 'borrador';
+          }
         }
       });
       await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&estado=eq.aprobado&tipo=neq.${tipo}`, {

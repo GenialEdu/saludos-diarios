@@ -18,6 +18,7 @@ import re
 import sys
 import icalendar
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -41,7 +42,8 @@ def headers() -> dict:
 
 
 def hoy() -> date:
-    return date.today()
+    """Hoy en hora del centro de México (los runners de CI van en UTC)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
 
 
 def obtener_todos_cumpleanos() -> list[dict]:
