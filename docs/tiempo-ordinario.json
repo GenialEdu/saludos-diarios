@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-13T12:27:42+00:00",
+ "actualizado": "2026-12-14T03:57:11+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -406,6 +406,15 @@
    "original": "Se le echaban encima para tocarlo",
    "explanation": "Hoy busca tocar el corazón de Cristo a través de la oración sincera. Lleva luego esa cercanía sanadora a tu hogar y entorno, consolando con paciencia a quien atraviesa un momento de dolor o sufrimiento. Sé presencia viva de Jesús.",
    "referencia": "Mc 3, 7-12"
+  },
+  "2027-01-22": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "⛰️",
+   "title": "Responde",
+   "original": "Jesús subió al monte, llamó a los que él quiso",
+   "explanation": "Hoy Jesús te llama por tu nombre a estar con Él en la oración. Detente unos minutos en familia o en tu trabajo, escucha su voz con fe y compártela con alegría a quienes más lo necesitan.",
+   "referencia": "Mc 3, 13-14"
   }
  }
 }
