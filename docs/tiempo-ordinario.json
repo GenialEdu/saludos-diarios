@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-14T22:42:34+00:00",
+ "actualizado": "2026-12-15T01:36:35+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -137,15 +137,6 @@
    "explanation": "Hoy, en medio de tus preocupaciones diarias y dificultades familiares, elige mirar al cielo con esperanza. Comparte una palabra de aliento con alguien angustiado en la sociedad, recordando que nuestra verdadera redención ya se acerca.",
    "referencia": "Lc 21, 20-28"
   },
-  "2026-11-27": {
-   "tipo": "reto",
-   "temporada": "ordinario",
-   "icon": "🌱",
-   "title": "Observa",
-   "original": "El Reino de Dios está cerca",
-   "explanation": "Hermanos, hoy descubramos la presencia amorosa de Dios en los pequeños detalles de nuestra familia y trabajo. Vivamos atentos a su gracia actuando en nuestro entorno con la certeza de que su Palabra nos sostiene cada día.",
-   "referencia": "Lc 21, 29-33"
-  },
   "2026-11-28": {
    "tipo": "reto",
    "temporada": "ordinario",
@@ -200,15 +191,6 @@
    "explanation": "Hoy, en familia y con quienes te rodean, comparte una palabra de aliento que refleje el amor de Dios. Sé luz en tus ambientes siendo cercano y agradeciendo el gran regalo de la encarnación en este día santo.",
    "referencia": "Jn 1, 1-18"
   },
-  "2026-12-26": {
-   "tipo": "reto",
-   "temporada": "navidad",
-   "icon": "🕊️",
-   "title": "Persevera",
-   "original": "El que persevere hasta el fin se salvará",
-   "explanation": "Confía hoy en la fuerza del Espíritu Santo ante las dificultades cotidianas. Permite que Dios hable a través de ti en tu familia y sé un testimonio vivo de su amor incondicional en medio de la sociedad.",
-   "referencia": "Mt 10, 17-22"
-  },
   "2026-12-27": {
    "tipo": "reto",
    "temporada": "navidad",
@@ -226,15 +208,6 @@
    "original": "Levántate, toma al niño y a su madre, y huye",
    "explanation": "Hoy cuidaremos de los más indefensos en nuestra familia y sociedad. Ofrece una palabra de aliento a alguien vulnerable y defiende la vida en cada espacio donde te muevas, siendo un refugio seguro para tu prójimo.",
    "referencia": "Mt 2, 13-14"
-  },
-  "2026-12-29": {
-   "tipo": "reto",
-   "temporada": "navidad",
-   "icon": "🕯️",
-   "title": "Conságrare",
-   "original": "Mis ojos han visto a tu Salvador",
-   "explanation": "Hoy presenta tu vida y tu familia al Señor en la oración. Deja que el Espíritu Santo guíe tus pasos hacia el templo, lleva luz a quienes te rodean y acoge con paz los desafíos cotidianos.",
-   "referencia": "Lc 2, 22-35"
   },
   "2026-12-30": {
    "tipo": "reto",
@@ -262,15 +235,6 @@
    "original": "María guardaba todas estas cosas y las meditaba en su corazón.",
    "explanation": "Hoy, en familia y en la sociedad, haz silencio unos minutos para contemplar la acción de Dios en tu vida. Anota una gracia recibida y agradécesela al Señor con alabanza sincera.",
    "referencia": "Lc 2, 16-21"
-  },
-  "2027-01-02": {
-   "tipo": "reto",
-   "temporada": "navidad",
-   "icon": "🗣️",
-   "title": "Testifica",
-   "original": "Yo soy la voz que grita en el desierto",
-   "explanation": "Hoy sé eco de la verdad en tu familia y trabajo sin buscar protagonismos. Deja que Jesús brille en tus acciones cotidianas siendo un puente humilde que guía a otros hacia su amor y su infinita misericordia.",
-   "referencia": "Jn 1, 19-28"
   },
   "2027-01-04": {
    "tipo": "reto",
@@ -308,15 +272,6 @@
    "explanation": "Hermanos, hoy renunciemos al protagonismo personal cediendo el primer lugar a Jesús. En casa, escucha a los demás sin imponerte, y en la sociedad, celebra los logros ajenos con alegría sincera, permitiendo que Cristo brille en cada uno de tus actos.",
    "referencia": "Jn 3, 22-30"
   },
-  "2027-01-10": {
-   "tipo": "reto",
-   "temporada": "navidad",
-   "icon": "🕊️",
-   "title": "Abre",
-   "original": "Tú eres mi Hijo amado yo tengo en ti mis complacencias",
-   "explanation": "Hoy deja que el Espíritu Santo renueve tu bautismo. En familia, comparte una palabra de aliento que refleje el amor de Dios, y en la sociedad, sé un instrumento de paz para quien hoy se siente solo.",
-   "referencia": "Mc 1, 7-11"
-  },
   "2027-01-11": {
    "tipo": "reto",
    "temporada": "navidad",
@@ -344,15 +299,6 @@
    "explanation": "Hermano, hoy Jesús te pregunta qué buscas en tu vida. Acoge su invitación dedicando un momento de oración en silencio, comparte esta paz con tu familia en casa y sé testigo alegre del amor de Dios en tu trabajo.",
    "referencia": "Jn 1, 35-42"
   },
-  "2027-01-03": {
-   "tipo": "reto",
-   "temporada": "navidad",
-   "icon": "⭐",
-   "title": "Adora",
-   "original": "Hemos venido a adorarlo",
-   "explanation": "Hoy busca un momento de silencio para entregarle a Jesús lo mejor de ti. En familia, contempla el pesebre y ofrécele tus talentos. En la sociedad, sé esa estrella que guía a otros hacia su amor con gestos tiernos.",
-   "referencia": "Mt 2, 1-12"
-  },
   "2027-01-05": {
    "tipo": "reto",
    "temporada": "navidad",
@@ -370,15 +316,6 @@
    "original": "¡Ánimo! Soy yo; no teman.",
    "explanation": "Hermano, hoy Jesús te invita a calmar tus miedos en medio de la tormenta. En tu hogar, regala una palabra de paz ante las dificultades, y en la calle, ofrece una sonrisa a quien sufre. ¡Deja que Él suba a tu barca!",
    "referencia": "Mc 6, 45-52"
-  },
-  "2027-01-18": {
-   "tipo": "reto",
-   "temporada": "ordinario",
-   "icon": "🍷",
-   "title": "Renuévate",
-   "original": "A vino nuevo, odres nuevos",
-   "explanation": "Abre hoy tu corazón a la gracia del Espíritu Santo permitiendo que transforme tus rutinas y actitudes. En tu familia y entorno social, sé flexible ante los cambios y lleva una alegría fresca que contagie el amor de Dios.",
-   "referencia": "Mc 2, 22"
   },
   "2027-01-19": {
    "tipo": "reto",
@@ -407,23 +344,267 @@
    "explanation": "Hoy busca tocar el corazón de Cristo a través de la oración sincera. Lleva luego esa cercanía sanadora a tu hogar y entorno, consolando con paciencia a quien atraviesa un momento de dolor o sufrimiento. Sé presencia viva de Jesús.",
    "referencia": "Mc 3, 7-12"
   },
+  "2027-01-25": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🌍",
+   "title": "Predica",
+   "original": "Vayan por todo el mundo y prediquen el Evangelio",
+   "explanation": "Hermano, hoy lleva la alegría de Cristo con una palabra de aliento a un compañero de trabajo, comparte tu fe en familia con una oración sincera y sé testigo de su amor sanador en nuestra sociedad herida.",
+   "referencia": "Mc 16, 15"
+  },
+  "2027-01-26": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤝",
+   "title": "Integra",
+   "original": "El que cumple la voluntad de Dios, ése es mi hermano",
+   "explanation": "Hoy acoge a quienes te rodean como parte de tu propia familia de fe. En tu hogar, ten un gesto de escucha paciente y, en la sociedad, sal al encuentro del solitario compartiendo el amor transformador de Cristo.",
+   "referencia": "Mc 3, 31-35"
+  },
+  "2027-01-27": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🌱",
+   "title": "Escucha",
+   "original": "El que tenga oídos para oír, que oiga",
+   "explanation": "Hermano, hoy prepara tu corazón para acoger la Palabra de Dios sin distracciones. En familia, comparte una enseñanza que te haya edificado y, en la sociedad, ofrece una palabra de aliento a quien sufra necesidad.",
+   "referencia": "Mc 4, 3.9"
+  },
+  "2027-01-28": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🕯️",
+   "title": "Ilumina",
+   "original": "La misma medida que utilicen para tratar a los demás",
+   "explanation": "Hoy seremos luz para quienes nos rodean hablando con bondad en casa y ofreciendo una sonrisa sincera en el trabajo. Dejemos que el amor de Dios brille sin miedo en nuestras acciones cotidianas.",
+   "referencia": "Mc 4, 21-25"
+  },
+  "2027-01-29": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🌱",
+   "title": "Confía",
+   "original": "La semilla germina y crece sin que él sepa cómo",
+   "explanation": "Hoy siembra una buena obra en tu familia con paciencia. En tu trabajo confía en la gracia silenciosa de Dios y ofrece una sonrisa amable en la sociedad, sabiendo que su amor obra maravillas invisibles.",
+   "referencia": "Mc 4, 26-27"
+  },
+  "2027-01-30": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "⚓",
+   "title": "Confía",
+   "original": "Maestro, ¿no te importa que nos hundamos?",
+   "explanation": "Hermano, en tus momentos de tempestad familiar o social, no dejes que el miedo te paralice. Hoy, invoca a Jesús en tu barca con una oración sencilla y regala una palabra de paz a quien viva angustiado a tu lado.",
+   "referencia": "Mc 4, 38"
+  },
+  "2027-01-31": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🗣️",
+   "title": "Escucha",
+   "original": "Enseñaba como quien tiene autoridad y no como los escribas.",
+   "explanation": "Hoy deja que la palabra de Jesús transforme tus decisiones cotidianas. En familia, comparte un mensaje de esperanza y, en la sociedad, habla siempre con la verdad y la coherencia que nos da su amor.",
+   "referencia": "Mc 1, 21-28"
+  },
+  "2027-02-02": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🕯️",
+   "title": "Presenta",
+   "original": "Mis ojos han visto a tu Salvador",
+   "explanation": "Consagra hoy tu vida y tu familia al Señor con sencillez. En tu hogar, comparte una palabra de esperanza con alguien que sufra y lleva la luz de Cristo a tus ambientes cotidianos mediante una obra concreta de caridad.",
+   "referencia": "Lc 2, 30"
+  },
+  "2027-02-03": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🙏",
+   "title": "Cree",
+   "original": "No pudo hacer allí ningún milagro por su incredulidad",
+   "explanation": "Hermano, hoy abre tu corazón y combate toda duda en tu familia. Comparte una palabra de aliento con un vecino y confía plenamente en el poder de Dios, permitiendo que su gracia transforme nuestra sociedad con fe viva.",
+   "referencia": "Mc 6, 1-6"
+  },
+  "2027-02-05": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "✝️",
+   "title": "Síguele",
+   "original": "Que tome su cruz de cada día y me siga",
+   "explanation": "Hoy abraza con amor tus pequeñas dificultades cotidianas sin quejarte. En familia, ten un gesto de paciencia con quien más te cueste y, en la sociedad, defiende tu fe con valentía y alegría en el trabajo.",
+   "referencia": "Lc 9, 23"
+  },
+  "2027-02-06": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🕊️",
+   "title": "Descansa",
+   "original": "Vengan conmigo a un lugar solitario, para que descansen un poco",
+   "explanation": "Hoy regálate un momento de silencio a solas con Dios para renovar tus fuerzas. En familia, apaga las pantallas durante una comida para conversar en paz. En la sociedad, sé compasivo con quien se acerque hoy buscando tu ayuda.",
+   "referencia": "Mc 6, 30-34"
+  },
+  "2027-02-07": {
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤲",
+   "title": "Sirve",
+   "original": "Tomándola de la mano, la levantó",
+   "explanation": "Hoy imitemos la compasión de Jesús acercándonos a un familiar enfermo o a un vecino necesitado. Ofrece tu ayuda con una sonrisa en casa y ten un gesto solidario en tu entorno social, llevando esperanza y alegría a quienes sufren.",
+   "referencia": "Mc 1, 29-39"
+  },
+  "2026-11-27": {
+   "fecha": "2026-11-27",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🌱",
+   "title": "Observa",
+   "original": "Cuando ven que empiezan a dar fruto, saben...",
+   "explanation": "Detente hoy a mirar los pequeños signos de la gracia en tu hogar. Envía un mensaje de agradecimiento a un compañero de trabajo reconociendo su esfuerzo y abraza a un familiar directo antes de salir hacia tus actividades.",
+   "referencia": "Lc 21, 29-33"
+  },
+  "2026-11-29": {
+   "fecha": "2026-11-29",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "⏰",
+   "title": "Vela",
+   "original": "Velen y estén preparados porque no saben cuándo llegará",
+   "explanation": "Ordena hoy un espacio descuidado de tu casa u oficina como signo de vigilancia interior. En familia, revisa la agenda semanal para priorizar momentos de oración juntos, y en la sociedad, llega puntual a tus citas mostrando respeto por el tiempo ajeno.",
+   "referencia": "Mc 13, 33-37"
+  },
+  "2026-11-30": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-01": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-02": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-03": {
+   "tipo": "temporada",
+   "temporada": "adviento",
+   "pagina": "adviento.html",
+   "titulo": "Adviento"
+  },
+  "2026-12-26": {
+   "fecha": "2026-12-26",
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🛡️",
+   "title": "Persevera",
+   "original": "El que persevere hasta el fin se salvará",
+   "explanation": "Hermano, mantente firme hoy en tu fe ante cualquier pequeña prueba familiar. Llama por teléfono a ese pariente con quien estás distanciado y dile con calma una palabra amable, soportando con paciencia sus críticas sin responder con enojo.",
+   "referencia": "Mt 10, 17-22"
+  },
+  "2026-12-29": {
+   "fecha": "2026-12-29",
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🤲",
+   "title": "Presenta",
+   "original": "Llevaron al niño a Jerusalén para presentarlo al Señor",
+   "explanation": "Toma hoy un momento con tu familia para consagrar a Dios tus proyectos y preocupaciones. Escribe en un papel tus metas, ponlas sobre la mesa del comedor y ora en voz alta entregándoselas a Jesús.",
+   "referencia": "Lc 2, 22-23"
+  },
+  "2027-01-02": {
+   "fecha": "2027-01-02",
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🗣️",
+   "title": "Testimonia",
+   "original": "Yo soy la voz que grita en el desierto",
+   "explanation": "Sé hoy esa voz auténtica hablando con respeto sobre tu fe católica en tu mesa familiar o con un compañero de trabajo. Evita las máscaras y di la verdad con amor cuando alguien te pregunte qué crees.",
+   "referencia": "Jn 1, 19-28"
+  },
+  "2027-01-03": {
+   "fecha": "2027-01-03",
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "⭐",
+   "title": "Busca",
+   "original": "Hemos venido a adorarlo",
+   "explanation": "Busca hoy un momento de silencio en casa para adorar a Jesús. Enciende una vela en tu sala, reúne a tu familia y lean juntos este pasaje, ofreciendo un regalo de ayuda concreta a un vecino necesitado.",
+   "referencia": "Mt 2, 1-12"
+  },
+  "2027-01-10": {
+   "fecha": "2027-01-10",
+   "tipo": "reto",
+   "temporada": "navidad",
+   "icon": "🕊️",
+   "title": "Ama",
+   "original": "Tú eres mi Hijo amado",
+   "explanation": "Hoy dile a un familiar una cualidad que admiras de él para hacerle sentir amado. Envía un mensaje a un amigo solitario expresando tu aprecio y comparte comida con alguien necesitado en tu calle.",
+   "referencia": "Mc 1, 7-11"
+  },
+  "2027-01-18": {
+   "fecha": "2027-01-18",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🍷",
+   "title": "Renueva",
+   "original": "A vino nuevo, odres nuevos",
+   "explanation": "Renueva hoy tu forma de amar en casa escuchando a un familiar sin interrumpir y pide perdón a un compañero de trabajo por un malentendido pasado. Abre tu corazón para acoger las sorpresas que Dios tiene preparadas para ti.",
+   "referencia": "Mc 2, 18-22"
+  },
   "2027-01-22": {
+   "fecha": "2027-01-22",
    "tipo": "reto",
    "temporada": "ordinario",
    "icon": "⛰️",
-   "title": "Responde",
+   "title": "Sube",
    "original": "Jesús subió al monte, llamó a los que él quiso",
-   "explanation": "Hoy Jesús te llama por tu nombre a estar con Él en la oración. Detente unos minutos en familia o en tu trabajo, escucha su voz con fe y compártela con alegría a quienes más lo necesitan.",
+   "explanation": "Aparta hoy quince minutos de silencio en tu habitación para hablar con Dios sin distracciones. En familia, apaga el teléfono durante la cena para escuchar realmente a tus hijos. En la calle, saluda con una sonrisa amable al vecino más distante.",
    "referencia": "Mc 3, 13-14"
   },
   "2027-01-23": {
+   "fecha": "2027-01-23",
    "tipo": "reto",
    "temporada": "ordinario",
-   "icon": "🔥",
-   "title": "Arriésgate",
-   "original": "Decían que se había vuelto loco.",
-   "explanation": "Hoy vive tu fe sin miedo al qué dirán. En familia, comparte con alegría tu amor por Dios y, en la sociedad, sé testigo valiente del Evangelio aunque el mundo no te comprenda.",
+   "icon": "🍞",
+   "title": "Comparte",
+   "original": "No los dejaban ni comer",
+   "explanation": "Detente hoy a almorzar sin mirar pantallas y escucha con atención plena a un familiar en casa. En la calle, regala un bocadillo a una persona necesitada mientras la miras a los ojos y la saludas con calidez.",
    "referencia": "Mc 3, 20-21"
+  },
+  "2027-01-24": {
+   "fecha": "2027-01-24",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🎣",
+   "title": "Sígueme",
+   "original": "Síganme y haré de ustedes pescadores de hombres",
+   "explanation": "Hermano, hoy deja tus distracciones y llama por teléfono a un amigo alejado de la fe para invitarlo a cenar a tu casa. En tu familia, apaguen los teléfonos durante la comida para escucharse de verdad.",
+   "referencia": "Mc 1, 14-20"
+  },
+  "2027-02-01": {
+   "fecha": "2027-02-01",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🗣️",
+   "title": "Testifica",
+   "original": "Vete a tu casa con los tuyos y anúnciales...",
+   "explanation": "Llama hoy por teléfono a un familiar con el que estés distanciado y cuéntale una alegría que hayas vivido esta semana. Comparte en tu hogar un momento de diálogo sincero sobre cómo Dios actúa en tu vida cotidiana.",
+   "referencia": "Mc 5, 1-20"
+  },
+  "2027-02-04": {
+   "fecha": "2027-02-04",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🎒",
+   "title": "Desprende",
+   "original": "No llevar nada para el camino, ni pan ni dinero",
+   "explanation": "Deshazte hoy de lo superfluo regalando dos prendas que ya no uses a una persona necesitada. En familia, preparen juntos una bolsa de alimentos no perecederos para entregarla personalmente a un vecino que esté pasando apuros económicos.",
+   "referencia": "Mc 6, 7-13"
   }
  }
 }

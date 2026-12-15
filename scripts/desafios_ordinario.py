@@ -11,6 +11,11 @@
 
 Uso:
   python scripts/desafios_ordinario.py [--desde YYYY-MM-DD] [--hasta YYYY-MM-DD]
+  python scripts/desafios_ordinario.py --juzgar              # lista los retos vagos
+  python scripts/desafios_ordinario.py --juzgar --arreglar   # los borra para regenerarlos
+
+El juez (--juzgar) detecta explicaciones que quedan en disposición interior o metáfora sin
+decir cómo hacerlo ("deja que el Espíritu guíe", "sé eco de la verdad", "renueva tu bautismo").
 """
 from __future__ import annotations
 
@@ -23,7 +28,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from desafios_diario import temporada_de
-from generar import _fecha_larga, _gemini_json, _n_palabras, log, obtener_lecturas
+from generar import (GEMINI_API_KEY, _fecha_larga, _gemini_json, _n_palabras,
+                     log, obtener_lecturas)
 
 BASE = Path(__file__).resolve().parent.parent
 SALIDA = BASE / "docs" / "tiempo-ordinario.json"
@@ -52,6 +58,11 @@ PROMPT = (
     'con mayúscula inicial y tildes correctas.\n'
     '- "explanation": la acción concreta, en 2 o 3 frases y entre 25 y 45 palabras, que se '
     'pueda vivir HOY en lo individual, en familia y en la sociedad. Sin emojis.\n'
+    '  Cada acción debe poder ejecutarse TAL COMO está escrita: di qué hace el lector, con '
+    'quién o cómo. Prohibido delegar la acción en Dios ("deja que el Espíritu guíe tus pasos", '
+    '"permite que renueve tu bautismo") y prohibido quedarse en metáfora sin su versión '
+    'práctica ("sé eco de la verdad", "sé luz", "lleva luz a quienes te rodean"). Si usas una '
+    'metáfora, tradúcela de inmediato: "sé luz: pasa hoy una tarde con tu abuelo".\n'
     '- "referencia": la referencia abreviada del Evangelio (ej. "Mt 11, 16-19").\n\n'
     "Fecha: {fecha}\n"
     "Temporada litúrgica: {etiqueta}\n"
@@ -91,7 +102,8 @@ def generar_reto(f: date, etiqueta: str) -> dict | None:
         if not datos:
             break
         if _valido(datos):
-            return {
+            candidato = {
+                "fecha": f.isoformat(),
                 "tipo": "reto",
                 "temporada": etiqueta,
                 "icon": str(datos.get("icon", "")).strip(),
@@ -100,12 +112,87 @@ def generar_reto(f: date, etiqueta: str) -> dict | None:
                 "explanation": str(datos.get("explanation", "")).strip(),
                 "referencia": str(datos.get("referencia", "")).strip(),
             }
-        log(f"[ordinario] {f}: reto inválido ({intento + 1}/3) "
+            if es_vago(candidato):
+                log(f"[ordinario] {f}: reto vago ({intento + 1}/3) "
+                    f"«{candidato['title']}»: sin paso práctico verificable")
+            else:
+                return candidato
+        else:
+            log(f"[ordinario] {f}: reto inválido ({intento + 1}/3) "
             f"title={datos.get('title')!r} "
             f"original={_n_palabras(str(datos.get('original', '')))}p "
             f"explanation={_n_palabras(str(datos.get('explanation', '')))}p")
         time.sleep(PAUSA_IA)
     return None
+
+
+# ---------------------------------------------------------------- juez
+# El modelo a veces escribe frases bonitas pero sin un paso práctico:
+# "deja que el Espíritu Santo guíe", "sé eco de la verdad", "renueva tu bautismo".
+# Este juez pide al modelo que marque los retos que no dicen CÓMO hacerlo.
+JUZGAR_PROMPT = """\
+Eres un editor católico exigente. Revisa esta explicación de un reto diario y decide si es VAGA.
+Marca {{"vaga": true}} si ocurre ALGUNO de estos casos:
+(a) delega la acción en Dios sin traducirla en algo que TÚ hagas hoy: "deja que el Espíritu
+    Santo guíe tus pasos", "deja que el Espíritu renueve tu bautismo", "permite que Dios hable
+    a través de ti" — si después no aparece el equivalente práctico de esa misma acción;
+(b) usa una metáfora sin decir cómo se hace: "sé eco de la verdad", "sé luz",
+    "lleva luz a quienes te rodean", "sé un instrumento de paz", "seremos camilla";
+(c) toda la explicación es disposición interior, sin ninguna acción nombrada.
+Marca {{"vaga": false}} si TODAS las acciones son ejecutables tal como están escritas, por breves
+que sean: "comparte una palabra de aliento", "ayuda a cargar los problemas de un familiar",
+"ofrece una sonrisa", "orar en familia", "acudir al templo", "pide perdón", "escribe a alguien",
+"escucha con paciencia", "agradece en tu hogar". Que una frase metafórica vaya SEGUIDA de su
+versión práctica la salva: "seremos camilla… ayuda a cargar los problemas de un familiar".
+Que el reto abra con una disposición no la condena si después nombra acciones concretas.
+
+Devuelve SOLO un objeto JSON: {{"vaga": true}} o {{"vaga": false}}. Nada más.
+
+Fecha: {fecha}
+Explicación: {explanation}
+"""
+
+
+def es_vago(reto: dict) -> bool:
+    """Pregunta a la IA si la explicación carece de un paso práctico verificable."""
+    if not GEMINI_API_KEY:
+        return False  # sin clave no juzgamos; el resto de la validación sigue igual
+    res = _gemini_json(JUZGAR_PROMPT.format(
+        fecha=reto.get("fecha", ""), explanation=reto.get("explanation", "")),
+        temperatura=0.0)  # veredicto estable, sin azar
+    if not res:
+        # sin veredicto no bloqueamos: el resto de la validación ya pasó
+        log(f"[ordinario] {reto.get('fecha', '?')}: el juez no respondió (se acepta el reto)")
+        return False
+    return bool(res.get("vaga"))
+
+
+def juzgar(accion: str = "reportar") -> int:
+    """Revisa todos los retos ya guardados y reporta los vagos.
+    Con --arreglar los borra para que la siguiente corrida los regenere."""
+    datos = cargar()
+    retos = datos["retos"]
+    fechas = sorted(k for k, v in retos.items() if v.get("tipo") == "reto")
+
+    vivos = []
+    for s in fechas:
+        reto = dict(retos[s])
+        reto["fecha"] = s
+        if es_vago(reto):
+            vivos.append(s)
+            print(f"VAGO  {s}  «{reto['title']}»")
+            print(f"      {reto['explanation']}")
+
+    print(f"\n[ordinario] juzgar: {len(vivos)} de {len(fechas)} retos son vagos.")
+    if vivos and accion == "arreglar":
+        for s in vivos:
+            del retos[s]
+        guardar(datos)
+        print(f"[ordinario] borrados {len(vivos)} retos vagos; "
+              "la siguiente corrida los regenera")
+    elif vivos:
+        print("[ordinario] usa --arreglar para borrarlos y regenerarlos")
+    return len(vivos)
 
 
 # ------------------------------------------------------------- archivo
@@ -140,7 +227,15 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--desde", default="")
     parser.add_argument("--hasta", default="")
+    parser.add_argument("--juzgar", action="store_true",
+                        help="revisa los retos ya guardados y lista los vagos")
+    parser.add_argument("--arreglar", action="store_true",
+                        help="con --juzgar: borra los vagos para regenerarlos")
     args = parser.parse_args()
+
+    if args.juzgar:
+        juzgar("arreglar" if args.arreglar else "reportar")
+        return 0
 
     hoy = hoy_mx()
     datos = cargar()

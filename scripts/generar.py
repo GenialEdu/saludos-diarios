@@ -274,12 +274,12 @@ def obtener_lecturas(fecha: str) -> dict:
 
 
 # -------------------------------------------------------------------- texto
-def _gemini_json(prompt: str) -> dict | None:
+def _gemini_json(prompt: str, temperatura: float = 0.9) -> dict | None:
     if not GEMINI_API_KEY:
         return None
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"},
+        "generationConfig": {"temperature": temperatura, "responseMimeType": "application/json"},
     }
     for model in GEMINI_MODELS:
         try:

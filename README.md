@@ -359,6 +359,24 @@ En `historial.html` o `revisar.html`, el botón **Regenerar este día** abre el 
 manual. Escribe la fecha y activa _Regenerar_ (esto sí reemplaza el texto y limpia la
 edición). El upsert evita duplicados.
 
+## Calidad de los retos (juez anti-vagos)
+
+`scripts/desafios_ordinario.py` escribe `docs/tiempo-ordinario.json`. Además de validar el
+formato (título, cita de 3–12 palabras, explicación de 25–45), cada reto pasa por un **juez de
+IA** que lo rechaza si la explicación se queda en disposición interior o metáfora sin decir
+cómo hacerlo («deja que el Espíritu Santo guíe», «sé eco de la verdad», «renueva tu bautismo»).
+Si el juez no responde, el reto se acepta para no bloquear el workflow.
+
+```bash
+export GEMINI_API_KEY="$(cat ~/.config/opencode/secrets/gemini.key)"
+python3 scripts/desafios_ordinario.py --juzgar              # lista los retos vagos
+python3 scripts/desafios_ordinario.py --juzgar --arreglar   # los borra para regenerarlos
+python3 scripts/desafios_ordinario.py --desde 2027-01-24 --hasta 2027-02-07  # genera ese rango
+```
+
+Las fechas ya presentes se omiten (no duplica); las de Adviento, Cuaresma y Semana Santa se
+guardan como marcador sin gastar IA.
+
 ## Retención (no satura almacenamiento)
 
 - `*.png` (resolución completa): se elimina a los **30 días**.
