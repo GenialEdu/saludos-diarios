@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-15T01:36:35+00:00",
+ "actualizado": "2026-12-15T10:21:31+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -605,6 +605,16 @@
    "original": "No llevar nada para el camino, ni pan ni dinero",
    "explanation": "Deshazte hoy de lo superfluo regalando dos prendas que ya no uses a una persona necesitada. En familia, preparen juntos una bolsa de alimentos no perecederos para entregarla personalmente a un vecino que esté pasando apuros económicos.",
    "referencia": "Mc 6, 7-13"
+  },
+  "2027-02-08": {
+   "fecha": "2027-02-08",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "🤲",
+   "title": "Acerca alivio",
+   "original": "Cuantos lo tocaban, quedaban curados",
+   "explanation": "Llama hoy a un familiar enfermo y escúchalo con paciencia durante diez minutos. Prepara una comida sencilla para un vecino anciano y llévasela a su casa. Ofrece tu tiempo y ayuda práctica a quien sufre hoy en tu comunidad.",
+   "referencia": "Mc 6, 53-56"
   }
  }
 }

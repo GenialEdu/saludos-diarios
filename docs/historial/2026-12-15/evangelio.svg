@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Resplandores Neón -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="22" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes lineales -->
+    <linearGradient id="pathGradient" x1="540" y1="750" x2="540" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ffff" />
+      <stop offset="50%" stop-color="#0055ff" />
+      <stop offset="100%" stop-color="#ff00ff" />
+    </linearGradient>
+
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd700" />
+      <stop offset="100%" stop-color="#ffaa00" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo Blanco Puro -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- Marco Geométrico Sutil y Elegante (Respetando márgenes) -->
+  <g>
+    <!-- Esquinas decorativas minimalistas -->
+    <path d="M 90 150 L 90 110 L 130 110" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.6" />
+    <path d="M 990 150 L 990 110 L 950 110" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.6" />
+    <path d="M 90 650 L 90 690 L 130 690" fill="none" stroke="#ff00ff" stroke-width="2" opacity="0.6" />
+    <path d="M 990 650 L 990 690 L 950 690" fill="none" stroke="#ff00ff" stroke-width="2" opacity="0.6" />
+
+    <!-- Líneas de borde sutiles -->
+    <rect x="90" y="110" width="900" height="580" rx="16" fill="none" stroke="#0055ff" stroke-width="1.5" opacity="0.25" />
+  </g>
+
+  <!-- COMPOSICIÓN CENTRAL: Adviento y Conversión (El Camino Recto, la Estrella del Amanecer y el Crisol del Corazón) -->
+  <!-- Mitad inferior (Y > 675) estrictamente reservada para texto futuro -->
+  
+  <g transform="translate(0, 30)">
+    
+    <!-- 1. Estrellas de Adviento Superiores (Esperanza / Luz en la oscuridad) -->
+    <g filter="url(#neon-glow-cyan)">
+      <!-- Estrella principal de 8 puntas (Guía) -->
+      <path d="M 540 160 L 548 200 L 588 208 L 548 216 L 540 256 L 532 216 L 492 208 L 532 200 Z" fill="#00ffff" />
+      <!-- Rayos estelares -->
+      <line x1="540" y1="130" x2="540" y2="286" stroke="#00ffff" stroke-width="2" />
+      <line x1="462" y1="208" x2="618" y2="208" stroke="#00ffff" stroke-width="2" />
+    </g>
+
+    <!-- Pequeñas estrellas secundarias de fondo -->
+    <circle cx="380" cy="240" r="3" fill="#ff00ff" filter="url(#neon-glow-magenta)" />
+    <circle cx="700" cy="240" r="3" fill="#ff00ff" filter="url(#neon-glow-magenta)" />
+    <circle cx="450" cy="180" r="2" fill="#ffd700" />
+    <circle cx="630" cy="180" r="2" fill="#ffd700" />
+
+    <!-- 2. El Camino de la Conversión (Líneas convergentes hacia la luz / enderezar los senderos) -->
+    <g filter="url(#neon-glow-blue)">
+      <!-- Perspectiva del camino -->
+      <path d="M 380 620 L 500 380" fill="none" stroke="#0055ff" stroke-width="3" stroke-linecap="round" />
+      <path d="M 700 620 L 580 380" fill="none" stroke="#0055ff" stroke-width="3" stroke-linecap="round" />
+      
+      <!-- Guías centrales punteadas del camino (Preparar el camino del Señor) -->
+      <line x1="540" y1="590" x2="540" y2="560" stroke="#00ffff" stroke-width="3" stroke-dasharray="6,6" />
+      <line x1="540" y1="530" x2="540" y2="490" stroke="#00ffff" stroke-width="3" stroke-dasharray="6,6" />
+      <line x1="540" y1="460" x2="540" y2="420" stroke="#00ffff" stroke-width="3" stroke-dasharray="4,6" />
+    </g>
+
+    <!-- 3. Símbolo Central: El Corazón Renovado / Crisol de Conversión (Líneas Neón Magenta y Cian) -->
+    <g transform="translate(540, 445)" filter="url(#neon-glow-magenta)">
+      <!-- Contorno de corazón estilizado y abierto (conversión en proceso) -->
+      <path d="M 0 80 C -70 20 -110 -20 -110 -70 C -110 -110 -75 -135 -35 -135 C -5 -135 20 -110 0 -85 C -20 -110 5 -135 35 -135 C 75 -135 110 -110 110 -70 C 110 -20 70 20 0 80 Z" 
+            fill="none" stroke="#ff00ff" stroke-width="4" stroke-linejoin="round" />
+      
+      <!-- Cruz interior radiante (Cristo en el centro de la conversión) -->
+      <g filter="url(#neon-glow-cyan)">
+        <path d="M 0 -70 L 0 -15 M -25 -45 L 25 -45" fill="none" stroke="#00ffff" stroke-width="5" stroke-linecap="round" />
+        <!-- Acento dorado en el cruce de la cruz -->
+        <circle cx="0" cy="-45" r="4" fill="#ffd700" />
+      </g>
+    </g>
+
+    <!-- 4. Brotes de Adviento / Nueva Vida (Renacer espiritual) -->
+    <g filter="url(#neon-glow-cyan)">
+      <!-- Brote izquierdo -->
+      <path d="M 430 520 Q 400 480 390 450 Q 430 460 450 500 Z" fill="none" stroke="#00ffff" stroke-width="2.5" />
+      <!-- Brote derecho -->
+      <path d="M 650 520 Q 680 480 690 450 Q 650 460 630 500 Z" fill="none" stroke="#00ffff" stroke-width="2.5" />
+    </g>
+
+    <!-- 5. Anillos concéntricos de gracia (Ondas expansivas de paz y conversión) -->
+    <g opacity="0.35">
+      <ellipse cx="540" cy="445" rx="140" ry="70" fill="none" stroke="#00ffff" stroke-width="1.5" stroke-dasharray="8,12" />
+      <ellipse cx="540" cy="445" rx="190" ry="95" fill="none" stroke="#ff00ff" stroke-width="1.5" stroke-dasharray="4,16" />
+    </g>
+
+    <!-- Acentos dorados sutiles (Detalle {color_hex} integrados con elegancia) -->
+    <g>
+      <circle cx="540" cy="290" r="3" fill="#ffd700" />
+      <circle cx="510" cy="305" r="2" fill="#ffd700" opacity="0.8" />
+      <circle cx="570" cy="305" r="2" fill="#ffd700" opacity="0.8" />
+    </g>
+
+  </g>
+</svg>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Resplandores Neón -->
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="22" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur stdDeviation="12" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes para detalles -->
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE57F" />
+      <stop offset="50%" stop-color="#FFC107" />
+      <stop offset="100%" stop-color="#FFA000" />
+    </linearGradient>
+
+    <linearGradient id="magenta-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF007F" />
+      <stop offset="100%" stop-color="#00E5FF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo Blanco Puro -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
+
+  <!-- Margen interior decorativo sutil (Marco tecnológico / sagrado) -->
+  <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-opacity="0.3" />
+  
+  <!-- Esquinas del marco con acento -->
+  <path d="M 70 120 L 70 90 A 20 20 0 0 1 90 70 L 120 70" fill="none" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)" />
+  <path d="M 1010 120 L 1010 90 A 20 20 0 0 0 990 70 L 960 70" fill="none" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)" />
+  <path d="M 70 1230 L 70 1260 A 20 20 0 0 0 90 1280 L 120 1280" fill="none" stroke="#00E5FF" stroke-width="3" filter="url(#neon-glow-cyan)" />
+  <path d="M 1010 1230 L 1010 1260 A 20 20 0 0 1 990 1280 L 960 1280" fill="none" stroke="#00E5FF" stroke-width="3" filter="url(#neon-glow-cyan)" />
+
+  <!-- GRUPO PRINCIPAL: ESCENA DE ADVIENTO Y ESCUCHA (Reservado en mitad superior: Y ~100 a ~675) -->
+  <g transform="translate(540, 390)">
+
+    <!-- Halo / Resplandor de fondo para la Estrella de Adviento -->
+    <circle cx="0" cy="-180" r="100" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.4" filter="url(#gold-glow)" />
+    <circle cx="0" cy="-180" r="50" fill="none" stroke="#FFF" stroke-width="2" filter="url(#gold-glow)" />
+
+    <!-- Estrella de Belén / Adviento (Neón Dorado & Cian) -->
+    <g filter="url(#gold-glow)">
+      <!-- Rayos principales de la estrella -->
+      <path d="M 0 -260 L 18 -190 L 88 -180 L 18 -170 L 0 -100 L -18 -170 L -88 -180 L -18 -190 Z" fill="url(#gold-grad)" />
+      <!-- Rayos diagonales menores -->
+      <path d="M 0 -210 L 10 -185 L 35 -180 L 10 -175 L 0 -150 L -10 -175 L -35 -180 L -10 -185 Z" fill="#FFF" />
+    </g>
+    <!-- Estela de luz de la estrella descendiendo -->
+    <path d="M 0 -100 L 0 50" fill="none" stroke="#00E5FF" stroke-width="3" stroke-dasharray="8 8" filter="url(#neon-glow-cyan)" />
+
+    <!-- SÍMBOLO CENTRAL DE LA ESCUCHA: Oídos / Ondas Sonoras Espirituales y Oración -->
+    <!-- Contornos estilizados de una figura en oración / perfil humano mirando hacia arriba -->
+    
+    <!-- Ondas de la Palabra / Escucha (Lados izquierdo y derecho, tono cian y azul eléctrico) -->
+    <g filter="url(#neon-glow-cyan)">
+      <!-- Ondas Izquierdas -->
+      <path d="M -120 -60 C -180 -20 -180 60 -120 100" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
+      <path d="M -160 -80 C -245 -20 -245 80 -160 140" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="0.7" stroke-linecap="round" />
+      <path d="M -200 -100 C -310 -20 -310 100 -200 180" fill="none" stroke="#0055FF" stroke-width="2" stroke-opacity="0.4" stroke-linecap="round" />
+
+      <!-- Ondas Derechas -->
+      <path d="M 120 -60 C 180 -20 180 60 120 100" fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
+      <path d="M 160 -80 C 245 -20 245 80 160 140" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="0.7" stroke-linecap="round" />
+      <path d="M 200 -100 C 310 -20 310 100 200 180" fill="none" stroke="#0055FF" stroke-width="2" stroke-opacity="0.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Silueta central: Perfil humano receptivo / Orante (Magenta Neón y Azul Eléctrico) -->
+    <g filter="url(#neon-glow-magenta)">
+      <!-- Cabeza y Rostro mirando al cielo -->
+      <path d="M -15 20 
+               C -40 20 -55 0 -55 -25 
+               C -55 -55 -30 -75 0 -75 
+               C 20 -75 35 -65 45 -50 
+               C 55 -35 55 -20 50 0
+               C 45 20 30 35 15 50" 
+            fill="none" stroke="#FF007F" stroke-width="5" stroke-linecap="round" />
+      
+      <!-- Detalle del oído receptivo (símbolo de la escucha de la Palabra) -->
+      <path d="M -30 -35 C -45 -35 -40 -10 -25 -5 C -15 0 -15 -15 -20 -20" 
+            fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Manos juntas en oración o pecho abierto recibiendo la luz -->
+      <path d="M -30 110 C -50 90 -40 60 -15 55 C 0 50 20 60 30 80 C 40 100 25 130 0 140 C -20 130 -25 120 -30 110 Z" 
+            fill="none" stroke="#FF007F" stroke-width="4" stroke-linejoin="round" />
+      
+      <!-- Línea central del cuerpo / túnica estilizada -->
+      <path d="M 0 140 L 0 200" fill="none" stroke="#0055FF" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+    </g>
+
+    <!-- Corona de Adviento abstracta en la base (4 Llamas / Círculo de espera) -->
+    <g transform="translate(0, 220)">
+      <!-- Aro base de la corona -->
+      <ellipse cx="0" cy="0" rx="140" ry="35" fill="none" stroke="#0055FF" stroke-width="3" opacity="0.6" filter="url(#neon-glow-blue)" />
+      
+      <!-- Pequeñas luces / velas de Adviento (3 Magenta, 1 Dorada/Central o Criterio litúrgico) -->
+      <!-- Vela 1 -->
+      <ellipse cx="-90" cy="-10" rx="8" ry="12" fill="none" stroke="#FF007F" stroke-width="2.5" filter="url(#neon-glow-magenta)" />
+      <path d="M -90 -22 C -95 -35 -85 -40 -90 -48 C -95 -40 -85 -35 -90 -22 Z" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+
+      <!-- Vela 2 -->
+      <ellipse cx="-30" cy="-22" rx="8" ry="12" fill="none" stroke="#FF007F" stroke-width="2.5" filter="url(#neon-glow-magenta)" />
+      <path d="M -30 -34 C -35 -47 -25 -52 -30 -60 C -35 -52 -25 -47 -30 -34 Z" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+
+      <!-- Vela 3 (Gaudete / Rosa o Dorada central) -->
+      <ellipse cx="30" cy="-22" rx="8" ry="12" fill="none" stroke="#FFD700" stroke-width="2.5" filter="url(#gold-glow)" />
+      <path d="M 30 -34 C 25 -47 35 -52 30 -60 C 25 -52 35 -47 30 -34 Z" fill="url(#gold-grad)" filter="url(#gold-glow)" />
+
+      <!-- Vela 4 -->
+      <ellipse cx="90" cy="-10" rx="8" ry="12" fill="none" stroke="#FF007F" stroke-width="2.5" filter="url(#neon-glow-magenta)" />
+      <path d="M 90 -22 C 85 -35 95 -40 90 -48 C 85 -40 95 -35 90 -22 Z" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    </g>
+
+    <!-- Destellos de luz mística flotantes (acentos generales) -->
+    <g fill="#00E5FF" filter="url(#neon-glow-cyan)">
+      <circle cx="-130" cy="-150" r="3" />
+      <circle cx="150" cy="-120" r="2.5" />
+      <circle cx="-180" cy="50" r="2" />
+      <circle cx="170" cy="30" r="3" />
+    </g>
+    <g fill="#FF007F" filter="url(#neon-glow-magenta)">
+      <circle cx="120" cy="-190" r="2" />
+      <circle cx="-140" cy="-70" r="3.5" />
+      <circle cx="140" cy="110" r="2" />
+    </g>
+
+  </g>
+
+  <!-- LÍNEA DIVISORIA SUTIL (Delimita la zona superior visual y la zona inferior reservada para texto) -->
+  <line x1="140" y1="730" x2="940" y2="730" stroke="#0055FF" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="6 6" />
+
+  <!-- ZONA INFERIOR RESERVADA (Y: 730 a 1280) 
+       Completamente libre de elementos gráficos complejos para permitir 
+       la posterior inserción limpia de tipografía (saludo, cuerpo, cita y pie). -->
+
+  <!-- Pequeño acento litúrgico sutil en la zona reservada (Cruz inferior minimalista muy tenue) -->
+  <g transform="translate(540, 755)" opacity="0.4">
+    <line x1="0" y1="0" x2="0" y2="20" stroke="#FF007F" stroke-width="2" stroke-linecap="round" filter="url(#neon-glow-magenta)" />
+    <line x1="-6" y1="7" x2="6" y2="7" stroke="#FF007F" stroke-width="2" stroke-linecap="round" filter="url(#neon-glow-magenta)" />
+  </g>
+
+</svg>

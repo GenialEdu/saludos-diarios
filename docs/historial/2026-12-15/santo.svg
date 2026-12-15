@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brushes and Glow Filters -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="18" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <radialGradient id="bg-fade" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#F7FAFC" />
+      <stop offset="70%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </radialGradient>
+
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082" />
+      <stop offset="50%" stop-color="#FFD700" />
+      <stop offset="100%" stop-color="#FFA000" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1350" fill="url(#bg-fade)" />
+
+  <!-- Subtle Advent Starry Field (Upper Half Only) -->
+  <g opacity="0.6">
+    <circle cx="200" cy="150" r="1.5" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    <circle cx="880" cy="120" r="2" fill="#FF007F" filter="url(#neon-glow-magenta)" />
+    <circle cx="820" cy="280" r="1" fill="#00E5FF" />
+    <circle cx="250" cy="320" r="1.5" fill="#2979FF" />
+    <circle cx="540" cy="90" r="2" fill="#FFD700" filter="url(#gold-glow)" />
+    <circle cx="150" cy="450" r="1" fill="#FF007F" />
+    <circle cx="930" cy="420" r="1.5" fill="#00E5FF" />
+  </g>
+
+  <!-- Decorative Outer Frame (Clean, matching margins: 70px sides, restricted height) -->
+  <g fill="none" stroke-width="2">
+    <!-- Outer thin cyan border -->
+    <rect x="70" y="70" width="940" height="600" rx="16" stroke="#00E5FF" opacity="0.3" />
+    <!-- Inner corner accents -->
+    <path d="M 90 110 L 90 90 L 110 90" stroke="#FFD700" stroke-width="3" filter="url(#gold-glow)" />
+    <path d="M 990 110 L 990 90 L 970 90" stroke="#FFD700" stroke-width="3" filter="url(#gold-glow)" />
+    <path d="M 90 630 L 90 650 L 110 650" stroke="#FFD700" stroke-width="3" filter="url(#gold-glow)" />
+    <path d="M 990 630 L 990 650 L 970 650" stroke="#FFD700" stroke-width="3" filter="url(#gold-glow)" />
+  </g>
+
+  <!-- MAIN ADVENT SYMBOL: The Advent Wreath & The Light of Hope (Centered in upper area ~ y=370) -->
+  <g transform="translate(540, 360)">
+
+    <!-- Ambient background glow representing dawn/hope -->
+    <circle cx="0" cy="0" r="140" fill="#00E5FF" opacity="0.04" filter="url(#neon-glow-blue)" />
+    <circle cx="0" cy="0" r="90" fill="#FF007F" opacity="0.03" filter="url(#neon-glow-magenta)" />
+
+    <!-- Advent Wreath Circle (Neon Blue and Magenta intertwined) -->
+    <ellipse cx="0" cy="80" rx="220" ry="60" fill="none" stroke="#2979FF" stroke-width="4" opacity="0.4" />
+    <ellipse cx="0" cy="75" rx="190" ry="50" fill="none" stroke="#FF007F" stroke-width="2" opacity="0.3" />
+
+    <!-- Wreath Foliage / Leaf Nodes (Neon Vector Style) -->
+    <g stroke="#00E5FF" stroke-width="2.5" fill="none" opacity="0.85">
+      <!-- Left side leaves -->
+      <path d="M -180 75 Q -200 60 -190 40 Q -170 60 -180 75 Z" filter="url(#neon-glow-cyan)" />
+      <path d="M -140 100 Q -170 90 -165 70 Q -135 80 -140 100 Z" />
+      <path d="M -90 115 Q -120 120 -125 100 Q -95 95 -90 115 Z" />
+      <path d="M -40 125 Q -60 140 -75 125 Q -55 110 -40 125 Z" />
+      
+      <!-- Right side leaves -->
+      <path d="M 180 75 Q 200 60 190 40 Q 170 60 180 75 Z" filter="url(#neon-glow-cyan)" />
+      <path d="M 140 100 Q 170 90 165 70 Q 135 80 140 100 Z" />
+      <path d="M 90 115 Q 120 120 125 100 Q 95 95 90 115 Z" />
+      <path d="M 40 125 Q 60 140 75 125 Q 55 110 40 125 Z" />
+    </g>
+
+    <!-- Four Advent Candles -->
+    <!-- Candle 1 (Left - Magenta) -->
+    <g transform="translate(-110, 30)">
+      <rect x="-15" y="-40" width="30" height="70" rx="3" fill="none" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)" />
+      <!-- Wick -->
+      <line x1="0" y1="-40" x2="0" y2="-48" stroke="#FFD700" stroke-width="2" />
+      <!-- Flame (Lit - Hope) -->
+      <path d="M 0 -48 Q -10 -65 0 -80 Q 10 -65 0 -48 Z" fill="#FFD700" stroke="#FFF" stroke-width="1.5" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Candle 2 (Center-Left - Blue) -->
+    <g transform="translate(-40, 50)">
+      <rect x="-15" y="-40" width="30" height="70" rx="3" fill="none" stroke="#00E5FF" stroke-width="3" filter="url(#neon-glow-cyan)" />
+      <line x1="0" y1="-40" x2="0" y2="-48" stroke="#FFD700" stroke-width="2" />
+      <path d="M 0 -48 Q -10 -65 0 -80 Q 10 -65 0 -48 Z" fill="#FFD700" stroke="#FFF" stroke-width="1.5" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Candle 3 (Center-Right - Magenta) -->
+    <g transform="translate(40, 50)">
+      <rect x="-15" y="-40" width="30" height="70" rx="3" fill="none" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)" />
+      <line x1="0" y1="-40" x2="0" y2="-48" stroke="#FFD700" stroke-width="2" />
+      <path d="M 0 -48 Q -10 -65 0 -80 Q 10 -65 0 -48 Z" fill="#FFD700" stroke="#FFF" stroke-width="1.5" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Candle 4 (Right - Blue) -->
+    <g transform="translate(110, 30)">
+      <rect x="-15" y="-40" width="30" height="70" rx="3" fill="none" stroke="#00E5FF" stroke-width="3" filter="url(#neon-glow-cyan)" />
+      <line x1="0" y1="-40" x2="0" y2="-48" stroke="#FFD700" stroke-width="2" />
+      <path d="M 0 -48 Q -10 -65 0 -80 Q 10 -65 0 -48 Z" fill="#FFD700" stroke="#FFF" stroke-width="1.5" filter="url(#gold-glow)" />
+    </g>
+
+  </g>
+
+  <!-- CENTRAL SYMBOL OF HOPE: The Star of Bethlehem / Coming Light -->
+  <g transform="translate(540, 185)">
+    <!-- Outer Glow Halo -->
+    <circle cx="0" cy="0" r="50" fill="#FFD700" opacity="0.15" filter="url(#gold-glow)" />
+    
+    <!-- 8-Pointed Neon Star -->
+    <path d="M 0 -70 L 15 -15 L 70 0 L 15 15 L 0 70 L -15 15 L -70 0 L -15 -15 Z" 
+          fill="url(#gold-grad)" stroke="#FFFFFF" stroke-width="2" filter="url(#gold-glow)" />
+    
+    <!-- Secondary Cyan/Magenta Star Overlay for Neon Contrast -->
+    <path d="M 0 -45 L 8 -8 L 45 0 L 8 8 L 0 45 L -8 8 L -45 0 L -8 -8 Z" 
+          fill="none" stroke="#00E5FF" stroke-width="2.5" filter="url(#neon-glow-cyan)" />
+
+    <!-- Ray lines descending softly toward the wreath -->
+    <g stroke="#FFD700" stroke-width="1.5" opacity="0.6" stroke-dasharray="6 6">
+      <line x1="-30" y1="60" x2="-80" y2="140" />
+      <line x1="30" y1="60" x2="80" y2="140" />
+      <line x1="0" y1="70" x2="0" y2="150" stroke-width="2.5" filter="url(#gold-glow)" />
+    </g>
+  </g>
+
+  <!-- Geometric & Liturgical Accent Lines (Framing the upper visual anchor) -->
+  <g opacity="0.5">
+    <path d="M 250 590 L 540 620 L 830 590" fill="none" stroke="#00E5FF" stroke-width="1.5" filter="url(#neon-glow-cyan)" />
+    <circle cx="540" cy="620" r="4" fill="#FFD700" filter="url(#gold-glow)" />
+    <circle cx="250" cy="590" r="3" fill="#FF007F" />
+    <circle cx="830" cy="590" r="3" fill="#FF007F" />
+  </g>
+
+  <!-- 
+    NOTE: 
+    - The lower half of the canvas (from Y = 675 to 1350) is intentionally kept pristine, 
+      with pure background color and no heavy graphics, completely reserved for the 
+      typography (Greeting, Gospel Verse, Reflection, and Footer) to be added dynamically.
+    - All dimensions strictly follow the 1080x1350 px vertical 4:5 ratio.
+    - Margins respected (well within 70px bounds).
+    - Palette strictly uses Electric Blue, Cyan, Magenta, and Gold accents.
+    - NO text, letters, numbers, or words are present in this SVG.
+  -->
+</svg>
