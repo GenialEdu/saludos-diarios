@@ -1,7 +1,7 @@
 {
  "inicio": "2026-12-13",
  "cadencia": 2,
- "actualizado": "2026-12-14T22:46:28+00:00",
+ "actualizado": "2026-12-15T11:10:42+00:00",
  "dudas": [
   {
    "fecha": "2026-12-13",
@@ -173,6 +173,18 @@
     "titulo": "Carta del Pbro. Basilio Méramo sobre la autoridad doctrinal del Concilio Vaticano II",
     "url": "https://apologeticacatolica.org/lefebvrismo/carta-del-pbro-basilio-meramo-sobre-la-autoridad-doctrinal-del-concilio-vaticano-ii/",
     "busqueda": "concilio vaticano ii"
+   }
+  },
+  {
+   "fecha": "2027-01-12",
+   "pregunta": "¿Son las indulgencias una forma de vender el perdón?",
+   "respuesta": "Entiendo perfectamente tu inquietud, porque es una duda muy común y es muy triste que en el pasado hubo abusos que lastimaron a la Iglesia. Sin embargo, te aseguro con toda calma que las indulgencias no compran el perdón de los pecados ni son un boleto de entrada al cielo.\n\nEl perdón lo recibimos gratis por la cruz de Cristo en la confesión, pero el pecado deja huellas y heridas en nosotros que llaman la pena temporal. La indulgencia es un regalo de la misericordia de Dios, administrada por la Iglesia, para sanar esas consecuencias con la oración, obras buenas y la gracia, no con dinero.",
+   "referencia": "CCC 1471-1479; Pablo VI, Indulgentiarum Doctrina",
+   "tema": "misericordia",
+   "fuente": {
+    "titulo": "¿Qué son las indulgencias? ¿Cuándo se pueden ganar y cómo?",
+    "url": "https://apologeticacatolica.org/masalla/que-son-las-indulgencias-cuando-se-pueden-ganar-y-como/",
+    "busqueda": "jubileo indulgencias"
    }
   }
  ]
