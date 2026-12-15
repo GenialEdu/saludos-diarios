@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-15T10:21:31+00:00",
+ "actualizado": "2026-12-15T12:25:56+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -615,6 +615,16 @@
    "original": "Cuantos lo tocaban, quedaban curados",
    "explanation": "Llama hoy a un familiar enfermo y escúchalo con paciencia durante diez minutos. Prepara una comida sencilla para un vecino anciano y llévasela a su casa. Ofrece tu tiempo y ayuda práctica a quien sufre hoy en tu comunidad.",
    "referencia": "Mc 6, 53-56"
+  },
+  "2027-02-09": {
+   "fecha": "2027-02-09",
+   "tipo": "reto",
+   "temporada": "ordinario",
+   "icon": "❤️",
+   "title": "Honra",
+   "original": "Este pueblo me honra con los labios pero su corazón está lejos",
+   "explanation": "Examina si tus acciones cotidianas reflejan amor sincero hacia tus padres o seres queridos. Llama hoy mismo por teléfono a tu madre o a tu padre para preguntarles cómo están y ofréceles ayuda concreta en sus tareas.",
+   "referencia": "Mc 7, 1-13"
   }
  }
 }
