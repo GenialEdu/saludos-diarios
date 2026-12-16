@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-16T06:05:18+00:00",
+ "actualizado": "2026-12-16T12:25:37+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -627,6 +627,12 @@
    "referencia": "Mc 7, 1-13"
   },
   "2027-02-10": {
+   "tipo": "temporada",
+   "temporada": "cuaresma",
+   "pagina": "cuaresma.html",
+   "titulo": "Cuaresma"
+  },
+  "2027-02-11": {
    "tipo": "temporada",
    "temporada": "cuaresma",
    "pagina": "cuaresma.html",
