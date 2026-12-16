@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Resplandores Neón -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="16" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes de Acento y Dorados -->
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE57F" />
+      <stop offset="50%" stop-color="#FFC107" />
+      <stop offset="100%" stop-color="#FF8F00" />
+    </linearGradient>
+
+    <linearGradient id="cyan-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="100%" stop-color="#2979FF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo Blanco Puro (Obligatorio) -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
+
+  <!-- MARCO Y ESTRUCTURA GEOMÉTRICA SUTIL -->
+  <g id="frame" stroke-width="2" opacity="0.3">
+    <!-- Marco exterior -->
+    <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#2979FF" />
+    <!-- Esquinas ornamentales minimalistas -->
+    <path d="M 70 120 L 70 70 L 120 70" fill="none" stroke="#00E5FF" stroke-width="4" />
+    <path d="M 1010 120 L 1010 70 L 960 70" fill="none" stroke="#00E5FF" stroke-width="4" />
+    <path d="M 70 1230 L 70 1280 L 120 1280" fill="none" stroke="#00E5FF" stroke-width="4" />
+    <path d="M 1010 1230 L 1010 1280 L 960 1280" fill="none" stroke="#00E5FF" stroke-width="4" />
+  </g>
+
+  <!-- LÍNEA DIVISORIA DE SEGURIDAD (Zona Superior vs Zona Inferior de Texto) -->
+  <!-- La mitad inferior (y > 675) se deja libre de elementos recargados -->
+  <line x1="120" y1="720" x2="960" y2="720" stroke="#00E5FF" stroke-width="1" stroke-dasharray="6, 12" opacity="0.4" />
+
+  <!-- ESCENA CENTRAL (Adviento + Justicia: Corona de Adviento estilizada + Balanza de la Justicia + Luz de Esperanza) -->
+  <g id="central-scene" transform="translate(0, -30)">
+    
+    <!-- Rayos de Luz Celestial de Adviento (Fondo superior) -->
+    <g stroke="url(#cyan-blue)" stroke-width="2" opacity="0.25">
+      <line x1="540" y1="180" x2="340" y2="500" />
+      <line x1="540" y1="180" x2="440" y2="500" />
+      <line x1="540" y1="180" x2="540" y2="520" />
+      <line x1="540" y1="180" x2="640" y2="500" />
+      <line x1="540" y1="180" x2="740" y2="500" />
+    </g>
+
+    <!-- La Estrella de Adviento (Guía Superior) -->
+    <g id="advent-star" transform="translate(540, 180)" filter="url(#neon-glow-cyan)">
+      <path d="M 0 -45 L 10 -10 L 45 0 L 10 10 L 0 45 L -10 10 L -45 0 L -10 -10 Z" fill="#00E5FF" />
+      <path d="M 0 -25 L 5 -5 L 25 0 L 5 5 L 0 25 L -5 5 L -25 0 L -5 -5 Z" fill="#FFFFFF" />
+    </g>
+
+    <!-- Corona de Adviento (Símbolo Circular Base) -->
+    <g id="advent-wreath" transform="translate(540, 520)">
+      <!-- Anillo base con trazo neón azul -->
+      <ellipse cx="0" cy="0" rx="220" ry="70" fill="none" stroke="#2979FF" stroke-width="4" filter="url(#neon-glow-blue)" />
+      <ellipse cx="0" cy="0" rx="190" ry="55" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.6" />
+
+      <!-- Follaje abstracto (pequeños triángulos/brotes neón) -->
+      <path d="M -180 20 L -190 35 M -120 45 L -125 60 M -50 53 L -52 70 M 50 53 L 52 70 M 120 45 L 125 60 M 180 20 L 190 35" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+
+      <!-- 4 Velas de Adviento (Líneas limpias y verticales) -->
+      <!-- Vela 1 (Izquierda Extrema) -->
+      <g transform="translate(-150, -35)">
+        <rect x="-14" y="-50" width="28" height="60" rx="3" fill="none" stroke="#FF00FF" stroke-width="3" filter="url(#neon-glow-magenta)" />
+        <ellipse cx="0" cy="-50" rx="14" ry="4" fill="#FF00FF" opacity="0.5" />
+        <!-- Llama -->
+        <path d="M 0 -55 C -8 -70, 0 -85, 0 -95 C 0 -85, 8 -70, 0 -55" fill="url(#gold-grad)" filter="url(#neon-glow-cyan)" />
+      </g>
+
+      <!-- Vela 2 (Izquierda Centro) -->
+      <g transform="translate(-50, -50)">
+        <rect x="-14" y="-50" width="28" height="60" rx="3" fill="none" stroke="#FF00FF" stroke-width="3" filter="url(#neon-glow-magenta)" />
+        <ellipse cx="0" cy="-50" rx="14" ry="4" fill="#FF00FF" opacity="0.5" />
+        <!-- Llama -->
+        <path d="M 0 -55 C -8 -70, 0 -85, 0 -95 C 0 -85, 8 -70, 0 -55" fill="url(#gold-grad)" filter="url(#neon-glow-cyan)" />
+      </g>
+
+      <!-- Vela 3 (Derecha Centro - Más alta / Encendida principal) -->
+      <g transform="translate(50, -50)">
+        <rect x="-14" y="-60" width="28" height="70" rx="3" fill="none" stroke="#00E5FF" stroke-width="3.5" filter="url(#neon-glow-cyan)" />
+        <ellipse cx="0" cy="-60" rx="14" ry="4" fill="#00E5FF" opacity="0.5" />
+        <!-- Llama Mayor -->
+        <path d="M 0 -65 C -10 -85, 0 -100, 0 -115 C 0 -100, 10 -85, 0 -65" fill="url(#gold-grad)" filter="url(#neon-glow-cyan)" />
+      </g>
+
+      <!-- Vela 4 (Derecha Extrema) -->
+      <g transform="translate(150, -35)">
+        <rect x="-14" y="-50" width="28" height="60" rx="3" fill="none" stroke="#FF00FF" stroke-width="3" filter="url(#neon-glow-magenta)" />
+        <ellipse cx="0" cy="-50" rx="14" ry="4" fill="#FF00FF" opacity="0.5" />
+        <!-- Llama -->
+        <path d="M 0 -55 C -8 -70, 0 -85, 0 -95 C 0 -85, 8 -70, 0 -55" fill="url(#gold-grad)" filter="url(#neon-glow-cyan)" />
+      </g>
+    </g>
+
+    <!-- La Balanza de la Justicia (Símbolo central superpuesto de manera armónica) -->
+    <g id="scales-of-justice" transform="translate(540, 360)" filter="url(#neon-glow-cyan)">
+      <!-- Eje central / Soporte -->
+      <line x1="0" y1="-20" x2="0" y2="80" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
+      <circle cx="0" cy="-20" r="8" fill="#FFC107" />
+
+      <!-- Barra horizontal de la balanza -->
+      <path d="M -110 0 L 110 0" stroke="#00E5FF" stroke-width="4" stroke-linecap="round" />
+      <path d="M -110 0 L 0 -15 L 110 0" fill="none" stroke="#00E5FF" stroke-width="2" />
+
+      <!-- Platillo Izquierdo -->
+      <path d="M -110 0 L -140 60 L -80 60 Z" fill="none" stroke="#FF00FF" stroke-width="2.5" />
+      <path d="M -145 60 C -145 70, -75 70, -75 60" fill="none" stroke="#FF00FF" stroke-width="3" filter="url(#neon-glow-magenta)" />
+
+      <!-- Platillo Derecho (Equilibrado) -->
+      <path d="M 110 0 L 80 60 L 140 60 Z" fill="none" stroke="#FF00FF" stroke-width="2.5" />
+      <path d="M 75 60 C 75 70, 145 70, 145 60" fill="none" stroke="#FF00FF" stroke-width="3" filter="url(#neon-glow-magenta)" />
+
+      <!-- Pequeño detalle de luz en los platos (Justicia y Gracia) -->
+      <circle cx="-110" cy="65" r="4" fill="#FFC107" />
+      <circle cx="110" cy="65" r="4" fill="#FFC107" />
+    </g>
+
+    <!-- Cruz Estilizada de Luz (Centro del Mensaje) -->
+    <g id="central-cross" transform="translate(540, 360)">
+      <line x1="0" y1="-50" x2="0" y2="40" stroke="#FFC107" stroke-width="3" filter="url(#neon-glow-cyan)" />
+      <line x1="-25" y1="-20" x2="25" y2="-20" stroke="#FFC107" stroke-width="3" filter="url(#neon-glow-cyan)" />
+    </g>
+
+  </g>
+
+  <!-- ELEMENTOS DECORATIVOS FLOTANTES (Estética Neón Minimalista) -->
+  <g id="ambient-particles" opacity="0.6">
+    <!-- Puntos y destellos dorados y cian -->
+    <circle cx="200" cy="250" r="4" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    <circle cx="880" cy="280" r="3" fill="#FF00FF" filter="url(#neon-glow-magenta)" />
+    <circle cx="180" cy="550" r="3" fill="#FFC107" />
+    <circle cx="900" cy="520" r="4" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    
+    <path d="M 250 180 L 255 185 L 250 190 L 245 185 Z" fill="#FFC107" />
+    <path d="M 830 200 L 834 204 L 830 208 L 826 204 Z" fill="#FFC107" />
+    <path d="M 320 620 L 323 623 L 320 626 L 317 623 Z" fill="#FF00FF" />
+    <path d="M 760 610 L 763 613 L 760 616 L 757 613 Z" fill="#00E5FF" />
+  </g>
+
+</svg>
