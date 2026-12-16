@@ -28,6 +28,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -37,6 +38,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+
+from desafios_imagen import generar_imagen, limpiar_imagenes
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
@@ -48,6 +51,7 @@ PAGINA_ADVIENTO = BASE / "docs" / "adviento.html"
 PAGINA_CUARESMA = BASE / "docs" / "cuaresma.html"
 PAGINA_SEMANASANTA = BASE / "docs" / "semanasanta.html"
 JSON_ORDINARIO = BASE / "docs" / "tiempo-ordinario.json"
+CARPETA_IMAGENES = BASE / "docs" / "desafios"
 SITE = "https://genialedu.github.io/saludos-diarios"
 
 CLAVE_ULTIMO = "desafio_ultimo"  # estado de envíos de hoy (guardia anti-duplicados)
@@ -396,10 +400,31 @@ def formatear(tipo: str, ch: dict, idx: int) -> str:
     return "\n".join(lineas)
 
 
-def enviar_telegram(chat_id: str | int, texto: str) -> bool:
+def enviar_telegram(chat_id: str | int, texto: str,
+                    imagen: Path | None = None) -> bool:
     if not TELEGRAM_TOKEN:
         log("[desafios] falta TELEGRAM_BOT_TOKEN")
         return False
+
+    # 1) Tarjeta del desafío con el mensaje completo como pie de foto.
+    if imagen and imagen.exists():
+        try:
+            caption = texto if len(texto) <= 1024 else texto[:1018] + "…"
+            with imagen.open("rb") as foto:
+                r = requests.post(
+                    f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto",
+                    data={"chat_id": chat_id, "caption": caption,
+                          "parse_mode": "HTML"},
+                    files={"photo": (imagen.name, foto, "image/png")},
+                    timeout=90)
+            if r.ok:
+                return True
+            log(f"[desafios] sendPhoto a {chat_id} falló: {r.status_code} "
+                f"{r.text[:160]}")
+        except Exception as e:
+            log(f"[desafios] error enviando imagen a {chat_id}: {e}")
+
+    # 2) Respaldo: el mensaje de siempre, sin imagen.
     try:
         r = requests.post(
             f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
@@ -472,17 +497,40 @@ def hoy_mx() -> date:
 
 
 def main() -> int:
-    if not all([SUPABASE_URL, SUPABASE_KEY, TELEGRAM_TOKEN]):
-        log("[desafios] faltan variables de entorno")
-        return 0
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--fecha", default="",
+                        help="fecha YYYY-MM-DD (por defecto, hoy en México)")
+    parser.add_argument("--solo-imagen", action="store_true",
+                        help="generar las tarjetas sin enviar nada (pruebas locales)")
+    args = parser.parse_args()
 
-    hoy = hoy_mx()
+    hoy = date.fromisoformat(args.fecha) if args.fecha else hoy_mx()
     pendientes = desafios_hoy(hoy)
     if not pendientes:
         log(f"[desafios] {hoy.isoformat()}: sin desafío hoy")
         return 0
 
     fecha = hoy.isoformat()
+    imagenes: dict[str, Path] = {}
+    for tipo, ch, _idx in pendientes:
+        ruta = CARPETA_IMAGENES / fecha / f"{tipo}.png"
+        try:
+            imagenes[tipo] = generar_imagen(fecha, ch, ruta, tipo)
+            log(f"[desafios] tarjeta {tipo}: {ruta}")
+        except Exception as e:
+            log(f"[desafios] no se pudo generar la imagen de {tipo}: {e}; "
+                "se enviará solo texto")
+    limpiar_imagenes()
+
+    if args.solo_imagen:
+        for tipo, ruta in imagenes.items():
+            print(f"{tipo}: {ruta}")
+        return 0
+
+    if not all([SUPABASE_URL, SUPABASE_KEY, TELEGRAM_TOKEN]):
+        log("[desafios] faltan variables de entorno")
+        return 0
+
     estado = _envios_de_hoy(fecha)
     if estado is None:
         log("[desafios] sin estado verificable; NO se envía nada hoy para evitar duplicados")
@@ -492,12 +540,13 @@ def main() -> int:
 
     for tipo, ch, idx in pendientes:
         texto = formatear(tipo, ch, idx)
+        imagen = imagenes.get(tipo)
         log(f"[desafios] {tipo} [{idx}]: {ch.get('title')}")
 
         # 1. Canal (siempre, para revisión) — salvo que ya se haya enviado hoy
         if tipo in enviados_canal:
             log(f"[desafios] {tipo}: ya enviado hoy al canal, se omite")
-        elif TELEGRAM_CHAT_ID and enviar_telegram(TELEGRAM_CHAT_ID, texto):
+        elif TELEGRAM_CHAT_ID and enviar_telegram(TELEGRAM_CHAT_ID, texto, imagen):
             log("[desafios] enviado al canal ✅")
             enviados_canal.append(tipo)
             _guardar_envio(fecha, enviados_canal, enviados_priv)
@@ -511,7 +560,7 @@ def main() -> int:
         chats = suscriptores_de(tipo, fecha)
         ok = 0
         for chat in chats:
-            if enviar_telegram(chat, texto):
+            if enviar_telegram(chat, texto, imagen):
                 ok += 1
             else:
                 log(f"[desafios] FALLO suscriptor {chat}")
