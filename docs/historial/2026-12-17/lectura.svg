@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <!-- Fondo Blanco Devocional -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
+
+  <!-- AURA Y RAYOS CELESTIALES DE ADVIENTO (Zona Superior) -->
+  <g id="halo-adviento" stroke-linecap="round">
+    <!-- Resplandor circular sutil -->
+    <circle cx="540" cy="410" r="280" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="0.4" stroke-dasharray="6 14" />
+    <circle cx="540" cy="410" r="250" fill="none" stroke="#FF007F" stroke-width="2" stroke-opacity="0.3" />
+    <circle cx="540" cy="410" r="220" fill="none" stroke="#FFB300" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="2 10" />
+
+    <!-- Rayos de Esperanza -->
+    <path d="M 540 80 L 540 130" stroke="#FFB300" stroke-width="4" />
+    <path d="M 400 135 L 430 175" stroke="#00E5FF" stroke-width="3" />
+    <path d="M 680 135 L 650 175" stroke="#00E5FF" stroke-width="3" />
+    <path d="M 285 240 L 330 265" stroke="#0055FF" stroke-width="3" />
+    <path d="M 795 240 L 750 265" stroke="#0055FF" stroke-width="3" />
+    <path d="M 230 380 L 280 385" stroke="#FF007F" stroke-width="3" />
+    <path d="M 850 380 L 800 385" stroke="#FF007F" stroke-width="3" />
+  </g>
+
+  <!-- ESTRELLA GUÍA DE ADVIENTO (Luz de Judá) -->
+  <g id="estrella-adviento" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fulgor Exterior -->
+    <path d="M 540 100 L 549 140 L 590 148 L 549 156 L 540 196 L 531 156 L 490 148 L 531 140 Z" stroke="#FFB300" stroke-width="3" fill="#FFF8E1" fill-opacity="0.6" />
+    <!-- Radiación Cruzada -->
+    <path d="M 540 120 L 540 176 M 512 148 L 568 148" stroke="#E6007E" stroke-width="3" />
+    <!-- Núcleo Dorado brillante -->
+    <circle cx="540" cy="148" r="4.5" fill="#FFB300" stroke="#0055FF" stroke-width="1.5" />
+    <path d="M 522 130 L 558 166 M 558 130 L 522 166" stroke="#00E5FF" stroke-width="2" />
+  </g>
+
+  <!-- LEÓN DE JUDÁ: SÍMBOLO MESIÁNICO DE PAZ Y ADVIENTO -->
+  <g id="leon-lineas-neon" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Melena Exterior: Azul Eléctrico y Acentos Magenta -->
+    <!-- Capa Posterior Majestuosa -->
+    <path d="M 540 225 C 450 195 350 240 330 330 C 315 390 325 450 355 500 C 385 550 435 600 480 630" stroke="#0055FF" stroke-width="6" />
+    <path d="M 540 225 C 630 195 730 240 750 330 C 765 390 755 450 725 500 C 695 550 645 600 600 630" stroke="#0055FF" stroke-width="6" />
+
+    <!-- Mecánica de Melena: Capa Intermedia Cian Brillante -->
+    <path d="M 500 240 C 420 250 370 310 360 380 C 350 440 380 495 425 540 C 460 575 495 620 520 645" stroke="#00E5FF" stroke-width="4.5" />
+    <path d="M 580 240 C 660 250 710 310 720 380 C 730 440 700 495 655 540 C 620 575 585 620 560 645" stroke="#00E5FF" stroke-width="4.5" />
+
+    <!-- Mechones Elevados: Magenta Realeza -->
+    <path d="M 455 260 C 390 300 390 380 420 425 C 445 460 480 500 505 565" stroke="#FF007F" stroke-width="4" />
+    <path d="M 625 260 C 690 300 690 380 660 425 C 635 460 600 500 575 565" stroke="#FF007F" stroke-width="4" />
+
+    <path d="M 370 330 C 320 375 330 440 365 470" stroke="#00E5FF" stroke-width="3.5" />
+    <path d="M 710 330 C 760 375 750 440 715 470" stroke="#00E5FF" stroke-width="3.5" />
+
+    <path d="M 345 420 C 310 465 340 520 390 535" stroke="#FF007F" stroke-width="3" />
+    <path d="M 735 420 C 770 465 740 520 690 535" stroke="#FF007F" stroke-width="3" />
+
+    <!-- Acentos Dorados en la Melena (Alianza Eterna) -->
+    <path d="M 480 230 C 435 210 385 275 425 335" stroke="#FFB300" stroke-width="3.5" />
+    <path d="M 600 230 C 645 210 695 275 655 335" stroke="#FFB300" stroke-width="3.5" />
+    <path d="M 440 530 C 475 585 510 620 540 655" stroke="#FFB300" stroke-width="4" />
+    <path d="M 640 530 C 605 585 570 620 540 655" stroke="#FFB300" stroke-width="4" />
+
+    <!-- Orejas Nobles -->
+    <path d="M 440 285 C 420 250 380 270 390 315 C 398 345 425 350 440 340" stroke="#0055FF" stroke-width="4" />
+    <path d="M 410 280 C 400 285 400 305 415 315" stroke="#FF007F" stroke-width="2.5" />
+    
+    <path d="M 640 285 C 660 250 700 270 690 315 C 682 345 655 350 640 340" stroke="#0055FF" stroke-width="4" />
+    <path d="M 670 280 C 680 285 680 305 665 315" stroke="#FF007F" stroke-width="2.5" />
+
+    <!-- Estructura Facial: Paz, Serenidad y Mansedumbre -->
+    <!-- Frente y Cruz de Esperanza en la Frente -->
+    <path d="M 470 325 C 500 310 540 310 540 340 C 540 310 580 310 610 325" stroke="#0055FF" stroke-width="3.5" />
+    <path d="M 540 285 L 540 345" stroke="#FFB300" stroke-width="3.5" />
+    <path d="M 522 305 L 558 305" stroke="#FFB300" stroke-width="3.5" />
+
+    <!-- Cejas y Pómulos -->
+    <path d="M 465 385 C 485 365 520 375 530 405" stroke="#0055FF" stroke-width="4" />
+    <path d="M 615 385 C 595 365 560 375 550 405" stroke="#0055FF" stroke-width="4" />
+
+    <!-- Ojos: Mirada Serena y Esperanzadora (Cerrados en contemplación / vigilia) -->
+    <path d="M 472 412 C 488 425 510 422 522 408" stroke="#00E5FF" stroke-width="4.5" />
+    <path d="M 482 414 C 495 420 508 418 518 410" stroke="#FF007F" stroke-width="2" />
+    
+    <path d="M 608 412 C 592 425 570 422 558 408" stroke="#00E5FF" stroke-width="4.5" />
+    <path d="M 598 414 C 585 420 572 418 562 410" stroke="#FF007F" stroke-width="2" />
+
+    <!-- Tabique y Nariz Imperial -->
+    <path d="M 530 405 L 525 470 L 515 482 C 525 498 555 498 565 482 L 555 470 L 550 405" stroke="#0055FF" stroke-width="3.5" />
+    <path d="M 523 480 C 532 472 548 472 557 480" stroke="#00E5FF" stroke-width="3" />
+    <path d="M 540 482 L 540 522" stroke="#0055FF" stroke-width="3.5" />
+    <polygon points="530,480 550,480 540,494" fill="#FF007F" stroke="#FF007F" stroke-width="2" />
+
+    <!-- Hocico y Labios de Paz -->
+    <path d="M 540 522 C 522 522 495 512 480 535 C 470 550 485 570 515 562 C 532 558 540 540 540 522" stroke="#00E5FF" stroke-width="3.5" />
+    <path d="M 540 522 C 558 522 585 512 600 535 C 610 550 595 570 565 562 C 548 558 540 540 540 522" stroke="#00E5FF" stroke-width="3.5" />
+
+    <!-- Barba / Mentón Reverente -->
+    <path d="M 518 565 C 528 595 552 595 562 565" stroke="#FFB300" stroke-width="3.5" />
+    <path d="M 532 585 L 540 615 L 548 585" stroke="#0055FF" stroke-width="3" />
+
+    <!-- Puntos de Gracia / Bigotes Místicos -->
+    <circle cx="500" cy="535" r="2.5" fill="#0055FF" />
+    <circle cx="490" cy="543" r="2.5" fill="#FF007F" />
+    <circle cx="502" cy="550" r="2" fill="#00E5FF" />
+    
+    <circle cx="580" cy="535" r="2.5" fill="#0055FF" />
+    <circle cx="590" cy="543" r="2.5" fill="#FF007F" />
+    <circle cx="578" cy="550" r="2" fill="#00E5FF" />
+
+    <!-- Líneas Finas de Expresión y Serenidad -->
+    <path d="M 458 450 C 475 460 495 450 505 440" stroke="#0055FF" stroke-width="2" stroke-opacity="0.6" />
+    <path d="M 622 450 C 605 460 585 450 575 440" stroke="#0055FF" stroke-width="2" stroke-opacity="0.6" />
+  </g>
+
+  <!-- DESTELLOS DE LUZ: ADVIENTO (Sin saturar, flotando en el espacio sagrado) -->
+  <g id="destellos" fill="#FFB300">
+    <!-- Luces altas de vigilia -->
+    <path d="M 360 210 L 363 218 L 371 221 L 363 224 L 360 232 L 357 224 L 349 221 L 357 218 Z" />
+    <path d="M 720 210 L 723 218 L 731 221 L 723 224 L 720 232 L 717 224 L 709 221 L 717 218 Z" />
+    <!-- Luces laterales suaves -->
+    <circle cx="280" cy="320" r="3" fill="#00E5FF" />
+    <circle cx="800" cy="320" r="3" fill="#00E5FF" />
+    <circle cx="310" cy="480" r="3.5" fill="#FF007F" />
+    <circle cx="770" cy="480" r="3.5" fill="#FF007F" />
+    <circle cx="540" cy="670" r="3" fill="#FFB300" />
+  </g>
+</svg>

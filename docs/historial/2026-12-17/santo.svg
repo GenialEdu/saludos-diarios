@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brushes and Glow Filters -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="16" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo Blanco Puro (Clean White Background) -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
+
+  <!-- Margen decorativo minimalista exterior (sutil, respetando márgenes) -->
+  <rect x="70" y="70" width="940" height="1210" rx="16" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-opacity="0.25" />
+  <rect x="86" y="86" width="908" height="1178" rx="12" fill="none" stroke="#FF007F" stroke-width="1" stroke-opacity="0.15" />
+
+  <!-- GRUPO PRINCIPAL: ESCENA DE ADVIENTO (Esperanza / Luz en la oscuridad) -->
+  <!-- Posicionado estrictamente en la mitad superior para dejar libre la parte inferior -->
+  <g transform="translate(0, -60)">
+
+    <!-- Círculo de Adviento / Corona estilizada con líneas de neón -->
+    <!-- Anillo base azul eléctrico -->
+    <circle cx="540" cy="460" r="220" fill="none" stroke="#0044FF" stroke-width="2" stroke-dasharray="8 6" opacity="0.4" />
+    <circle cx="540" cy="460" r="200" fill="none" stroke="#00E5FF" stroke-width="3" filter="url(#neon-glow-cyan)" opacity="0.7" />
+
+    <!-- Rayos de Esperanza (Estrella del Amanecer / Luz que disipa las tinieblas) -->
+    <g stroke-linecap="round">
+      <!-- Rayos diagonales cian y magenta -->
+      <line x1="540" y1="260" x2="540" y2="160" stroke="#00E5FF" stroke-width="3" filter="url(#neon-glow-cyan)" />
+      <line x1="540" y1="660" x2="540" y2="760" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.5" />
+      
+      <line x1="340" y1="460" x2="240" y2="460" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)" />
+      <line x1="740" y1="460" x2="840" y2="460" stroke="#FF007F" stroke-width="3" filter="url(#neon-glow-magenta)" />
+
+      <!-- Rayos secundarios en ángulo -->
+      <line x1="398" y1="318" x2="328" y2="248" stroke="#00E5FF" stroke-width="2" filter="url(#neon-glow-cyan)" />
+      <line x1="682" y1="318" x2="752" y2="248" stroke="#FF007F" stroke-width="2" filter="url(#neon-glow-magenta)" />
+      <line x1="398" y1="602" x2="328" y2="672" stroke="#FF007F" stroke-width="2" stroke-opacity="0.7" />
+      <line x1="682" y1="602" x2="752" y2="672" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.7" />
+    </g>
+
+    <!-- Estrella Central de Adviento (Estrella de Belén / Cristo Luz) -->
+    <g transform="translate(540, 460)" filter="url(#gold-glow)">
+      <!-- Rombos cruzados de la estrella -->
+      <path d="M 0,-110 C 10,-40 40,-10 110,0 C 40,10 10,40 0,110 C -10,40 -40,10 -110,0 C -40,-10 -10,-40 0,-110 Z" 
+            fill="#FFD700" fill-opacity="0.15" stroke="#FFD700" stroke-width="3" />
+      <path d="M 0,-70 C 6,-25 25,-6 70,0 C 25,6 6,25 0,70 C -6,25 -25,6 -70,0 C -25,-6 -6,-25 0,-70 Z" 
+            fill="#FFFFFF" stroke="#FFD700" stroke-width="2" />
+      
+      <!-- Pequeño núcleo brillante -->
+      <circle cx="0" cy="0" r="8" fill="#FFFFFF" filter="url(#neon-glow-cyan)" />
+    </g>
+
+    <!-- Símbolo Litúrgico: El Ancla de la Esperanza (Hebreos 6,19) estilizada en Neón Azul y Magenta -->
+    <g transform="translate(540, 460)">
+      <!-- Anillo superior del ancla -->
+      <circle cx="0" cy="-65" r="18" fill="none" stroke="#00E5FF" stroke-width="4" filter="url(#neon-glow-cyan)" />
+      
+      <!-- Eje vertical principal -->
+      <line x1="0" y1="-47" x2="0" y2="85" stroke="#00E5FF" stroke-width="5" stroke-linecap="round" filter="url(#neon-glow-blue)" />
+      
+      <!-- Barra transversal (Cruz dentro del ancla) -->
+      <line x1="-35" y1="-20" x2="35" y2="-20" stroke="#FF007F" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-magenta)" />
+      
+      <!-- Brazos curvados de la base del ancla -->
+      <path d="M -65,50 C -65,95 -30,115 0,115 C 30,115 65,95 65,50" 
+            fill="none" stroke="#FF007F" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-magenta)" />
+      
+      <!-- Puntas de las flechas del ancla (detalles dorados de acento) -->
+      <path d="M -72,42 L -65,50 L -55,40" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 72,42 L 65,50 L 55,40" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Órbitas concéntricas sutiles de Adviento (Vigilia y Expectación) -->
+    <ellipse cx="540" cy="460" rx="300" ry="120" fill="none" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="4 12" opacity="0.4" transform="rotate(-15 540 460)" />
+    <ellipse cx="540" cy="460" rx="280" ry="100" fill="none" stroke="#FF007F" stroke-width="1.5" stroke-dasharray="12 8" opacity="0.3" transform="rotate(25 540 460)" />
+
+    <!-- Pequeños puntos de luz estelar flotantes (Acentos dorados y cian) -->
+    <g fill="#FFD700" filter="url(#gold-glow)">
+      <circle cx="340" cy="240" r="4" />
+      <circle cx="760" cy="280" r="3" />
+      <circle cx="280" cy="520" r="3.5" />
+      <circle cx="800" cy="480" r="4" />
+      <circle cx="420" cy="680" r="3" />
+      <circle cx="640" cy="660" r="3.5" />
+    </g>
+
+    <g fill="#00E5FF" filter="url(#neon-glow-cyan)">
+      <circle cx="450" cy="220" r="3" />
+      <circle cx="680" cy="200" r="2.5" />
+      <circle cx="240" cy="380" r="2.5" />
+      <circle cx="840" cy="580" r="3" />
+    </g>
+  </g>
+
+  <!-- Línea divisoria elegante y sutil que delimita la zona reservada para texto (Y = 750) -->
+  <line x1="140" y1="750" x2="940" y2="750" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="6 6" />
+
+  <!-- Acento de color específico solicitado ({color_hex} interpretado como un toque litúrgico sobrio, ej. Morado Adviento elegante #4A154B o Carmesí Profundo) -->
+  <circle cx="540" cy="750" r="4" fill="#6B21A8" />
+  <circle cx="520" cy="750" r="2" fill="#FFD700" />
+  <circle cx="560" cy="750" r="2" fill="#FFD700" />
+
+</svg>

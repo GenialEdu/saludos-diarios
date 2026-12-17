@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Nebulosas Neón -->
+    <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes -->
+    <linearGradient id="cyan-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ffff" />
+      <stop offset="100%" stop-color="#0055ff" />
+    </linearGradient>
+
+    <linearGradient id="magenta-cyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff00ff" />
+      <stop offset="100%" stop-color="#00ffff" />
+    </linearGradient>
+
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe600" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#997a15" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo Blanco Puro (Requerido) -->
+  <rect width="1080" height="1350" fill="#ffffff" />
+
+  <!-- MARCO GEOMÉTRICO SAGRADO (Respetando márgenes y zona inferior) -->
+  <g transform="translate(0, -50)">
+    <!-- Marco Exterior Fino -->
+    <rect x="80" y="120" width="920" height="920" rx="30" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.4" />
+    <rect x="95" y="135" width="890" height="890" rx="20" fill="none" stroke="#ff00ff" stroke-width="1" opacity="0.3" />
+
+    <!-- Cruz de Guía / Puntos Cardinales (Estilo Adviento: Preparación de Caminos) -->
+    <g stroke="#0055ff" stroke-width="1" opacity="0.3" stroke-dasharray="8 8">
+      <line x1="540" y1="120" x2="540" y2="1040" />
+      <line x1="80" y1="580" x2="1000" y2="580" />
+    </g>
+
+    <!-- ESCENA CENTRAL: LA ESTRELLA DE BELÉN Y EL CAMINO HISTÓRICO (Adviento) -->
+    <!-- Rayos del Camino (Perspectiva hacia el horizonte) -->
+    <g stroke="url(#cyan-blue)" stroke-width="2" opacity="0.6" filter="url(#neon-glow)">
+      <line x1="540" y1="580" x2="200" y2="900" />
+      <line x1="540" y1="580" x2="350" y2="900" />
+      <line x1="540" y1="580" x2="540" y2="900" />
+      <line x1="540" y1="580" x2="730" y2="900" />
+      <line x1="540" y1="580" x2="880" y2="900" />
+      <!-- Líneas horizontales de horizonte -->
+      <path d="M 300 750 Q 540 730 780 750" fill="none" />
+      <path d="M 200 830 Q 540 810 880 830" fill="none" />
+      <path d="M 120 900 Q 540 880 960 900" fill="none" />
+    </g>
+
+    <!-- Silueta del pesebre / Colinas de Judea (Historia y sencillez) -->
+    <path d="M 150 900 L 350 780 L 450 840 L 650 720 L 750 800 L 930 900 Z" fill="#ffffff" stroke="#0055ff" stroke-width="3" filter="url(#neon-glow)" />
+
+    <!-- Portal de Belén (Refugio Sencillo) -->
+    <path d="M 460 900 L 460 820 L 540 760 L 620 820 L 620 900" fill="none" stroke="#ff00ff" stroke-width="3" filter="url(#neon-glow)" />
+
+    <!-- LA ESTRELLA DE ADVIENTO (Símbolo Principal / Neón Brillante) -->
+    <g transform="translate(540, 320)" filter="url(#neon-glow)">
+      <!-- Halo Exterior -->
+      <circle cx="0" cy="0" r="100" fill="none" stroke="#00ffff" stroke-width="1" opacity="0.3" />
+      <circle cx="0" cy="0" r="140" fill="none" stroke="#ff00ff" stroke-width="1" opacity="0.2" />
+
+      <!-- Estrella de 8 puntas (Neón Magenta y Cian) -->
+      <g stroke="url(#magenta-cyan)" stroke-width="3" fill="none">
+        <!-- Puntas Principales -->
+        <path d="M 0 -120 L 0 120 M -120 0 L 120 0" />
+        <!-- Puntas Secundarias -->
+        <path d="M -70 -70 L 70 70 M -70 70 L 70 -70" />
+        
+        <!-- Geometría Interior Estrellada -->
+        <polygon points="0,-80 23,-23 80,0 23,23 0,80 -23,23 -80,0 -23,-23" fill="#ffffff" stroke="#00ffff" stroke-width="2" />
+      </g>
+
+      <!-- Núcleo Dorado (La Luz Histórica / Divinidad) -->
+      <circle cx="0" cy="0" r="15" fill="url(#gold-grad)" filter="url(#gold-glow)" />
+      <circle cx="0" cy="0" r="6" fill="#ffffff" />
+    </g>
+
+    <!-- Destellos de Luz Descendentes (Gracia y Esperanza) -->
+    <g stroke="url(#gold-grad)" stroke-width="2" stroke-linecap="round" filter="url(#gold-glow)">
+      <line x1="540" y1="480" x2="540" y2="700" stroke-dasharray="10 15" />
+      <line x1="490" y1="450" x2="450" y2="550" stroke-dasharray="5 10" />
+      <line x1="590" y1="450" x2="630" y2="550" stroke-dasharray="5 10" />
+    </g>
+
+    <!-- Elementos Decorativos de Adviento (Cuatro puntos cardinales / Velas estilizadas) -->
+    <g stroke="url(#cyan-blue)" stroke-width="2" fill="none" filter="url(#neon-glow)">
+      <!-- Top -->
+      <path d="M 540 140 L 540 180" />
+      <circle cx="540" cy="130" r="4" fill="#00ffff" />
+      
+      <!-- Left -->
+      <path d="M 100 580 L 140 580" />
+      <circle cx="90" cy="580" r="4" fill="#ff00ff" />
+      
+      <!-- Right -->
+      <path d="M 980 580 L 940 580" />
+      <circle cx="990" cy="580" r="4" fill="#ff00ff" />
+    </g>
+
+    <!-- Detalles Geométricos Esquinas (Inspiración Arquitectura Sacra e Historia) -->
+    <g stroke="#ff00ff" stroke-width="2" fill="none" opacity="0.7" filter="url(#neon-glow)">
+      <!-- Top-Left -->
+      <path d="M 110 180 L 110 110 L 180 110" />
+      <!-- Top-Right -->
+      <path d="M 970 180 L 970 110 L 900 110" />
+      <!-- Bottom-Left (Límite superior del área de texto) -->
+      <path d="M 110 980 L 110 1010 L 180 1010" />
+      <!-- Bottom-Right -->
+      <path d="M 970 980 L 970 1010 L 900 1010" />
+    </g>
+    
+    <!-- Detalle de color de acento solicitado ({color_hex}) integrado sutilmente -->
+    <circle cx="540" cy="580" r="350" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="2 12" opacity="0.5" filter="url(#gold-glow)" />
+  </g>
+</svg>
