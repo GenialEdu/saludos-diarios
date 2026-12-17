@@ -1,7 +1,7 @@
 {
  "inicio": "2026-12-13",
  "cadencia": 2,
- "actualizado": "2026-12-16T22:02:02+00:00",
+ "actualizado": "2026-12-17T18:49:23+00:00",
  "dudas": [
   {
    "fecha": "2026-12-13",
@@ -185,6 +185,18 @@
     "titulo": "¿Qué son las indulgencias? ¿Cuándo se pueden ganar y cómo?",
     "url": "https://apologeticacatolica.org/masalla/que-son-las-indulgencias-cuando-se-pueden-ganar-y-como/",
     "busqueda": "jubileo indulgencias"
+   }
+  },
+  {
+   "fecha": "2027-01-14",
+   "pregunta": "¿Qué diferencia hay entre el pecado mortal y el venial?",
+   "respuesta": "Hola, hermano, es una excelente pregunta que nos ayuda a entender mejor el amor y la misericordia de Dios. Piensa en el pecado venial como una mancha en la ropa blanca; es una falta leve que debilita nuestra amistad con el Señor pero no rompe por completo esa relación de gracia.\n\nEn cambio, el pecado mortal es como apagar la luz de un faro por decisión propia; se trata de una ofensa grave contra la ley de Dios, cometida con plena conciencia y total consentimiento. Cuando caemos en esto último, perdemos la vida divina en el alma, por lo que la Iglesia nos invita siempre a buscar el sacramento de la reconciliación para sanar y volver a empezar.",
+   "referencia": "CCC 1854-1864; 1 Jn 5, 16-17",
+   "tema": "pecado",
+   "fuente": {
+    "titulo": "Un diálogo entre amigos católicos y evangélicos sobre el pecado",
+    "url": "https://apologeticacatolica.org/masalla/conversando-con-amigos-evangelicos-sobre-el-pecado/",
+    "busqueda": "pecado mortal venial"
    }
   }
  ]
