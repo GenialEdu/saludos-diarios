@@ -6,8 +6,8 @@
 - 07:00 MX: avisa de las próximas celebraciones (precepto, devociones,
   penitencia) según `scripts/fiestas.json`; días de aviso configurables 0-7
   (0 = el día mismo). Cada línea indica si es misa obligatoria o no
-- Solo se envía entre 06:00 y 11:00 MX; fuera de ventana se omite (el cron
-  interno de GitHub a veces ejecuta de noche y una vez al día basta: guardia
+- Solo se envía entre 06:00 y 15:00 MX; fuera de ventana se omite (el cron
+  interno de GitHub a veces se retrasa horas y una vez al día basta: guardia
   `recordatorio_ultimo` en preferencias).
 
 Misa obligatoria en México («Normas CEM a luz del Nuevo CDC», canon 1246 §2):
@@ -32,7 +32,10 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 TZ_MX = ZoneInfo("America/Mexico_City")  # hora del centro de México
 CLAVE_ULTIMO = "recordatorio_ultimo"     # guardia anti-reenvío del día
-VENTANA = (6, 11)  # solo avisar en la mañana MX; una corrida nocturna se omite
+# Solo avisar de día en MX; una corrida nocturna se omite. El tope es 15:00
+# porque a veces GitHub retrasa el cron horas (el 17/12/2026 corrió 12:10 MX)
+# y el recordatorio sigue siendo útil mientras llegue el mismo día.
+VENTANA = (6, 15)
 ARCHIVO_FIESTAS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "fiestas.json")
 
