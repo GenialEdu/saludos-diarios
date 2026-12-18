@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Brillos y Resplandores Neón -->
+    <filter id="neon-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="22" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1" />
+      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo Blanco Puro (según requerimiento) -->
+  <rect width="1080" height="1350" fill="#FFFFFF" />
+
+  <!-- MARCO Y GUÍAS GEOMÉTRICAS SUTILES DE ADVIENTO -->
+  <g stroke="#00E5FF" stroke-width="1.5" fill="none" opacity="0.3">
+    <!-- Marco exterior respetando márgenes de 70px -->
+    <rect x="70" y="70" width="940" height="1210" rx="16" />
+    <!-- Esquinas ornamentales minimalistas -->
+    <path d="M 70 120 L 120 70 M 960 70 L 1010 120 M 70 1230 L 120 1280 M 960 1280 L 1010 1230" stroke-width="2" />
+  </g>
+
+  <!-- ZONA INFERIOR RESERVADA: Línea divisoria elegante y sutil para delimitar el espacio de texto -->
+  <line x1="140" y1="850" x2="940" y2="850" stroke="#00E5FF" stroke-width="1" opacity="0.2" />
+
+  <!-- ================================================================= -->
+  <!-- ESCENA CENTRAL (Área superior Y: 70 a 800) -->
+  <!-- Tema: Adviento / Esperanza / Corona de Adviento & Estrella de Belén -->
+  <!-- ================================================================= -->
+
+  <!-- 1. RAYOS DE ESPERANZA / LUZ DE ADVIENTO (Fondo superior) -->
+  <g stroke-width="2" opacity="0.4" filter="url(#neon-glow-cyan)">
+    <line x1="540" y1="320" x2="250" y2="150" stroke="#00E5FF" />
+    <line x1="540" y1="320" x2="830" y2="150" stroke="#00E5FF" />
+    <line x1="540" y1="320" x2="160" y2="300" stroke="#00E5FF" />
+    <line x1="540" y1="320" x2="920" y2="300" stroke="#00E5FF" />
+  </g>
+
+  <!-- 2. LA ESTRELLA DE ADVIENTO (Símbolo de la Luz que viene) -->
+  <g transform="translate(540, 240)">
+    <!-- Destello principal en cian -->
+    <path d="M 0 -70 Q 0 0 70 0 Q 0 0 0 70 Q 0 0 -70 0 Q 0 0 0 -70 Z" 
+          fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    <!-- Destello secundario en magenta para contraste neón -->
+    <path d="M 0 -45 Q 0 0 45 0 Q 0 0 0 45 Q 0 0 -45 0 Q 0 0 0 -45 Z" 
+          fill="#FF007F" filter="url(#neon-glow-magenta)" />
+    <!-- Núcleo dorado -->
+    <circle cx="0" cy="0" r="8" fill="#FFD700" filter="url(#gold-glow)" />
+    <circle cx="0" cy="0" r="4" fill="#FFFFFF" />
+  </g>
+
+  <!-- 3. LA CORONA DE ADVIENTO (Símbolo de espera vigilante y esperanza) -->
+  <!-- Anillo base de la corona (ramas de abeto estilizadas con líneas vectoriales) -->
+  <g transform="translate(540, 580)">
+    <!-- Órbita base de la corona -->
+    <ellipse cx="0" cy="80" rx="320" ry="110" fill="none" stroke="#00E5FF" stroke-width="3" opacity="0.4" filter="url(#neon-glow-blue)" />
+    <ellipse cx="0" cy="80" rx="280" ry="90" fill="none" stroke="#FF007F" stroke-width="2" opacity="0.3" filter="url(#neon-glow-magenta)" />
+    
+    <!-- Hojas / Brotes vectoriales geométricos alrededor de la corona -->
+    <g stroke="#00E5FF" stroke-width="2" fill="none" opacity="0.7">
+      <path d="M -280 80 L -310 60 M -280 80 L -310 100" />
+      <path d="M -220 130 L -240 160 M -220 130 L -250 140" />
+      <path d="M -130 165 L -140 200 M -130 165 L -160 185" />
+      <path d="M 0 175 L 0 215 M 0 175 L -25 200 M 0 175 L 25 200" stroke="#FFD700" />
+      <path d="M 130 165 L 140 200 M 130 165 L 160 185" />
+      <path d="M 220 130 L 240 160 M 220 130 L 250 140" />
+      <path d="M 280 80 L 310 60 M 280 80 L 310 100" />
+    </g>
+
+    <!-- 4. LAS CUATRO VELAS DE ADVIENTO -->
+    <!-- Vela 1 (Izquierda Extrema) -->
+    <g transform="translate(-210, 30)">
+      <rect x="-15" y="-30" width="30" height="90" rx="4" fill="none" stroke="#00E5FF" stroke-width="2.5" />
+      <line x1="0" y1="-30" x2="0" y2="-45" stroke="#FFD700" stroke-width="2" />
+      <ellipse cx="0" cy="-55" rx="8" ry="14" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    </g>
+
+    <!-- Vela 2 (Izquierda Centro) -->
+    <g transform="translate(-70, 75)">
+      <rect x="-15" y="-30" width="30" height="90" rx="4" fill="none" stroke="#00E5FF" stroke-width="2.5" />
+      <line x1="0" y1="-30" x2="0" y2="-45" stroke="#FFD700" stroke-width="2" />
+      <ellipse cx="0" cy="-55" rx="8" ry="14" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    </g>
+
+    <!-- Vela 3 (Derecha Centro - Velas de Gaudete / Magenta de Esperanza Alegre) -->
+    <g transform="translate(70, 75)">
+      <rect x="-15" y="-30" width="30" height="90" rx="4" fill="none" stroke="#FF007F" stroke-width="2.5" />
+      <line x1="0" y1="-30" x2="0" y2="-45" stroke="#FFD700" stroke-width="2" />
+      <ellipse cx="0" cy="-55" rx="8" ry="14" fill="#FF007F" filter="url(#neon-glow-magenta)" />
+    </g>
+
+    <!-- Vela 4 (Derecha Extrema) -->
+    <g transform="translate(210, 30)">
+      <rect x="-15" y="-30" width="30" height="90" rx="4" fill="none" stroke="#00E5FF" stroke-width="2.5" />
+      <line x1="0" y1="-30" x2="0" y2="-45" stroke="#FFD700" stroke-width="2" />
+      <ellipse cx="0" cy="-55" rx="8" ry="14" fill="#00E5FF" filter="url(#neon-glow-cyan)" />
+    </g>
+
+  </g>
+
+  <!-- 5. ELEMENTO CRUZ CENTRAL / ANCLA DE ESPERANZA -->
+  <!-- Una cruz geométrica sutil y flotante sobre la corona, uniendo el cielo (estrella) y la tierra (corona) -->
+  <g transform="translate(540, 410)" filter="url(#gold-glow)">
+    <line x1="0" y1="-35" x2="0" y2="35" stroke="#FFD700" stroke-width="3" stroke-linecap="round" />
+    <line x1="-20" y1="-15" x2="20" y2="-15" stroke="#FFD700" stroke-width="3" stroke-linecap="round" />
+    <!-- Pequeño brillo en el centro de la cruz -->
+    <circle cx="0" cy="-15" r="3" fill="#FFFFFF" />
+  </g>
+
+  <!-- Acento sutil requerido inspirado en {color_hex} (#2C3E50 / Azul profundo de contraste o acento cálido terracota #D35400) -->
+  <!-- Usaremos un toque sutil terracota/ámbar sagrado en pequeños puntos focales de la corona -->
+  <g fill="#D35400" opacity="0.8">
+    <circle cx="330" cy="655" r="4" />
+    <circle cx="750" cy="655" r="4" />
+    <circle cx="540" cy="780" r="5" />
+  </g>
+
+</svg>

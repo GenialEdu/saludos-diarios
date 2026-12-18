@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Neon Glow Filters -->
+    <filter id="neon-cyan" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feGaussianBlur stdDeviation="15" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-magenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feGaussianBlur stdDeviation="15" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neon-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feGaussianBlur stdDeviation="15" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect width="1080" height="1350" fill="#FFFFFF"/>
+
+  <!-- Subtle Inner Border / Safe Area Frame (Abstract Neon Accents) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-Left Corner Frame -->
+    <path d="M 90 150 L 90 90 L 150 90" stroke="#00F0FF" stroke-width="3" filter="url(#neon-cyan)" opacity="0.7"/>
+    <!-- Top-Right Corner Frame -->
+    <path d="M 990 150 L 990 90 L 930 90" stroke="#00F0FF" stroke-width="3" filter="url(#neon-cyan)" opacity="0.7"/>
+  </g>
+
+  <!-- CENTRAL COMPOSITION: ADVENT WELCOMING (Open Arms / Shelter / Star of Bethlehem) -->
+  <!-- Reserved upper area: Y from 90 to 675 (Top half dedicated to imagery) -->
+  <g transform="translate(540, 360)">
+
+    <!-- Advent Star / Guide Light (Top Center) -->
+    <g filter="url(#gold-glow)">
+      <path d="M 0 -140 L 12 -50 L 102 -38 L 25 -2 L 50 85 L 0 35 L -50 85 L -25 -2 L -102 -38 L -12 -50 Z" 
+            fill="none" stroke="#FFD700" stroke-width="3"/>
+      <!-- Star vertical rays -->
+      <line x1="0" y1="-190" x2="0" y2="-140" stroke="#FFD700" stroke-width="2"/>
+      <line x1="0" y1="35" x2="0" y2="70" stroke="#FFD700" stroke-width="2"/>
+      <!-- Star horizontal rays -->
+      <line x1="-140" y1="-44" x2="-102" y2="-38" stroke="#FFD700" stroke-width="2"/>
+      <line x1="140" y1="-44" x2="102" y2="-38" stroke="#FFD700" stroke-width="2"/>
+    </g>
+
+    <!-- Radiating Neon Advent Rays (Welcoming Light) -->
+    <g stroke-width="2" opacity="0.5" stroke-linecap="round">
+      <line x1="0" y1="-30" x2="-180" y2="120" stroke="#00F0FF" filter="url(#neon-blue)"/>
+      <line x1="0" y1="-30" x2="180" y2="120" stroke="#FF00FF" filter="url(#neon-magenta)"/>
+      <line x1="0" y1="-30" x2="-260" y2="240" stroke="#00F0FF" filter="url(#neon-blue)"/>
+      <line x1="0" y1="-30" x2="260" y2="240" stroke="#FF00FF" filter="url(#neon-magenta)"/>
+    </g>
+
+    <!-- Stylized Shelter / Mantle of Welcome (Curved Embracing Arches) -->
+    <g fill="none" stroke-linecap="round">
+      <!-- Outer Cyan Arch (Left Embrace) -->
+      <path d="M -50 180 C -180 180 -260 60 -260 -60 C -260 -180 -140 -220 0 -220" 
+            stroke="#00F0FF" stroke-width="5" filter="url(#neon-cyan)"/>
+      
+      <!-- Outer Magenta Arch (Right Embrace) -->
+      <path d="M 50 180 C 180 180 260 60 260 -60 C 260 -180 140 -220 0 -220" 
+            stroke="#FF00FF" stroke-width="5" filter="url(#neon-magenta)"/>
+
+      <!-- Inner Blue Protective Arch -->
+      <path d="M -30 140 C -120 140 -180 40 -180 -40 C -180 -120 -90 -160 0 -160 C 90 -160 180 -120 180 -40 C 180 40 120 140 30 140" 
+            stroke="#0085FF" stroke-width="3" filter="url(#neon-blue)" opacity="0.8"/>
+    </g>
+
+    <!-- Central Symbol of Hospitality: Open Heart / Chalice / Flame hybrid -->
+    <g transform="translate(0, -10)">
+      <!-- Golden Accent Ring / Halo -->
+      <circle cx="0" cy="-20" r="55" fill="none" stroke="#FFD700" stroke-width="2" filter="url(#gold-glow)" opacity="0.85"/>
+      
+      <!-- Neon Core: Open Sanctuary / Heart -->
+      <path d="M 0 70 C -60 20 -85 -30 -65 -75 C -50 -105 -15 -90 0 -55 C 15 -90 50 -105 65 -75 C 85 -30 60 20 0 70 Z" 
+            fill="none" stroke="#FF00FF" stroke-width="4" filter="url(#neon-magenta)"/>
+            
+      <!-- Inner Cyan Flame of Hope -->
+      <path d="M 0 40 C -25 5 -35 -20 -20 -45 C -10 -60 0 -70 0 -70 C 0 -70 10 -60 20 -45 C 35 -20 25 5 0 40 Z" 
+            fill="none" stroke="#00F0FF" stroke-width="3" filter="url(#neon-cyan)"/>
+    </g>
+
+    <!-- Ground / Threshold of Welcome (Horizontal Neon Base Lines) -->
+    <g stroke-linecap="round" filter="url(#neon-cyan)">
+      <line x1="-120" y1="210" x2="120" y2="210" stroke="#00F0FF" stroke-width="4"/>
+      <line x1="-200" y1="225" x2="200" y2="225" stroke="#FF00FF" stroke-width="2" filter="url(#neon-magenta)" opacity="0.7"/>
+      <line x1="-70" y1="195" x2="70" y2="195" stroke="#FFD700" stroke-width="2" filter="url(#gold-glow)"/>
+    </g>
+
+  </g>
+
+  <!-- Decorative Minimalist Floating Sparks / Stars (Maintaining clean whitespace) -->
+  <g stroke="#00F0FF" stroke-width="2" opacity="0.7" filter="url(#neon-cyan)">
+    <!-- Left floating cross -->
+    <line x1="180" y1="280" x2="180" y2="320"/>
+    <line x1="160" y1="300" x2="200" y2="300"/>
+  </g>
+
+  <g stroke="#FF00FF" stroke-width="2" opacity="0.7" filter="url(#neon-magenta)">
+    <!-- Right floating cross -->
+    <line x1="900" y1="280" x2="900" y2="320"/>
+    <line x1="880" y1="300" x2="920" y2="300"/>
+  </g>
+
+  <!-- Golden accent dots -->
+  <g fill="#FFD700" filter="url(#gold-glow)">
+    <circle cx="280" cy="180" r="3"/>
+    <circle cx="800" cy="180" r="3"/>
+    <circle cx="200" cy="520" r="2.5"/>
+    <circle cx="880" cy="520" r="2.5"/>
+  </g>
+
+  <!-- DIVIDER LINE SEPARATING ART FROM RESERVED TEXT AREA -->
+  <!-- Y = 700 marks a clean boundary, leaving the lower 650px completely free for typography -->
+  <line x1="140" y1="700" x2="940" y2="700" stroke="#00F0FF" stroke-width="2" stroke-dasharray="12 12" filter="url(#neon-cyan)" opacity="0.4"/>
+  <circle cx="540" cy="700" r="4" fill="#FFD700" filter="url(#gold-glow)" opacity="0.8"/>
+
+</svg>
