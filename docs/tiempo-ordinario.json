@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-18T12:27:32+00:00",
+ "actualizado": "2026-12-18T17:49:17+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -657,6 +657,12 @@
    "titulo": "Cuaresma"
   },
   "2027-02-15": {
+   "tipo": "temporada",
+   "temporada": "cuaresma",
+   "pagina": "cuaresma.html",
+   "titulo": "Cuaresma"
+  },
+  "2027-02-16": {
    "tipo": "temporada",
    "temporada": "cuaresma",
    "pagina": "cuaresma.html",
