@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" style="background-color: #ffffff;">
+  <defs>
+    <!-- Filtros y Brillos Neón -->
+    <filter id="neon-blue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur stdDeviation="10" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur1" />
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neon-magenta" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur stdDeviation="12" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes -->
+    <linearGradient id="grad-cyan-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff" />
+      <stop offset="100%" stop-color="#0044ff" />
+    </linearGradient>
+
+    <linearGradient id="grad-magenta" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff007f" />
+      <stop offset="100%" stop-color="#ff7fe5" />
+    </linearGradient>
+  </defs>
+
+  <!-- MARCO DE CONTENCIÓN (Área segura de 70px mínimo, enfocada en mitad superior) -->
+  <g id="frame" stroke="#00f3ff" stroke-width="1.5" fill="none" opacity="0.3">
+    <rect x="70" y="70" width="940" height="1210" rx="20" />
+    <rect x="90" y="90" width="900" height="1170" rx="10" stroke-dasharray="8 8" />
+  </g>
+
+  <!-- ESCENA PRINCIPAL: Adviento y Alabanza (Mitad Superior, aprox Y: 100 a 700) -->
+  <g id="advent-praise-scene" transform="translate(0, 40)">
+    
+    <!-- Rayos de Luz / Alabanza (Cian/Azul) -->
+    <g stroke="url(#grad-cyan-blue)" stroke-width="2" opacity="0.6" filter="url(#neon-cyan)">
+      <line x1="540" y1="380" x2="540" y2="150" />
+      <line x1="540" y1="380" x2="420" y2="170" />
+      <line x1="540" y1="380" x2="660" y2="170" />
+      <line x1="540" y1="380" x2="310" y2="230" />
+      <line x1="540" y1="380" x2="770" y2="230" />
+      <line x1="540" y1="380" x2="230" y2="330" />
+      <line x1="540" y1="380" x2="850" y2="330" />
+    </g>
+
+    <!-- Corona de Adviento / Órbita de Espera (Magenta Neón) -->
+    <ellipse cx="540" cy="460" rx="280" ry="85" fill="none" stroke="#ff007f" stroke-width="3" filter="url(#neon-magenta)" opacity="0.8" />
+    <ellipse cx="540" cy="460" rx="280" ry="85" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.9" />
+
+    <!-- Estrellas de Adviento / Detalles Geométricos Superiores -->
+    <g fill="#ffdf00" filter="url(#gold-glow)">
+      <polygon points="540,110 546,128 564,134 546,140 540,158 534,140 516,134 534,128" />
+      <polygon points="350,180 354,190 364,194 354,198 350,208 346,198 336,194 346,190" opacity="0.8" />
+      <polygon points="730,180 734,190 744,194 734,198 730,208 726,198 716,194 726,190" opacity="0.8" />
+    </g>
+
+    <!-- Las 4 Velas de Adviento (Estilizadas con Neón Azul y Magenta) -->
+    <!-- Vela 1 -->
+    <g transform="translate(360, 420)">
+      <ellipse cx="0" cy="0" rx="15" ry="6" fill="#00f3ff" filter="url(#neon-cyan)" />
+      <rect x="-12" y="0" width="24" height="70" rx="4" fill="none" stroke="#00f3ff" stroke-width="2.5" filter="url(#neon-cyan)" />
+      <!-- Llama -->
+      <path d="M0,-35 C10,-20 10,-5 0,0 C-10,-5 -10,-20 0,-35 Z" fill="#ffdf00" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Vela 2 -->
+    <g transform="translate(450, 445)">
+      <ellipse cx="0" cy="0" rx="15" ry="6" fill="#00f3ff" filter="url(#neon-cyan)" />
+      <rect x="-12" y="0" width="24" height="70" rx="4" fill="none" stroke="#00f3ff" stroke-width="2.5" filter="url(#neon-cyan)" />
+      <!-- Llama -->
+      <path d="M0,-35 C10,-20 10,-5 0,0 C-10,-5 -10,-20 0,-35 Z" fill="#ffdf00" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Vela 3 (Gaudete / Rosa / Magenta) -->
+    <g transform="translate(630, 445)">
+      <ellipse cx="0" cy="0" rx="15" ry="6" fill="#ff007f" filter="url(#neon-magenta)" />
+      <rect x="-12" y="0" width="24" height="70" rx="4" fill="none" stroke="#ff007f" stroke-width="2.5" filter="url(#neon-magenta)" />
+      <!-- Llama -->
+      <path d="M0,-35 C10,-20 10,-5 0,0 C-10,-5 -10,-20 0,-35 Z" fill="#ffdf00" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Vela 4 -->
+    <g transform="translate(720, 420)">
+      <ellipse cx="0" cy="0" rx="15" ry="6" fill="#00f3ff" filter="url(#neon-cyan)" />
+      <rect x="-12" y="0" width="24" height="70" rx="4" fill="none" stroke="#00f3ff" stroke-width="2.5" filter="url(#neon-cyan)" />
+      <!-- Llama -->
+      <path d="M0,-35 C10,-20 10,-5 0,0 C-10,-5 -10,-20 0,-35 Z" fill="#ffdf00" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Símbolo Central de Alabanza: Cruz Estilizada y Abierta hacia el Cielo -->
+    <g transform="translate(540, 330)">
+      <!-- Aura de la Cruz -->
+      <circle cx="0" cy="0" r="70" fill="none" stroke="#0044ff" stroke-width="1.5" opacity="0.5" />
+      <circle cx="0" cy="0" r="90" fill="none" stroke="#00f3ff" stroke-width="1" stroke-dasharray="4 8" opacity="0.6" />
+
+      <!-- Cruz Neón Creada con Líneas Vectoriales -->
+      <path d="M 0,-90 L 0,90 M -45,-35 L 45,-35" fill="none" stroke="#00f3ff" stroke-width="5" stroke-linecap="round" filter="url(#neon-blue)" />
+      <path d="M 0,-90 L 0,90 M -45,-35 L 45,-35" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Detalles Dorados de Alabanza (Destellos) -->
+      <path d="M-15,-65 L15,-65 M0,-80 L0,-50" stroke="#ffdf00" stroke-width="2" filter="url(#gold-glow)" />
+    </g>
+
+    <!-- Ondas de Alabanza / Cantos (Arcos inferiores concéntricos) -->
+    <g fill="none" stroke-width="1.5" opacity="0.5">
+      <path d="M 440, 560 Q 540, 600 640, 560" stroke="#ff007f" filter="url(#neon-magenta)" />
+      <path d="M 400, 590 Q 540, 640 680, 590" stroke="#00f3ff" filter="url(#neon-cyan)" />
+      <path d="M 360, 620 Q 540, 680 720, 620" stroke="#ff007f" filter="url(#neon-magenta)" stroke-dasharray="6 6" />
+    </g>
+
+  </g>
+
+  <!-- ELEMENTO DE ACENTO {color_hex} (Sutil detalle en la base del área superior) -->
+  <g transform="translate(540, 680)">
+    <circle cx="0" cy="0" r="4" fill="#a370f7" />
+    <line x1="-40" y1="0" x2="-10" y2="0" stroke="#a370f7" stroke-width="1" opacity="0.7" />
+    <line x1="10" y1="0" x2="40" y2="0" stroke="#a370f7" stroke-width="1" opacity="0.7" />
+  </g>
+
+</svg>

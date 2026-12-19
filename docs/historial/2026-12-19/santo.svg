@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Background Gradient for subtle depth -->
+    <radialGradient id="bgGlow" cx="50%=" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+
+    <!-- Neon Glow Filters -->
+    <filter id="neonBlue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur1" />
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feGaussianBlur stdDeviation="16" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neonMagenta" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur1" />
+      <feGaussianBlur stdDeviation="8" result="blur2" />
+      <feGaussianBlur stdDeviation="15" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neonGold" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur1" />
+      <feGaussianBlur stdDeviation="6" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1350" fill="url(#bgGlow)" />
+
+  <!-- Subtle Advent Starfield / Grid in upper area -->
+  <g stroke="#00ffff" stroke-opacity="0.1" stroke-width="1">
+    <line x1="140" y1="100" x2="940" y2="100" />
+    <line x1="140" y1="200" x2="940" y2="200" />
+    <line x1="140" y1="300" x2="940" y2="300" />
+    <line x1="140" y1="400" x2="940" y2="400" />
+    <line x1="140" y1="500" x2="940" y2="500" />
+    <line x1="140" y1="600" x2="940" y2="600" />
+  </g>
+
+  <!-- Outer Decorative Border (Safe margins: min 70px, upper section focus) -->
+  <rect x="80" y="80" width="920" height="580" rx="20" fill="none" stroke="#00ffff" stroke-width="2" stroke-opacity="0.4" />
+  <rect x="90" y="90" width="900" height="560" rx="15" fill="none" stroke="#ff00ff" stroke-width="1" stroke-opacity="0.3" />
+
+  <!-- Corner Accents -->
+  <path d="M 80 130 L 80 90 L 120 90" fill="none" stroke="#ffd700" stroke-width="3" filter="url(#neonGold)" />
+  <path d="M 1000 130 L 1000 90 L 960 90" fill="none" stroke="#ffd700" stroke-width="3" filter="url(#neonGold)" />
+  <path d="M 80 610 L 80 650 L 120 650" fill="none" stroke="#ffd700" stroke-width="3" filter="url(#neonGold)" />
+  <path d="M 1000 610 L 1000 650 L 960 650" fill="none" stroke="#ffd700" stroke-width="3" filter="url(#neonGold)" />
+
+  <!-- CENTRAL ADVENT SYMBOLISM: The Advent Wreath & Coming Light (Esperanza) -->
+  <g transform="translate(540, 360)">
+    
+    <!-- Ambient Glow behind the central motif -->
+    <circle cx="0" cy="0" r="140" fill="#00ffff" opacity="0.05" filter="url(#neonBlue)" />
+    <circle cx="0" cy="0" r="80" fill="#ff00ff" opacity="0.05" filter="url(#neonMagenta)" />
+
+    <!-- Advent Wreath Ring (Circular Path of Eternity/Expectation) -->
+    <ellipse cx="0" cy="80" rx="220" ry="70" fill="none" stroke="#00ffff" stroke-width="3" stroke-dasharray="12 6" opacity="0.6" filter="url(#neonBlue)" />
+    <ellipse cx="0" cy="80" rx="200" ry="60" fill="none" stroke="#ff00ff" stroke-width="2" opacity="0.4" filter="url(#neonMagenta)" />
+
+    <!-- Stylized Pine branches / foliage nodes (Geometric neon representation) -->
+    <path d="M -180 80 L -210 60 M -160 90 L -180 60 M -130 110 L -140 75" fill="none" stroke="#00ffff" stroke-width="3" stroke-linecap="round" filter="url(#neonBlue)" />
+    <path d="M 180 80 L 210 60 M 160 90 L 180 60 M 130 110 L 140 75" fill="none" stroke="#00ffff" stroke-width="3" stroke-linecap="round" filter="url(#neonBlue)" />
+    <path d="M -60 135 L -70 100 M 0 145 L 0 105 M 60 135 L 70 100" fill="none" stroke="#00ffff" stroke-width="3" stroke-linecap="round" filter="url(#neonBlue)" />
+
+    <!-- Four Advent Candles -->
+    <!-- Candle 1 (Left Outer) -->
+    <g transform="translate(-130, 20)">
+      <rect x="-15" y="-30" width="30" height="70" rx="4" fill="none" stroke="#ff00ff" stroke-width="2" filter="url(#neonMagenta)" />
+      <path d="M 0 -30 Q -15 -60 0 -85 Q 15 -60 0 -30 Z" fill="#00ffff" opacity="0.8" filter="url(#neonBlue)" />
+      <path d="M 0 -30 Q -8 -45 0 -60 Q 8 -45 0 -30 Z" fill="#ffffff" filter="url(#neonBlue)" />
+    </g>
+
+    <!-- Candle 2 (Left Inner) -->
+    <g transform="translate(-45, -5)">
+      <rect x="-15" y="-30" width="30" height="70" rx="4" fill="none" stroke="#ff00ff" stroke-width="2" filter="url(#neonMagenta)" />
+      <path d="M 0 -30 Q -15 -60 0 -85 Q 15 -60 0 -30 Z" fill="#00ffff" opacity="0.9" filter="url(#neonBlue)" />
+      <path d="M 0 -30 Q -8 -45 0 -60 Q 8 -45 0 -30 Z" fill="#ffffff" filter="url(#neonBlue)" />
+    </g>
+
+    <!-- Candle 3 (Right Inner - Rose/Magenta tone) -->
+    <g transform="translate(45, -5)">
+      <rect x="-15" y="-30" width="30" height="70" rx="4" fill="none" stroke="#00ffff" stroke-width="2" filter="url(#neonBlue)" />
+      <path d="M 0 -30 Q -15 -60 0 -85 Q 15 -60 0 -30 Z" fill="#ff00ff" opacity="0.9" filter="url(#neonMagenta)" />
+      <path d="M 0 -30 Q -8 -45 0 -60 Q 8 -45 0 -30 Z" fill="#ffffff" filter="url(#neonMagenta)" />
+    </g>
+
+    <!-- Candle 4 (Right Outer) -->
+    <g transform="translate(130, 20)">
+      <rect x="-15" y="-30" width="30" height="70" rx="4" fill="none" stroke="#ff00ff" stroke-width="2" filter="url(#neonMagenta)" />
+      <path d="M 0 -30 Q -15 -60 0 -85 Q 15 -60 0 -30 Z" fill="#00ffff" opacity="0.8" filter="url(#neonBlue)" />
+      <path d="M 0 -30 Q -8 -45 0 -60 Q 8 -45 0 -30 Z" fill="#ffffff" filter="url(#neonBlue)" />
+    </g>
+
+    <!-- THE STAR OF BETHLEHEM (Suprema Light / Esperanza del Evangelio) -->
+    <g transform="translate(0, -180)">
+      <!-- Outer rays -->
+      <path d="M 0 -70 L 0 70 M -70 0 L 70 0" stroke="#ffd700" stroke-width="2" filter="url(#neonGold)" />
+      <path d="M -45 -45 L 45 45 M -45 45 L 45 -45" stroke="#00ffff" stroke-width="1.5" filter="url(#neonBlue)" />
+      
+      <!-- Diamond Star Core -->
+      <path d="M 0 -40 Q 0 0 40 0 Q 0 0 0 40 Q 0 0 -40 0 Q 0 0 0 -40 Z" fill="#ffd700" filter="url(#neonGold)" />
+      <path d="M 0 -15 Q 0 0 15 0 Q 0 0 0 15 Q 0 0 -15 0 Q 0 0 0 -15 Z" fill="#ffffff" />
+
+      <!-- Vertical descending light beam toward the wreath -->
+      <path d="M -4 40 L 4 40 L 15 170 L -15 170 Z" fill="url(#bgGlow)" opacity="0.3" />
+      <line x1="0" y1="40" x2="0" y2="180" stroke="#00ffff" stroke-width="2" stroke-dasharray="8 4" filter="url(#neonBlue)" />
+    </g>
+
+    <!-- Floating Faith / Hope Sparks (Ascending / Descending) -->
+    <g fill="#ffd700" filter="url(#neonGold)">
+      <circle cx="-100" cy="-90" r="3" />
+      <circle cx="110" cy="-100" r="2.5" />
+      <circle cx="-160" cy="-20" r="2" />
+      <circle cx="170" cy="-10" r="3" />
+      <circle cx="-70" cy="-220" r="2" />
+      <circle cx="80" cy="-230" r="3.5" />
+    </g>
+    <g fill="#ff00ff" filter="url(#neonMagenta)">
+      <circle cx="-130" cy="-140" r="2" />
+      <circle cx="140" cy="-150" r="2.5" />
+      <circle cx="0" cy="-270" r="3" />
+    </g>
+
+  </g>
+
+  <!-- Decorative Divider separating upper image area from reserved lower text area -->
+  <g transform="translate(540, 680)">
+    <line x1="-300" y1="0" x2="-50" y2="0" stroke="#00ffff" stroke-width="1" opacity="0.5" />
+    <line x1="50" y1="0" x2="300" y2="0" stroke="#00ffff" stroke-width="1" opacity="0.5" />
+    <!-- Center Cross / Anchor symbol for faith -->
+    <path d="M 0 -12 L 0 12 M -8 -4 L 8 -4" stroke="#ffd700" stroke-width="2" filter="url(#neonGold)" />
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#ff00ff" stroke-width="1.5" filter="url(#neonMagenta)" />
+  </g>
+
+</svg>
