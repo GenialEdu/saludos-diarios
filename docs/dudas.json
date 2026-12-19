@@ -1,7 +1,7 @@
 {
  "inicio": "2026-12-13",
  "cadencia": 2,
- "actualizado": "2026-12-18T18:38:42+00:00",
+ "actualizado": "2026-12-19T18:05:19+00:00",
  "dudas": [
   {
    "fecha": "2026-12-13",
@@ -197,6 +197,18 @@
     "titulo": "Un diálogo entre amigos católicos y evangélicos sobre el pecado",
     "url": "https://apologeticacatolica.org/masalla/conversando-con-amigos-evangelicos-sobre-el-pecado/",
     "busqueda": "pecado mortal venial"
+   }
+  },
+  {
+   "fecha": "2027-01-16",
+   "pregunta": "¿Es pecado grave faltar a la misa los domingos?",
+   "respuesta": "Hola, hermano, entiendo perfectamente tu inquietud porque hoy en día las ocupaciones y el cansancio semanal son muy fuertes, y a veces parece que descansar en casa es mejor opción. Sin embargo, cuando Jesús nos invita a celebrar la Eucaristía el domingo, no nos está imponiendo una carga pesada, sino regalándonos una cita de amor con Él para renovar nuestras fuerzas espirituales.\n\nPor eso, la Iglesia nos enseña que participar en la misa dominical es un mandamiento de amor que nos mantiene unidos a la comunidad y a la gracia de Dios. Faltar a ella de manera consciente y sin una causa justa, como enfermedad o cuidar a alguien, se considera una falta grave a ese compromiso de amor con el Señor.",
+   "referencia": "CCC 2180-2183; CIC c. 1247",
+   "tema": "preceptos",
+   "fuente": {
+    "titulo": "Sábado y Domingo en la Iglesia Primitiva",
+    "url": "https://apologeticacatolica.org/patristica/sabado-y-domingo-en-la-iglesia-primitiva/",
+    "busqueda": "preceptos de la iglesia domingo"
    }
   }
  ]
