@@ -1,11 +1,11 @@
 /* Service worker de JJ Genial Labs · Saludos diarios.
    Network-first: siempre intenta la red; solo usa caché si no hay conexión.
    Así nunca se muestran páginas viejas "congeladas". */
-const CACHE = 'saludos-diarios-v2';
+const CACHE = 'saludos-diarios-v3';
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return c.addAll(['./', './index.html', './estilos.css', './comun.js', './manifest.webmanifest']);
+    return c.addAll(['./', './index.html', './estilos.css', './comun.js', './compartir.js', './manifest.webmanifest']);
   }).then(function () { return self.skipWaiting(); }));
 });
 
