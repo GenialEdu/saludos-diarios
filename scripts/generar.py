@@ -72,7 +72,9 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 
 ANCHO = 1080
 ALTO = 1350
-BANDA_Y = 680  # el arte neón ocupa arriba; el texto (saludo…pie) abajo
+BANDA_Y = 680  # el arte ocupa arriba; el texto (saludo…pie) abajo
+ANCHO_PIN, ALTO_PIN = 1000, 1500   # variante Pinterest (2:3)
+BANDA_PIN = 700
 
 COLOR_TEMPORADA = {
     "adviento": "#6d4c9b",
@@ -438,22 +440,29 @@ def _color_temporada(temporada: str, color: str) -> str:
 
 def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
     prompt = (
-        "Crea una tarjeta devocional católica en SVG vectorial, inspirada en el Evangelio del día "
-        f"(tema: {motivo}, temporada litúrgica: {temporada or 'tiempo ordinario'}). "
-        "Representa su mensaje central mediante una escena o símbolo principal, con un tono "
-        "reverente, sereno y esperanzador.\n\n"
-        "Formato y composición: lienzo vertical de 1080 × 1350 px (proporción 4:5). "
-        "Usa fondo blanco, márgenes interiores de al menos 70 px (la mitad inferior queda RESERVADA "
-        "para texto que se agregará después: NO la ocupes) y una composición sencilla, equilibrada y "
-        "legible en la pantalla de un teléfono. Mantén los elementos importantes alejados de los bordes.\n\n"
-        "Estilo visual: líneas vectoriales tipo neón, nítidas y contrastantes, en azul eléctrico, "
-        "cian y magenta, con pequeños acentos dorados. Conserva suficiente espacio blanco y evita "
-        "fondos recargados, sombras excesivas o detalles demasiado finos.\n\n"
+        "Crea una tarjeta devocional católica en SVG vectorial con diseño PREDESEÑADO tipo "
+        f"manuscrito iluminado / vitral (tema: {motivo}, temporada litúrgica: {temporada or 'tiempo ordinario'}). "
+        "Estilo y composición: marco decorativo elegante con esquinas ornamentales doradas, viñetas "
+        "finas y un medallón o escena central pequeña (luz, estrella, candelabro, pan…) con los "
+        "colores litúrgicos de la temporada sobre fondo crema de papel antiguo.\n\n"
+        "Tono emocional: SOLEMNE, CÁLIDO, SERENO Y EN PAZ — reverente y esperanzador, como una "
+        "página de misal iluminado; luz suave, sin oscuridad dramática ni elementos agresivos.\n\n"
+        "Identidad católica: integra en un rincón discreto pero visible — un símbolo devocional "
+        "a escala MEDIANA (aproximadamente un 50% más grande de lo típicamente «miniatura», sin "
+        "llegar a dominar la escena): la Virgen María o un rosario, por ejemplo junto a la "
+        "ornamentación o reflejado en el medallón — con contornos y colores ligeramente más "
+        "contrastantes que el fondo para que se distinga con claridad, sin robar protagonismo "
+        "de la escena central.\n\n"
+        "Formato: lienzo vertical de 1080 × 1350 px (proporción 4:5). Márgenes interiores de al "
+        "menos 70 px; la MITAD INFERIOR queda RESERVADA para texto que se agregará después: NO la "
+        "ocupes (extiende el fondo y deja el marco continuar discreto por los bordes). Mantén los "
+        "elementos importantes alejados de los bordes y la composición legible en un teléfono.\n\n"
+        f"Usa un color de acento inspirado en {color_hex} solo como detalle, sin competir con la "
+        "paleta dorada.\n\n"
         "IMPORTANTE: NO incluyas texto, letras, palabras ni números en la imagen (el saludo, el "
-        "mensaje, la cita y el pie se agregan aparte). Usa un color de acento inspirado en {color_hex} "
-        "solo como detalle, sin competir con la paleta neón.\n\n"
-        "Devuelve únicamente el código SVG entre <svg>...</svg>, sin explicaciones, sin filtros ni "
-        "efectos que dificulten su visualización en teléfonos."
+        "mensaje, la cita y el pie se agregan aparte). Devuelve únicamente el código SVG entre "
+        "<svg>...</svg>, sin explicaciones, sin filtros ni efectos que dificulten su visualización "
+        "en teléfonos."
     )
     if not GEMINI_API_KEY:
         return None
@@ -508,7 +517,7 @@ def renderizar_svg(svg: str) -> Image.Image:
 
 # -------------------------------------------------------------- composición
 def _dibujar_centrado(draw, texto, font, y, fill, ancho_max, alto_max=None,
-                      interlineado=1.3):
+                      interlineado=1.3, ancho=ANCHO):
     """Escribe texto centrado con salto de línea y lo devuelve en `y` final.
 
     interlineado: factor sobre el tamaño de fuente (1.25–1.4 pide la guía).
@@ -532,17 +541,17 @@ def _dibujar_centrado(draw, texto, font, y, fill, ancho_max, alto_max=None,
         lineas = lineas[: max(1, int(alto_max // alto_linea))]
     for linea in lineas:
         w = draw.textlength(linea, font=font)
-        draw.text(((ANCHO - w) / 2, y), linea, font=font, fill=fill)
+        draw.text(((ancho - w) / 2, y), linea, font=font, fill=fill)
         y += alto_linea
     return y
 
 
-def _separador(draw, y: float) -> None:
-    """Línea fina y discreta con un pequeño acento neón al centro."""
-    largo, cx = 360, ANCHO / 2
+def _separador(draw, y: float, ancho: int = ANCHO) -> None:
+    """Línea fina y discreta con un pequeño acento dorado al centro."""
+    largo, cx = 360, ancho / 2
     draw.line([(cx - largo / 2, y), (cx + largo / 2, y)], fill=(228, 231, 235), width=2)
     seg, x = 26, cx - (3 * 26 + 2 * 5) / 2
-    for color in ((0, 191, 255), (255, 0, 200), (70, 90, 255)):  # cian, magenta, azul
+    for color in ((184, 134, 11), (212, 175, 55), (184, 134, 11)):  # dorados
         draw.line([(x, y), (x + seg, y)], fill=color, width=3)
         x += seg + 5
 
@@ -562,21 +571,32 @@ def _fuente_corazon(tam: int):
     return None
 
 
-def componer_imagen(img: Image.Image, datos: dict) -> Image.Image:
-    """Tarjeta devocional: arte neón arriba + texto con jerarquía definida.
+def componer_imagen(img: Image.Image, datos: dict, ancho: int = ANCHO,
+                    alto: int = ALTO, banda: int = BANDA_Y) -> Image.Image:
+    """Tarjeta devocional: arte ilustrado arriba + texto con jerarquía definida.
 
     Jerarquía (lienzo 1080×1350): saludo 54 seminegrita · mensaje 34 regular
     (25–40 palabras, interlineado 1.32) · cita 28 y fecha 26 · pie itálico 22.
+    ancho/alto/banda permiten la variante Pinterest (1000×1500) sin distorsión:
+    el arte se escala por ancho y se pega arriba, la banda blanca cubre el resto.
     """
-    if img.size != (ANCHO, ALTO):
-        img = img.resize((ANCHO, ALTO))
+    if img.size != (ancho, alto):
+        # Escala por ancho conservando proporción y ancla arriba; si sobra alto
+        # (lienzo más alto que el arte), el resto lo rellena la banda blanca.
+        nuevo_alto = round(img.height * ancho / img.width)
+        img = img.resize((ancho, nuevo_alto))
+        fondo = Image.new("RGB", (ancho, alto), "#ffffff")
+        fondo.paste(img, (0, 0))
+        img = fondo
+    else:
+        img = img.copy()  # no mutar el arte original (se reutiliza para el pin)
     img = img.convert("RGB")
     draw = ImageDraw.Draw(img)
-    draw.rectangle([0, BANDA_Y, ANCHO, ALTO], fill="#ffffff")
+    draw.rectangle([0, banda, ancho, alto], fill="#ffffff")
 
     margen = 70
-    ancho_max = ANCHO - 2 * margen
-    y = BANDA_Y + 46
+    ancho_max = ancho - 2 * margen
+    y = banda + 46
 
     font_saludo = ImageFont.truetype(str(FUENTE_SEMIBOLD), 54)
     font_mensaje = ImageFont.truetype(str(FUENTE), 34)
@@ -585,52 +605,54 @@ def componer_imagen(img: Image.Image, datos: dict) -> Image.Image:
     font_fecha = ImageFont.truetype(str(FUENTE), 26)
     font_pie = ImageFont.truetype(str(FUENTE_ITALIC), 22)
 
-    # 1) Título o saludo (52–60 px, seminegrita)
+    # 1) Título o saludo (52–60 px, seminegrita); 2 líneas si no cabe en una
     saludo = datos.get("saludo") or "Buenos días familia y amigos"
     y = _dibujar_centrado(draw, saludo, font_saludo, y, (31, 41, 55),
-                          ancho_max, alto_max=70, interlineado=1.15)
+                          ancho_max, alto_max=150, interlineado=1.15,
+                          ancho=ancho)
     y += 14
-    _separador(draw, y)
+    _separador(draw, y, ancho)
     y += 26
 
     # 2) Mensaje principal (32–38 px, 25–40 palabras, interlineado 1.25–1.4)
     mensaje = (datos.get("mensaje") or datos.get("frase") or "").strip()
     y = _dibujar_centrado(draw, mensaje, font_mensaje, y, (55, 65, 81),
-                          ancho_max, alto_max=226, interlineado=1.32)
+                          ancho_max, alto_max=226, interlineado=1.32, ancho=ancho)
     y += 16
-    _separador(draw, y)
+    _separador(draw, y, ancho)
     y += 24
 
     # 3) Cita bíblica (26–30 px) y referencia
     frase = (datos.get("frase") or "").strip()
     if frase:
         y = _dibujar_centrado(draw, f"«{frase}»", font_cita, y, (75, 85, 99),
-                              ancho_max, alto_max=76, interlineado=1.3)
+                              ancho_max, alto_max=76, interlineado=1.3, ancho=ancho)
     referencia = (datos.get("referencia") or "").strip()
     if referencia:
         y = _dibujar_centrado(draw, referencia, font_ref, y, (107, 114, 128),
-                              ancho_max, interlineado=1.25)
+                              ancho_max, interlineado=1.25, ancho=ancho)
     y += 8
 
     # 4) Fecha (26–30 px)
     y = _dibujar_centrado(draw, datos.get("fecha_larga", ""), font_fecha,
-                          y, (156, 163, 175), ancho_max, interlineado=1.2)
+                          y, (156, 163, 175), ancho_max, interlineado=1.2, ancho=ancho)
 
-    # 5) Pie en itálica (20–24 px); el ♥ se dibuja con fuente que sí lo tiene
-    pie_izq, pie_der = "Hecho con fe por ", " JJ Genial Labs · © 2026"
+    # 5) Pie en dos líneas: invitación al canal (♥ con fuente que sí lo tiene)
     font_corazon = _fuente_corazon(20)
-    w_izq = draw.textlength(pie_izq, font=font_pie)
-    w_cor = draw.textlength("♥", font=font_corazon) if font_corazon else 0.0
-    w_der = draw.textlength(pie_der, font=font_pie)
-    x = (ANCHO - (w_izq + w_cor + w_der)) / 2
-    y_pie = ALTO - 100
     relleno = (100, 110, 125)
-    draw.text((x, y_pie), pie_izq, font=font_pie, fill=relleno)
-    x += w_izq
-    if font_corazon:
-        draw.text((x, y_pie + 1), "♥", font=font_corazon, fill=relleno)
-        x += w_cor
-    draw.text((x, y_pie), pie_der, font=font_pie, fill=relleno)
+    y_pie = alto - 122
+    partes = ["Únete a mi canal católico ", "♥"]
+    w1 = sum(draw.textlength(t, font=(font_corazon if t == "♥" else font_pie))
+             for t in partes)
+    x = (ancho - w1) / 2
+    for t in partes:
+        f = font_corazon if t == "♥" else font_pie
+        draw.text((x, y_pie + (1 if t == "♥" else 0)), t, font=f, fill=relleno)
+        x += draw.textlength(t, font=f)
+    linea2 = "Un paso diario con Jesús · WhatsApp y Telegram"
+    w2 = draw.textlength(linea2, font=font_pie)
+    draw.text(((ancho - w2) / 2, y_pie + 30), linea2, font=font_pie,
+              fill=relleno)
     return img
 
 
@@ -755,6 +777,11 @@ def main() -> int:
         final.save(carpeta / f"{tipo}.png", optimize=True)
         final.save(carpeta / f"{tipo}.jpg", quality=82, optimize=True)
         (carpeta / f"{tipo}.svg").write_text(svg, encoding="utf-8")
+        if tipo == "evangelio":
+            # Variante Pinterest (1000×1500): segundo pin del día.
+            pin = componer_imagen(img, datos, ancho=ANCHO_PIN,
+                                  alto=ALTO_PIN, banda=BANDA_PIN)
+            pin.save(carpeta / f"{tipo}-pinterest.png", optimize=True)
 
         mensajes.append({
             "fecha": fecha,
