@@ -39,7 +39,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from desafios_imagen import generar_imagen, limpiar_imagenes
+from desafios_imagen import (ANCHO_PIN, ALTO_PIN, generar_imagen,
+                             limpiar_imagenes)
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
@@ -514,12 +515,22 @@ def main() -> int:
     imagenes: dict[str, Path] = {}
     for tipo, ch, _idx in pendientes:
         ruta = CARPETA_IMAGENES / fecha / f"{tipo}.png"
+        ruta_pin = CARPETA_IMAGENES / fecha / f"{tipo}-pinterest.png"
         try:
             imagenes[tipo] = generar_imagen(fecha, ch, ruta, tipo)
             log(f"[desafios] tarjeta {tipo}: {ruta}")
         except Exception as e:
             log(f"[desafios] no se pudo generar la imagen de {tipo}: {e}; "
                 "se enviará solo texto")
+        # Variante Pinterest (1000 × 1500): solo se sube al sitio para
+        # publicarla a mano/API; el envío a Telegram usa la de 4:5.
+        try:
+            generar_imagen(fecha, ch, ruta_pin, tipo,
+                           ancho=ANCHO_PIN, alto=ALTO_PIN)
+            log(f"[desafios] tarjeta pinterest {tipo}: {ruta_pin}")
+        except Exception as e:
+            log(f"[desafios] no se pudo generar la variante pinterest de "
+                f"{tipo}: {e}")
     limpiar_imagenes()
 
     if args.solo_imagen:

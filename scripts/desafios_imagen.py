@@ -34,7 +34,8 @@ ASSETS = BASE / "assets"
 EMOJIS = ASSETS / "emojis"
 DOCS = BASE / "docs"
 
-ANCHO, ALTO = 1080, 1350
+ANCHO, ALTO = 1080, 1350      # WhatsApp / Telegram / Instagram (4:5)
+ANCHO_PIN, ALTO_PIN = 1000, 1500  # Pinterest (2:3, formato nativo del feed)
 MARGEN = 50
 
 FUENTE = ASSETS / "fuente.ttf"
@@ -280,19 +281,25 @@ def _fuente_corazon(tam: int) -> ImageFont.FreeTypeFont | None:
 
 
 # ------------------------------------------------------------- composición
-def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "") -> Path:
-    """Dibuja la tarjeta y la guarda en PNG. Devuelve la ruta escrita."""
+def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "",
+                   ancho: int = ANCHO, alto: int = ALTO) -> Path:
+    """Dibuja la tarjeta y la guarda en PNG. Devuelve la ruta escrita.
+
+    `ancho`/`alto` por defecto son 1080 × 1350 (4:5, WA/TE/IG). La variante
+    Pinterest pasa 1000 × 1500 (2:3): el diseño se reajusta solo porque
+    todos los cálculos usan estos parámetros y los bucles de fuente.
+    """
     ruta.parent.mkdir(parents=True, exist_ok=True)
     p = paleta_para(fecha, tipo)
-    im = Image.new("RGB", (ANCHO, ALTO), p["lienzo"])
+    im = Image.new("RGB", (ancho, alto), p["lienzo"])
     d = ImageDraw.Draw(im)
 
     d.rounded_rectangle(
-        [MARGEN, MARGEN, ANCHO - MARGEN, ALTO - MARGEN],
+        [MARGEN, MARGEN, ancho - MARGEN, alto - MARGEN],
         radius=36, fill=p["tarjeta"], outline=p["borde"], width=2)
 
     x = MARGEN + 60
-    ancho_texto = ANCHO - 2 * x
+    ancho_texto = ancho - 2 * x
     y = MARGEN + 70
 
     f_fecha = ImageFont.truetype(str(FUENTE_SEMIBOLD), 36)
@@ -300,7 +307,7 @@ def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "") -> Path:
 
     icono = _emoji(str(ch.get("icon") or ""), 120)
     if icono:
-        im.paste(icono, (ANCHO - MARGEN - 175, y - 24), icono)
+        im.paste(icono, (ancho - MARGEN - 175, y - 24), icono)
 
     titulo = str(ch.get("title") or "Desafío del día").strip()
     y += 78
@@ -321,7 +328,7 @@ def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "") -> Path:
     mensaje = str(ch.get("explanation") or ch.get("original") or "").strip()
     referencia = str(ch.get("referencia") or "").strip()
 
-    pie_y = ALTO - MARGEN - 118
+    pie_y = alto - MARGEN - 118
     f_ref = ImageFont.truetype(str(FUENTE), 28)
     ref_lineas = (_lineas(d, f"Evangelio del día: {referencia}",
                           f_ref, ancho_texto) if referencia else [])
@@ -353,7 +360,7 @@ def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "") -> Path:
 
     # Invitación a registrar el avance en la checklist de la temporada.
     d.rounded_rectangle(
-        [x, cta_top, ANCHO - x, cta_top + cta_alto],
+        [x, cta_top, ancho - x, cta_top + cta_alto],
         radius=20, fill=p["propuesta"], outline=p["borde"], width=2)
 
     qr = imagen_qr(url, 156)
@@ -362,7 +369,7 @@ def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "") -> Path:
     im.paste(qr, (x + 24, cta_top + 24))
 
     tx = x + 208
-    ancho_txt = ANCHO - x - tx - 24
+    ancho_txt = ancho - x - tx - 24
     f_cta = ImageFont.truetype(str(FUENTE_BOLD), 32)
     while d.textlength(cta_titulo, font=f_cta) > ancho_txt and f_cta.size > 24:
         f_cta = ImageFont.truetype(str(FUENTE_BOLD), f_cta.size - 2)
@@ -376,7 +383,7 @@ def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "") -> Path:
     _escribir(d, lineas_url, tx, cta_top + 122, f_url,
               _alto_linea(f_url, 1.25), p["propuesta_texto"])
 
-    d.line([(x, pie_y), (ANCHO - x, pie_y)], fill=p["linea"], width=2)
+    d.line([(x, pie_y), (ancho - x, pie_y)], fill=p["linea"], width=2)
 
     pie_izq = "Hecho con fe por "
     pie_der = " JJ Genial Labs · © 2026"
@@ -385,7 +392,7 @@ def generar_imagen(fecha: str, ch: dict, ruta: Path, tipo: str = "") -> Path:
     ancho_pie = (d.textlength(pie_izq, font=f_pie)
                  + (d.textlength("♥", font=f_cor) if f_cor else 0)
                  + d.textlength(pie_der, font=f_pie))
-    xp = (ANCHO - ancho_pie) / 2
+    xp = (ancho - ancho_pie) / 2
     d.text((xp, pie_y + 26), pie_izq, font=f_pie, fill=p["pie"])
     xp += d.textlength(pie_izq, font=f_pie)
     if f_cor:
@@ -428,6 +435,8 @@ def main() -> int:
     parser.add_argument("--explicacion", default="")
     parser.add_argument("--referencia", default="")
     parser.add_argument("--salida", default="")
+    parser.add_argument("--pinterest", action="store_true",
+                        help="variante 1000 × 1500 (2:3) para Pinterest")
     args = parser.parse_args()
 
     ch = {
@@ -441,7 +450,11 @@ def main() -> int:
     }
     ruta = Path(args.salida) if args.salida else (
         DOCS / "desafios" / args.fecha / f"{args.tipo or 'desafio'}.png")
-    generar_imagen(args.fecha, ch, ruta, args.tipo)
+    if args.pinterest and not args.salida:
+        ruta = ruta.with_name(f"{ruta.stem}-pinterest.png")
+    generar_imagen(args.fecha, ch, ruta, args.tipo,
+                   ancho=ANCHO_PIN if args.pinterest else ANCHO,
+                   alto=ALTO_PIN if args.pinterest else ALTO)
     print(ruta)
     return 0
 
