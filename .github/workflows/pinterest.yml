@@ -1,0 +1,39 @@
+name: Pin diario Pinterest
+
+# 02:00 UTC = 20:00 MX: hora con más tráfico en Pinterest.
+# La tarjeta -pinterest.png la generó y publicó "Saludo diario" esa mañana.
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha YYYY-MM-DD (opcional; por defecto hoy)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Solo imprimir, sin publicar"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Publicar pin del día
+        env:
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_NAME: ${{ vars.PINTEREST_BOARD_NAME }}
+        run: |
+          python scripts/publicar_pinterest.py \
+            --fecha "${{ github.event.inputs.fecha }}" \
+            ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
