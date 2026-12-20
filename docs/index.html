@@ -1,126 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4a2c5a">
-<title>Saludo del día · JJ Genial Labs</title>
-<link rel="stylesheet" href="estilos.css">
-</head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#6b4a7d"/><stop offset="1" stop-color="#31203d"/>
-        </linearGradient></defs>
-        <rect width="64" height="64" rx="14" fill="url(#g1)"/>
-        <circle cx="32" cy="32" r="25" fill="none" stroke="#c9a227" stroke-width="2"/>
-        <path d="M28 13h8v15h15v8H36v15h-8V36H13v-8h15z" fill="#f0d98c"/>
-      </svg>
-      <div>
-        <h1>JJ Genial Labs</h1>
-        <p>SALUDOS DIARIOS DE FE</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#4a2c5a" />
+    <meta name="p:domain_verify" content="84e15d41075635355097d983a7b09a71" />
+    <title>Saludo del día · JJ Genial Labs</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#6b4a7d" />
+                <stop offset="1" stop-color="#31203d" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="url(#g1)" />
+            <circle
+              cx="32"
+              cy="32"
+              r="25"
+              fill="none"
+              stroke="#c9a227"
+              stroke-width="2"
+            />
+            <path d="M28 13h8v15h15v8H36v15h-8V36H13v-8h15z" fill="#f0d98c" />
+          </svg>
+          <div>
+            <h1>JJ Genial Labs</h1>
+            <p>SALUDOS DIARIOS DE FE</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="panel.html">📊 Panel</a>
+          <a class="activo" href="index.html">Saludo</a>
+          <a href="revisar.html">Revisar</a>
+          <a href="historial.html">Historial</a>
+          <a class="externo" href="https://catolicos.likesyou.org/"
+            >← Reflexiones</a
+          >
+        </nav>
       </div>
-    </div>
-    <nav class="nav">
-      <a href="panel.html">📊 Panel</a>
-      <a class="activo" href="index.html">Saludo</a>
-      <a href="revisar.html">Revisar</a>
-      <a href="historial.html">Historial</a>
-      <a class="externo" href="https://catolicos.likesyou.org/">← Reflexiones</a>
-    </nav>
-  </div>
-</header>
+    </header>
 
-<main class="envoltura">
-  <div class="titulo-pagina">
-    <div class="marca">Saludo del día</div>
-    <h2 id="titulo">Buenos días familia y amigos</h2>
-    <div class="sub" id="fecha"></div>
-  </div>
+    <main class="envoltura">
+      <div class="titulo-pagina">
+        <div class="marca">Saludo del día</div>
+        <h2 id="titulo">Buenos días familia y amigos</h2>
+        <div class="sub" id="fecha"></div>
+      </div>
 
-  <div id="cuerpo">
-    <div class="panel"><div class="vacio">Cargando el saludo del día…</div></div>
-  </div>
+      <div id="cuerpo">
+        <div class="panel">
+          <div class="vacio">Cargando el saludo del día…</div>
+        </div>
+      </div>
 
-  <section class="panel" id="panel-lecturas" hidden>
-    <div class="panel-cabecera">
-      <h3>📖 Lecturas del día</h3>
-      <button class="btn btn-ghost" data-accion="copiar-lectura">Copiar lectura</button>
-    </div>
-    <div class="panel-cuerpo">
-      <div class="tabs" data-tabs></div>
-      <div class="lectura-ref" data-ref></div>
-      <div class="lectura-texto" data-texto></div>
-    </div>
-  </section>
+      <section class="panel" id="panel-lecturas" hidden>
+        <div class="panel-cabecera">
+          <h3>📖 Lecturas del día</h3>
+          <button class="btn btn-ghost" data-accion="copiar-lectura">
+            Copiar lectura
+          </button>
+        </div>
+        <div class="panel-cuerpo">
+          <div class="tabs" data-tabs></div>
+          <div class="lectura-ref" data-ref></div>
+          <div class="lectura-texto" data-texto></div>
+        </div>
+      </section>
 
-  <p class="nota">
-    <a href="revisar.html">✏️ Revisar / elegir mensaje</a> ·
-    <a href="historial.html">Ver historial por fecha</a>
-  </p>
-</main>
+      <p class="nota">
+        <a href="revisar.html">✏️ Revisar / elegir mensaje</a> ·
+        <a href="historial.html">Ver historial por fecha</a>
+      </p>
+    </main>
 
-<footer class="site-footer">
-  <div>
-    <a href="revisar.html">Revisar</a><span class="sep">·</span>
-    <a href="historial.html">Historial</a><span class="sep">·</span>
-    <a href="adviento.html">🕯️ Adviento</a><span class="sep">·</span>
-    <a href="cuaresma.html">🌿 Cuaresma</a><span class="sep">·</span>
-    <a href="semanasanta.html">✝️ Semana Santa</a><span class="sep">·</span>
-    <a href="tiempo-ordinario.html">📅 Tiempo Ordinario</a><span class="sep">·</span>
-    <a href="dudas/">❓ Dudas de fe</a><span class="sep">·</span>
-    <a href="https://catolicos.likesyou.org/">Reflexiones de fe</a>
-  </div>
-  <div style="opacity:.75;margin-top:.3rem">Hecho con fe por ♥ JJ Genial Labs · © 2026</div>
-</footer>
+    <footer class="site-footer">
+      <div>
+        <a href="revisar.html">Revisar</a><span class="sep">·</span>
+        <a href="historial.html">Historial</a><span class="sep">·</span>
+        <a href="adviento.html">🕯️ Adviento</a><span class="sep">·</span>
+        <a href="cuaresma.html">🌿 Cuaresma</a><span class="sep">·</span>
+        <a href="semanasanta.html">✝️ Semana Santa</a><span class="sep">·</span>
+        <a href="tiempo-ordinario.html">📅 Tiempo Ordinario</a
+        ><span class="sep">·</span> <a href="dudas/">❓ Dudas de fe</a
+        ><span class="sep">·</span>
+        <a href="https://catolicos.likesyou.org/">Reflexiones de fe</a>
+      </div>
+      <div style="opacity: 0.75; margin-top: 0.3rem">
+        Hecho con fe por ♥ JJ Genial Labs · © 2026
+      </div>
+    </footer>
 
-<script src="comun.js"></script>
-<script>
-(function () {
-const { esc, textoMensaje, compartirWhatsApp, compartirAudio, montarLecturas, hoyISO } = window.JJ;
+    <script src="comun.js"></script>
+    <script>
+      (function () {
+        const {
+          esc,
+          textoMensaje,
+          compartirWhatsApp,
+          compartirAudio,
+          montarLecturas,
+          hoyISO,
+        } = window.JJ;
 
-async function cargar() {
-  try {
-    const r = await fetch('ultimo.json', { cache: 'no-store' });
-    const d = await r.json();
-    document.getElementById('fecha').textContent = d.fecha_larga || '';
+        async function cargar() {
+          try {
+            const r = await fetch("ultimo.json", { cache: "no-store" });
+            const d = await r.json();
+            document.getElementById("fecha").textContent = d.fecha_larga || "";
 
-    let mensajes = Array.isArray(d.mensajes) ? d.mensajes : null;
+            let mensajes = Array.isArray(d.mensajes) ? d.mensajes : null;
 
-    // Formato antiguo (una sola tarjeta).
-    if (!mensajes && (d.frase || d.saludo)) {
-      mensajes = [{
-        tipo: 'evangelio',
-        encabezado: d.saludo || 'Buenos y bendecidos días',
-        cuerpo: d.frase || '',
-        cierre: 'Bendecido día para todos',
-        referencia: d.referencia || '',
-        frase: d.frase || '',
-        imagen: d.imagen || '',
-        fuente: d.evangelio || '',
-        estado: 'borrador',
-      }];
-    }
-    if (!mensajes || !mensajes.length) throw new Error('sin mensajes');
+            // Formato antiguo (una sola tarjeta).
+            if (!mensajes && (d.frase || d.saludo)) {
+              mensajes = [
+                {
+                  tipo: "evangelio",
+                  encabezado: d.saludo || "Buenos y bendecidos días",
+                  cuerpo: d.frase || "",
+                  cierre: "Bendecido día para todos",
+                  referencia: d.referencia || "",
+                  frase: d.frase || "",
+                  imagen: d.imagen || "",
+                  fuente: d.evangelio || "",
+                  estado: "borrador",
+                },
+              ];
+            }
+            if (!mensajes || !mensajes.length) throw new Error("sin mensajes");
 
-    document.getElementById('titulo').textContent =
-      mensajes[0].encabezado || 'Buenos días familia y amigos';
+            document.getElementById("titulo").textContent =
+              mensajes[0].encabezado || "Buenos días familia y amigos";
 
-    const tarjetas = mensajes.map((m, i) => `
+            const tarjetas = mensajes
+              .map(
+                (m, i) => `
       <section class="panel" data-tipo="${esc(m.tipo)}">
         <div class="panel-cabecera">
           <h3>${esc(window.JJ.ETIQUETAS[m.tipo] || m.tipo)}</h3>
-          <span class="badge ${esc(m.estado || '')}">${esc(m.estado || 'borrador')}</span>
+          <span class="badge ${esc(m.estado || "")}">${esc(m.estado || "borrador")}</span>
         </div>
         <div class="panel-cuerpo">
-          <p class="frase-dia">${esc(m.frase || '')}</p>
-          <p class="ref-dia">📖 ${esc(m.referencia || '')}</p>
-          <p class="pensamiento">${esc(m.cuerpo || '')}</p>
-          <img src="${esc(m.imagen || m.jpg || '')}" alt="${esc(m.frase || '')}" loading="lazy">
+          <p class="frase-dia">${esc(m.frase || "")}</p>
+          <p class="ref-dia">📖 ${esc(m.referencia || "")}</p>
+          <p class="pensamiento">${esc(m.cuerpo || "")}</p>
+          <img src="${esc(m.imagen || m.jpg || "")}" alt="${esc(m.frase || "")}" loading="lazy">
           <div class="acciones" style="margin-top:.9rem">
             <button class="btn btn-primary" data-copiar="${i}">Copiar mensaje</button>
             <button class="btn" data-compartir="${i}">📱 Compartir a WhatsApp</button>
@@ -129,94 +159,114 @@ async function cargar() {
             <button class="btn" data-telegram="${i}">✈️ Telegram</button>
             <button class="btn" data-correo="${i}">✉️ Correo</button>
             <button class="btn" data-copiar-todo="${i}">📋 Copiar todo</button>
-            <a class="btn" href="${esc(m.imagen || m.jpg || '')}" download>Descargar imagen</a>
+            <a class="btn" href="${esc(m.imagen || m.jpg || "")}" download>Descargar imagen</a>
           </div>
         </div>
-      </section>`).join('');
+      </section>`,
+              )
+              .join("");
 
-    document.getElementById('cuerpo').innerHTML = tarjetas +
-      `<p class="cierre-dia">${esc(mensajes[0].cierre || 'Bendecido día para todos')} 💛</p>`;
+            document.getElementById("cuerpo").innerHTML =
+              tarjetas +
+              `<p class="cierre-dia">${esc(mensajes[0].cierre || "Bendecido día para todos")} 💛</p>`;
 
-    document.querySelectorAll('[data-copiar]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const m = mensajes[Number(btn.dataset.copiar)];
-        try {
-          await navigator.clipboard.writeText(textoMensaje(m));
-          btn.textContent = '¡Copiado!';
-        } catch (_) { btn.textContent = 'No se pudo copiar'; }
-        setTimeout(() => { btn.textContent = 'Copiar mensaje'; }, 2000);
-      });
-    });
+            document.querySelectorAll("[data-copiar]").forEach((btn) => {
+              btn.addEventListener("click", async () => {
+                const m = mensajes[Number(btn.dataset.copiar)];
+                try {
+                  await navigator.clipboard.writeText(textoMensaje(m));
+                  btn.textContent = "¡Copiado!";
+                } catch (_) {
+                  btn.textContent = "No se pudo copiar";
+                }
+                setTimeout(() => {
+                  btn.textContent = "Copiar mensaje";
+                }, 2000);
+              });
+            });
 
-    document.querySelectorAll('[data-compartir]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.compartir);
-        const m = mensajes[i];
-        compartirWhatsApp(
-          textoMensaje(m),
-          m.imagen || m.jpg || '',
-          `${d.fecha || 'saludo'}-${m.tipo}.jpg`
-        );
-      });
-    });
+            document.querySelectorAll("[data-compartir]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const i = Number(btn.dataset.compartir);
+                const m = mensajes[i];
+                compartirWhatsApp(
+                  textoMensaje(m),
+                  m.imagen || m.jpg || "",
+                  `${d.fecha || "saludo"}-${m.tipo}.jpg`,
+                );
+              });
+            });
 
-    document.querySelectorAll('[data-compartir-audio]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.compartirAudio);
-        const m = mensajes[i];
-        compartirAudio(
-          textoMensaje(m),
-          `historial/${d.fecha}/${m.tipo}.mp3`,
-          `${d.fecha}-${m.tipo}.mp3`
-        );
-      });
-    });
+            document
+              .querySelectorAll("[data-compartir-audio]")
+              .forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const i = Number(btn.dataset.compartirAudio);
+                  const m = mensajes[i];
+                  compartirAudio(
+                    textoMensaje(m),
+                    `historial/${d.fecha}/${m.tipo}.mp3`,
+                    `${d.fecha}-${m.tipo}.mp3`,
+                  );
+                });
+              });
 
-    document.querySelectorAll('[data-telegram]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.telegram);
-        const m = mensajes[i];
-        window.JJ.compartirTelegram(textoMensaje(m), m.imagen || m.jpg || '');
-      });
-    });
-    document.querySelectorAll('[data-correo]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.correo);
-        const m = mensajes[i];
-        window.JJ.compartirCorreo(textoMensaje(m),
-          'Saludo del día · ' + (d.fecha_larga || d.fecha || ''));
-      });
-    });
-    document.querySelectorAll('[data-copiar-todo]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const i = Number(btn.dataset.copiarTodo);
-        const ok = await window.JJ.copiarTodo(textoMensaje(mensajes[i]));
-        btn.textContent = ok ? '¡Copiado!' : 'No se pudo copiar';
-        setTimeout(() => { btn.textContent = '📋 Copiar todo'; }, 1800);
-      });
-    });
+            document.querySelectorAll("[data-telegram]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const i = Number(btn.dataset.telegram);
+                const m = mensajes[i];
+                window.JJ.compartirTelegram(
+                  textoMensaje(m),
+                  m.imagen || m.jpg || "",
+                );
+              });
+            });
+            document.querySelectorAll("[data-correo]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const i = Number(btn.dataset.correo);
+                const m = mensajes[i];
+                window.JJ.compartirCorreo(
+                  textoMensaje(m),
+                  "Saludo del día · " + (d.fecha_larga || d.fecha || ""),
+                );
+              });
+            });
+            document.querySelectorAll("[data-copiar-todo]").forEach((btn) => {
+              btn.addEventListener("click", async () => {
+                const i = Number(btn.dataset.copiarTodo);
+                const ok = await window.JJ.copiarTodo(
+                  textoMensaje(mensajes[i]),
+                );
+                btn.textContent = ok ? "¡Copiado!" : "No se pudo copiar";
+                setTimeout(() => {
+                  btn.textContent = "📋 Copiar todo";
+                }, 1800);
+              });
+            });
 
-    document.querySelectorAll('[data-audio]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.audio);
-        const m = mensajes[i];
-        const src = `historial/${d.fecha}/${m.tipo}.mp3`;
-        new Audio(src).play().catch(() => alert('Audio no disponible aún para este día.'));
-      });
-    });
+            document.querySelectorAll("[data-audio]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const i = Number(btn.dataset.audio);
+                const m = mensajes[i];
+                const src = `historial/${d.fecha}/${m.tipo}.mp3`;
+                new Audio(src)
+                  .play()
+                  .catch(() => alert("Audio no disponible aún para este día."));
+              });
+            });
 
-    const panel = document.getElementById('panel-lecturas');
-    panel.hidden = false;
-    montarLecturas(panel, mensajes);
-  } catch (err) {
-    document.getElementById('cuerpo').innerHTML =
-      '<div class="panel"><div class="vacio">Aún no hay saludo publicado.<br><br>' +
-      '<a href="historial.html">Ver historial</a></div></div>';
-    document.getElementById('titulo').textContent = 'Sin saludo';
-  }
-}
-cargar();
-})();
-</script>
-</body>
+            const panel = document.getElementById("panel-lecturas");
+            panel.hidden = false;
+            montarLecturas(panel, mensajes);
+          } catch (err) {
+            document.getElementById("cuerpo").innerHTML =
+              '<div class="panel"><div class="vacio">Aún no hay saludo publicado.<br><br>' +
+              '<a href="historial.html">Ver historial</a></div></div>';
+            document.getElementById("titulo").textContent = "Sin saludo";
+          }
+        }
+        cargar();
+      })();
+    </script>
+  </body>
 </html>
