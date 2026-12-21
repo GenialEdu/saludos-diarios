@@ -1,0 +1,72 @@
+{
+  "fecha": "2026-12-21",
+  "fecha_larga": "Lunes, 21 de diciembre de 2026",
+  "mensajes": [
+    {
+      "fecha": "2026-12-21",
+      "tipo": "lectura",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "Hoy la Escritura nos recuerda que Dios acompaña nuestro paso. Aplicémoslo hoy: en lo individual, con un acto de fe; en familia, compartiendo la palabra; en la sociedad, sirviendo con amor al prójimo.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Sofonías 3, 14-18",
+      "frase": "La palabra de hoy ilumina el camino que recorremos juntos",
+      "fuente": "Canta, hija de Sión, da gritos de júbilo, Israel, gózate y regocíjate de todo corazón, Jerusalén. El Señor ha levantado su sentencia contra ti, ha expulsado a todos tus enemigos. El Señor será el rey de Israel en medio de ti y ya no temerás ningún mal. Aquel día dirán a Jerusalén: \"No temas, Sión; que no desfallezcan tus manos. El Señor, tu Dios, tu poderoso salvador, está en medio de ti. Él se goza y se complace en ti; él te ama y se llenará de júbilo por tu causa, como en los días de fiesta\".",
+      "motivo": "esperanza",
+      "celebracion": "21 de diciembre",
+      "imagen": "historial/2026-12-21/lectura.png",
+      "jpg": "historial/2026-12-21/lectura.jpg",
+      "svg": "historial/2026-12-21/lectura.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "salmo",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "El salmo de hoy nos confía en la ternura de Dios. Vivámoslo hoy: en lo individual, confiando; en familia, orando juntos; en la sociedad, sembrando paz y justicia con obras concretas.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Salmo 32",
+      "frase": "El Señor es mi pastor y nada me falta hoy",
+      "fuente": "R. Demos gracias a Dios, al son del arpa. Demos gracias a Dios al son del arpa, que la lira acompañe nuestros cantos; cantemos en su honor nuevos cantares, al compás de instrumentos alabémoslo. R. Los proyectos de Dios duran por siempre; los planes de su amor, todos los siglos. Feliz la nación cuyo Dios es el Señor; dichoso el pueblo que escogió por suyo.. R. En el Señor está nuestra esperanza, pues él es nuestra ayuda y nuestro amparo; en el Señor se alegra el corazón y en él hemos confiado.. R.",
+      "motivo": "esperanza",
+      "celebracion": "21 de diciembre",
+      "imagen": "historial/2026-12-21/salmo.png",
+      "jpg": "historial/2026-12-21/salmo.jpg",
+      "svg": "historial/2026-12-21/salmo.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "evangelio",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "María se encaminó presurosa a llevar a Jesús a su prima Isabel. Hoy podemos imitar esta actitud visitando a un familiar solitario, escuchando con paciencia en casa y tendiendo puentes de paz en la sociedad. Permitamos que nuestra presencia sea siempre un cauce vivo de la alegría que Dios nos regala en este Adviento.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Lc 1,39-45",
+      "frase": "Apenas llegó tu saludo a mis oídos el niño saltó",
+      "fuente": "En aquellos días, María se encaminó presurosa a un pueblo de las montañas de Judea, y entrando en la casa de Zacarías, saludó a Isabel. En cuanto ésta oyó el saludo de María, la creatura saltó en su seno. Entonces Isabel quedó llena del Espíritu Santo, y levantando la voz, exclamó: \"¡Bendita tú entre las mujeres y bendito el fruto de tu vientre! ¿Quién soy yo, para que la madre de mi Señor venga a verme? Apenas llegó tu saludo a mis oídos, el niño saltó de gozo en mi seno. Dichosa tú, que has creído, porque se cumplirá cuanto te fue anunciado de parte del Señor\".",
+      "motivo": "alegría",
+      "celebracion": "21 de diciembre",
+      "imagen": "historial/2026-12-21/evangelio.png",
+      "jpg": "historial/2026-12-21/evangelio.jpg",
+      "svg": "historial/2026-12-21/evangelio.svg",
+      "estado": "borrador"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "santo",
+      "encabezado": "Alégrense en el Señor, familia y amigos",
+      "cuerpo": "Recordemos hoy que estamos llamados a seguir el ejemplo luminoso de los santos viviendo nuestra fe con obras concretas. En lo individual, renovemos nuestra entrega diaria; en familia, seamos testimonio vivo de caridad; y en la sociedad, intercedamos sin cansancio por los necesitados. Que este Adviento transforme nuestras acciones para construir un mundo más fraterno y esperanzador.",
+      "cierre": "La gracia de Dios y del Señor Jesucristo permanezca con su espíritu",
+      "referencia": "Mem 21 dic",
+      "frase": "Vivir la fe con obras e interceder por el mundo",
+      "fuente": "Memoria del día: 21 de diciembre. El católico es llamado a seguir el ejemplo de los santos, a vivir la fe con obras y a interceder por la Iglesia y por el mundo.",
+      "motivo": "testimonio",
+      "celebracion": "21 de diciembre",
+      "imagen": "historial/2026-12-21/santo.png",
+      "jpg": "historial/2026-12-21/santo.jpg",
+      "svg": "historial/2026-12-21/santo.svg",
+      "estado": "borrador"
+    }
+  ],
+  "temporada": "Adviento",
+  "color": "Morado"
+}
