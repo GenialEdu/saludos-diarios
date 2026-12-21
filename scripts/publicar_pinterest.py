@@ -33,7 +33,10 @@ import requests
 from desafios_diario import TIPOS_DESAFIO, desafios_hoy, hoy_mx
 from desafios_imagen import MESES, fecha_larga
 
-API = "https://api.pinterest.com/v5"
+# Base configurable: mientras la app esté en nivel Trial, Pinterest rechaza
+# crear pins en producción (HTTP 403) y exige el Sandbox (api-sandbox).
+API = os.environ.get("PINTEREST_API_BASE", "").rstrip("/") or \
+    "https://api.pinterest.com/v5"
 SITE = "https://genialedu.github.io/saludos-diarios"
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 TOKEN = os.environ.get("PINTEREST_ACCESS_TOKEN", "")
