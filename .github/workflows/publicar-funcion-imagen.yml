@@ -1,4 +1,4 @@
-# Copia el secret GITHUB_PAT a Supabase (para la Edge Function
+# Copia el secret PAT_REGENERAR a Supabase (para la Edge Function
 # regenerar-imagen) y despliega esa función. Ejecutar tras crear el PAT.
 name: Publicar función regenerar-imagen
 
@@ -16,10 +16,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 20
-      - name: Copiar GITHUB_PAT a Supabase
+      - name: Copiar PAT_REGENERAR a Supabase
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          GITHUB_PAT: ${{ secrets.GITHUB_PAT }}
+          GITHUB_PAT: ${{ secrets.PAT_REGENERAR }}
         run: |
           if [ -n "$GITHUB_PAT" ]; then
             npx supabase@3.5.0 secrets set \
@@ -27,8 +27,8 @@ jobs:
               --yes \
               "GITHUB_PAT=${GITHUB_PAT}"
           else
-            echo "El secret GITHUB_PAT no existe en el repo; créalo primero:"
-            echo "  gh secret set GITHUB_PAT < ruta-del-token"
+            echo "El secret PAT_REGENERAR no existe en el repo; créalo primero:"
+            echo "  gh secret set PAT_REGENERAR < ruta-del-token"
             exit 1
           fi
       - name: Desplegar función regenerar-imagen
