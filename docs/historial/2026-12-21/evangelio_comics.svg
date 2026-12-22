@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Patrón de puntos tipo Halftone Pop Art -->
+    <pattern id="halftone" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="3" fill="#4d1f7c" opacity="0.12"/>
+    </pattern>
+    <pattern id="halftone-gold" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.5" fill="#e5a93b" opacity="0.18"/>
+    </pattern>
+
+    <!-- Gradientes suaves para profundidad estilo cómic clásico -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e7"/>
+      <stop offset="100%" stop-color="#fcecc4"/>
+    </linearGradient>
+
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8255b3"/>
+      <stop offset="100%" stop-color="#5a3885"/>
+    </linearGradient>
+
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffdf7e"/>
+      <stop offset="100%" stop-color="#e5a93b"/>
+    </linearGradient>
+
+    <!-- Sombra suave para recortes -->
+    <filter id="comicShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="#1a1a1a"/>
+    </filter>
+  </defs>
+
+  <!-- ========================================== -->
+  <!-- 1. FONDO GENERAL Y TRAMAS                    -->
+  <!-- ========================================== -->
+  <!-- Fondo color crema luminoso -->
+  <rect width="1080" height="1350" fill="url(#skyGrad)"/>
+  <rect width="1080" height="1350" fill="url(#halftone)"/>
+
+  <!-- Rayos de luz pop art de fondo (Estilo Amanecer de Adviento) -->
+  <g opacity="0.6">
+    <polygon points="540,400 900,50 1020,180" fill="#fae19b"/>
+    <polygon points="540,400 1020,300 1080,480" fill="#fae19b"/>
+    <polygon points="540,400 1080,620 1080,750" fill="#fae19b"/>
+    <polygon points="540,400 180,50 60,180" fill="#fae19b"/>
+    <polygon points="540,400 60,300 0,480" fill="#fae19b"/>
+    <polygon points="540,400 0,620 0,750" fill="#fae19b"/>
+  </g>
+  <rect width="1080" height="1350" fill="url(#halftone-gold)"/>
+
+  <!-- ========================================== -->
+  <!-- 2. MARCO EXTERIOR CÓMIC (Mitad superior)   -->
+  <!-- ========================================== -->
+  <!-- Margen seguro de 70px en laterales, extendido hasta ~900px vertical para dejar la mitad inferior libre -->
+  <rect x="70" y="70" width="940" height="850" rx="24" fill="#ffffff" stroke="#1a1a1a" stroke-width="8" filter="url(#comicShadow)"/>
+  
+  <!-- Contenido interno del panel con tono litúrgico morado Adviento -->
+  <rect x="88" y="88" width="904" height="814" rx="16" fill="#f4effa"/>
+
+  <!-- Elementos gráficos decorativos de fondo en el panel -->
+  <!-- Estrellas pop art decorativas -->
+  <g fill="#e5a93b" stroke="#1a1a1a" stroke-width="4">
+    <path d="M 150,160 L 162,190 L 195,195 L 170,215 L 178,248 L 150,230 L 122,248 L 130,215 L 105,195 L 138,190 Z"/>
+    <path d="M 910,200 L 918,220 L 940,223 L 924,236 L 929,258 L 910,247 L 891,258 L 896,236 L 880,223 L 902,220 Z"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 3. MEDALLÓN CENTRAL (Corona de Adviento)   -->
+  <!-- ========================================== -->
+  <!-- Resplandor del medallón -->
+  <circle cx="540" cy="460" r="230" fill="#ffffff" stroke="#1a1a1a" stroke-width="8" filter="url(#comicShadow)"/>
+  <circle cx="540" cy="460" r="215" fill="url(#purpleGrad)"/>
+
+  <!-- Patrón radial alegre dentro del medallón -->
+  <g opacity="0.3" stroke="#ffdf7e" stroke-width="6">
+    <line x1="540" y1="460" x2="540" y2="245"/>
+    <line x1="540" y1="460" x2="540" y2="675"/>
+    <line x1="540" y1="460" x2="325" y2="460"/>
+    <line x1="540" y1="460" x2="755" y2="460"/>
+    <line x1="540" y1="460" x2="388" y2="308"/>
+    <line x1="540" y1="460" x2="692" y2="612"/>
+    <line x1="540" y1="460" x2="692" y2="308"/>
+    <line x1="540" y1="460" x2="388" y2="612"/>
+  </g>
+
+  <!-- Corona de Adviento (Hojas verdes estilizadas estilo cómic) -->
+  <circle cx="540" cy="495" r="130" fill="none" stroke="#2d5a3f" stroke-width="42" stroke-linecap="round"/>
+  <circle cx="540" cy="495" r="130" fill="none" stroke="#1a1a1a" stroke-width="8" stroke-dasharray="25 15"/>
+
+  <!-- Las 4 Velas de Adviento (3 Moradas, 1 Rosa alegre, llamas dinámicas) -->
+  <!-- Vela 1 (Izquierda - Morada) -->
+  <rect x="430" y="420" width="30" height="85" fill="#8255b3" stroke="#1a1a1a" stroke-width="5" rx="4"/>
+  <path d="M 445,420 Q 425,390 445,365 Q 465,390 445,420" fill="#ffdf7e" stroke="#1a1a1a" stroke-width="4"/>
+  
+  <!-- Vela 2 (Centro-Izquierda - Morada) -->
+  <rect x="490" y="390" width="30" height="85" fill="#8255b3" stroke="#1a1a1a" stroke-width="5" rx="4"/>
+  <path d="M 505,390 Q 485,360 505,335 Q 525,360 505,390" fill="#ffdf7e" stroke="#1a1a1a" stroke-width="4"/>
+
+  <!-- Vela 3 (Centro-Derecha - Rosa Gaudete alegre) -->
+  <rect x="560" y="390" width="30" height="85" fill="#e883b2" stroke="#1a1a1a" stroke-width="5" rx="4"/>
+  <path d="M 575,390 Q 555,360 575,335 Q 595,360 575,390" fill="#ffdf7e" stroke="#1a1a1a" stroke-width="4"/>
+
+  <!-- Vela 4 (Derecha - Morada) -->
+  <rect x="620" y="420" width="30" height="85" fill="#8255b3" stroke="#1a1a1a" stroke-width="5" rx="4"/>
+  <path d="M 635,420 Q 615,390 635,365 Q 655,390 635,420" fill="#ffdf7e" stroke="#1a1a1a" stroke-width="4"/>
+
+  <!-- Estrella central radiante de Belén (Arriba del medallón) -->
+  <g transform="translate(540, 230)">
+    <path d="M 0,-45 L 12,-12 L 45,0 L 12,12 L 0,45 L -12,12 L -45,0 L -12,-12 Z" fill="url(#goldGrad)" stroke="#1a1a1a" stroke-width="5" filter="url(#comicShadow)"/>
+    <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 4. SÍMBOLO DEVOCIONAL SECUNDARIO (MEDIANO)  -->
+  <!-- Virgen María / Estilo Inmaculada Pop Art   -->
+  <!-- Ubicado en el rincón superior izquierdo    -->
+  <!-- ========================================== -->
+  <g transform="translate(140, 560)">
+    <!-- Base / Aura de la Virgen -->
+    <circle cx="0" cy="0" r="75" fill="#ffffff" stroke="#1a1a1a" stroke-width="6" filter="url(#comicShadow)"/>
+    <circle cx="0" cy="0" r="65" fill="#ffdf7e"/>
+    
+    <!-- Manto azul clásico de Nuestra Señora -->
+    <path d="M -45,50 Q -55,-10 0,-45 Q 55,-10 45,50 Q 25,60 0,55 Q -25,60 -45,50 Z" fill="#3b6cb5" stroke="#1a1a1a" stroke-width="5"/>
+    
+    <!-- Vestido interior y Rostro sereno -->
+    <path d="M -25,50 Q -30,10 0,-15 Q 30,10 25,50 Z" fill="#f4effa" stroke="#1a1a1a" stroke-width="4"/>
+    <circle cx="0" cy="-22" r="18" fill="#ffdfbb" stroke="#1a1a1a" stroke-width="4"/>
+    
+    <!-- Corona o Aureola de Estrellas -->
+    <path d="M -30,-40 L -20,-50 M 0,-45 L 0,-58 M 30,-40 L 20,-50" stroke="#e5a93b" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Rosario entrelazado decorativo en la base -->
+    <path d="M -50,45 Q -25,75 0,70 Q 25,75 50,45" fill="none" stroke="#e5a93b" stroke-width="5"/>
+    <circle cx="0" cy="70" r="7" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 5. ELEMENTOS DECORATIVOS POP ART EXTRAS    -->
+  <!-- ========================================== -->
+  <!-- Pequeños estallidos de alegría y notas de color -->
+  <g stroke="#1a1a1a" stroke-width="4" fill="#e883b2">
+    <circle cx="910" cy="620" r="16"/>
+    <circle cx="170" cy="780" r="12" fill="#8255b3"/>
+  </g>
+  <g fill="#ffdf7e" stroke="#1a1a1a" stroke-width="4">
+    <path d="M 870,740 L 880,755 L 900,758 L 885,772 L 889,792 L 870,782 L 851,792 L 855,772 L 840,758 L 860,755 Z"/>
+  </g>
+
+  <!-- Líneas de movimiento / energía positiva al estilo cómic -->
+  <path d="M 120,350 Q 150,330 180,350" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 900,350 Q 870,330 840,350" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- ========================================== -->
+  <!-- 6. MARCO INFERIOR DISCRETO (Continuación)  -->
+  <!-- ========================================== -->
+  <!-- El marco exterior continúa sutilmente delimitando el área segura sin invadir el espacio reservado para texto -->
+  <line x1="70" y1="920" x2="1010" y2="920" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Patrón de puntos tipo Halftone Pop Art -->
+    <pattern id="halftone" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="3" fill="#6d4c9b" opacity="0.18" />
+    </pattern>
+    <pattern id="halftone-gold" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.5" fill="#e5c158" opacity="0.25" />
+    </pattern>
+
+    <!-- Gradientes suaves y vibrantes -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF5" />
+      <stop offset="50%" stop-color="#F4EEFF" />
+      <stop offset="100%" stop-color="#E8F4F8" />
+    </linearGradient>
+
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8a63b8" />
+      <stop offset="100%" stop-color="#5a3885" />
+    </linearGradient>
+
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE885" />
+      <stop offset="50%" stop-color="#F3CA40" />
+      <stop offset="100%" stop-color="#C9971A" />
+    </linearGradient>
+
+    <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FF5722" />
+      <stop offset="50%" stop-color="#FFC107" />
+      <stop offset="100%" stop-color="#FFFF8D" />
+    </linearGradient>
+
+    <!-- Sombra suave tipo cómic -->
+    <filter id="comicShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="#1A1A1A" />
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Fondo General -->
+  <rect width="1080" height="1350" fill="url(#bgGrad)" />
+  <rect width="1080" height="1350" fill="url(#halftone)" />
+
+  <!-- Marco Exterior Cómic (Respetando el espacio inferior para texto) -->
+  <!-- El lienzo mide 1350 de alto. Reservamos mitad inferior (aprox y > 750) -->
+  <g filter="url(#comicShadow)">
+    <rect x="70" y="70" width="940" height="720" rx="24" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="10" />
+  </g>
+  <rect x="70" y="70" width="940" height="720" rx="24" fill="url(#halftone-gold)" clip-path="inset(0 0 0 0 round 24px)" />
+
+  <!-- Rayos de esperanza pop art (detrás del medallón central) -->
+  <g opacity="0.85">
+    <path d="M 540 380 L 300 150 L 360 130 Z" fill="#FFE885" stroke="#1A1A1A" stroke-width="5" />
+    <path d="M 540 380 L 780 150 L 720 130 Z" fill="#FFE885" stroke="#1A1A1A" stroke-width="5" />
+    <path d="M 540 380 L 220 300 L 220 360 Z" fill="#FFE885" stroke="#1A1A1A" stroke-width="5" />
+    <path d="M 540 380 L 860 300 L 860 360 Z" fill="#FFE885" stroke="#1A1A1A" stroke-width="5" />
+    <path d="M 540 380 L 300 610 L 360 630 Z" fill="#FFE885" stroke="#1A1A1A" stroke-width="5" />
+    <path d="M 540 380 L 780 610 L 720 630 Z" fill="#FFE885" stroke="#1A1A1A" stroke-width="5" />
+  </g>
+
+  <!-- Medallón Central (Escena de Adviento: Corona, Velas y Estrella) -->
+  <g transform="translate(540, 400)" filter="url(#comicShadow)">
+    <!-- Base del medallón -->
+    <circle cx="0" cy="0" r="210" fill="url(#violetGrad)" stroke="#1A1A1A" stroke-width="10" />
+    <circle cx="0" cy="0" r="190" fill="#2E1C48" />
+    <circle cx="0" cy="0" r="190" fill="url(#halftone-gold)" />
+
+    <!-- Corona de Adviento (Hojas estilizadas) -->
+    <path d="M -130 40 C -130 130 130 130 130 40 C 130 -10 100 -40 60 -40 C 30 -40 10 -20 0 -20 C -10 -20 -30 -40 -60 -40 C -100 -40 -130 -10 -130 40 Z" fill="#2E7D32" stroke="#1A1A1A" stroke-width="6" />
+    <!-- Lazos rojos en la corona -->
+    <path d="M -20 70 Q 0 90 20 70 Q 40 110 0 120 Q -40 110 -20 70 Z" fill="#D32F2F" stroke="#1A1A1A" stroke-width="5" />
+
+    <!-- 4 Velas de Adviento (Litúrgicas: Violeta y Rosa) -->
+    <!-- Vela 1 (Violeta) -->
+    <rect x="-95" y="-10" width="30" height="90" rx="4" fill="#8a63b8" stroke="#1A1A1A" stroke-width="5" />
+    <!-- Vela 2 (Violeta) -->
+    <rect x="-45" y="-30" width="30" height="110" rx="4" fill="#8a63b8" stroke="#1A1A1A" stroke-width="5" />
+    <!-- Vela 3 (Rosa - Alegría Gaudete) -->
+    <rect x="15" y="-30" width="30" height="110" rx="4" fill="#F48FB1" stroke="#1A1A1A" stroke-width="5" />
+    <!-- Vela 4 (Violeta) -->
+    <rect x="65" y="-10" width="30" height="90" rx="4" fill="#8a63b8" stroke="#1A1A1A" stroke-width="5" />
+
+    <!-- Llamas Dinámicas y Alegres -->
+    <g filter="url(#softGlow)">
+      <path d="M -80 -10 C -80 -40 -95 -50 -80 -70 C -65 -50 -80 -30 -80 -10 Z" fill="url(#flameGrad)" stroke="#1A1A1A" stroke-width="4" />
+      <path d="M -30 -60 C -30 -90 -45 -100 -30 -120 C -15 -100 -30 -80 -30 -60 Z" fill="url(#flameGrad)" stroke="#1A1A1A" stroke-width="4" />
+      <path d="M 30 -60 C 30 -90 15 -100 30 -120 C 45 -100 30 -80 30 -60 Z" fill="url(#flameGrad)" stroke="#1A1A1A" stroke-width="4" />
+      <path d="M 80 -10 C 80 -40 65 -50 80 -70 C 95 -50 80 -30 80 -10 Z" fill="url(#flameGrad)" stroke="#1A1A1A" stroke-width="4" />
+    </g>
+
+    <!-- Estrella Grande de Belén (Arriba del medallón, cruzando el borde) -->
+    <g transform="translate(0, -180)" filter="url(#comicShadow)">
+      <path d="M 0 -55 L 14 -14 L 55 0 L 14 14 L 0 55 L -14 14 L -55 0 L -14 -14 Z" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="6" />
+      <circle cx="0" cy="0" r="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" />
+    </g>
+  </g>
+
+  <!-- Elementos Pop Art de Apoyo (Estrellitas y destellos dinámicos) -->
+  <g stroke="#1A1A1A" stroke-width="4">
+    <!-- Estrella izq -->
+    <path d="M 150 200 L 158 220 L 180 228 L 158 236 L 150 256 L 142 236 L 120 228 L 142 220 Z" fill="url(#goldGrad)" filter="url(#comicShadow)" />
+    <!-- Estrella der -->
+    <path d="M 930 220 L 936 235 L 955 242 L 936 249 L 930 264 L 924 249 L 905 242 L 924 235 Z" fill="url(#goldGrad)" filter="url(#comicShadow)" />
+    <!-- Destello inferior izq -->
+    <circle cx="180" cy="620" r="16" fill="#F48FB1" filter="url(#comicShadow)" />
+    <path d="M 180 585 L 180 655 M 145 620 L 215 620" stroke="#1A1A1A" stroke-width="4" />
+    <!-- Destello inferior der -->
+    <circle cx="900" cy="600" r="20" fill="url(#goldGrad)" filter="url(#comicShadow)" />
+  </g>
+
+  <!-- SÍMBOLO DEVOCIONAL SECUNDARIO (ESCALA MEDIANA: ~50% más grande que miniatura) -->
+  <!-- Rosario estilizado y radiante en la esquina inferior izquierda del marco principal -->
+  <g transform="translate(130, 660)" filter="url(#comicShadow)">
+    <!-- Fondo circular suave para destacar el símbolo -->
+    <circle cx="0" cy="0" r="55" fill="#FFFDF5" stroke="#1A1A1A" stroke-width="6" />
+    <circle cx="0" cy="0" r="55" fill="url(#halftone)" />
+
+    <!-- Cuentas del Rosario en curva -->
+    <path d="M -30 -25 C -10 -40 20 -35 35 -15 C 45 0 35 30 15 40" fill="none" stroke="#6d4c9b" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Cuentas individuales (Avencas y Padrenuestros) -->
+    <circle cx="-25" cy="-28" r="6" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="3" />
+    <circle cx="-5" cy="-38" r="8" fill="#F48FB1" stroke="#1A1A1A" stroke-width="3" />
+    <circle cx="20" cy="-30" r="6" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="3" />
+    <circle cx="35" cy="-10" r="6" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="3" />
+    <circle cx="30" cy="15" r="8" fill="#F48FB1" stroke="#1A1A1A" stroke-width="3" />
+    <circle cx="15" cy="40" r="6" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="3" />
+
+    <!-- Crucifijo del rosario -->
+    <g transform="translate(-30, 15) scale(0.7)">
+      <rect x="-4" y="-15" width="8" height="36" rx="2" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="3" />
+      <rect x="-12" y="-5" width="24" height="8" rx="2" fill="url(#goldGrad)" stroke="#1A1A1A" stroke-width="3" />
+    </g>
+  </g>
+
+  <!-- SECTOR INFERIOR RESERVADO PARA TEXTO -->
+  <!-- Se extiende el fondo limpio y se dibuja un marco sutil inferior para guiar el diseño -->
+  <rect x="70" y="820" width="940" height="460" rx="24" fill="#FFFFFF" fill-opacity="0.6" stroke="#1A1A1A" stroke-width="4" stroke-dasharray="12 12" />
+</svg>

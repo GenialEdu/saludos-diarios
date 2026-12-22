@@ -476,16 +476,33 @@ def _color_temporada(temporada: str, color: str) -> str:
     return "#2e7d32"
 
 
-def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
+def _svg_gemini(motivo: str, temporada: str, color_hex: str,
+                estilo: str = "vitral") -> str | None:
+    if estilo == "comics":
+        apertura = (
+            "Crea una tarjeta devocional católica en SVG vectorial con diseño "
+            f"tipo CÓMIC / pop art americano (tema: {motivo}, temporada litúrgica: "
+            f"{temporada or 'tiempo ordinario'}). "
+            "Estilo y composición: viñeta principal con contornos negros marcados, colores "
+            "planos y vivos, tramas de puntos (halftone) sutiles y un medallón o escena "
+            "central pequeña (luz, estrella, candelabro, pan…) alegre y dinámica, con los "
+            "colores litúrgicos de la temporada sobre un fondo de color claro.\n\n"
+            "Tono emocional: ALEGRE Y SERENO — energía de cómic respetuoso y luminoso, "
+            "sin ironía ni agresividad; una devoción que invita a sonreír en paz.\n\n"
+        )
+    else:
+        apertura = (
+            "Crea una tarjeta devocional católica en SVG vectorial con diseño PREDESEÑADO tipo "
+            f"manuscrito iluminado / vitral (tema: {motivo}, temporada litúrgica: {temporada or 'tiempo ordinario'}). "
+            "Estilo y composición: marco decorativo elegante con esquinas ornamentales doradas, viñetas "
+            "finas y un medallón o escena central pequeña (luz, estrella, candelabro, pan…) con los "
+            "colores litúrgicos de la temporada sobre fondo crema de papel antiguo.\n\n"
+            "Tono emocional: SOLEMNE, CÁLIDO, SERENO Y EN PAZ — reverente y esperanzador, como una "
+            "página de misal iluminado; luz suave, sin oscuridad dramática ni elementos agresivos.\n\n"
+        )
     prompt = (
-        "Crea una tarjeta devocional católica en SVG vectorial con diseño PREDESEÑADO tipo "
-        f"manuscrito iluminado / vitral (tema: {motivo}, temporada litúrgica: {temporada or 'tiempo ordinario'}). "
-        "Estilo y composición: marco decorativo elegante con esquinas ornamentales doradas, viñetas "
-        "finas y un medallón o escena central pequeña (luz, estrella, candelabro, pan…) con los "
-        "colores litúrgicos de la temporada sobre fondo crema de papel antiguo.\n\n"
-        "Tono emocional: SOLEMNE, CÁLIDO, SERENO Y EN PAZ — reverente y esperanzador, como una "
-        "página de misal iluminado; luz suave, sin oscuridad dramática ni elementos agresivos.\n\n"
-        "Identidad católica: integra en un rincón discreto pero visible — un símbolo devocional "
+        apertura
+        + "Identidad católica: integra en un rincón discreto pero visible — un símbolo devocional "
         "a escala MEDIANA (aproximadamente un 50% más grande de lo típicamente «miniatura», sin "
         "llegar a dominar la escena): la Virgen María o un rosario, por ejemplo junto a la "
         "ornamentación o reflejado en el medallón — con contornos y colores ligeramente más "
@@ -540,8 +557,9 @@ def _svg_respaldario(color_hex: str) -> str:
 </svg>"""
 
 
-def generar_svg(motivo: str, temporada: str, color_hex: str) -> str:
-    svg = _svg_gemini(motivo, temporada, color_hex)
+def generar_svg(motivo: str, temporada: str, color_hex: str,
+                estilo: str = "vitral") -> str:
+    svg = _svg_gemini(motivo, temporada, color_hex, estilo)
     if svg:
         return svg
     log("[svg] usando plantilla de respaldo")
@@ -718,9 +736,12 @@ def limpiar_retencion() -> None:
         if edad > HISTORIA_DIAS_PNG:
             for t in TIPOS:
                 (carpeta / f"{t}.png").unlink(missing_ok=True)
+                (carpeta / f"{t}_comics.png").unlink(missing_ok=True)
         if edad > HISTORIA_DIAS_JPG:
             for t in TIPOS:
                 (carpeta / f"{t}.jpg").unlink(missing_ok=True)
+                (carpeta / f"{t}_comics.jpg").unlink(missing_ok=True)
+                (carpeta / f"{t}_comics.svg").unlink(missing_ok=True)
 
 
 def _actualizar_indices(fecha: str, fecha_larga: str, mensajes: list) -> None:
@@ -815,6 +836,21 @@ def main() -> int:
         final.save(carpeta / f"{tipo}.png", optimize=True)
         final.save(carpeta / f"{tipo}.jpg", quality=82, optimize=True)
         (carpeta / f"{tipo}.svg").write_text(svg, encoding="utf-8")
+
+        # Variante cómic: segunda opción que se elige al aprobar en revisar.html.
+        comics_ok = False
+        try:
+            svg_c = generar_svg(texto.get("motivo", "fe"),
+                                lecturas.get("temporada", ""), color_hex,
+                                estilo="comics")
+            final_c = componer_imagen(renderizar_svg(svg_c), datos)
+            final_c.save(carpeta / f"{tipo}_comics.png", optimize=True)
+            final_c.save(carpeta / f"{tipo}_comics.jpg", quality=82, optimize=True)
+            (carpeta / f"{tipo}_comics.svg").write_text(svg_c, encoding="utf-8")
+            comics_ok = True
+        except Exception as e:
+            log(f"[main] {tipo}: variante cómic falló ({e}); se omite")
+
         if tipo == "evangelio":
             # Variante Pinterest (1000×1500): segundo pin del día.
             pin = componer_imagen(img, datos, ancho=ANCHO_PIN,
@@ -829,12 +865,14 @@ def main() -> int:
             "cierre": CIERRE,
             "referencia": texto["referencia"],
             "frase": texto["frase"],
+            "tarjeta": datos["mensaje"],
             "fuente": lectura["texto"],
             "motivo": texto.get("motivo", ""),
             "celebracion": lecturas.get("celebracion", ""),
             "imagen": f"historial/{fecha}/{tipo}.png",
             "jpg": f"historial/{fecha}/{tipo}.jpg",
             "svg": f"historial/{fecha}/{tipo}.svg",
+            "comics": f"historial/{fecha}/{tipo}_comics.jpg" if comics_ok else "",
             "estado": "borrador",
         })
         log(f"[main] {tipo} listo ({_n_palabras(texto['cuerpo'])} palabras de cuerpo)")

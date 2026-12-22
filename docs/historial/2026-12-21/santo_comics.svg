@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Patrón de puntos tipo Halftone Pop Art -->
+    <pattern id="halftone" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="2.5" fill="#5b2d82" opacity="0.15" />
+    </pattern>
+    <pattern id="halftone-gold" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2" fill="#d4af37" opacity="0.25" />
+    </pattern>
+
+    <!-- Gradientes litúrgicos suaves y luminosos -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7" />
+      <stop offset="50%" stop-color="#f4ebff" />
+      <stop offset="100%" stop-color="#e8d7f5" />
+    </linearGradient>
+
+    <linearGradient id="adventPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#5b2d82" />
+    </linearGradient>
+
+    <linearGradient id="adventGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe600" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <linearGradient id="roseLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#db2777" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo General de la Tarjeta -->
+  <rect width="1080" height="1350" fill="url(#bgGrad)" />
+  <rect width="1080" height="1350" fill="url(#halftone)" />
+
+  <!-- Marco Estilo Cómic con Bordes Gruesos -->
+  <g id="comic-frame" stroke="#111111" stroke-width="8" stroke-linejoin="round">
+    <!-- Marco Exterior -->
+    <rect x="70" y="70" width="940" height="1210" fill="none" />
+    <!-- Línea decorativa interior de viñeta -->
+    <rect x="86" y="86" width="908" height="690" fill="#ffffff" />
+  </g>
+
+  <!-- Fondo de la Viñeta Superior con Tramas -->
+  <rect x="86" y="86" width="908" height="690" fill="url(#halftone-gold)" />
+
+  <!-- Rayos de Luz Pop Art (Estilo Amanecer de Adviento) -->
+  <g id="sunburst" opacity="0.85">
+    <path d="M 540 380 L 150 120 L 220 100 Z" fill="#fffbeb" />
+    <path d="M 540 380 L 320 90 L 400 86 Z" fill="#fffbeb" />
+    <path d="M 540 380 L 520 86 L 560 86 Z" fill="#fffbeb" />
+    <path d="M 540 380 L 760 90 L 680 86 Z" fill="#fffbeb" />
+    <path d="M 540 380 L 930 120 L 860 100 Z" fill="#fffbeb" />
+    <path d="M 540 380 L 970 280 L 950 210 Z" fill="#fffbeb" />
+    <path d="M 540 380 L 110 280 L 130 210 Z" fill="#fffbeb" />
+  </g>
+
+  <!-- Fondo decorativo interior de la viñeta -->
+  <circle cx="540" cy="380" r="240" fill="#fef08a" stroke="#111111" stroke-width="6" />
+  <circle cx="540" cy="380" r="240" fill="url(#halftone)" />
+
+  <!-- Medallón Central: Corona de Adviento y Estrella Dinámica -->
+  <g id="central-medallion">
+    <!-- Hojas de la Corona de Adviento (Verde alegre) -->
+    <path d="M 320 420 Q 380 540 540 560 Q 700 540 760 420 Q 700 320 540 320 Q 380 320 320 420 Z" fill="#15803d" stroke="#111111" stroke-width="6" stroke-linejoin="round" />
+    <path d="M 360 410 Q 420 500 540 515 Q 660 500 720 410 Q 660 350 540 350 Q 420 350 360 410 Z" fill="#fdfbf7" stroke="#111111" stroke-width="5" />
+
+    <!-- Candelabro / Velas de Adviento (3 moradas, 1 rosa) -->
+    <!-- Vela 1 (Morada) -->
+    <rect x="380" y="360" width="35" height="90" fill="url(#adventPurple)" stroke="#111111" stroke-width="4" rx="4" />
+    <ellipse cx="397.5" cy="360" rx="17.5" ry="6" fill="#a78bfa" stroke="#111111" stroke-width="4" />
+    <!-- Vela 2 (Morada) -->
+    <rect x="455" y="320" width="35" height="90" fill="url(#adventPurple)" stroke="#111111" stroke-width="4" rx="4" />
+    <ellipse cx="472.5" cy="320" rx="17.5" ry="6" fill="#a78bfa" stroke="#111111" stroke-width="4" />
+    <!-- Vela 3 (Rosa - Gaudete) -->
+    <rect x="590" y="320" width="35" height="90" fill="url(#roseLight)" stroke="#111111" stroke-width="4" rx="4" />
+    <ellipse cx="607.5" cy="320" rx="17.5" ry="6" fill="#fbcfe8" stroke="#111111" stroke-width="4" />
+    <!-- Vela 4 (Morada) -->
+    <rect x="665" y="360" width="35" height="90" fill="url(#adventPurple)" stroke="#111111" stroke-width="4" rx="4" />
+    <ellipse cx="682.5" cy="360" rx="17.5" ry="6" fill="#a78bfa" stroke="#111111" stroke-width="4" />
+
+    <!-- Llamas de las Velas (Estilo Cómic Dinámico) -->
+    <g stroke="#111111" stroke-width="4">
+      <path d="M 397.5 350 Q 380 320 397.5 295 Q 415 320 397.5 350 Z" fill="url(#adventGold)" />
+      <path d="M 472.5 310 Q 455 280 472.5 255 Q 490 280 472.5 310 Z" fill="url(#adventGold)" />
+      <path d="M 607.5 310 Q 590 280 607.5 255 Q 625 280 607.5 310 Z" fill="url(#adventGold)" />
+      <path d="M 682.5 350 Q 665 320 682.5 295 Q 700 320 682.5 350 Z" fill="url(#adventGold)" />
+    </g>
+
+    <!-- Gran Estrella de Belén Pop Art (Arriba al centro) -->
+    <g transform="translate(540, 160)">
+      <path d="M 0 -55 L 14 -14 L 55 0 L 14 14 L 0 55 L -14 14 L -55 0 L -14 -14 Z" fill="url(#adventGold)" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+      <circle cx="0" cy="0" r="10" fill="#ffffff" stroke="#111111" stroke-width="3" />
+    </g>
+  </g>
+
+  <!-- Elemento Devocional Católico (Mediano, aprox 50% más grande que miniatura tradicional) -->
+  <!-- Situado en la esquina inferior izquierda de la viñeta superior: Un Rosario estilizado con la Medalla de la Virgen -->
+  <g id="devotional-element" transform="translate(130, 610)">
+    <!-- Sombra de soporte -->
+    <circle cx="45" cy="45" r="42" fill="#e2e8f0" stroke="#111111" stroke-width="5" />
+    
+    <!-- Cuentas del Rosario en círculo -->
+    <circle cx="45" cy="15" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+    <circle cx="70" cy="25" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+    <circle cx="80" cy="50" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+    <circle cx="70" cy="75" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+    <circle cx="45" cy="85" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+    <circle cx="20" cy="75" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+    <circle cx="10" cy="50" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+    <circle cx="20" cy="25" r="7" fill="#f59e0b" stroke="#111111" stroke-width="3" />
+
+    <!-- Medalla Milagrosa / Silueta Mariana Central -->
+    <g transform="translate(45, 50)">
+      <rect x="-16" y="-20" width="32" height="40" rx="6" fill="#6d4c9b" stroke="#111111" stroke-width="3" />
+      <!-- Silueta estilizada de Nuestra Señora -->
+      <path d="M 0 -12 C -5 -12 -7 -8 -7 -3 C -7 5 -3 10 0 14 C 3 10 7 5 7 -3 C 7 -8 5 -12 0 -12 Z" fill="#ffffff" />
+      <path d="M -9 4 Q 0 8 9 4 L 8 16 Q 0 19 -8 16 Z" fill="#ffd700" />
+    </g>
+
+    <!-- Crucifijo inferior del Rosario -->
+    <path d="M 45 92 L 45 125 M 35 102 L 55 102" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <circle cx="45" cy="92" r="4" fill="#ffd700" stroke="#111111" stroke-width="3" />
+  </g>
+
+  <!-- Detalles de impacto Pop Art (Estrellas de energía sutiles) -->
+  <g id="pop-sparkles">
+    <!-- Estrella derecha -->
+    <path d="M 850 180 L 858 200 L 878 208 L 858 216 L 850 236 L 842 216 L 822 208 L 842 200 Z" fill="#6d4c9b" stroke="#111111" stroke-width="3" />
+    <!-- Destello inferior derecho -->
+    <path d="M 880 620 L 885 635 L 900 640 L 885 645 L 880 660 L 875 645 L 860 640 L 875 635 Z" fill="#ffd700" stroke="#111111" stroke-width="3" />
+  </g>
+
+  <!-- MITAD INFERIOR RESERVADA PARA TEXTO: Fondo continuo, limpio y con marco elegante -->
+  <rect x="86" y="790" width="908" height="474" fill="#fdfbf7" />
+  <!-- Pequeño detalle gráfico sutil en la zona inferior para mantener la armonía sin invadir el espacio de texto -->
+  <g opacity="0.3">
+    <line x1="150" y1="840" x2="930" y2="840" stroke="#6d4c9b" stroke-width="3" stroke-dasharray="12 12" />
+    <circle cx="540" cy="840" r="8" fill="#6d4c9b" stroke="#111111" stroke-width="2" />
+  </g>
+</svg>

@@ -100,7 +100,8 @@ def main() -> int:
     for msg in mensajes:
         tipo = msg.get("tipo", "")
         urls[tipo] = None
-        for nombre, ctype in ((f"{tipo}.jpg", "image/jpeg"), (f"{tipo}.svg", "image/svg+xml")):
+        for nombre, ctype in ((f"{tipo}.jpg", "image/jpeg"), (f"{tipo}.svg", "image/svg+xml"),
+                              (f"{tipo}_comics.jpg", "image/jpeg")):
             archivo = HIST / fecha / nombre
             if not archivo.exists():
                 continue

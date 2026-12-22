@@ -1,369 +1,570 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4a2c5a">
-<title>Revisar mensajes · JJ Genial Labs</title>
-<link rel="stylesheet" href="estilos.css">
-</head>
-<body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#6b4a7d"/><stop offset="1" stop-color="#31203d"/>
-        </linearGradient></defs>
-        <rect width="64" height="64" rx="14" fill="url(#g1)"/>
-        <circle cx="32" cy="32" r="25" fill="none" stroke="#c9a227" stroke-width="2"/>
-        <path d="M28 13h8v15h15v8H36v15h-8V36H13v-8h15z" fill="#f0d98c"/>
-      </svg>
-      <div>
-        <h1>JJ Genial Labs</h1>
-        <p>SALUDOS DIARIOS DE FE</p>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="panel.html">📊 Panel</a>
-      <a href="index.html">Saludo</a>
-      <a class="activo" href="revisar.html">Revisar</a>
-      <a href="historial.html">Historial</a>
-      <a class="externo" href="https://catolicos.likesyou.org/">← Reflexiones</a>
-    </nav>
-  </div>
-</header>
-
-<main class="envoltura ancho">
-  <div class="titulo-pagina">
-    <div class="marca">JJ Genial Labs</div>
-    <h2>Revisar y elegir mensajes</h2>
-    <div class="sub">Edita, aprueba y envía al canal de Telegram</div>
-  </div>
-
-  <!-- ===================== Barra de fecha ===================== -->
-  <section class="panel">
-    <div class="panel-cuerpo">
-      <div class="fila" style="align-items:flex-end">
-        <label class="campo" style="max-width:220px">
-          <span>Fecha</span>
-          <input type="date" id="fecha">
-        </label>
-        <div class="campo" style="flex:0 0 auto">
-          <span>&nbsp;</span>
-          <button class="btn btn-primary" id="cargar">Cargar mensajes</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#4a2c5a" />
+    <title>Revisar mensajes · JJ Genial Labs</title>
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#6b4a7d" />
+                <stop offset="1" stop-color="#31203d" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="url(#g1)" />
+            <circle
+              cx="32"
+              cy="32"
+              r="25"
+              fill="none"
+              stroke="#c9a227"
+              stroke-width="2"
+            />
+            <path d="M28 13h8v15h15v8H36v15h-8V36H13v-8h15z" fill="#f0d98c" />
+          </svg>
+          <div>
+            <h1>JJ Genial Labs</h1>
+            <p>SALUDOS DIARIOS DE FE</p>
+          </div>
         </div>
-        <div class="campo" style="flex:1 1 auto;min-width:200px">
-          <span>Estado</span>
-          <div id="estado-carga" style="font-size:.85rem;color:var(--suave)">Cargando…</div>
-        </div>
+        <nav class="nav">
+          <a href="panel.html">📊 Panel</a>
+          <a href="index.html">Saludo</a>
+          <a class="activo" href="revisar.html">Revisar</a>
+          <a href="historial.html">Historial</a>
+          <a class="externo" href="https://catolicos.likesyou.org/"
+            >← Reflexiones</a
+          >
+        </nav>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <div class="aviso" id="aviso"></div>
-
-  <!-- ===================== Oración especial ===================== -->
-  <section class="panel" id="panel-oracion">
-    <div class="panel-cabecera">
-      <h3>🙏 Oración especial</h3>
-      <span class="badge" id="or-badge">sin generar</span>
-    </div>
-    <div class="panel-cuerpo">
-      <div class="fila">
-        <label class="campo">
-          <span>Tipo de oración</span>
-          <select id="or-cat">
-            <option value="cumpleanos">🎂 Cumpleaños</option>
-            <option value="salud">🙏 Mejorar la salud</option>
-            <option value="difunto">🕯️ Difunto / consuelo</option>
-            <option value="onomastico">⛪ Onomástico (santo)</option>
-            <option value="boda">💍 Boda / aniversario</option>
-            <option value="bautizo">🕊️ Bautizo</option>
-            <option value="comunion">✝️ Primera comunión</option>
-            <option value="graduacion">🎓 Graduación</option>
-            <option value="trabajo">💼 Trabajo / empleo</option>
-            <option value="viaje">✈️ Viaje</option>
-            <option value="consuelo">💛 Consuelo / ánimo</option>
-            <option value="otro">✏️ Otro (escribir el motivo)</option>
-          </select>
-        </label>
-        <label class="campo">
-          <span>Motivo · persona · fecha</span>
-          <input id="or-motivo" placeholder="Ej.: cumpleaños de María, 15 años">
-        </label>
-        <label class="campo" style="max-width:190px">
-          <span>Tono</span>
-          <select id="or-tono">
-            <option value="cercano">Cercano (Recomendado)</option>
-            <option value="intimo">Íntimo</option>
-            <option value="solemne">Solemne</option>
-            <option value="juvenil">Juvenil</option>
-          </select>
-        </label>
+    <main class="envoltura ancho">
+      <div class="titulo-pagina">
+        <div class="marca">JJ Genial Labs</div>
+        <h2>Revisar y elegir mensajes</h2>
+        <div class="sub">Edita, aprueba y envía al canal de Telegram</div>
       </div>
 
-      <div class="acciones">
-        <button class="btn btn-primary" id="or-generar">✨ Generar con IA</button>
-        <button class="btn btn-ghost" id="or-nueva">Nueva oración</button>
-      </div>
-
-      <div id="or-resultado" hidden>
-        <hr class="divisor">
-        <div class="campo">
-          <span>Título</span>
-          <input id="or-titulo">
-        </div>
-        <div class="campo">
-          <span>Oración</span>
-          <textarea id="or-cuerpo"></textarea>
-        </div>
-        <div class="fila">
-          <div class="campo"><span>Referencia bíblica</span><input id="or-ref"></div>
-          <div class="campo"><span>Frase destacada</span><input id="or-frase"></div>
-        </div>
-        <div class="acciones">
-          <button class="btn btn-primary" id="or-guardar">Guardar cambios</button>
-          <button class="btn btn-ok" id="or-aprobar">Aprobar y elegir ✅</button>
-          <button class="btn" id="or-copiar">Copiar</button>
-          <button class="btn" id="or-copiar-todo">📋 Copiar todo</button>
-          <button class="btn" id="or-correo">✉️ Correo</button>
-          <button class="btn" id="or-enviar">📤 Enviar ahora</button>
-          <button class="btn btn-ghost" id="or-borrar">🗑️ Borrar de Telegram</button>
-          <button class="btn" id="or-whatsapp">📱 Compartir a WhatsApp</button>
-        </div>
-        <p class="nota" id="or-nota"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== Mensajes + lecturas ===================== -->
-  <div class="rejilla">
-    <div class="columna-izquierda" id="lista">
-      <div class="panel"><div class="vacio">Cargando…</div></div>
-    </div>
-
-    <div class="columna-derecha">
-      <section class="panel" id="panel-lecturas">
-        <div class="panel-cabecera">
-          <h3>📖 Lecturas del día</h3>
-          <button class="btn btn-ghost" data-accion="copiar-lectura">Copiar</button>
-        </div>
+      <!-- ===================== Barra de fecha ===================== -->
+      <section class="panel">
         <div class="panel-cuerpo">
-          <div class="tabs" data-tabs></div>
-          <div class="lectura-ref" data-ref></div>
-          <div class="lectura-texto" data-texto></div>
+          <div class="fila" style="align-items: flex-end">
+            <label class="campo" style="max-width: 220px">
+              <span>Fecha</span>
+              <input type="date" id="fecha" />
+            </label>
+            <div class="campo" style="flex: 0 0 auto">
+              <span>&nbsp;</span>
+              <button class="btn btn-primary" id="cargar">
+                Cargar mensajes
+              </button>
+            </div>
+            <div class="campo" style="flex: 1 1 auto; min-width: 200px">
+              <span>Estado</span>
+              <div
+                id="estado-carga"
+                style="font-size: 0.85rem; color: var(--suave)"
+              >
+                Cargando…
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
+      <div class="aviso" id="aviso"></div>
+
+      <!-- ===================== Oración especial ===================== -->
+      <section class="panel" id="panel-oracion">
+        <div class="panel-cabecera">
+          <h3>🙏 Oración especial</h3>
+          <span class="badge" id="or-badge">sin generar</span>
+        </div>
+        <div class="panel-cuerpo">
+          <div class="fila">
+            <label class="campo">
+              <span>Tipo de oración</span>
+              <select id="or-cat">
+                <option value="cumpleanos">🎂 Cumpleaños</option>
+                <option value="salud">🙏 Mejorar la salud</option>
+                <option value="difunto">🕯️ Difunto / consuelo</option>
+                <option value="onomastico">⛪ Onomástico (santo)</option>
+                <option value="boda">💍 Boda / aniversario</option>
+                <option value="bautizo">🕊️ Bautizo</option>
+                <option value="comunion">✝️ Primera comunión</option>
+                <option value="graduacion">🎓 Graduación</option>
+                <option value="trabajo">💼 Trabajo / empleo</option>
+                <option value="viaje">✈️ Viaje</option>
+                <option value="consuelo">💛 Consuelo / ánimo</option>
+                <option value="otro">✏️ Otro (escribir el motivo)</option>
+              </select>
+            </label>
+            <label class="campo">
+              <span>Motivo · persona · fecha</span>
+              <input
+                id="or-motivo"
+                placeholder="Ej.: cumpleaños de María, 15 años"
+              />
+            </label>
+            <label class="campo" style="max-width: 190px">
+              <span>Tono</span>
+              <select id="or-tono">
+                <option value="cercano">Cercano (Recomendado)</option>
+                <option value="intimo">Íntimo</option>
+                <option value="solemne">Solemne</option>
+                <option value="juvenil">Juvenil</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="acciones">
+            <button class="btn btn-primary" id="or-generar">
+              ✨ Generar con IA
+            </button>
+            <button class="btn btn-ghost" id="or-nueva">Nueva oración</button>
+          </div>
+
+          <div id="or-resultado" hidden>
+            <hr class="divisor" />
+            <div class="campo">
+              <span>Título</span>
+              <input id="or-titulo" />
+            </div>
+            <div class="campo">
+              <span>Oración</span>
+              <textarea id="or-cuerpo"></textarea>
+            </div>
+            <div class="fila">
+              <div class="campo">
+                <span>Referencia bíblica</span><input id="or-ref" />
+              </div>
+              <div class="campo">
+                <span>Frase destacada</span><input id="or-frase" />
+              </div>
+            </div>
+            <div class="acciones">
+              <button class="btn btn-primary" id="or-guardar">
+                Guardar cambios
+              </button>
+              <button class="btn btn-ok" id="or-aprobar">
+                Aprobar y elegir ✅
+              </button>
+              <button class="btn" id="or-copiar">Copiar</button>
+              <button class="btn" id="or-copiar-todo">📋 Copiar todo</button>
+              <button class="btn" id="or-correo">✉️ Correo</button>
+              <button class="btn" id="or-enviar">📤 Enviar ahora</button>
+              <button class="btn btn-ghost" id="or-borrar">
+                🗑️ Borrar de Telegram
+              </button>
+              <button class="btn" id="or-whatsapp">
+                📱 Compartir a WhatsApp
+              </button>
+            </div>
+            <p class="nota" id="or-nota"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== Mensajes + lecturas ===================== -->
+      <div class="rejilla">
+        <div class="columna-izquierda" id="lista">
+          <div class="panel"><div class="vacio">Cargando…</div></div>
+        </div>
+
+        <div class="columna-derecha">
+          <section class="panel" id="panel-lecturas">
+            <div class="panel-cabecera">
+              <h3>📖 Lecturas del día</h3>
+              <button class="btn btn-ghost" data-accion="copiar-lectura">
+                Copiar
+              </button>
+            </div>
+            <div class="panel-cuerpo">
+              <div class="tabs" data-tabs></div>
+              <div class="lectura-ref" data-ref></div>
+              <div class="lectura-texto" data-texto></div>
+            </div>
+          </section>
+
+          <p class="nota">
+            El texto completo de cada lectura sirve para que revises de dónde
+            sale la frase antes de aprobar.
+          </p>
+        </div>
+      </div>
+
       <p class="nota">
-        El texto completo de cada lectura sirve para que revises de dónde sale
-        la frase antes de aprobar.
+        Los cambios se guardan en Supabase. Las ediciones y aprobaciones no se
+        pierden al regenerar el día.
       </p>
-    </div>
-  </div>
 
-  <p class="nota">
-    Los cambios se guardan en Supabase. Las ediciones y aprobaciones no se pierden
-    al regenerar el día.
-  </p>
+      <!-- ===================== Fechas especiales (Onomásticos y Cumpleaños) ===================== -->
+      <section class="panel" id="panel-fechas">
+        <div class="panel-cabecera">
+          <h3>📅 Fechas especiales (Onomásticos y Cumpleaños)</h3>
+          <button class="btn btn-primary" id="nueva-fecha">➕ Añadir</button>
+        </div>
+        <div class="panel-cuerpo">
+          <div id="lista-fechas" class="vacio">Cargando…</div>
+        </div>
+      </section>
 
-  <!-- ===================== Fechas especiales (Onomásticos y Cumpleaños) ===================== -->
-  <section class="panel" id="panel-fechas">
-    <div class="panel-cabecera">
-      <h3>📅 Fechas especiales (Onomásticos y Cumpleaños)</h3>
-      <button class="btn btn-primary" id="nueva-fecha">➕ Añadir</button>
-    </div>
-    <div class="panel-cuerpo">
-      <div id="lista-fechas" class="vacio">Cargando…</div>
-    </div>
-  </section>
-
-  <!-- Modal para editar/crear fecha especial -->
-  <div id="modal-fecha" class="modal-versiones">
-    <div class="panel" style="max-width:520px;width:100%;max-height:85vh;overflow:auto;margin:0">
-      <div class="panel-cabecera">
-        <h3 id="modal-fecha-titulo">➕ Nueva fecha especial</h3>
-        <button class="btn btn-ghost" id="modal-fecha-cerrar">✕ Cerrar</button>
+      <!-- Modal para editar/crear fecha especial -->
+      <div id="modal-fecha" class="modal-versiones">
+        <div
+          class="panel"
+          style="
+            max-width: 520px;
+            width: 100%;
+            max-height: 85vh;
+            overflow: auto;
+            margin: 0;
+          "
+        >
+          <div class="panel-cabecera">
+            <h3 id="modal-fecha-titulo">➕ Nueva fecha especial</h3>
+            <button class="btn btn-ghost" id="modal-fecha-cerrar">
+              ✕ Cerrar
+            </button>
+          </div>
+          <div class="panel-cuerpo">
+            <div class="campo">
+              <span>Tipo</span>
+              <select id="modal-fecha-tipo">
+                <option value="onomastico">⛪ Onomástico</option>
+                <option value="cumpleanos">🎂 Cumpleaños</option>
+                <option value="aniversario">💍 Aniversario</option>
+                <option value="otro">✏️ Otro</option>
+              </select>
+            </div>
+            <div class="campo">
+              <span>Nombre</span>
+              <input
+                id="modal-fecha-nombre"
+                placeholder="Ej.: José, María, boda de plata…"
+              />
+            </div>
+            <div class="campo">
+              <span>Fecha (día/mes)</span>
+              <input
+                id="modal-fecha-fecha"
+                type="text"
+                placeholder="DD/MM"
+                maxlength="5"
+              />
+            </div>
+            <div class="campo">
+              <span>Descripción</span>
+              <textarea
+                id="modal-fecha-desc"
+                placeholder="Ej.: San José, esposo de María / 25 años / bodas de plata…"
+              ></textarea>
+            </div>
+            <div class="acciones">
+              <button class="btn btn-primary" id="modal-fecha-guardar">
+                Guardar
+              </button>
+              <button
+                class="btn btn-ghost"
+                id="modal-fecha-borrar"
+                style="display: none"
+              >
+                🗑️ Borrar
+              </button>
+            </div>
+            <p class="nota" id="modal-fecha-nota"></p>
+          </div>
+        </div>
       </div>
-      <div class="panel-cuerpo">
-        <div class="campo">
-          <span>Tipo</span>
-          <select id="modal-fecha-tipo">
-            <option value="onomastico">⛪ Onomástico</option>
-            <option value="cumpleanos">🎂 Cumpleaños</option>
-            <option value="aniversario">💍 Aniversario</option>
-            <option value="otro">✏️ Otro</option>
-          </select>
+
+      <!-- Modal de versiones guardadas -->
+      <div id="modal-versiones" class="modal-versiones">
+        <div
+          class="panel"
+          style="
+            max-width: 640px;
+            width: 100%;
+            max-height: 85vh;
+            overflow: auto;
+            margin: 0;
+          "
+        >
+          <div class="panel-cabecera">
+            <h3>🕓 Versiones guardadas</h3>
+            <button class="btn btn-ghost" id="ver-cerrar">✕ Cerrar</button>
+          </div>
+          <div class="panel-cuerpo">
+            <div id="ver-lista"><div class="vacio">Cargando…</div></div>
+          </div>
         </div>
-        <div class="campo">
-          <span>Nombre</span>
-          <input id="modal-fecha-nombre" placeholder="Ej.: José, María, boda de plata…">
-        </div>
-        <div class="campo">
-          <span>Fecha (día/mes)</span>
-          <input id="modal-fecha-fecha" type="text" placeholder="DD/MM" maxlength="5">
-        </div>
-        <div class="campo">
-          <span>Descripción</span>
-          <textarea id="modal-fecha-desc" placeholder="Ej.: San José, esposo de María / 25 años / bodas de plata…"></textarea>
-        </div>
-        <div class="acciones">
-          <button class="btn btn-primary" id="modal-fecha-guardar">Guardar</button>
-          <button class="btn btn-ghost" id="modal-fecha-borrar" style="display:none">🗑️ Borrar</button>
-        </div>
-        <p class="nota" id="modal-fecha-nota"></p>
       </div>
-    </div>
-  </div>
+    </main>
 
-  <!-- Modal de versiones guardadas -->
-  <div id="modal-versiones" class="modal-versiones">
-    <div class="panel" style="max-width:640px;width:100%;max-height:85vh;overflow:auto;margin:0">
-      <div class="panel-cabecera">
-        <h3>🕓 Versiones guardadas</h3>
-        <button class="btn btn-ghost" id="ver-cerrar">✕ Cerrar</button>
+    <footer class="site-footer">
+      <div>
+        <a href="index.html">Saludo</a><span class="sep">·</span>
+        <a href="historial.html">Historial</a><span class="sep">·</span>
+        <a href="https://catolicos.likesyou.org/">Reflexiones de fe</a>
       </div>
-      <div class="panel-cuerpo"><div id="ver-lista"><div class="vacio">Cargando…</div></div></div>
-    </div>
-  </div>
-</main>
+      <div style="opacity: 0.75; margin-top: 0.3rem">
+        Hecho con fe por ♥ JJ Genial Labs · © 2026
+      </div>
+    </footer>
 
-<footer class="site-footer">
-  <div>
-    <a href="index.html">Saludo</a><span class="sep">·</span>
-    <a href="historial.html">Historial</a><span class="sep">·</span>
-    <a href="https://catolicos.likesyou.org/">Reflexiones de fe</a>
-  </div>
-  <div style="opacity:.75;margin-top:.3rem">Hecho con fe por ♥ JJ Genial Labs · © 2026</div>
-</footer>
+    <script src="comun.js"></script>
+    <script>
+      (function () {
+        const {
+          esc,
+          textoMensaje,
+          compartirWhatsApp,
+          compartirAudio,
+          montarLecturas,
+          hoyISO,
+        } = window.JJ;
+        const ETIQUETAS = window.JJ.ETIQUETAS;
+        const TIPOS = window.JJ.ORDEN;
 
-<script src="comun.js"></script>
-<script>
-(function () {
-const { esc, textoMensaje, compartirWhatsApp, compartirAudio, montarLecturas, hoyISO } = window.JJ;
-const ETIQUETAS = window.JJ.ETIQUETAS;
-const TIPOS = window.JJ.ORDEN;
+        let CFG = { supabase_url: "", supabase_key: "", telegram_func: "" };
+        let MENSAJES = [];
+        let LECTURAS = null; // control de la columna derecha
+        let MODO = "db"; // 'db' | 'local'
+        let ORACION = null; // oración especial en edición
+        let IMG_VER = {}; // "fecha/tipo" → marca para refrescar tras regenerar
+        let IMG_COMICS = {}; // "fecha/tipo" → true si existe la variante cómic
+        let ELEGIDA = {}; // "fecha/tipo" → 'normal' | 'comics' elegida en la vista
 
-let CFG = { supabase_url: '', supabase_key: '', telegram_func: '' };
-let MENSAJES = [];
-let LECTURAS = null;      // control de la columna derecha
-let MODO = 'db';          // 'db' | 'local'
-let ORACION = null;       // oración especial en edición
+        const $ = (id) => document.getElementById(id);
 
-const $ = (id) => document.getElementById(id);
-
-function funcion(nombre) {
-  if (!CFG.telegram_func) return '';
-  return CFG.telegram_func.replace(/\/[^/]+$/, '/' + nombre);
-}
-
-function aviso(txt) {
-  const a = $('aviso');
-  a.style.display = txt ? 'block' : 'none';
-  a.textContent = txt || '';
-}
-
-async function cargarConfig() {
-  try {
-    CFG = await fetch('config.json', { cache: 'no-store' }).then(r => r.json());
-  } catch (_) {}
-}
-
-function headersDB(extra) {
-  return Object.assign({
-    apikey: CFG.supabase_key,
-    Authorization: 'Bearer ' + CFG.supabase_key,
-    'Content-Type': 'application/json',
-  }, extra || {});
-}
-
-/* ------------------------------------------------------------------ mensajes */
-async function cargar() {
-  const fecha = $('fecha').value || hoyISO();
-  $('estado-carga').textContent = 'Cargando…';
-  aviso('');
-  MENSAJES = [];
-
-  if (CFG.supabase_url && CFG.supabase_key) {
-    try {
-      const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&select=*`;
-      const r = await fetch(url, { headers: headersDB() });
-      if (r.ok) {
-        const rows = await r.json();
-        if (Array.isArray(rows) && rows.length) {
-          MENSAJES = rows;
-          MODO = 'db';
+        function funcion(nombre) {
+          if (!CFG.telegram_func) return "";
+          return CFG.telegram_func.replace(/\/[^/]+$/, "/" + nombre);
         }
-      } else {
-        const t = await r.text();
-        aviso('Supabase respondió ' + r.status + '. Mostrando los datos del repositorio (solo lectura). ' + t.slice(0, 160));
-      }
-    } catch (e) {
-      aviso('Sin conexión con Supabase (' + e.message + '). Mostrando datos del repositorio (solo lectura).');
-    }
-  }
 
-  if (!MENSAJES.length) {
-    try {
-      const m = await fetch(`historial/${fecha}/meta.json`, { cache: 'no-store' }).then(r => {
-        if (!r.ok) throw new Error('404');
-        return r.json();
-      });
-      MENSAJES = (m.mensajes || []).map(x => ({ ...x, estado: x.estado || 'borrador' }));
-      MODO = 'local';
-    } catch (_) { MENSAJES = []; }
-  }
+        function aviso(txt) {
+          const a = $("aviso");
+          a.style.display = txt ? "block" : "none";
+          a.textContent = txt || "";
+        }
 
-  $('estado-carga').textContent = MENSAJES.length
-    ? (MODO === 'db' ? '3 mensajes desde Supabase ✅' : 'Datos del repositorio (solo lectura)')
-    : 'Sin mensajes para esa fecha';
+        async function cargarConfig() {
+          try {
+            CFG = await fetch("config.json", { cache: "no-store" }).then((r) =>
+              r.json(),
+            );
+          } catch (_) {}
+        }
 
-  renderizar(fecha);
-  LECTURAS = montarLecturas($('panel-lecturas'), MENSAJES);
-  cargarOraciones(fecha);
-}
+        function headersDB(extra) {
+          return Object.assign(
+            {
+              apikey: CFG.supabase_key,
+              Authorization: "Bearer " + CFG.supabase_key,
+              "Content-Type": "application/json",
+            },
+            extra || {},
+          );
+        }
 
-function renderizar(fecha) {
-  const cont = $('lista');
-  if (!MENSAJES.length) {
-    cont.innerHTML = `<div class="panel"><div class="vacio">No hay mensajes generados para esta fecha.<br><br>
-      Genera el día desde <a href="${esc(CFG.repo || '#')}/actions/workflows/diario.yml" target="_blank">Actions → Saludo diario</a>.</div></div>`;
-    return;
-  }
+        /* ------------------------------------------------- selector de imagen */
+        function baseNormal(m, fecha, tipo) {
+          const u = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
+          return u.replace("_comics.jpg", ".jpg");
+        }
 
-  cont.innerHTML = TIPOS.map(tipo => {
-    const m = MENSAJES.find(x => x.tipo === tipo);
-    if (!m) return '';
-    const estado = m.estado || 'borrador';
-    const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
-    return `
+        function urlComics(m, fecha, tipo) {
+          return baseNormal(m, fecha, tipo).replace(/\.jpg$/, "_comics.jpg");
+        }
+
+        function urlElegida(m, fecha, tipo) {
+          const key = `${fecha}/${tipo}`;
+          const estilo =
+            ELEGIDA[key] ||
+            ((m.imagen_url || "").endsWith("_comics.jpg")
+              ? "comics"
+              : "normal");
+          const u =
+            estilo === "comics"
+              ? urlComics(m, fecha, tipo)
+              : baseNormal(m, fecha, tipo);
+          const v = IMG_VER[key];
+          return v ? `${u}?v=${v}` : u;
+        }
+
+        /* Si la variante todavía no está en Storage, se usa la copia local
+           del repositorio (historial/...), que sí está tras el commit. */
+        function imgFallback(img, fecha, tipo) {
+          const key = `${fecha}/${tipo}`;
+          const m = MENSAJES.find((x) => x.tipo === tipo) || {};
+          const estilo =
+            ELEGIDA[key] ||
+            ((m.imagen_url || "").endsWith("_comics.jpg")
+              ? "comics"
+              : "normal");
+          const local = `historial/${fecha}/${tipo}${estilo === "comics" ? "_comics" : ""}.jpg`;
+          if (!img.src.endsWith(local)) img.src = local;
+        }
+        window.imgFallback = imgFallback;
+
+        async function pintarSelector(card, fecha, tipo) {
+          const cont = card.querySelector(`[data-elegir-img="${tipo}"]`);
+          const prev = card.querySelector(`#prev-${tipo}`);
+          if (!cont || !prev) return;
+          const key = `${fecha}/${tipo}`;
+          const m = MENSAJES.find((x) => x.tipo === tipo) || {};
+
+          if (!(key in IMG_COMICS)) {
+            try {
+              const r = await fetch(`historial/${fecha}/${tipo}_comics.jpg`, {
+                method: "HEAD",
+                cache: "no-store",
+              });
+              IMG_COMICS[key] = r.ok;
+            } catch (_) {
+              IMG_COMICS[key] = false;
+            }
+          }
+          if (!IMG_COMICS[key]) return;
+
+          cont.hidden = false;
+          cont.style.display = "flex";
+          const actual =
+            ELEGIDA[key] ||
+            ((m.imagen_url || "").endsWith("_comics.jpg")
+              ? "comics"
+              : "normal");
+          cont.querySelectorAll("input[type=radio]").forEach((r) => {
+            r.checked = r.value === actual;
+            r.addEventListener("change", () => {
+              ELEGIDA[key] = r.value;
+              prev.src = urlElegida(m, fecha, tipo);
+              const dl = card.querySelector("[data-descarga]");
+              if (dl) dl.href = urlElegida(m, fecha, tipo);
+            });
+          });
+        }
+
+        /* ------------------------------------------------------------------ mensajes */
+        async function cargar() {
+          const fecha = $("fecha").value || hoyISO();
+          $("estado-carga").textContent = "Cargando…";
+          aviso("");
+          MENSAJES = [];
+
+          if (CFG.supabase_url && CFG.supabase_key) {
+            try {
+              const url = `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&select=*`;
+              const r = await fetch(url, { headers: headersDB() });
+              if (r.ok) {
+                const rows = await r.json();
+                if (Array.isArray(rows) && rows.length) {
+                  MENSAJES = rows;
+                  MODO = "db";
+                }
+              } else {
+                const t = await r.text();
+                aviso(
+                  "Supabase respondió " +
+                    r.status +
+                    ". Mostrando los datos del repositorio (solo lectura). " +
+                    t.slice(0, 160),
+                );
+              }
+            } catch (e) {
+              aviso(
+                "Sin conexión con Supabase (" +
+                  e.message +
+                  "). Mostrando datos del repositorio (solo lectura).",
+              );
+            }
+          }
+
+          if (!MENSAJES.length) {
+            try {
+              const m = await fetch(`historial/${fecha}/meta.json`, {
+                cache: "no-store",
+              }).then((r) => {
+                if (!r.ok) throw new Error("404");
+                return r.json();
+              });
+              MENSAJES = (m.mensajes || []).map((x) => ({
+                ...x,
+                estado: x.estado || "borrador",
+              }));
+              MODO = "local";
+            } catch (_) {
+              MENSAJES = [];
+            }
+          }
+
+          $("estado-carga").textContent = MENSAJES.length
+            ? MODO === "db"
+              ? "3 mensajes desde Supabase ✅"
+              : "Datos del repositorio (solo lectura)"
+            : "Sin mensajes para esa fecha";
+
+          renderizar(fecha);
+          LECTURAS = montarLecturas($("panel-lecturas"), MENSAJES);
+          cargarOraciones(fecha);
+        }
+
+        function renderizar(fecha) {
+          const cont = $("lista");
+          if (!MENSAJES.length) {
+            cont.innerHTML = `<div class="panel"><div class="vacio">No hay mensajes generados para esta fecha.<br><br>
+      Genera el día desde <a href="${esc(CFG.repo || "#")}/actions/workflows/diario.yml" target="_blank">Actions → Saludo diario</a>.</div></div>`;
+            return;
+          }
+
+          cont.innerHTML = TIPOS.map((tipo) => {
+            const m = MENSAJES.find((x) => x.tipo === tipo);
+            if (!m) return "";
+            const estado = m.estado || "borrador";
+            const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
+            return `
     <section class="panel" data-tipo="${tipo}">
       <div class="panel-cabecera" data-elegir="${tipo}">
         <h3>${esc(ETIQUETAS[tipo] || tipo)}</h3>
-        <span class="badge ${esc(estado)}">${esc(estado)}${m.enviado_en ? ' · enviado' : ''}</span>
+        <span class="badge ${esc(estado)}">${esc(estado)}${m.enviado_en ? " · enviado" : ""}</span>
         <span style="display:flex;gap:.3rem;flex-wrap:wrap">
           <button class="btn btn-ghost" data-accion="versiones" style="padding:.25rem .5rem;font-size:.75rem">🕓 Versiones</button>
-          ${m.enviado_en ? `<button class="btn btn-ghost" data-accion="borrar" style="padding:.25rem .5rem;font-size:.75rem">🗑️ Borrar de Telegram</button>` : ''}
+          ${m.enviado_en ? `<button class="btn btn-ghost" data-accion="borrar" style="padding:.25rem .5rem;font-size:.75rem">🗑️ Borrar de Telegram</button>` : ""}
         </span>
       </div>
       <div class="panel-cuerpo">
-        <img src="${esc(img)}" alt="${esc(m.frase || '')}" loading="lazy"
-             style="border:1px solid var(--borde);border-radius:12px;max-width:340px;margin:0 auto .9rem">
-        <p class="frase-dia">${esc(m.frase || '')}</p>
-        <p class="ref-dia">📖 ${esc(m.referencia || '')}</p>
+        <img id="prev-${tipo}" src="${esc(urlElegida(m, fecha, tipo))}" alt="${esc(m.frase || "")}" loading="lazy"
+             onerror="imgFallback(this, '${fecha}', '${tipo}')"
+             style="border:1px solid var(--borde);border-radius:12px;max-width:340px;margin:0 auto .5rem">
+        <div data-elegir-img="${tipo}" hidden
+             style="gap:.5rem;justify-content:center;margin-bottom:.9rem;font-size:.8rem">
+          <label class="btn btn-ghost" style="cursor:pointer;padding:.25rem .6rem">
+            <input type="radio" name="imgst-${tipo}" value="normal" style="accent-color:#6b4a7d"> ✝️ Vitral
+          </label>
+          <label class="btn btn-ghost" style="cursor:pointer;padding:.25rem .6rem">
+            <input type="radio" name="imgst-${tipo}" value="comics" style="accent-color:#6b4a7d"> 🎨 Comics
+          </label>
+        </div>
+        <p class="frase-dia">${esc(m.frase || "")}</p>
+        <p class="ref-dia">📖 ${esc(m.referencia || "")}</p>
         <div class="campo"><span>Encabezado</span>
-          <input data-campo="encabezado" value="${esc(m.encabezado || '')}"></div>
+          <input data-campo="encabezado" value="${esc(m.encabezado || "")}"></div>
         <div class="campo"><span>Cuerpo (hasta 4 líneas)</span>
-          <textarea data-campo="cuerpo">${esc(m.cuerpo || '')}</textarea></div>
+          <textarea data-campo="cuerpo">${esc(m.cuerpo || "")}</textarea></div>
         <div class="campo"><span>Cierre</span>
-          <input data-campo="cierre" value="${esc(m.cierre || '')}"></div>
+          <input data-campo="cierre" value="${esc(m.cierre || "")}"></div>
         <div class="fila">
           <div class="campo"><span>Referencia</span>
-            <input data-campo="referencia" value="${esc(m.referencia || '')}"></div>
+            <input data-campo="referencia" value="${esc(m.referencia || "")}"></div>
           <div class="campo"><span>Frase de la imagen</span>
-            <input data-campo="frase" value="${esc(m.frase || '')}"></div>
+            <input data-campo="frase" value="${esc(m.frase || "")}"></div>
         </div>
         <div class="acciones" style="margin-top:1rem">
           <button class="btn btn-primary" data-accion="guardar">Guardar cambios</button>
@@ -375,670 +576,1005 @@ function renderizar(fecha) {
           <button class="btn" data-accion="telegram">✈️ Telegram</button>
           <button class="btn" data-accion="correo">✉️ Correo</button>
           <button class="btn" data-accion="copiar-todo">📋 Copiar todo</button>
-          ${estado === 'aprobado' && !m.enviado_en
-            ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
-              '<button class="btn btn-ghost" data-accion="deshacer">↩️ Deshacer</button>' : ''}
-          <a class="btn" href="${esc(img)}" download>Descargar imagen</a>
+          <button class="btn btn-ghost" data-accion="regenerar-imagen">🖼️ Regenerar imagen</button>
+          ${
+            estado === "aprobado" && !m.enviado_en
+              ? '<button class="btn" data-accion="enviar">📤 Enviar ahora a Telegram</button>' +
+                '<button class="btn btn-ghost" data-accion="deshacer">↩️ Deshacer</button>'
+              : ""
+          }
+          <a class="btn" data-descarga href="${esc(urlElegida(m, fecha, tipo))}" download>Descargar imagen</a>
         </div>
       </div>
     </section>`;
-  }).join('');
+          }).join("");
 
-  cont.querySelectorAll('.panel[data-tipo]').forEach(card => {
-    const tipo = card.dataset.tipo;
-    card.querySelectorAll('[data-accion]').forEach(btn => {
-      btn.addEventListener('click', () => accion(btn.dataset.accion, card, fecha, btn));
-    });
-    const cab = card.querySelector('[data-elegir]');
-    if (cab) cab.addEventListener('click', () => LECTURAS && LECTURAS.seleccionar(tipo));
-  });
-}
+          cont.querySelectorAll(".panel[data-tipo]").forEach((card) => {
+            const tipo = card.dataset.tipo;
+            card.querySelectorAll("[data-accion]").forEach((btn) => {
+              btn.addEventListener("click", () =>
+                accion(btn.dataset.accion, card, fecha, btn),
+              );
+            });
+            const cab = card.querySelector("[data-elegir]");
+            if (cab)
+              cab.addEventListener(
+                "click",
+                () => LECTURAS && LECTURAS.seleccionar(tipo),
+              );
+            pintarSelector(card, fecha, tipo);
+          });
+        }
 
-function leerCard(card) {
-  const out = {};
-  card.querySelectorAll('[data-campo]').forEach(el => { out[el.dataset.campo] = el.value.trim(); });
-  return out;
-}
+        function leerCard(card) {
+          const out = {};
+          card.querySelectorAll("[data-campo]").forEach((el) => {
+            out[el.dataset.campo] = el.value.trim();
+          });
+          return out;
+        }
 
-async function accion(accion, card, fecha, btn) {
-  const tipo = card.dataset.tipo;
-  const datos = leerCard(card);
+        async function accion(accion, card, fecha, btn) {
+          const tipo = card.dataset.tipo;
+          const datos = leerCard(card);
 
-  if (accion === 'copiar') {
-    const m = MENSAJES.find(x => x.tipo === tipo) || {};
-    try {
-      await navigator.clipboard.writeText(textoMensaje({ ...m, ...datos }));
-      flash(btn, '¡Copiado!');
-    } catch (_) { flash(btn, 'No se pudo copiar'); }
-    return;
-  }
+          if (accion === "copiar") {
+            const m = MENSAJES.find((x) => x.tipo === tipo) || {};
+            try {
+              await navigator.clipboard.writeText(
+                textoMensaje({ ...m, ...datos }),
+              );
+              flash(btn, "¡Copiado!");
+            } catch (_) {
+              flash(btn, "No se pudo copiar");
+            }
+            return;
+          }
 
-  if (accion === 'whatsapp') {
-    const m = MENSAJES.find(x => x.tipo === tipo) || {};
-    const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
-    await compartirWhatsApp(textoMensaje({ ...m, ...datos }), img, `${fecha}-${tipo}.jpg`);
-    return;
-  }
+          if (accion === "whatsapp") {
+            const m = MENSAJES.find((x) => x.tipo === tipo) || {};
+            const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
+            await compartirWhatsApp(
+              textoMensaje({ ...m, ...datos }),
+              img,
+              `${fecha}-${tipo}.jpg`,
+            );
+            return;
+          }
 
-  if (accion === 'versiones') {
-    if (MODO !== 'db') { alert('Las versiones solo están disponibles con Supabase.'); return; }
-    await verVersiones(fecha, tipo);
-    return;
-  }
+          if (accion === "versiones") {
+            if (MODO !== "db") {
+              alert("Las versiones solo están disponibles con Supabase.");
+              return;
+            }
+            await verVersiones(fecha, tipo);
+            return;
+          }
 
-  if (accion === 'borrar') {
-    if (!confirm('¿Borrar este mensaje del canal de Telegram? Podrás volver a enviarlo.')) return;
-    const url = funcion('borrar-telegram');
-    if (!url) { alert('Función de borrado no configurada.'); return; }
-    btn.disabled = true;
-    try {
-      const r = await fetch(url, {
-        method: 'POST', headers: headersDB(),
-        body: JSON.stringify({ fecha, tipo }),
-      });
-      const t = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
-      const fila = MENSAJES.find(x => x.tipo === tipo);
-      if (fila) { fila.enviado_en = null; fila.telegram_message_id = null; }
-      flash(btn, '¡Borrado! ✅');
-      renderizar(fecha);
-    } catch (e) { alert('No se pudo borrar: ' + e.message); btn.disabled = false; }
-    return;
-  }
+          if (accion === "borrar") {
+            if (
+              !confirm(
+                "¿Borrar este mensaje del canal de Telegram? Podrás volver a enviarlo.",
+              )
+            )
+              return;
+            const url = funcion("borrar-telegram");
+            if (!url) {
+              alert("Función de borrado no configurada.");
+              return;
+            }
+            btn.disabled = true;
+            try {
+              const r = await fetch(url, {
+                method: "POST",
+                headers: headersDB(),
+                body: JSON.stringify({ fecha, tipo }),
+              });
+              const t = await r.json().catch(() => ({}));
+              if (!r.ok) throw new Error(t.error || "HTTP " + r.status);
+              const fila = MENSAJES.find((x) => x.tipo === tipo);
+              if (fila) {
+                fila.enviado_en = null;
+                fila.telegram_message_id = null;
+              }
+              flash(btn, "¡Borrado! ✅");
+              renderizar(fecha);
+            } catch (e) {
+              alert("No se pudo borrar: " + e.message);
+              btn.disabled = false;
+            }
+            return;
+          }
 
-  if (accion === 'telegram' || accion === 'correo' || accion === 'copiar-todo') {
-    const m = MENSAJES.find(x => x.tipo === tipo) || {};
-    const txt = textoMensaje({ ...m, ...datos });
-    const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
-    if (accion === 'telegram') window.JJ.compartirTelegram(txt, img);
-    else if (accion === 'correo') window.JJ.compartirCorreo(txt, `Saludo del día · ${fecha}`);
-    else {
-      const ok = await window.JJ.copiarTodo(txt);
-      flash(btn, ok ? '¡Copiado!' : 'No se pudo copiar');
-    }
-    return;
-  }
+          if (
+            accion === "telegram" ||
+            accion === "correo" ||
+            accion === "copiar-todo"
+          ) {
+            const m = MENSAJES.find((x) => x.tipo === tipo) || {};
+            const txt = textoMensaje({ ...m, ...datos });
+            const img = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
+            if (accion === "telegram") window.JJ.compartirTelegram(txt, img);
+            else if (accion === "correo")
+              window.JJ.compartirCorreo(txt, `Saludo del día · ${fecha}`);
+            else {
+              const ok = await window.JJ.copiarTodo(txt);
+              flash(btn, ok ? "¡Copiado!" : "No se pudo copiar");
+            }
+            return;
+          }
 
-  if (accion === 'audio' || accion === 'audio-whatsapp') {
-    const src = `historial/${fecha}/${tipo}.mp3`;
-    if (accion === 'audio') {
-      new Audio(src).play().catch(() => alert('Audio no disponible aún para este día.'));
-    } else {
-      const m = MENSAJES.find(x => x.tipo === tipo) || {};
-      await compartirAudio(textoMensaje({ ...m, ...datos }), src, `${fecha}-${tipo}.mp3`);
-    }
-    return;
-  }
+          if (accion === "audio" || accion === "audio-whatsapp") {
+            const src = `historial/${fecha}/${tipo}.mp3`;
+            if (accion === "audio") {
+              new Audio(src)
+                .play()
+                .catch(() => alert("Audio no disponible aún para este día."));
+            } else {
+              const m = MENSAJES.find((x) => x.tipo === tipo) || {};
+              await compartirAudio(
+                textoMensaje({ ...m, ...datos }),
+                src,
+                `${fecha}-${tipo}.mp3`,
+              );
+            }
+            return;
+          }
 
-  if (MODO !== 'db') {
-    alert('Esta vista es de solo lectura: los datos vienen del repositorio porque no hay conexión con Supabase.');
-    return;
-  }
+          if (MODO !== "db") {
+            alert(
+              "Esta vista es de solo lectura: los datos vienen del repositorio porque no hay conexión con Supabase.",
+            );
+            return;
+          }
 
-  if (accion === 'enviar') {
-    await enviarAhora(card, fecha, tipo, btn);
-    return;
-  }
+          if (accion === "enviar") {
+            await enviarAhora(card, fecha, tipo, btn);
+            return;
+          }
 
-  if (accion === 'deshacer') {
-    btn.disabled = true;
-    try {
-      const r = await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`, {
-        method: 'PATCH',
-        headers: headersDB({ Prefer: 'return=minimal' }),
-        body: JSON.stringify({ estado: 'borrador' }),
-      });
-      if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
-      const fila = MENSAJES.find(x => x.tipo === tipo);
-      if (fila) fila.estado = 'borrador';
-      renderizar(fecha);
-    } catch (e) {
-      alert('No se pudo deshacer: ' + e.message);
-      btn.disabled = false;
-    }
-    return;
-  }
+          if (accion === "deshacer") {
+            btn.disabled = true;
+            try {
+              const r = await fetch(
+                `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`,
+                {
+                  method: "PATCH",
+                  headers: headersDB({ Prefer: "return=minimal" }),
+                  body: JSON.stringify({ estado: "borrador" }),
+                },
+              );
+              if (!r.ok)
+                throw new Error(
+                  r.status + " " + (await r.text()).slice(0, 200),
+                );
+              const fila = MENSAJES.find((x) => x.tipo === tipo);
+              if (fila) fila.estado = "borrador";
+              renderizar(fecha);
+            } catch (e) {
+              alert("No se pudo deshacer: " + e.message);
+              btn.disabled = false;
+            }
+            return;
+          }
 
-  const estado = accion === 'aprobar' ? 'aprobado' : 'editado';
-  const body = { ...datos, estado, editado_en: new Date().toISOString() };
-  btn.disabled = true;
-  await guardarVersion(fecha, tipo, accion === 'aprobar' ? 'antes de aprobar' : 'antes de editar');
-  try {
-    const r = await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`, {
-      method: 'PATCH',
-      headers: headersDB({ Prefer: 'return=minimal' }),
-      body: JSON.stringify(body),
-    });
-    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
-    const fila = MENSAJES.find(x => x.tipo === tipo);
-    if (fila) Object.assign(fila, body);
-    const badge = card.querySelector('.badge');
-    if (badge) {
-      badge.className = 'badge ' + estado;
-      badge.textContent = estado;
-    }
-    flash(btn, accion === 'aprobar' ? '¡Aprobado! ✅' : 'Guardado ✓');
+          if (accion === "regenerar-imagen") {
+            await regenerarImagen(card, fecha, tipo, btn);
+            return;
+          }
 
-    if (accion === 'aprobar') {
-      // Solo tarjetas de mensajes (#lista): el panel de lecturas también
-      // tiene data-tipo pero no badge, y no debe entrar en este bucle.
-      document.querySelectorAll('#lista .panel[data-tipo]').forEach(c => {
-        if (c !== card) {
-          const b = c.querySelector('.badge');
-          const f = MENSAJES.find(x => x.tipo === c.dataset.tipo);
-          if (f && f.estado === 'aprobado') f.estado = 'borrador';
-          if (b) {
-            b.className = 'badge borrador';
-            b.textContent = 'borrador';
+          const estado = accion === "aprobar" ? "aprobado" : "editado";
+          const body = {
+            ...datos,
+            estado,
+            editado_en: new Date().toISOString(),
+          };
+          // Si se eligió otra variante de imagen, se guarda en imagen_url
+          // (así Telegram, WhatsApp y el sitio usan la elegida).
+          const mAct = MENSAJES.find((x) => x.tipo === tipo) || {};
+          const elegida = ELEGIDA[`${fecha}/${tipo}`];
+          if (elegida && mAct.imagen_url) {
+            const urlNueva =
+              elegida === "comics"
+                ? urlComics(mAct, fecha, tipo)
+                : baseNormal(mAct, fecha, tipo);
+            if (urlNueva && urlNueva !== mAct.imagen_url)
+              body.imagen_url = urlNueva;
+          }
+          btn.disabled = true;
+          await guardarVersion(
+            fecha,
+            tipo,
+            accion === "aprobar" ? "antes de aprobar" : "antes de editar",
+          );
+          try {
+            const r = await fetch(
+              `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`,
+              {
+                method: "PATCH",
+                headers: headersDB({ Prefer: "return=minimal" }),
+                body: JSON.stringify(body),
+              },
+            );
+            if (!r.ok)
+              throw new Error(r.status + " " + (await r.text()).slice(0, 200));
+            const fila = MENSAJES.find((x) => x.tipo === tipo);
+            if (fila) Object.assign(fila, body);
+            const badge = card.querySelector(".badge");
+            if (badge) {
+              badge.className = "badge " + estado;
+              badge.textContent = estado;
+            }
+            flash(btn, accion === "aprobar" ? "¡Aprobado! ✅" : "Guardado ✓");
+
+            if (accion === "aprobar") {
+              // Solo tarjetas de mensajes (#lista): el panel de lecturas también
+              // tiene data-tipo pero no badge, y no debe entrar en este bucle.
+              document
+                .querySelectorAll("#lista .panel[data-tipo]")
+                .forEach((c) => {
+                  if (c !== card) {
+                    const b = c.querySelector(".badge");
+                    const f = MENSAJES.find((x) => x.tipo === c.dataset.tipo);
+                    if (f && f.estado === "aprobado") f.estado = "borrador";
+                    if (b) {
+                      b.className = "badge borrador";
+                      b.textContent = "borrador";
+                    }
+                  }
+                });
+              await fetch(
+                `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&estado=eq.aprobado&tipo=neq.${tipo}`,
+                {
+                  method: "PATCH",
+                  headers: headersDB({ Prefer: "return=minimal" }),
+                  body: JSON.stringify({ estado: "borrador" }),
+                },
+              ).catch(() => {});
+            }
+          } catch (e) {
+            alert("No se pudo guardar: " + e.message);
+          } finally {
+            btn.disabled = false;
           }
         }
-      });
-      await fetch(`${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&estado=eq.aprobado&tipo=neq.${tipo}`, {
-        method: 'PATCH',
-        headers: headersDB({ Prefer: 'return=minimal' }),
-        body: JSON.stringify({ estado: 'borrador' }),
-      }).catch(() => {});
-    }
-  } catch (e) {
-    alert('No se pudo guardar: ' + e.message);
-  } finally {
-    btn.disabled = false;
-  }
-}
 
-async function enviarAhora(card, fecha, tipo, btn) {
-  if (!CFG.telegram_func) {
-    alert('El envío instantáneo aún no está configurado.\nEl mensaje se enviará al canal automáticamente en unos minutos.');
-    return;
-  }
-  btn.disabled = true;
-  try {
-    const r = await fetch(CFG.telegram_func, {
-      method: 'POST',
-      headers: headersDB(),
-      body: JSON.stringify({ fecha, tipo }),
-    });
-    const t = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
-    const fila = MENSAJES.find(x => x.tipo === tipo);
-    if (fila) fila.enviado_en = new Date().toISOString();
-    const badge = card.querySelector('.badge');
-    if (badge && !badge.textContent.includes('enviado')) badge.textContent += ' · enviado';
-    btn.remove();
-  } catch (e) {
-    alert('No se pudo enviar: ' + e.message);
-    btn.disabled = false;
-  }
-}
+        async function regenerarImagen(card, fecha, tipo, btn) {
+          const url = funcion("regenerar-imagen");
+          if (!url) {
+            alert(
+              "La función regenerar-imagen no está configurada en config.json.",
+            );
+            return;
+          }
+          const key = `${fecha}/${tipo}`;
+          const m = MENSAJES.find((x) => x.tipo === tipo) || {};
+          const elegida =
+            ELEGIDA[key] ||
+            ((m.imagen_url || "").endsWith("_comics.jpg")
+              ? "comics"
+              : "normal");
+          const estilo = elegida === "comics" ? "comics" : "vitral";
+          const antes = m.editado_en || "";
+          btn.disabled = true;
+          try {
+            const r = await fetch(url, {
+              method: "POST",
+              headers: headersDB(),
+              body: JSON.stringify({ fecha, tipo, estilo }),
+            });
+            const t = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(t.error || "HTTP " + r.status);
+            flash(btn, "Generando… ⏳");
+            // El workflow termina subiendo la imagen y alza editado_en:
+            // se observa esa marca para saber cuándo refrescar.
+            let listo = false;
+            for (let i = 0; i < 40 && !listo; i++) {
+              await new Promise((res) => setTimeout(res, 5000));
+              try {
+                const rr = await fetch(
+                  `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}&select=editado_en`,
+                  { headers: headersDB() },
+                );
+                if (rr.ok) {
+                  const fila = (await rr.json())[0];
+                  if (fila && fila.editado_en && fila.editado_en !== antes)
+                    listo = true;
+                }
+              } catch (_) {}
+            }
+            if (!listo) {
+              alert(
+                "La imagen sigue generándose. Recarga la página en unos minutos (F5).",
+              );
+              btn.disabled = false;
+              return;
+            }
+            IMG_VER[key] = Date.now();
+            delete IMG_COMICS[key];
+            const rr = await fetch(
+              `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&select=*`,
+              { headers: headersDB() },
+            );
+            if (rr.ok) {
+              const filas = await rr.json();
+              if (Array.isArray(filas) && filas.length) MENSAJES = filas;
+            }
+            renderizar(fecha);
+            aviso(`Imagen regenerada ✅ (${estilo})`);
+          } catch (e) {
+            alert("No se pudo regenerar: " + e.message);
+            btn.disabled = false;
+          }
+        }
 
-function flash(btn, txt) {
-  const original = btn.textContent;
-  btn.textContent = txt;
-  setTimeout(() => { btn.textContent = original; }, 1800);
-}
+        async function enviarAhora(card, fecha, tipo, btn) {
+          if (!CFG.telegram_func) {
+            alert(
+              "El envío instantáneo aún no está configurado.\nEl mensaje se enviará al canal automáticamente en unos minutos.",
+            );
+            return;
+          }
+          btn.disabled = true;
+          try {
+            const r = await fetch(CFG.telegram_func, {
+              method: "POST",
+              headers: headersDB(),
+              body: JSON.stringify({ fecha, tipo }),
+            });
+            const t = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(t.error || "HTTP " + r.status);
+            const fila = MENSAJES.find((x) => x.tipo === tipo);
+            if (fila) fila.enviado_en = new Date().toISOString();
+            const badge = card.querySelector(".badge");
+            if (badge && !badge.textContent.includes("enviado"))
+              badge.textContent += " · enviado";
+            btn.remove();
+          } catch (e) {
+            alert("No se pudo enviar: " + e.message);
+            btn.disabled = false;
+          }
+        }
 
-/* ------------------------------------------------------- versiones guardadas */
-const MODAL = () => document.getElementById('modal-versiones');
+        function flash(btn, txt) {
+          const original = btn.textContent;
+          btn.textContent = txt;
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1800);
+        }
 
-async function guardarVersion(fecha, tipo, motivo) {
-  const fila = MENSAJES.find(x => x.tipo === tipo);
-  if (!fila || MODO !== 'db') return;
-  const valores = {
-    encabezado: fila.encabezado || '', cuerpo: fila.cuerpo || '',
-    cierre: fila.cierre || '', referencia: fila.referencia || '', frase: fila.frase || '',
-    estado: fila.estado || 'borrador',
-  };
-  try {
-    await fetch(`${CFG.supabase_url}/rest/v1/versiones`, {
-      method: 'POST',
-      headers: headersDB({ Prefer: 'return=minimal' }),
-      body: JSON.stringify({ fecha, tipo, valores, motivo: motivo || 'edición' }),
-    });
-  } catch (_) { /* no bloquea el guardado principal */ }
-}
+        /* ------------------------------------------------------- versiones guardadas */
+        const MODAL = () => document.getElementById("modal-versiones");
 
-async function verVersiones(fecha, tipo) {
-  const modal = MODAL();
-  modal.classList.add('activo');
-  const lista = document.getElementById('ver-lista');
-  lista.innerHTML = '<div class="vacio">Cargando…</div>';
-  try {
-    const r = await fetch(
-      `${CFG.supabase_url}/rest/v1/versiones?fecha=eq.${fecha}&tipo=eq.${tipo}` +
-      '&select=*&order=creado_en.desc&limit=20', { headers: headersDB() });
-    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 150));
-    const rows = await r.json();
-    if (!rows.length) {
-      lista.innerHTML = '<div class="vacio">Todavía no hay versiones guardadas para este mensaje.</div>';
-      return;
-    }
-    lista.innerHTML = rows.map(v => {
-      const x = v.valores || {};
-      const cuando = new Date(v.creado_en).toLocaleString('es-MX', { timeZone: 'America/Mexico_City' });
-      return `<div class="item" style="padding:.8rem;margin-bottom:.6rem">
+        async function guardarVersion(fecha, tipo, motivo) {
+          const fila = MENSAJES.find((x) => x.tipo === tipo);
+          if (!fila || MODO !== "db") return;
+          const valores = {
+            encabezado: fila.encabezado || "",
+            cuerpo: fila.cuerpo || "",
+            cierre: fila.cierre || "",
+            referencia: fila.referencia || "",
+            frase: fila.frase || "",
+            estado: fila.estado || "borrador",
+          };
+          try {
+            await fetch(`${CFG.supabase_url}/rest/v1/versiones`, {
+              method: "POST",
+              headers: headersDB({ Prefer: "return=minimal" }),
+              body: JSON.stringify({
+                fecha,
+                tipo,
+                valores,
+                motivo: motivo || "edición",
+              }),
+            });
+          } catch (_) {
+            /* no bloquea el guardado principal */
+          }
+        }
+
+        async function verVersiones(fecha, tipo) {
+          const modal = MODAL();
+          modal.classList.add("activo");
+          const lista = document.getElementById("ver-lista");
+          lista.innerHTML = '<div class="vacio">Cargando…</div>';
+          try {
+            const r = await fetch(
+              `${CFG.supabase_url}/rest/v1/versiones?fecha=eq.${fecha}&tipo=eq.${tipo}` +
+                "&select=*&order=creado_en.desc&limit=20",
+              { headers: headersDB() },
+            );
+            if (!r.ok)
+              throw new Error(r.status + " " + (await r.text()).slice(0, 150));
+            const rows = await r.json();
+            if (!rows.length) {
+              lista.innerHTML =
+                '<div class="vacio">Todavía no hay versiones guardadas para este mensaje.</div>';
+              return;
+            }
+            lista.innerHTML = rows
+              .map((v) => {
+                const x = v.valores || {};
+                const cuando = new Date(v.creado_en).toLocaleString("es-MX", {
+                  timeZone: "America/Mexico_City",
+                });
+                return `<div class="item" style="padding:.8rem;margin-bottom:.6rem">
         <div style="font-size:.78rem;color:var(--suave);margin-bottom:.4rem">
-          ${esc(cuando)} · ${esc(v.motivo || 'edición')} · ${esc(x.estado || '')}
+          ${esc(cuando)} · ${esc(v.motivo || "edición")} · ${esc(x.estado || "")}
         </div>
         <div class="etiqueta">Frase de la imagen</div>
-        <p class="texto-cuerpo">${esc(x.frase || '')}</p>
+        <p class="texto-cuerpo">${esc(x.frase || "")}</p>
         <div class="etiqueta">Cuerpo</div>
-        <p class="texto-cuerpo">${esc(x.cuerpo || '')}</p>
+        <p class="texto-cuerpo">${esc(x.cuerpo || "")}</p>
         <button class="btn btn-primary" data-restaurar="${v.id}" style="margin-top:.6rem">
           ↩️ Restaurar esta versión
         </button>
       </div>`;
-    }).join('');
-    lista.querySelectorAll('[data-restaurar]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const v = rows.find(x => x.id === Number(btn.dataset.restaurar));
-        if (!v || !confirm('¿Restaurar esta versión? La versión actual se guardará como copia.')) return;
-        await guardarVersion(fecha, tipo, 'antes de restaurar');
-        const r = await fetch(
-          `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`,
-          { method: 'PATCH', headers: headersDB({ Prefer: 'return=minimal' }),
-            body: JSON.stringify({ ...v.valores, editado_en: new Date().toISOString() }) });
-        if (!r.ok) { alert('No se pudo restaurar: ' + r.status); return; }
-        const fila = MENSAJES.find(x => x.tipo === tipo);
-        if (fila) Object.assign(fila, v.valores);
-        renderizar(fecha);
-        modal.classList.remove('activo');
-        alert('Versión restaurada ✅');
-      });
-    });
-  } catch (e) {
-    lista.innerHTML = '<div class="vacio">No se pudieron cargar las versiones: ' + esc(e.message) + '</div>';
-  }
-}
+              })
+              .join("");
+            lista.querySelectorAll("[data-restaurar]").forEach((btn) => {
+              btn.addEventListener("click", async () => {
+                const v = rows.find(
+                  (x) => x.id === Number(btn.dataset.restaurar),
+                );
+                if (
+                  !v ||
+                  !confirm(
+                    "¿Restaurar esta versión? La versión actual se guardará como copia.",
+                  )
+                )
+                  return;
+                await guardarVersion(fecha, tipo, "antes de restaurar");
+                const r = await fetch(
+                  `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&tipo=eq.${tipo}`,
+                  {
+                    method: "PATCH",
+                    headers: headersDB({ Prefer: "return=minimal" }),
+                    body: JSON.stringify({
+                      ...v.valores,
+                      editado_en: new Date().toISOString(),
+                    }),
+                  },
+                );
+                if (!r.ok) {
+                  alert("No se pudo restaurar: " + r.status);
+                  return;
+                }
+                const fila = MENSAJES.find((x) => x.tipo === tipo);
+                if (fila) Object.assign(fila, v.valores);
+                renderizar(fecha);
+                modal.classList.remove("activo");
+                alert("Versión restaurada ✅");
+              });
+            });
+          } catch (e) {
+            lista.innerHTML =
+              '<div class="vacio">No se pudieron cargar las versiones: ' +
+              esc(e.message) +
+              "</div>";
+          }
+        }
 
-/* ------------------------------------------------------- fechas especiales (onomásticos/cumpleaños) */
-let FECHA_EDITANDO = null;  // {id, ...} o null si es nueva
+        /* ------------------------------------------------------- fechas especiales (onomásticos/cumpleaños) */
+        let FECHA_EDITANDO = null; // {id, ...} o null si es nueva
 
-async function cargarFechas() {
-  if (MODO !== 'db') {
-    $('lista-fechas').innerHTML = '<div class="vacio">Conecta con Supabase para gestionar fechas.</div>';
-    return;
-  }
-  try {
-    const r = await fetch(
-      `${CFG.supabase_url}/rest/v1/cumpleanos?activo=eq.true&select=*&order=fecha`,
-      { headers: headersDB() });
-    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 150));
-    const items = await r.json();
-    renderFechas(items);
-  } catch (e) {
-    $('lista-fechas').innerHTML = '<div class="vacio">Error: ' + esc(e.message) + '</div>';
-  }
-}
+        async function cargarFechas() {
+          if (MODO !== "db") {
+            $("lista-fechas").innerHTML =
+              '<div class="vacio">Conecta con Supabase para gestionar fechas.</div>';
+            return;
+          }
+          try {
+            const r = await fetch(
+              `${CFG.supabase_url}/rest/v1/cumpleanos?activo=eq.true&select=*&order=fecha`,
+              { headers: headersDB() },
+            );
+            if (!r.ok)
+              throw new Error(r.status + " " + (await r.text()).slice(0, 150));
+            const items = await r.json();
+            renderFechas(items);
+          } catch (e) {
+            $("lista-fechas").innerHTML =
+              '<div class="vacio">Error: ' + esc(e.message) + "</div>";
+          }
+        }
 
-function renderFechas(items) {
-  if (!items.length) {
-    $('lista-fechas').innerHTML = '<div class="vacio">No hay fechas registradas. Usa ➕ Añadir.</div>';
-    return;
-  }
-  const iconos = { onomastico: '⛪', cumpleanos: '🎂', aniversario: '💍', otro: '📅' };
-  $('lista-fechas').innerHTML = items.map(f => {
-    const icono = iconos[f.tipo] || '📅';
-    const fechaStr = f.fecha ? f.fecha.slice(5) : '--/--';  // MM-DD
-    return `<div class="item" style="padding:.8rem;margin-bottom:.5rem;border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">
+        function renderFechas(items) {
+          if (!items.length) {
+            $("lista-fechas").innerHTML =
+              '<div class="vacio">No hay fechas registradas. Usa ➕ Añadir.</div>';
+            return;
+          }
+          const iconos = {
+            onomastico: "⛪",
+            cumpleanos: "🎂",
+            aniversario: "💍",
+            otro: "📅",
+          };
+          $("lista-fechas").innerHTML =
+            items
+              .map((f) => {
+                const icono = iconos[f.tipo] || "📅";
+                const fechaStr = f.fecha ? f.fecha.slice(5) : "--/--"; // MM-DD
+                return (
+                  `<div class="item" style="padding:.8rem;margin-bottom:.5rem;border-bottom:1px solid var(--borde);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap">
       <span style="font-size:1.4rem">${icono}</span>
       <div style="flex:1;min-width:180px">
         <div style="font-weight:700">${esc(f.nombre)}</div>
-        <div style="font-size:.82rem;color:var(--suave)">${fechaStr} · ${esc(f.tipo)}` + (f.descripcion ? ' · ' + esc(f.descripcion) : '') + `</div>
+        <div style="font-size:.82rem;color:var(--suave)">${fechaStr} · ${esc(f.tipo)}` +
+                  (f.descripcion ? " · " + esc(f.descripcion) : "") +
+                  `</div>
       </div>
       <div style="display:flex;gap:.4rem">
         <button class="btn btn-ghost" data-editar="${f.id}" style="padding:.25rem .5rem;font-size:.75rem">✏️ Editar</button>
         <button class="btn btn-ghost" data-borrar="${f.id}" style="padding:.25rem .5rem;font-size:.75rem">🗑️ Borrar</button>
       </div>
-    </div>`;
-  }).join('') + '<div style="height:1px"></div>';  // evita que se corte el último borde
+    </div>`
+                );
+              })
+              .join("") + '<div style="height:1px"></div>'; // evita que se corte el último borde
 
-  $('lista-fechas').querySelectorAll('[data-editar]').forEach(btn => {
-    btn.addEventListener('click', () => abrirModalFecha(btn.dataset.editar));
-  });
-  $('lista-fechas').querySelectorAll('[data-borrar]').forEach(btn => {
-    btn.addEventListener('click', () => borrarFecha(btn.dataset.borrar));
-  });
-}
-
-function abrirModalFecha(id) {
-  const modal = document.getElementById('modal-fecha');
-  const titulo = document.getElementById('modal-fecha-titulo');
-  const btnBorrar = document.getElementById('modal-fecha-borrar');
-  const nota = document.getElementById('modal-fecha-nota');
-
-  if (id === 'nueva') {
-    FECHA_EDITANDO = null;
-    titulo.textContent = '➕ Nueva fecha especial';
-    document.getElementById('modal-fecha-tipo').value = 'onomastico';
-    document.getElementById('modal-fecha-nombre').value = '';
-    document.getElementById('modal-fecha-fecha').value = '';
-    document.getElementById('modal-fecha-desc').value = '';
-    btnBorrar.style.display = 'none';
-    nota.textContent = '';
-  } else {
-    FECHA_EDITANDO = { id };
-    titulo.textContent = '✏️ Editar fecha especial';
-    btnBorrar.style.display = 'inline-flex';
-    nota.textContent = 'Cargando…';
-    // Cargar datos
-    fetch(`${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${id}&select=*`, { headers: headersDB() })
-      .then(r => r.json())
-      .then(rows => {
-        if (!rows.length) { nota.textContent = 'No encontrado'; return; }
-        const f = rows[0];
-        document.getElementById('modal-fecha-tipo').value = f.tipo || 'onomastico';
-        document.getElementById('modal-fecha-nombre').value = f.nombre || '';
-        // fecha viene como YYYY-MM-DD, mostrar DD/MM
-        if (f.fecha) {
-          const partes = f.fecha.split('-');
-          document.getElementById('modal-fecha-fecha').value = partes[2] + '/' + partes[1];
-        } else {
-          document.getElementById('modal-fecha-fecha').value = '';
+          $("lista-fechas")
+            .querySelectorAll("[data-editar]")
+            .forEach((btn) => {
+              btn.addEventListener("click", () =>
+                abrirModalFecha(btn.dataset.editar),
+              );
+            });
+          $("lista-fechas")
+            .querySelectorAll("[data-borrar]")
+            .forEach((btn) => {
+              btn.addEventListener("click", () =>
+                borrarFecha(btn.dataset.borrar),
+              );
+            });
         }
-        document.getElementById('modal-fecha-desc').value = f.descripcion || '';
-        nota.textContent = '';
-      }).catch(() => { nota.textContent = 'Error al cargar'; });
-  }
-  modal.classList.add('activo');
-}
 
-async function guardarFecha() {
-  const tipo = document.getElementById('modal-fecha-tipo').value;
-  const nombre = document.getElementById('modal-fecha-nombre').value.trim();
-  const fechaStr = document.getElementById('modal-fecha-fecha').value.trim();  // DD/MM
-  const descripcion = document.getElementById('modal-fecha-desc').value.trim();
+        function abrirModalFecha(id) {
+          const modal = document.getElementById("modal-fecha");
+          const titulo = document.getElementById("modal-fecha-titulo");
+          const btnBorrar = document.getElementById("modal-fecha-borrar");
+          const nota = document.getElementById("modal-fecha-nota");
 
-  if (!nombre) { alert('Escribe un nombre'); return; }
-  if (!/^\d{2}\/\d{2}$/.test(fechaStr)) { alert('Fecha inválida. Usa DD/MM'); return; }
-  const [dd, mm] = fechaStr.split('/').map(Number);
-  if (!(1 <= dd && dd <= 31 && 1 <= mm && mm <= 12)) { alert('Fecha inválida'); return; }
-  // Guardar con año actual (solo día/mes importa)
-  const año = new Date().getFullYear();
-  const fechaISO = `${año}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+          if (id === "nueva") {
+            FECHA_EDITANDO = null;
+            titulo.textContent = "➕ Nueva fecha especial";
+            document.getElementById("modal-fecha-tipo").value = "onomastico";
+            document.getElementById("modal-fecha-nombre").value = "";
+            document.getElementById("modal-fecha-fecha").value = "";
+            document.getElementById("modal-fecha-desc").value = "";
+            btnBorrar.style.display = "none";
+            nota.textContent = "";
+          } else {
+            FECHA_EDITANDO = { id };
+            titulo.textContent = "✏️ Editar fecha especial";
+            btnBorrar.style.display = "inline-flex";
+            nota.textContent = "Cargando…";
+            // Cargar datos
+            fetch(
+              `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${id}&select=*`,
+              { headers: headersDB() },
+            )
+              .then((r) => r.json())
+              .then((rows) => {
+                if (!rows.length) {
+                  nota.textContent = "No encontrado";
+                  return;
+                }
+                const f = rows[0];
+                document.getElementById("modal-fecha-tipo").value =
+                  f.tipo || "onomastico";
+                document.getElementById("modal-fecha-nombre").value =
+                  f.nombre || "";
+                // fecha viene como YYYY-MM-DD, mostrar DD/MM
+                if (f.fecha) {
+                  const partes = f.fecha.split("-");
+                  document.getElementById("modal-fecha-fecha").value =
+                    partes[2] + "/" + partes[1];
+                } else {
+                  document.getElementById("modal-fecha-fecha").value = "";
+                }
+                document.getElementById("modal-fecha-desc").value =
+                  f.descripcion || "";
+                nota.textContent = "";
+              })
+              .catch(() => {
+                nota.textContent = "Error al cargar";
+              });
+          }
+          modal.classList.add("activo");
+        }
 
-  const payload = { tipo, nombre, fecha: fechaISO, descripcion };
-  const modal = document.getElementById('modal-fecha');
-  const btn = document.getElementById('modal-fecha-guardar');
-  btn.disabled = true;
+        async function guardarFecha() {
+          const tipo = document.getElementById("modal-fecha-tipo").value;
+          const nombre = document
+            .getElementById("modal-fecha-nombre")
+            .value.trim();
+          const fechaStr = document
+            .getElementById("modal-fecha-fecha")
+            .value.trim(); // DD/MM
+          const descripcion = document
+            .getElementById("modal-fecha-desc")
+            .value.trim();
 
-  try {
-    let url, method;
-    if (FECHA_EDITANDO) {
-      url = `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${FECHA_EDITANDO.id}`;
-      method = 'PATCH';
-    } else {
-      url = `${CFG.supabase_url}/rest/v1/cumpleanos`;
-      method = 'POST';
-    }
-    const r = await fetch(url, {
-      method, headers: headersDB({ Prefer: 'return=representation' }),
-      body: JSON.stringify(payload)
-    });
-    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
-    document.getElementById('modal-fecha').classList.remove('activo');
-    await cargarFechas();
-  } catch (e) {
-    alert('No se pudo guardar: ' + e.message);
-  } finally {
-    btn.disabled = false;
-  }
-}
+          if (!nombre) {
+            alert("Escribe un nombre");
+            return;
+          }
+          if (!/^\d{2}\/\d{2}$/.test(fechaStr)) {
+            alert("Fecha inválida. Usa DD/MM");
+            return;
+          }
+          const [dd, mm] = fechaStr.split("/").map(Number);
+          if (!(1 <= dd && dd <= 31 && 1 <= mm && mm <= 12)) {
+            alert("Fecha inválida");
+            return;
+          }
+          // Guardar con año actual (solo día/mes importa)
+          const año = new Date().getFullYear();
+          const fechaISO = `${año}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
 
-async function borrarFecha(id) {
-  if (!confirm('¿Borrar esta fecha permanentemente?')) return;
-  try {
-    const r = await fetch(
-      `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${id}`,
-      { method: 'DELETE', headers: headersDB() });
-    if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
-    await cargarFechas();
-  } catch (e) {
-    alert('No se pudo borrar: ' + e.message);
-  }
-}
+          const payload = { tipo, nombre, fecha: fechaISO, descripcion };
+          const modal = document.getElementById("modal-fecha");
+          const btn = document.getElementById("modal-fecha-guardar");
+          btn.disabled = true;
 
-/* ------------------------------------------------------- oración especial */
-function pintarOracion(o) {
-  ORACION = o;
-  const hay = !!o;
-  $('or-resultado').hidden = !hay;
-  if (!hay) {
-    $('or-badge').className = 'badge';
-    $('or-badge').textContent = 'sin generar';
-    $('or-nota').textContent = '';
-    return;
-  }
-  $('or-cat').value = o.categoria || 'otro';
-  $('or-motivo').value = o.motivo || '';
-  $('or-titulo').value = o.titulo || '';
-  $('or-cuerpo').value = o.cuerpo || '';
-  $('or-ref').value = o.referencia || '';
-  $('or-frase').value = o.frase || '';
-  $('or-tono').value = o.tono || 'cercano';
-  const estado = o.estado || 'borrador';
-  $('or-badge').className = 'badge ' + estado;
-  $('or-badge').textContent = estado + (o.enviado_en ? ' · enviado' : '');
-  $('or-nota').textContent = o.id ? `Guardada con id ${o.id}` : '';
-}
+          try {
+            let url, method;
+            if (FECHA_EDITANDO) {
+              url = `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${FECHA_EDITANDO.id}`;
+              method = "PATCH";
+            } else {
+              url = `${CFG.supabase_url}/rest/v1/cumpleanos`;
+              method = "POST";
+            }
+            const r = await fetch(url, {
+              method,
+              headers: headersDB({ Prefer: "return=representation" }),
+              body: JSON.stringify(payload),
+            });
+            if (!r.ok)
+              throw new Error(r.status + " " + (await r.text()).slice(0, 200));
+            document.getElementById("modal-fecha").classList.remove("activo");
+            await cargarFechas();
+          } catch (e) {
+            alert("No se pudo guardar: " + e.message);
+          } finally {
+            btn.disabled = false;
+          }
+        }
 
-function leerOracion() {
-  return {
-    categoria: $('or-cat').value,
-    motivo: $('or-motivo').value.trim(),
-    titulo: $('or-titulo').value.trim(),
-    cuerpo: $('or-cuerpo').value.trim(),
-    referencia: $('or-ref').value.trim(),
-    frase: $('or-frase').value.trim(),
-    tono: $('or-tono').value,
-  };
-}
+        async function borrarFecha(id) {
+          if (!confirm("¿Borrar esta fecha permanentemente?")) return;
+          try {
+            const r = await fetch(
+              `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${id}`,
+              { method: "DELETE", headers: headersDB() },
+            );
+            if (!r.ok)
+              throw new Error(r.status + " " + (await r.text()).slice(0, 200));
+            await cargarFechas();
+          } catch (e) {
+            alert("No se pudo borrar: " + e.message);
+          }
+        }
 
-async function cargarOraciones(fecha) {
-  if (MODO !== 'db') { pintarOracion(null); return; }
-  try {
-    const r = await fetch(
-      `${CFG.supabase_url}/rest/v1/oraciones?fecha=eq.${fecha}&select=*&order=creado_en.desc&limit=1`,
-      { headers: headersDB() });
-    if (!r.ok) { pintarOracion(null); return; }
-    const rows = await r.json();
-    pintarOracion(rows && rows.length ? rows[0] : null);
-  } catch (_) { pintarOracion(null); }
-}
+        /* ------------------------------------------------------- oración especial */
+        function pintarOracion(o) {
+          ORACION = o;
+          const hay = !!o;
+          $("or-resultado").hidden = !hay;
+          if (!hay) {
+            $("or-badge").className = "badge";
+            $("or-badge").textContent = "sin generar";
+            $("or-nota").textContent = "";
+            return;
+          }
+          $("or-cat").value = o.categoria || "otro";
+          $("or-motivo").value = o.motivo || "";
+          $("or-titulo").value = o.titulo || "";
+          $("or-cuerpo").value = o.cuerpo || "";
+          $("or-ref").value = o.referencia || "";
+          $("or-frase").value = o.frase || "";
+          $("or-tono").value = o.tono || "cercano";
+          const estado = o.estado || "borrador";
+          $("or-badge").className = "badge " + estado;
+          $("or-badge").textContent =
+            estado + (o.enviado_en ? " · enviado" : "");
+          $("or-nota").textContent = o.id ? `Guardada con id ${o.id}` : "";
+        }
 
-async function generarOracion() {
-  const datos = leerOracion();
-  if (!datos.motivo && datos.categoria !== 'otro') {
-    // el motivo es opcional salvo para "otro"
-  }
-  if (datos.categoria === 'otro' && !datos.motivo) {
-    alert('Escribe el motivo de la oración (p. ej. "graduación de Juan").');
-    $('or-motivo').focus();
-    return;
-  }
-  const url = funcion('generar-oracion');
-  if (!url) { alert('Falta configurar la función de IA en config.json.'); return; }
+        function leerOracion() {
+          return {
+            categoria: $("or-cat").value,
+            motivo: $("or-motivo").value.trim(),
+            titulo: $("or-titulo").value.trim(),
+            cuerpo: $("or-cuerpo").value.trim(),
+            referencia: $("or-ref").value.trim(),
+            frase: $("or-frase").value.trim(),
+            tono: $("or-tono").value,
+          };
+        }
 
-  const btn = $('or-generar');
-  btn.disabled = true;
-  btn.textContent = 'Generando…';
-  try {
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: headersDB(),
-      body: JSON.stringify({ fecha: $('fecha').value || hoyISO(), ...datos }),
-    });
-    const t = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
-    pintarOracion(t);
-    $('or-resultado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  } catch (e) {
-    alert('No se pudo generar: ' + e.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '✨ Generar con IA';
-  }
-}
+        async function cargarOraciones(fecha) {
+          if (MODO !== "db") {
+            pintarOracion(null);
+            return;
+          }
+          try {
+            const r = await fetch(
+              `${CFG.supabase_url}/rest/v1/oraciones?fecha=eq.${fecha}&select=*&order=creado_en.desc&limit=1`,
+              { headers: headersDB() },
+            );
+            if (!r.ok) {
+              pintarOracion(null);
+              return;
+            }
+            const rows = await r.json();
+            pintarOracion(rows && rows.length ? rows[0] : null);
+          } catch (_) {
+            pintarOracion(null);
+          }
+        }
 
-async function guardarOracion(estado) {
-  if (!ORACION || !ORACION.id) { alert('Primero genera la oración con IA.'); return false; }
-  const body = { ...leerOracion() };
-  if (estado) body.estado = estado;
-  if (estado === 'editado' || estado === 'aprobado') body.editado_en = new Date().toISOString();
-  const r = await fetch(`${CFG.supabase_url}/rest/v1/oraciones?id=eq.${ORACION.id}`, {
-    method: 'PATCH',
-    headers: headersDB({ Prefer: 'return=minimal' }),
-    body: JSON.stringify(body),
-  });
-  if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
-  Object.assign(ORACION, body);
-  return true;
-}
+        async function generarOracion() {
+          const datos = leerOracion();
+          if (!datos.motivo && datos.categoria !== "otro") {
+            // el motivo es opcional salvo para "otro"
+          }
+          if (datos.categoria === "otro" && !datos.motivo) {
+            alert(
+              'Escribe el motivo de la oración (p. ej. "graduación de Juan").',
+            );
+            $("or-motivo").focus();
+            return;
+          }
+          const url = funcion("generar-oracion");
+          if (!url) {
+            alert("Falta configurar la función de IA en config.json.");
+            return;
+          }
 
-function textoOracion() {
-  const o = { ...ORACION, ...leerOracion() };
-  return [
-    o.titulo || 'Oración',
-    '',
-    (o.cuerpo || '').trim(),
-    '',
-    o.referencia ? '📖 ' + o.referencia : '',
-    '',
-    '— JJ Genial Labs',
-  ].join('\n');
-}
+          const btn = $("or-generar");
+          btn.disabled = true;
+          btn.textContent = "Generando…";
+          try {
+            const r = await fetch(url, {
+              method: "POST",
+              headers: headersDB(),
+              body: JSON.stringify({
+                fecha: $("fecha").value || hoyISO(),
+                ...datos,
+              }),
+            });
+            const t = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(t.error || "HTTP " + r.status);
+            pintarOracion(t);
+            $("or-resultado").scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
+          } catch (e) {
+            alert("No se pudo generar: " + e.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "✨ Generar con IA";
+          }
+        }
 
-function conectarOracion() {
-  $('or-generar').addEventListener('click', generarOracion);
+        async function guardarOracion(estado) {
+          if (!ORACION || !ORACION.id) {
+            alert("Primero genera la oración con IA.");
+            return false;
+          }
+          const body = { ...leerOracion() };
+          if (estado) body.estado = estado;
+          if (estado === "editado" || estado === "aprobado")
+            body.editado_en = new Date().toISOString();
+          const r = await fetch(
+            `${CFG.supabase_url}/rest/v1/oraciones?id=eq.${ORACION.id}`,
+            {
+              method: "PATCH",
+              headers: headersDB({ Prefer: "return=minimal" }),
+              body: JSON.stringify(body),
+            },
+          );
+          if (!r.ok)
+            throw new Error(r.status + " " + (await r.text()).slice(0, 200));
+          Object.assign(ORACION, body);
+          return true;
+        }
 
-  $('or-nueva').addEventListener('click', () => {
-    ORACION = null;
-    $('or-motivo').value = '';
-    $('or-titulo').value = '';
-    $('or-cuerpo').value = '';
-    $('or-ref').value = '';
-    $('or-frase').value = '';
-    pintarOracion(null);
-  });
+        function textoOracion() {
+          const o = { ...ORACION, ...leerOracion() };
+          return [
+            o.titulo || "Oración",
+            "",
+            (o.cuerpo || "").trim(),
+            "",
+            o.referencia ? "📖 " + o.referencia : "",
+            "",
+            "— JJ Genial Labs",
+          ].join("\n");
+        }
 
-  $('or-guardar').addEventListener('click', async (e) => {
-    try {
-      await guardarOracion(ORACION && ORACION.estado === 'aprobado' ? 'aprobado' : 'editado');
-      $('or-badge').className = 'badge editado';
-      $('or-badge').textContent = 'editado';
-      flash(e.target, 'Guardado ✓');
-    } catch (err) { alert('No se pudo guardar: ' + err.message); }
-  });
+        function conectarOracion() {
+          $("or-generar").addEventListener("click", generarOracion);
 
-  $('or-aprobar').addEventListener('click', async (e) => {
-    try {
-      await guardarOracion('aprobado');
-      $('or-badge').className = 'badge aprobado';
-      $('or-badge').textContent = 'aprobado';
-      flash(e.target, '¡Aprobado! ✅');
-    } catch (err) { alert('No se pudo aprobar: ' + err.message); }
-  });
+          $("or-nueva").addEventListener("click", () => {
+            ORACION = null;
+            $("or-motivo").value = "";
+            $("or-titulo").value = "";
+            $("or-cuerpo").value = "";
+            $("or-ref").value = "";
+            $("or-frase").value = "";
+            pintarOracion(null);
+          });
 
-  $('or-copiar').addEventListener('click', async (e) => {
-    try {
-      await navigator.clipboard.writeText(textoOracion());
-      flash(e.target, '¡Copiado!');
-    } catch (_) { flash(e.target, 'No se pudo copiar'); }
-  });
+          $("or-guardar").addEventListener("click", async (e) => {
+            try {
+              await guardarOracion(
+                ORACION && ORACION.estado === "aprobado"
+                  ? "aprobado"
+                  : "editado",
+              );
+              $("or-badge").className = "badge editado";
+              $("or-badge").textContent = "editado";
+              flash(e.target, "Guardado ✓");
+            } catch (err) {
+              alert("No se pudo guardar: " + err.message);
+            }
+          });
 
-  $('or-copiar-todo').addEventListener('click', async (e) => {
-    const ok = await window.JJ.copiarTodo(textoOracion());
-    flash(e.target, ok ? '¡Copiado!' : 'No se pudo copiar');
-  });
+          $("or-aprobar").addEventListener("click", async (e) => {
+            try {
+              await guardarOracion("aprobado");
+              $("or-badge").className = "badge aprobado";
+              $("or-badge").textContent = "aprobado";
+              flash(e.target, "¡Aprobado! ✅");
+            } catch (err) {
+              alert("No se pudo aprobar: " + err.message);
+            }
+          });
 
-  $('or-correo').addEventListener('click', () => {
-    window.JJ.compartirCorreo(textoOracion(), ORACION?.titulo || 'Oración especial');
-  });
+          $("or-copiar").addEventListener("click", async (e) => {
+            try {
+              await navigator.clipboard.writeText(textoOracion());
+              flash(e.target, "¡Copiado!");
+            } catch (_) {
+              flash(e.target, "No se pudo copiar");
+            }
+          });
 
-  $('or-whatsapp').addEventListener('click', async () => {
-    await compartirWhatsApp(textoOracion(), null, null);
-  });
+          $("or-copiar-todo").addEventListener("click", async (e) => {
+            const ok = await window.JJ.copiarTodo(textoOracion());
+            flash(e.target, ok ? "¡Copiado!" : "No se pudo copiar");
+          });
 
-  $('or-borrar').addEventListener('click', async (e) => {
-    if (!ORACION || !ORACION.id) { alert('Primero genera la oración.'); return; }
-    if (!ORACION.enviado_en) { alert('Esta oración aún no se ha enviado.'); return; }
-    if (!confirm('¿Borrar esta oración del canal de Telegram?')) return;
-    const url = funcion('borrar-telegram');
-    if (!url) { alert('Función de borrado no configurada.'); return; }
-    e.target.disabled = true;
-    try {
-      const r = await fetch(url, {
-        method: 'POST', headers: headersDB(),
-        body: JSON.stringify({ oracion_id: ORACION.id }),
-      });
-      const t = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
-      ORACION.enviado_en = null;
-      ORACION.telegram_message_id = null;
-      $('or-badge').textContent = ORACION.estado || 'borrador';
-      flash(e.target, '¡Borrado! ✅');
-    } catch (err) { alert('No se pudo borrar: ' + err.message); e.target.disabled = false; }
-  });
+          $("or-correo").addEventListener("click", () => {
+            window.JJ.compartirCorreo(
+              textoOracion(),
+              ORACION?.titulo || "Oración especial",
+            );
+          });
 
-  $('or-enviar').addEventListener('click', async (e) => {
-    if (!ORACION || !ORACION.id) { alert('Primero genera la oración.'); return; }
-    if (!CFG.telegram_func) { alert('Envío instantáneo no configurado.'); return; }
-    e.target.disabled = true;
-    try {
-      await guardarOracion('aprobado');
-      const r = await fetch(CFG.telegram_func, {
-        method: 'POST',
-        headers: headersDB(),
-        body: JSON.stringify({ oracion_id: ORACION.id }),
-      });
-      const t = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(t.error || ('HTTP ' + r.status));
-      ORACION.enviado_en = new Date().toISOString();
-      $('or-badge').textContent = 'aprobado · enviado';
-      e.target.remove();
-    } catch (err) {
-      alert('No se pudo enviar: ' + err.message);
-      e.target.disabled = false;
-    }
-  });
-}
+          $("or-whatsapp").addEventListener("click", async () => {
+            await compartirWhatsApp(textoOracion(), null, null);
+          });
 
-/* -------------------------------------------------------------------- init */
-(async function init() {
-  await cargarConfig();
-  const params = new URLSearchParams(location.search);
-  const qFecha = params.get('fecha');
-  $('fecha').value = (qFecha && /^\d{4}-\d{2}-\d{2}$/.test(qFecha)) ? qFecha : hoyISO();
-  $('fecha').max = hoyISO();
-  $('cargar').addEventListener('click', cargar);
-  $('fecha').addEventListener('change', cargar);
-  $('ver-cerrar').addEventListener('click', () => { MODAL().classList.remove('activo'); });
-  MODAL().addEventListener('click', (e) => {
-    if (e.target === MODAL()) MODAL().classList.remove('activo');
-  });
-  conectarOracion();
+          $("or-borrar").addEventListener("click", async (e) => {
+            if (!ORACION || !ORACION.id) {
+              alert("Primero genera la oración.");
+              return;
+            }
+            if (!ORACION.enviado_en) {
+              alert("Esta oración aún no se ha enviado.");
+              return;
+            }
+            if (!confirm("¿Borrar esta oración del canal de Telegram?")) return;
+            const url = funcion("borrar-telegram");
+            if (!url) {
+              alert("Función de borrado no configurada.");
+              return;
+            }
+            e.target.disabled = true;
+            try {
+              const r = await fetch(url, {
+                method: "POST",
+                headers: headersDB(),
+                body: JSON.stringify({ oracion_id: ORACION.id }),
+              });
+              const t = await r.json().catch(() => ({}));
+              if (!r.ok) throw new Error(t.error || "HTTP " + r.status);
+              ORACION.enviado_en = null;
+              ORACION.telegram_message_id = null;
+              $("or-badge").textContent = ORACION.estado || "borrador";
+              flash(e.target, "¡Borrado! ✅");
+            } catch (err) {
+              alert("No se pudo borrar: " + err.message);
+              e.target.disabled = false;
+            }
+          });
 
-  /* --- fechas especiales (onomásticos/cumpleaños) --- */
-  $('nueva-fecha').addEventListener('click', () => abrirModalFecha('nueva'));
-  $('modal-fecha-cerrar').addEventListener('click', () => $('modal-fecha').classList.remove('activo'));
-  $('modal-fecha').addEventListener('click', (e) => {
-    if (e.target === $('modal-fecha')) $('modal-fecha').classList.remove('activo');
-  });
-  $('modal-fecha-guardar').addEventListener('click', guardarFecha);
-  $('modal-fecha-borrar').addEventListener('click', async () => {
-    if (!FECHA_EDITANDO) return;
-    if (!confirm('¿Borrar esta fecha permanentemente?')) return;
-    try {
-      const r = await fetch(`${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${FECHA_EDITANDO.id}`,
-        { method: 'DELETE', headers: headersDB() });
-      if (!r.ok) throw new Error(r.status);
-      $('modal-fecha').classList.remove('activo');
-      await cargarFechas();
-    } catch (e) { alert('No se pudo borrar: ' + e.message); }
-  });
-  await cargar();
-  await cargarFechas();
-})();
-})();
-</script>
-</body>
+          $("or-enviar").addEventListener("click", async (e) => {
+            if (!ORACION || !ORACION.id) {
+              alert("Primero genera la oración.");
+              return;
+            }
+            if (!CFG.telegram_func) {
+              alert("Envío instantáneo no configurado.");
+              return;
+            }
+            e.target.disabled = true;
+            try {
+              await guardarOracion("aprobado");
+              const r = await fetch(CFG.telegram_func, {
+                method: "POST",
+                headers: headersDB(),
+                body: JSON.stringify({ oracion_id: ORACION.id }),
+              });
+              const t = await r.json().catch(() => ({}));
+              if (!r.ok) throw new Error(t.error || "HTTP " + r.status);
+              ORACION.enviado_en = new Date().toISOString();
+              $("or-badge").textContent = "aprobado · enviado";
+              e.target.remove();
+            } catch (err) {
+              alert("No se pudo enviar: " + err.message);
+              e.target.disabled = false;
+            }
+          });
+        }
+
+        /* -------------------------------------------------------------------- init */
+        (async function init() {
+          await cargarConfig();
+          const params = new URLSearchParams(location.search);
+          const qFecha = params.get("fecha");
+          $("fecha").value =
+            qFecha && /^\d{4}-\d{2}-\d{2}$/.test(qFecha) ? qFecha : hoyISO();
+          $("fecha").max = hoyISO();
+          $("cargar").addEventListener("click", cargar);
+          $("fecha").addEventListener("change", cargar);
+          $("ver-cerrar").addEventListener("click", () => {
+            MODAL().classList.remove("activo");
+          });
+          MODAL().addEventListener("click", (e) => {
+            if (e.target === MODAL()) MODAL().classList.remove("activo");
+          });
+          conectarOracion();
+
+          /* --- fechas especiales (onomásticos/cumpleaños) --- */
+          $("nueva-fecha").addEventListener("click", () =>
+            abrirModalFecha("nueva"),
+          );
+          $("modal-fecha-cerrar").addEventListener("click", () =>
+            $("modal-fecha").classList.remove("activo"),
+          );
+          $("modal-fecha").addEventListener("click", (e) => {
+            if (e.target === $("modal-fecha"))
+              $("modal-fecha").classList.remove("activo");
+          });
+          $("modal-fecha-guardar").addEventListener("click", guardarFecha);
+          $("modal-fecha-borrar").addEventListener("click", async () => {
+            if (!FECHA_EDITANDO) return;
+            if (!confirm("¿Borrar esta fecha permanentemente?")) return;
+            try {
+              const r = await fetch(
+                `${CFG.supabase_url}/rest/v1/cumpleanos?id=eq.${FECHA_EDITANDO.id}`,
+                { method: "DELETE", headers: headersDB() },
+              );
+              if (!r.ok) throw new Error(r.status);
+              $("modal-fecha").classList.remove("activo");
+              await cargarFechas();
+            } catch (e) {
+              alert("No se pudo borrar: " + e.message);
+            }
+          });
+          await cargar();
+          await cargarFechas();
+        })();
+      })();
+    </script>
+  </body>
 </html>
