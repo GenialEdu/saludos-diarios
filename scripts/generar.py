@@ -563,14 +563,42 @@ def generar_svg(motivo: str, temporada: str, color_hex: str,
                 estilo: str = "vitral") -> str:
     svg = _svg_gemini(motivo, temporada, color_hex, estilo)
     if svg:
-        return svg
+        return _sanear_svg(svg)
     log("[svg] usando plantilla de respaldo")
     return _svg_respaldario(color_hex)
 
 
-def renderizar_svg(svg: str) -> Image.Image:
-    png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=ANCHO, background_color="white")
-    return Image.open(io.BytesIO(png)).convert("RGB")
+def _sanear_svg(svg: str) -> str:
+    """Repara el defecto frecuente de Gemini: 'fx="50%50"' → 'fx="50%"'.
+
+    cairosvg lanza `ValueError: could not convert string to float: '50%50'`
+    y tumbaía el run entero. Un porcentaje jamás va seguido de más dígitos.
+    """
+    svg = re.sub(r"(\d+(?:\.\d+)?)%+(?:\d+(?:\.\d+)?)+", r"\1%", svg)
+    return re.sub(r"%{2,}", "%", svg)
+
+
+def renderizar_svg(svg: str, respaldo: str | None = None) -> Image.Image:
+    """Rasteriza el SVG; si truena, repara los porcentajes malformados típicos
+    de Gemini (p. ej. fx="50%50") y, como último recurso, usa `respaldo`."""
+    intentos = [svg]
+    limpio = _sanear_svg(svg)
+    if limpio != svg:
+        intentos.append(limpio)
+    if respaldo:
+        intentos.append(respaldo)
+    ultimo = None
+    for i, candidato in enumerate(intentos):
+        try:
+            png = cairosvg.svg2png(bytestring=candidato.encode("utf-8"),
+                                   output_width=ANCHO, background_color="white")
+            if i:
+                log(f"[svg] renderizado tras sanitizar (intento {i + 1})")
+            return Image.open(io.BytesIO(png)).convert("RGB")
+        except Exception as e:
+            ultimo = e
+            log(f"[svg] render falló ({e}); intento {i + 1}/{len(intentos)}")
+    raise RuntimeError(f"SVG irrenderizable: {ultimo}")
 
 
 # -------------------------------------------------------------- composición
@@ -832,7 +860,7 @@ def main() -> int:
             lectura = lecturas[tipo]
         texto = generar_texto(tipo, lectura, fecha, lecturas.get("temporada", ""), tono, estilo_preferido)
         svg = generar_svg(texto.get("motivo", "fe"), lecturas.get("temporada", ""), color_hex)
-        img = renderizar_svg(svg)
+        img = renderizar_svg(svg, respaldo=_svg_respaldario(color_hex))
         datos = {
             "saludo": ENCABEZADO,
             "mensaje": texto.get("tarjeta") or texto["frase"],
@@ -853,7 +881,9 @@ def main() -> int:
             svg_c = generar_svg(texto.get("motivo", "fe"),
                                 lecturas.get("temporada", ""), color_hex,
                                 estilo="comics")
-            final_c = componer_imagen(renderizar_svg(svg_c), datos)
+            final_c = componer_imagen(
+                renderizar_svg(svg_c, respaldo=_svg_respaldario(color_hex)),
+                datos)
             final_c.save(carpeta / f"{tipo}_comics.png", optimize=True)
             final_c.save(carpeta / f"{tipo}_comics.jpg", quality=82, optimize=True)
             (carpeta / f"{tipo}_comics.svg").write_text(svg_c, encoding="utf-8")

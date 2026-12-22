@@ -117,6 +117,7 @@ def main() -> int:
     color_hex = G._color_temporada(meta.get("temporada", ""), meta.get("color", ""))
     log(f"[imagen] {a.fecha}/{a.tipo} estilo={a.estilo} motivo={motivo!r}")
     svg = G.generar_svg(motivo, meta.get("temporada", ""), color_hex, estilo=a.estilo)
+    respaldo = G._svg_respaldario(color_hex)
     datos = {
         "saludo": G.ENCABEZADO,
         "mensaje": mensaje,
@@ -125,7 +126,7 @@ def main() -> int:
         "fecha_larga": meta.get("fecha_larga", a.fecha),
         "dia_n": G.contador.dia_n(date.fromisoformat(a.fecha)),
     }
-    final = G.componer_imagen(G.renderizar_svg(svg), datos)
+    final = G.componer_imagen(G.renderizar_svg(svg, respaldo=respaldo), datos)
 
     carpeta = G.HIST / a.fecha
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -136,7 +137,7 @@ def main() -> int:
 
     # Pinterest solo para la imagen normal del evangelio (2º pin del día).
     if a.tipo == "evangelio" and a.estilo == "vitral":
-        pin = G.componer_imagen(G.renderizar_svg(svg), datos,
+        pin = G.componer_imagen(G.renderizar_svg(svg, respaldo=respaldo), datos,
                                 ancho=G.ANCHO_PIN, alto=G.ALTO_PIN,
                                 banda=G.BANDA_PIN)
         pin.save(carpeta / "evangelio-pinterest.png", optimize=True)

@@ -106,7 +106,8 @@ def generar_imagen_hito(dia: int, fecha_larga: str) -> Path:
         "fecha_larga": fecha_larga,
         "dia_n": dia,
     }
-    final = G.componer_imagen(G.renderizar_svg(svg), datos)
+    final = G.componer_imagen(
+        G.renderizar_svg(svg, respaldo=G._svg_respaldario(color_hex)), datos)
     salida = Path("/tmp") / f"hito-{dia}.jpg"
     final.save(salida, quality=85, optimize=True)
     return salida
