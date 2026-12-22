@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="100%" height="100%">
+  <defs>
+    <!-- Halftone Patterns -->
+    <pattern id="halftone-purple" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3" fill="#6d4c9b" opacity="0.25" />
+    </pattern>
+    
+    <pattern id="halftone-gold" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="2.5" fill="#ffb300" opacity="0.3" />
+    </pattern>
+
+    <pattern id="halftone-dots-dense" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2" fill="#1a1a1a" opacity="0.08" />
+    </pattern>
+
+    <!-- Drop Shadows for Pop-Art Layering -->
+    <filter id="pop-shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feOffset dx="6" dy="8" result="offset" />
+      <feFlood flood-color="#1a1a1a" flood-opacity="1" result="color" />
+      <feComposite in="color" in2="offset" operator="in" result="shadow" />
+      <feComposite in="SourceGraphic" in2="shadow" operator="over" />
+    </filter>
+
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feOffset dx="4" dy="5" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.1   0 0 0 0 0.1   0 0 0 0 0.1  0 0 0 0.8 0"/>
+      <feBlend in="SourceGraphic" in2="blurOut" mode="normal"/>
+    </filter>
+  </defs>
+
+  <!-- BASE CANVAS (Light Comic Cream) -->
+  <rect width="1080" height="1350" fill="#fff9eb" />
+  
+  <!-- Subtle Halftone Background Texture -->
+  <rect width="1080" height="1350" fill="url(#halftone-dots-dense)" />
+
+  <!-- OUTER POP-ART BORDER / FRAME -->
+  <rect x="35" y="35" width="1010" height="1280" rx="24" fill="none" stroke="#6d4c9b" stroke-width="6" />
+  <rect x="50" y="50" width="980" height="1250" rx="16" fill="none" stroke="#1a1a1a" stroke-width="8" />
+
+  <!-- ============================================================ -->
+  <!-- UPPER HALF: ILLUSTRATION AREA (Y: 70 to 680)                  -->
+  <!-- ============================================================ -->
+
+  <!-- Sunburst Background Panel -->
+  <g transform="translate(540, 370)">
+    <!-- Sunburst Rays -->
+    <path d="M0,0 L-600,-350 L-450,-400 Z" fill="#ffe082" />
+    <path d="M0,0 L-300,-400 L-150,-400 Z" fill="#ffd54f" />
+    <path d="M0,0 L0,-400 L150,-400 Z" fill="#ffe082" />
+    <path d="M0,0 L300,-400 L450,-400 Z" fill="#ffd54f" />
+    <path d="M0,0 L600,-350 L600,-200 Z" fill="#ffe082" />
+    <path d="M0,0 L600,-50 L600,100 Z" fill="#ffd54f" />
+    <path d="M0,0 L600,250 L450,320 Z" fill="#ffe082" />
+    <path d="M0,0 L300,320 L150,320 Z" fill="#ffd54f" />
+    <path d="M0,0 L-150,320 L-300,320 Z" fill="#ffe082" />
+    <path d="M0,0 L-450,320 L-600,250 Z" fill="#ffd54f" />
+    <path d="M0,0 L-600,100 L-600,-50 Z" fill="#ffe082" />
+    <path d="M0,0 L-600,-200 L-600,-350 Z" fill="#ffd54f" />
+  </g>
+
+  <!-- Halftone Overlay on Sunburst Panel -->
+  <rect x="70" y="70" width="940" height="610" fill="url(#halftone-gold)" clip-path="url(#panel-clip)" />
+
+  <!-- Panel Clip Frame -->
+  <clipPath id="panel-clip">
+    <rect x="70" y="70" width="940" height="610" rx="12" />
+  </clipPath>
+
+  <!-- Upper Inner Main Window Border -->
+  <rect x="70" y="70" width="940" height="610" rx="12" fill="none" stroke="#1a1a1a" stroke-width="7" />
+
+  <!-- POP-ART SPEED LINES & FLASHES -->
+  <g stroke="#1a1a1a" stroke-width="3" stroke-linecap="round">
+    <line x1="140" y1="140" x2="220" y2="190" />
+    <line x1="110" y1="220" x2="190" y2="240" />
+    <line x1="940" y1="140" x2="860" y2="190" stroke-opacity="0.5" />
+    <line x1="970" y1="220" x2="890" y2="240" stroke-opacity="0.5" />
+  </g>
+
+  <!-- CENTRAL MEDALLION / ADVENT WREATH SCENE -->
+  <g filter="url(#pop-shadow)">
+    
+    <!-- Outer Cloud / Comic Explosion Shape (Background for Wreath) -->
+    <path d="M 540,150 
+             C 590,140 640,170 670,210 
+             C 710,210 750,240 760,280 
+             C 780,330 770,380 740,420 
+             C 760,470 730,520 680,540 
+             C 640,560 590,550 540,570 
+             C 490,550 440,560 400,540 
+             C 350,520 320,470 340,420 
+             C 310,380 300,330 320,280 
+             C 330,240 370,210 410,210 
+             C 440,170 490,140 540,150 Z" 
+          fill="#ffffff" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="round" />
+
+    <path d="M 540,165 
+             C 585,155 630,182 658,218 
+             C 695,218 732,245 742,282 
+             C 760,328 751,374 724,410 
+             C 742,456 715,502 670,520 
+             C 633,538 587,529 540,548 
+             C 493,529 447,538 410,520 
+             C 365,502 338,456 356,410 
+             C 329,374 320,328 338,282 
+             C 348,245 385,218 422,218 
+             C 450,182 495,155 540,165 Z" 
+          fill="url(#halftone-purple)" opacity="0.7" />
+  </g>
+
+  <!-- ADVENT WREATH (Corona de Adviento) -->
+  <g filter="url(#pop-shadow)">
+    <!-- Wreath Foliage Base (Pop Art Style Leaves Ring) -->
+    <ellipse cx="540" cy="450" rx="170" ry="65" fill="#2e7d32" stroke="#1a1a1a" stroke-width="7" />
+    
+    <!-- Stylized Leaf Clusters -->
+    <path d="M 370,440 Q 340,410 380,390 Q 420,420 400,450 Z" fill="#4caf50" stroke="#1a1a1a" stroke-width="5" />
+    <path d="M 430,470 Q 400,500 440,510 Q 480,480 460,460 Z" fill="#81c784" stroke="#1a1a1a" stroke-width="5" />
+    <path d="M 640,470 Q 680,500 640,510 Q 600,480 620,460 Z" fill="#4caf50" stroke="#1a1a1a" stroke-width="5" />
+    <path d="M 710,440 Q 740,410 700,390 Q 660,420 680,450 Z" fill="#81c784" stroke="#1a1a1a" stroke-width="5" />
+    <path d="M 500,490 Q 540,530 580,490 Q 540,470 500,490 Z" fill="#388e3c" stroke="#1a1a1a" stroke-width="5" />
+
+    <!-- Red Holly Berries -->
+    <circle cx="410" cy="430" r="12" fill="#d32f2f" stroke="#1a1a1a" stroke-width="4" />
+    <circle cx="428" cy="440" r="10" fill="#e53935" stroke="#1a1a1a" stroke-width="4" />
+    <circle cx="670" cy="430" r="12" fill="#d32f2f" stroke="#1a1a1a" stroke-width="4" />
+    <circle cx="652" cy="441" r="10" fill="#e53935" stroke="#1a1a1a" stroke-width="4" />
+    <circle cx="540" cy="495" r="11" fill="#d32f2f" stroke="#1a1a1a" stroke-width="4" />
+
+    <!-- CANDLE 1: VIOLET (Left Back) -->
+    <g transform="translate(410, 330)">
+      <rect x="-22" y="0" width="44" height="90" rx="6" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="5" />
+      <rect x="-15" y="8" width="10" height="74" rx="3" fill="#9c27b0" opacity="0.5" />
+      <!-- Wick -->
+      <line x1="0" y1="0" x2="0" y2="-12" stroke="#1a1a1a" stroke-width="4" />
+      <!-- Flame Glow -->
+      <circle cx="0" cy="-28" r="20" fill="#ffe082" />
+      <!-- Flame -->
+      <path d="M 0,-48 C 12,-32 10,-16 0,-10 C -10,-16 -12,-32 0,-48 Z" fill="#ffb300" stroke="#1a1a1a" stroke-width="4" />
+      <path d="M 0,-38 C 6,-28 5,-18 0,-14 C -5,-18 -6,-28 0,-38 Z" fill="#fff59d" />
+    </g>
+
+    <!-- CANDLE 2: GAUDETE / ROSE (Center Left Front) -->
+    <g transform="translate(480, 360)">
+      <rect x="-24" y="0" width="48" height="110" rx="6" fill="#ec407a" stroke="#1a1a1a" stroke-width="5" />
+      <rect x="-16" y="8" width="10" height="94" rx="3" fill="#f48fb1" opacity="0.6" />
+      <!-- Wick -->
+      <line x1="0" y1="0" x2="0" y2="-14" stroke="#1a1a1a" stroke-width="4" />
+      <!-- Flame Glow -->
+      <circle cx="0" cy="-32" r="24" fill="#ffe082" />
+      <!-- Flame -->
+      <path d="M 0,-54 C 14,-36 12,-18 0,-12 C -12,-18 -14,-36 0,-54 Z" fill="#ff9800" stroke="#1a1a1a" stroke-width="4" />
+      <path d="M 0,-42 C 7,-30 6,-20 0,-15 C -6,-20 -7,-30 0,-42 Z" fill="#fff59d" />
+    </g>
+
+    <!-- CANDLE 3: DEEP VIOLET (Center Right Front) -->
+    <g transform="translate(600, 360)">
+      <rect x="-24" y="0" width="48" height="110" rx="6" fill="#4a2e80" stroke="#1a1a1a" stroke-width="5" />
+      <rect x="-16" y="8" width="10" height="94" rx="3" fill="#7b1fa2" opacity="0.5" />
+      <!-- Wick -->
+      <line x1="0" y1="0" x2="0" y2="-14" stroke="#1a1a1a" stroke-width="4" />
+      <!-- Flame Glow -->
+      <circle cx="0" cy="-32" r="24" fill="#ffe082" />
+      <!-- Flame -->
+      <path d="M 0,-54 C 14,-36 12,-18 0,-12 C -12,-18 -14,-36 0,-54 Z" fill="#ffb300" stroke="#1a1a1a" stroke-width="4" />
+      <path d="M 0,-42 C 7,-30 6,-20 0,-15 C -6,-20 -7,-30 0,-42 Z" fill="#fff59d" />
+    </g>
+
+    <!-- CANDLE 4: VIOLET (Right Back) -->
+    <g transform="translate(670, 330)">
+      <rect x="-22" y="0" width="44" height="90" rx="6" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="5" />
+      <rect x="-15" y="8" width="10" height="74" rx="3" fill="#9c27b0" opacity="0.5" />
+      <!-- Wick -->
+      <line x1="0" y1="0" x2="0" y2="-12" stroke="#1a1a1a" stroke-width="4" />
+      <!-- Flame Glow -->
+      <circle cx="0" cy="-28" r="20" fill="#ffe082" />
+      <!-- Flame -->
+      <path d="M 0,-48 C 12,-32 10,-16 0,-10 C -10,-16 -12,-32 0,-48 Z" fill="#ff9800" stroke="#1a1a1a" stroke-width="4" />
+      <path d="M 0,-38 C 6,-28 5,-18 0,-14 C -5,-18 -6,-28 0,-38 Z" fill="#fff59d" />
+    </g>
+  </g>
+
+  <!-- DYNAMIC ADVENT STAR OF BETHLEHEM (Top Central Light) -->
+  <g transform="translate(540, 160)" filter="url(#pop-shadow)">
+    <!-- Outer Star Burst Lines -->
+    <path d="M 0,-65 L 16,-20 L 60,-60 L 22,-10 L 65,15 L 15,15 L 35,60 L 0,22 L -35,60 L -15,15 L -65,15 L -22,-10 L -60,-60 L -16,-20 Z" 
+          fill="#ffca28" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" />
+    <!-- Inner Radiant Core -->
+    <polygon points="0,-45 10,-12 42,-12 16,8 25,40 0,20 -25,40 -16,8 -42,-12 -10,-12" fill="#ffffff" stroke="#1a1a1a" stroke-width="3" />
+  </g>
+
+
+  <!-- ============================================================ -->
+  <!-- INTEGRATED CATHOLIC DEVOTIONAL SYMBOL: VIRGIN MARY MEDALLION -->
+  <!-- Positioned prominently at Top-Left (Medium Scale ~160px)     -->
+  <!-- ============================================================ -->
+  
+  <g transform="translate(180, 190)" filter="url(#pop-shadow)">
+    <!-- Decorative Frame / Halo Exterior -->
+    <circle cx="0" cy="0" r="82" fill="#ffb300" stroke="#1a1a1a" stroke-width="6" />
+    <circle cx="0" cy="0" r="74" fill="#6d4c9b" />
+    <!-- Rays inside Mary Medallion -->
+    <path d="M0,0 L-50,-60 M0,0 L0,-74 M0,0 L50,-60 M0,0 L70,-20 M0,0 L70,30 M0,0 L0,74 M0,0 L-70,30 M0,0 L-70,-20" stroke="#ffe082" stroke-width="3" opacity="0.6" />
+    <circle cx="0" cy="0" r="64" fill="#ffffff" stroke="#1a1a1a" stroke-width="5" />
+    
+    <!-- POP-ART VIRGIN MARY SILHOUETTE & ICON -->
+    <g transform="translate(0, 4)">
+      <!-- Mantle Background/Outlines -->
+      <path d="M -38,50 C -42,20 -30,-25 0,-42 C 30,-25 42,20 38,50 Z" fill="#1e88e5" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" />
+      <!-- Inner Veil (White) -->
+      <path d="M -26,48 C -30,15 -20,-24 0,-34 C 20,-24 30,15 26,48 Z" fill="#fff9eb" stroke="#1a1a1a" stroke-width="4" />
+      <!-- Serene Face Contour -->
+      <path d="M -14,10 C -14,26 0,34 0,34 C 0,34 14,26 14,10 C 14,-2 -14,-2 -14,10 Z" fill="#ffe0b2" stroke="#1a1a1a" stroke-width="3.5" />
+      <!-- Downward Peaceful Eyes & Gentle Smile (Comic minimalism) -->
+      <path d="M -8,8 Q -4,13 0,8" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" />
+      <path d="M 0,8 Q 4,13 8,8" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" />
+      <path d="M -4,22 Q 0,26 4,22" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Golden Crown / Stars Halo Accent -->
+      <path d="M -20,-30 L -12,-44 L 0,-34 L 12,-44 L 20,-30 Z" fill="#ffca28" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" />
+      <circle cx="0" cy="-44" r="4" fill="#e53935" stroke="#1a1a1a" stroke-width="2" />
+    </g>
+
+    <!-- ROSARY BEADS Draped around the Medallion -->
+    <g stroke="#1a1a1a" stroke-width="3">
+      <!-- Chain curve -->
+      <path d="M 52,48 C 65,75 30,105 0,100 C -30,105 -65,75 -52,48" fill="none" stroke-dasharray="2,6" stroke-width="4" stroke-linecap="round" />
+      <!-- Beads -->
+      <circle cx="-56" cy="46" r="6" fill="#ffb300" />
+      <circle cx="-48" cy="64" r="5" fill="#6d4c9b" />
+      <circle cx="-34" cy="80" r="5" fill="#6d4c9b" />
+      <circle cx="-18" cy="92" r="5" fill="#6d4c9b" />
+      <circle cx="0" cy="96" r="7" fill="#ffb300" /> <!-- Center Bead -->
+      <circle cx="18" cy="92" r="5" fill="#6d4c9b" />
+      <circle cx="34" cy="80" r="5" fill="#6d4c9b" />
+      <circle cx="48" cy="64" r="5" fill="#6d4c9b" />
+      <circle cx="56" cy="46" r="6" fill="#ffb300" />
+      <!-- Hanging Crucifix from Rosary -->
+      <g transform="translate(0, 103)">
+        <line x1="0" y1="0" x2="0" y2="28" stroke="#1a1a1a" stroke-width="4" />
+        <rect x="-10" y="5" width="20" height="18" rx="2" fill="#ffb300" stroke="#1a1a1a" stroke-width="3" />
+        <path d="M 0,2 L 0,22 M -6,9 L 6,9" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Devotional Sparkles & Pop Stars around upper frame -->
+  <g fill="#ffca28" stroke="#1a1a1a" stroke-width="3">
+    <!-- Four-Point Star Top Right -->
+    <path d="M 880,140 L 885,155 L 900,160 L 885,165 L 880,180 L 875,165 L 860,160 L 875,155 Z" />
+    <!-- Four-Point Star Mid Right -->
+    <path d="M 940,320 L 943,330 L 953,333 L 943,336 L 940,346 L 937,336 L 927,333 L 937,330 Z" />
+    <!-- Small Pop Sparkle -->
+    <circle cx="110" cy="340" r="6" fill="#ffffff" />
+    <circle cx="860" cy="480" r="8" fill="#6d4c9b" />
+  </g>
+
+
+  <!-- ============================================================ -->
+  <!-- LOWER HALF: RESERVED AREA FOR TEXT (Y: 700 to 1270)           -->
+  <!-- Clear, readable light space framed nicely with pop-art style  -->
+  <!-- ============================================================ -->
+
+  <!-- Decorative Comic Divider / Banner Accent separating top and bottom -->
+  <g transform="translate(540, 680)" filter="url(#pop-shadow)">
+    <!-- Central Ribbon/Pill shape background for transition -->
+    <path d="M -320,-20 L 320,-20 C 350,-20 370,0 350,20 L 320,20 L 0,30 L -320,20 C -370,0 -350,-20 -320,-20 Z" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round" />
+    <!-- Inner Accent Line -->
+    <path d="M -300,-8 L 300,-8" stroke="#ffca28" stroke-width="4" stroke-linecap="round" />
+    <!-- Corner Dots -->
+    <circle cx="-320" cy="0" r="6" fill="#ffe082" />
+    <circle cx="320" cy="0" r="6" fill="#ffe082" />
+  </g>
+
+  <!-- Text Container Area (Kept subtle & completely clear of artwork) -->
+  <g>
+    <!-- Background card for text area -->
+    <rect x="80" y="720" width="920" height="530" rx="16" fill="#ffffff" opacity="0.6" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="12,12" />
+    
+    <!-- Halftone Accent in corners of text box -->
+    <rect x="80" y="720" width="920" height="530" rx="16" fill="url(#halftone-purple)" opacity="0.1" />
+
+    <!-- Pop-Art Corner Brackets for Text Area Frame -->
+    <!-- Top-Left Corner -->
+    <path d="M 110,770 L 110,750 L 130,750" fill="none" stroke="#6d4c9b" stroke-width="8" stroke-linecap="round" />
+    <path d="M 110,770 L 110,750 L 130,750" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" />
+    
+    <!-- Top-Right Corner -->
+    <path d="M 970,770 L 970,750 L 950,750" fill="none" stroke="#6d4c9b" stroke-width="8" stroke-linecap="round" />
+    <path d="M 970,770 L 970,750 L 950,750" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" />
+    
+    <!-- Bottom-Left Corner -->
+    <path d="M 110,1200 L 110,1220 L 130,1220" fill="none" stroke="#6d4c9b" stroke-width="8" stroke-linecap="round" />
+    <path d="M 110,1200 L 110,1220 L 130,1220" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" />
+    
+    <!-- Bottom-Right Corner -->
+    <path d="M 970,1200 L 970,1220 L 950,1220" fill="none" stroke="#6d4c9b" stroke-width="8" stroke-linecap="round" />
+    <path d="M 970,1200 L 970,1220 L 950,1220" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- BOTTOM ACCENT DEVOTIONAL ICON (Small Rosary Cross Anchor at footer base) -->
+  <g transform="translate(540, 1250)">
+    <circle cx="0" cy="0" r="18" fill="#ffb300" stroke="#1a1a1a" stroke-width="4" />
+    <path d="M 0,-8 L 0,8 M -6,-2 L 6,-2" stroke="#1a1a1a" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+</svg>

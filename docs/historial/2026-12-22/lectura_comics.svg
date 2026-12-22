@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Patrón de puntos tipo Halftone Pop Art -->
+    <pattern id="halftone" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="3" fill="#5b3280" opacity="0.15"/>
+    </pattern>
+    <pattern id="halftone-gold" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.5" fill="#e5c158" opacity="0.25"/>
+    </pattern>
+
+    <!-- Degradados suaves litúrgicos (Morado Adviento y Dorado Luz) -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="60%" stop-color="#f4ebf9"/>
+      <stop offset="100%" stop-color="#eadcf2"/>
+    </linearGradient>
+
+    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffeb85"/>
+      <stop offset="100%" stop-color="#e3a82b"/>
+    </linearGradient>
+
+    <linearGradient id="purpleRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d4c9b"/>
+      <stop offset="100%" stop-color="#8c62bd"/>
+    </linearGradient>
+
+    <!-- Filtro de sombra estilo cómic plano -->
+    <filter id="comicShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="#1a1a1a"/>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- FONDO GENERAL -->
+  <rect width="1080" height="1350" fill="url(#bgGrad)"/>
+  <rect width="1080" height="1350" fill="url(#halftone)"/>
+
+  <!-- MARCO EXTERIOR CÓMIC (Respetando margen inferior para texto en la mitad baja) -->
+  <!-- El marco exterior rodea la tarjeta pero se corta o atenúa visualmente hacia abajo para dejar el espacio limpio -->
+  <g transform="translate(0, 0)">
+    <!-- Sombra del panel principal -->
+    <rect x="75" y="75" width="930" height="775" rx="24" fill="#1a1a1a" />
+    <!-- Panel principal blanco/crema -->
+    <rect x="70" y="70" width="930" height="775" rx="24" fill="#ffffff" stroke="#1a1a1a" stroke-width="8" />
+    
+    <!-- Fondo interno del panel superior (mitad superior con trama dorada) -->
+    <g clip-path="url(#panelClip)">
+      <clipPath id="panelClip">
+        <rect x="74" y="74" width="922" height="767" rx="20" />
+      </clipPath>
+      
+      <!-- Cielo de Adviento alegre (Rayos de luz pop art) -->
+      <path d="M535 285 L200 40 L240 80 Z" fill="#fff5cc"/>
+      <path d="M535 285 L400 30 L430 80 Z" fill="#ffe066"/>
+      <path d="M535 285 L600 25 L570 80 Z" fill="#fff5cc"/>
+      <path d="M535 285 L800 40 L760 90 Z" fill="#ffe066"/>
+      <path d="M535 285 L950 180 L900 210 Z" fill="#fff5cc"/>
+      <path d="M535 285 L960 380 L900 350 Z" fill="#ffe066"/>
+      
+      <rect x="74" y="74" width="922" height="767" fill="url(#halftone-gold)" />
+
+      <!-- Rayos cómic dinámicos tras el medallón central -->
+      <g fill="#f3e5f5" opacity="0.8">
+        <polygon points="535,285 300,120 380,100" />
+        <polygon points="535,285 770,120 690,100" />
+        <polygon points="535,285 900,300 850,360" />
+        <polygon points="535,285 170,300 220,360" />
+      </g>
+    </g>
+  </g>
+
+  <!-- MEDALLÓN CENTRAL (Corona de Adviento dinámica y alegre, Estrella y Velas litúrgicas) -->
+  <g transform="translate(535, 305)" filter="url(#comicShadow)">
+    <!-- Círculo exterior del medallón (Grosor cómic) -->
+    <circle cx="0" cy="0" r="185" fill="#ffffff" stroke="#1a1a1a" stroke-width="10"/>
+    <circle cx="0" cy="0" r="175" fill="#fdfcf7"/>
+    <circle cx="0" cy="0" r="175" fill="url(#halftone)"/>
+
+    <!-- Elementos radiantes / Estrellas decorativas pop art de fondo -->
+    <g fill="#e3a82b">
+      <path d="M0 -155 L12 -115 L50 -125 L22 -92 L48 -65 L10 -72 L0 -35 L-10 -72 L-48 -65 L-22 -92 L-50 -125 L-12 -115 Z" transform="scale(0.8) translate(0, -30)"/>
+    </g>
+
+    <!-- Corona de Adviento (Verde esperanza estilizado) -->
+    <ellipse cx="0" cy="40" rx="120" ry="55" fill="none" stroke="#2e6930" stroke-width="36" stroke-linecap="round"/>
+    <ellipse cx="0" cy="40" rx="120" ry="55" fill="none" stroke="#1a1a1a" stroke-width="10" stroke-dasharray="25 15 40 20"/>
+
+    <!-- Lazos morados en la corona -->
+    <path d="M -115 50 C -130 70 -100 90 -85 70 Z" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="6"/>
+    <path d="M 115 50 C 130 70 100 90 85 70 Z" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="6"/>
+
+    <!-- 4 Velas de Adviento (3 Moradas, 1 Rosada - distribuidas con alegría) -->
+    <!-- Vela 1 (Morada izq 1) -->
+    <rect x="-85" y="-30" width="24" height="65" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="6" rx="4"/>
+    <!-- Vela 2 (Morada izq 2) -->
+    <rect x="-35" y="-45" width="24" height="65" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="6" rx="4"/>
+    <!-- Vela 3 (Rosada der 1 - GAUDETE) -->
+    <rect x="15" y="-45" width="24" height="65" fill="#e895b3" stroke="#1a1a1a" stroke-width="6" rx="4"/>
+    <!-- Vela 4 (Morada der 2) -->
+    <rect x="65" y="-30" width="24" height="65" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="6" rx="4"/>
+
+    <!-- LLAMAS DE LAS VELAS (Estilo cómic vibrante y animado) -->
+    <!-- Llama 1 -->
+    <path d="M-73 -35 C-60 -55 -80 -80 -73 -90 C-65 -75 -85 -55 -73 -35 Z" fill="url(#goldGlow)" stroke="#1a1a1a" stroke-width="5"/>
+    <path d="M-73 -45 C-68 -55 -77 -70 -73 -75 C-70 -70 -78 -55 -73 -45 Z" fill="#ffffff"/>
+
+    <!-- Llama 2 -->
+    <path d="M-23 -50 C-10 -70 -30 -95 -23 -105 C-15 -90 -35 -70 -23 -50 Z" fill="url(#goldGlow)" stroke="#1a1a1a" stroke-width="5"/>
+    <path d="M-23 -60 C-18 -70 -27 -85 -23 -90 C-20 -85 -28 -70 -23 -60 Z" fill="#ffffff"/>
+
+    <!-- Llama 3 -->
+    <path d="M27 -50 C40 -70 20 -95 27 -105 C35 -90 15 -70 27 -50 Z" fill="url(#goldGlow)" stroke="#1a1a1a" stroke-width="5"/>
+    <path d="M27 -60 C32 -70 23 -85 27 -90 C30 -85 22 -70 27 -60 Z" fill="#ffffff"/>
+
+    <!-- Llama 4 -->
+    <path d="M77 -35 C90 -55 70 -80 77 -90 C85 -75 65 -55 77 -35 Z" fill="url(#goldGlow)" stroke="#1a1a1a" stroke-width="5"/>
+    <path d="M77 -45 C82 -55 73 -70 77 -75 C80 -70 72 -55 77 -45 Z" fill="#ffffff"/>
+
+    <!-- Pequeñas estrellas de chispa alrededor de las llamas -->
+    <path d="M 0 -110 L 4 -98 L 16 -95 L 4 -92 L 0 -80 L -4 -92 L -16 -95 L -4 -98 Z" fill="#e3a82b" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M -90 -70 L -87 -62 L -79 -60 L -87 -58 L -90 -50 L -93 -58 L -101 -60 L -93 -62 Z" fill="#e3a82b" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M 90 -70 L 93 -62 L 101 -60 L 93 -58 L 90 -50 L 87 -58 L 79 -60 L 87 -62 Z" fill="#e3a82b" stroke="#1a1a1a" stroke-width="3"/>
+  </g>
+
+  <!-- SÍMBOLO DEVOCIONAL SECUNDARIO (MEDIANO - Aprox. 50% más grande que miniatura, bien visible en esquina superior izquierda) -->
+  <g transform="translate(130, 150)" filter="url(#comicShadow)">
+    <!-- Fondo del badge devocional -->
+    <circle cx="0" cy="0" r="55" fill="#fdfbf7" stroke="#1a1a1a" stroke-width="6"/>
+    <circle cx="0" cy="0" r="47" fill="#6d4c9b"/>
+
+    <!-- Rosario estilizado / Silueta de la Medalla Milagrosa / Virgen María -->
+    <!-- Cuentas del rosario rodeando el círculo -->
+    <circle cx="0" cy="-35" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="25" cy="-25" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="35" cy="0" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="25" cy="25" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="0" cy="35" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="-25" cy="25" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="-35" cy="0" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="-25" cy="-25" r="5" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+
+    <!-- Silueta central de la Virgen (Madre de la Esperanza / Adviento) -->
+    <path d="M0 -18 C-8 -18 -12 -12 -12 -2 C-12 12 -8 22 0 26 C8 22 12 12 12 -2 C12 -12 8 -18 0 -18 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+    <!-- Manto -->
+    <path d="M-15 -10 C-18 5 -12 22 -3 28 C-12 25 -16 10 -15 -10 Z" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <path d="M15 -10 C18 5 12 22 3 28 C12 25 16 10 15 -10 Z" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+    <!-- Cruz inferior del rosario -->
+    <path d="M0 32 L0 46 M-4 37 L4 37" stroke="#e3a82b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- ELEMENTOS POP ART DECORATIVOS ADICIONALES (Estrellas de 4 puntas estilo cómic clásico) -->
+  <g transform="translate(890, 180)" filter="url(#comicShadow)">
+    <path d="M0 -25 L6 -6 L25 0 L6 6 L0 25 L-6 6 L-25 0 L-6 -6 Z" fill="#ffe066" stroke="#1a1a1a" stroke-width="5"/>
+  </g>
+
+  <g transform="translate(190, 710)" filter="url(#comicShadow)">
+    <path d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z" fill="#e895b3" stroke="#1a1a1a" stroke-width="4"/>
+  </g>
+
+  <g transform="translate(860, 680)" filter="url(#comicShadow)">
+    <path d="M0 -15 C4 -4 15 0 15 0 C15 0 4 4 0 15 C-4 4 -15 0 -15 0 C-15 0 -4 -4 0 -15 Z" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="4"/>
+  </g>
+
+  <!-- BASTIDOR DECORATIVO INFERIOR (Corte limpio que invita visualmente a la zona de texto reservada) -->
+  <!-- Línea divisoria superior del espacio de texto para dar estructura a la tarjeta -->
+  <g transform="translate(70, 890)">
+    <!-- Pequeño detalle gráfico central en la frontera del texto -->
+    <rect x="0" y="0" width="940" height="6" fill="#1a1a1a"/>
+    <circle cx="470" cy="3" r="16" fill="#fdfbf7" stroke="#1a1a1a" stroke-width="5"/>
+    <path d="M470 -4 L473 2 L479 5 L473 8 L470 14 L467 8 L461 5 L467 2 Z" fill="#e3a82b" stroke="#1a1a1a" stroke-width="2"/>
+  </g>
+
+  <!-- 
+    NOTA DE DISEÑO: 
+    La mitad inferior (aproximadamente desde Y=900 hasta 1350) se deja completamente limpia, 
+    con el fondo texturizado y un marco lateral discreto, lista para albergar la tipografía 
+    del mensaje, cita y pie de página en post-producción, tal como fue solicitado.
+  -->
+</svg>

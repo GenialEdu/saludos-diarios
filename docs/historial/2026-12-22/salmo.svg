@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Background Gradient: Warm antique cream -->
+    <radialGradient id="bgGrad" cx="50%_40%" r="70%" fx="50%" fy="30%">
+      <stop offset="0%" stop-color="#FCF9F0"/>
+      <stop offset="60%" stop-color="#F4EEDC"/>
+      <stop offset="100%" stop-color="#E8DEC4"/>
+    </radialGradient>
+
+    <!-- Gold Gradients for Frame and Ornaments -->
+    <linearGradient id="goldLinear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="30%" stop-color="#FFF3A6"/>
+      <stop offset="50%" stop-color="#AA7C11"/>
+      <stop offset="70%" stop-color="#FCEE8B"/>
+      <stop offset="100%" stop-color="#996515"/>
+    </linearGradient>
+
+    <linearGradient id="goldLight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C59B27"/>
+      <stop offset="50%" stop-color="#FDF0A6"/>
+      <stop offset="100%" stop-color="#8C580C"/>
+    </linearGradient>
+
+    <!-- Liturgical Advent Colors -->
+    <linearGradient id="adventViolet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8A63B4"/>
+      <stop offset="50%" stop-color="#6D4C9B"/>
+      <stop offset="100%" stop-color="#4B2D73"/>
+    </linearGradient>
+
+    <radialGradient id="starlight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#FFF3A6"/>
+      <stop offset="60%" stop-color="#D4AF37" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#6D4C9B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rosary bead gradients -->
+    <radialGradient id="pearlBead" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#EBE3D0"/>
+      <stop offset="100%" stop-color="#9E8D6C"/>
+    </radialGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="5" flood-color="#4A3B2C" flood-opacity="0.25"/>
+    </filter>
+    
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Corner Ornament Template -->
+    <g id="cornerOrnament">
+      <path d="M 0 0 L 120 0 C 120 40, 100 70, 70 100 C 40 100, 40 120, 0 120 Z" fill="url(#goldLinear)" opacity="0.3"/>
+      <path d="M 10 10 L 90 10 C 70 30, 50 50, 10 90 Z" fill="url(#adventViolet)" opacity="0.15"/>
+      <path d="M 0 0 C 40 0, 80 15, 100 45 C 115 65, 120 90, 120 120 L 105 120 C 105 95, 95 75, 80 60 C 60 40, 35 25, 0 15 Z" fill="url(#goldLight)"/>
+      <path d="M 5 25 C 35 25, 65 35, 85 60 C 95 72, 100 85, 102 102 L 87 102 C 85 88, 81 77, 71 65 C 55 45, 30 38, 5 35 Z" fill="url(#goldLinear)"/>
+      <circle cx="35" cy="35" r="8" fill="url(#goldLight)"/>
+      <circle cx="35" cy="35" r="4" fill="#4B2D73"/>
+    </g>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1080" height="1350" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Parchment Texture / Inner Vignette -->
+  <rect x="50" y="50" width="980" height="1250" fill="none" stroke="url(#goldLinear)" stroke-width="2" opacity="0.5"/>
+  <rect x="62" y="62" width="956" height="1226" fill="none" stroke="url(#goldLinear)" stroke-width="1" opacity="0.3"/>
+
+  <!-- CORNER ORNAMENTS -->
+  <!-- Top-Left -->
+  <use href="#cornerOrnament" x="70" y="70"/>
+  <!-- Top-Right -->
+  <use href="#cornerOrnament" x="1010" y="70" transform="scale(-1, 1)" transform-origin="540 70"/>
+  <!-- Bottom-Left (In upper portion of lower half, fading out gracefully) -->
+  <use href="#cornerOrnament" x="70" y="750" transform="scale(1, -1)" transform-origin="70 750"/>
+  <!-- Bottom-Right -->
+  <use href="#cornerOrnament" x="1010" y="750" transform="scale(-1, -1)" transform-origin="540 750"/>
+
+  <!-- Border Accents (Top & Sides, leaving bottom open for text) -->
+  <path d="M 190 70 L 890 70" stroke="url(#goldLinear)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="540" cy="70" r="6" fill="url(#adventViolet)" stroke="url(#goldLinear)" stroke-width="2"/>
+  <path d="M 70 190 L 70 650" stroke="url(#goldLinear)" stroke-width="1.5"/>
+  <path d="M 1010 190 L 1010 650" stroke="url(#goldLinear)" stroke-width="1.5"/>
+
+  <!-- ========================================== -->
+  <!-- CENTRAL MEDALLION & ADVENT SCENE (JOY)     -->
+  <!-- ========================================== -->
+  <g transform="translate(540, 390)" filter="url(#softShadow)">
+    
+    <!-- Outer Glow for Advent Light -->
+    <circle cx="0" cy="0" r="175" fill="url(#starlight)" filter="url(#glow)"/>
+
+    <!-- Medallion Outer Rings -->
+    <circle cx="0" cy="0" r="160" fill="url(#adventViolet)" stroke="url(#goldLinear)" stroke-width="6"/>
+    <circle cx="0" cy="0" r="150" fill="none" stroke="url(#goldLight)" stroke-width="2" stroke-dasharray="6,4"/>
+    <circle cx="0" cy="0" r="142" fill="#2E1C42"/>
+
+    <!-- Stained Glass Radiance / Background -->
+    <g opacity="0.85">
+      <path d="M 0 -142 L 40 -100 L 0 0 L -40 -100 Z" fill="#9B62CE" opacity="0.6"/>
+      <path d="M 142 0 L 100 40 L 0 0 L 100 -40 Z" fill="#D4AF37" opacity="0.4"/>
+      <path d="M 0 142 L -40 100 L 0 0 L 40 100 Z" fill="#6D4C9B" opacity="0.7"/>
+      <path d="M -142 0 L -100 -40 L 0 0 L -100 40 Z" fill="#C59B27" opacity="0.5"/>
+    </g>
+
+    <!-- Inner Golden Frame of Medallion -->
+    <circle cx="0" cy="0" r="135" fill="none" stroke="url(#goldLinear)" stroke-width="3"/>
+
+    <!-- ADVENT SCENE: The Advent Wreath & Candle of Joy (Gaudete Rose / Pink Candle) + Evergreen & Star -->
+    <g transform="translate(0, 20)">
+      <!-- Evergreen Branches (Base) -->
+      <path d="M -100 40 C -80 60, -40 80, 0 85 C 40 80, 80 60, 100 40" fill="none" stroke="#234E35" stroke-width="14" stroke-linecap="round"/>
+      <path d="M -80 50 C -50 75, 0 95, 80 50" fill="none" stroke="#2D6A4F" stroke-width="8" stroke-linecap="round"/>
+      
+      <!-- Pine needles texture -->
+      <path d="M -90 45 L -95 30 M -70 55 L -75 40 M -40 65 L -45 50 M 0 70 L 0 55 M 40 65 L 45 50 M 70 55 L 75 40 M 90 45 L 95 30" stroke="#40916C" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Center Advent Candle (Gaudete Sunday - Rose/Pink with warm glow) -->
+      <!-- Candle Body -->
+      <rect x="-30" y="-30" width="60" height="90" rx="4" fill="url(#goldLight)" opacity="0.2"/>
+      <path d="M -25 -20 L 25 -20 L 22 70 L -22 70 Z" fill="url(#adventViolet)" stroke="url(#goldLinear)" stroke-width="2"/>
+      <!-- Rose highlight for Joy / Gaudete -->
+      <rect x="-18" y="-15" width="36" height="80" rx="2" fill="#D47394" opacity="0.85"/>
+      <path d="M -18 10 L 18 10 M -18 30 L 18 30 M -18 50 L 18 50" stroke="#B85578" stroke-width="1.5"/>
+
+      <!-- Candle Wick -->
+      <line x1="0" y1="-20" x2="0" y2="-32" stroke="#2E1C42" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Flame of Hope & Joy -->
+      <g transform="translate(0, -50)">
+        <ellipse cx="0" cy="0" rx="18" ry="32" fill="url(#starlight)"/>
+        <path d="M 0 -28 C 12 -12, 14 5, 0 16 C -14 5, -12 -12, 0 -28 Z" fill="#FFF3A6"/>
+        <path d="M 0 -18 C 6 -6, 8 2, 0 10 C -8 2, -6 -6, 0 -18 Z" fill="#FFFFFF"/>
+        <path d="M 0 -8 C 2 -2, 3 3, 0 6 C -3 3, -2 -2, 0 -8 Z" fill="#FFC933"/>
+      </g>
+
+      <!-- Side Berry Accents (Symbolizing life/joy) -->
+      <circle cx="-55" cy="45" r="5" fill="#D93838"/>
+      <circle cx="-45" cy="55" r="4" fill="#D93838"/>
+      <circle cx="55" cy="45" r="5" fill="#D93838"/>
+      <circle cx="45" cy="55" r="4" fill="#D93838"/>
+    </g>
+
+    <!-- Star of Bethlehem at the Top of Medallion -->
+    <g transform="translate(0, -90)">
+      <path d="M 0 -22 L 5 -5 L 22 0 L 5 5 L 0 22 L -5 5 L -22 0 L -5 -5 Z" fill="url(#goldLinear)"/>
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+    </g>
+
+  </g>
+
+
+  <!-- ========================================== -->
+  <!-- CATHOLIC DEVOTIONAL SYMBOL (MEDIUM SCALE)  -->
+  <!-- Integrated gracefully on the middle-left   -->
+  <!-- ========================================== -->
+  <g transform="translate(140, 850)" filter="url(#softShadow)">
+    <!-- Background Shield / Halo for Symbol -->
+    <circle cx="0" cy="0" r="65" fill="#FCF9F0" stroke="url(#goldLinear)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="57" fill="url(#adventViolet)" opacity="0.15"/>
+
+    <!-- Rosary & Miraculous Medal / Marian Symbolism -->
+    <g transform="translate(0, 0)">
+      <!-- Rosary Chain (Beads arranged in a graceful loop) -->
+      <path d="M -30 -40 C -45 -10, -35 30, -10 45 C 5 55, 30 40, 35 15" fill="none" stroke="url(#goldLinear)" stroke-width="2.5" stroke-dasharray="4,7"/>
+      
+      <!-- Ave Maria Beads -->
+      <circle cx="-32" cy="-25" r="4" fill="url(#pearlBead)" stroke="#B89753" stroke-width="1"/>
+      <circle cx="-38" cy="0" r="4" fill="url(#pearlBead)" stroke="#B89753" stroke-width="1"/>
+      <circle cx="-28" cy="28" r="4" fill="url(#pearlBead)" stroke="#B89753" stroke-width="1"/>
+      <circle cx="-8" cy="43" r="4" fill="url(#pearlBead)" stroke="#B89753" stroke-width="1"/>
+      <circle cx="15" cy="42" r="4" fill="url(#pearlBead)" stroke="#B89753" stroke-width="1"/>
+      <circle cx="30" cy="25" r="4" fill="url(#pearlBead)" stroke="#B89753" stroke-width="1"/>
+
+      <!-- Pater Noster (Larger Bead) -->
+      <circle cx="-37" cy="-12" r="6" fill="url(#goldLinear)"/>
+
+      <!-- Center Medal (Silhouette of Our Lady / Miraculous Oval) -->
+      <g transform="translate(0, -10)">
+        <ellipse cx="0" cy="0" rx="14" ry="19" fill="url(#goldLinear)" stroke="#4B2D73" stroke-width="1.5"/>
+        <ellipse cx="0" cy="0" rx="11" ry="16" fill="#F4EEDC"/>
+        <!-- Silhouette of the Madonna / Arms outstretched -->
+        <path d="M -4 10 C -4 4, -6 0, -2 -5 C 0 -8, 2 -8, 4 -5 C 8 0, 6 4, 4 10 Z" fill="#6D4C9B"/>
+        <circle cx="0" cy="-9" r="3" fill="#6D4C9B"/>
+        <path d="M -8 -2 C -2 -4, 2 -4, 8 -2 C 6 2, -6 2, -8 -2 Z" fill="#8A63B4" opacity="0.7"/>
+      </g>
+
+      <!-- Crucifix hanging at the bottom -->
+      <g transform="translate(35, 15) rotate(15)">
+        <path d="M 0 -18 L 0 18 M -8 -8 L 8 -8" stroke="url(#goldLinear)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="0" cy="-18" r="2" fill="url(#goldLight)"/>
+        <circle cx="0" cy="18" r="2" fill="url(#goldLight)"/>
+        <circle cx="-8" cy="-8" r="2" fill="url(#goldLight)"/>
+        <circle cx="8" cy="-8" r="2" fill="url(#goldLight)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Decorative Vignette Divider (Separating upper illustration from reserved lower text area) -->
+  <g transform="translate(540, 715)">
+    <path d="M -350 0 L -80 0 C -50 0, -40 -10, -20 -10 C 0 -10, 10 0, 30 0 C 50 0, 60 -10, 80 -10 C 100 -10, 110 0, 140 0 L 350 0" fill="none" stroke="url(#goldLinear)" stroke-width="2"/>
+    <!-- Center Diamond ornament -->
+    <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" fill="url(#adventViolet)" stroke="url(#goldLinear)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="3" fill="url(#goldLight)"/>
+  </g>
+
+  <!-- Side framing flourishes extending slightly into upper bounds -->
+  <path d="M 70 715 L 70 750" stroke="url(#goldLinear)" stroke-width="1.5"/>
+  <path d="M 1010 715 L 1010 750" stroke="url(#goldLinear)" stroke-width="1.5"/>
+
+</svg>

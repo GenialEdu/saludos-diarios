@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Patrón de puntos tipo Halftone Pop Art -->
+    <pattern id="halftone" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="3" fill="#d0bdf4" opacity="0.4" />
+    </pattern>
+
+    <!-- Patrón de rayos dinámicos para el fondo superior -->
+    <pattern id="sunburst" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M50 50 L0 0 L30 0 Z" fill="#fff5d1" opacity="0.6"/>
+      <path d="M50 50 L30 0 L70 0 Z" fill="#ffe082" opacity="0.4"/>
+      <path d="M50 50 L70 0 L100 0 Z" fill="#fff5d1" opacity="0.6"/>
+    </pattern>
+
+    <!-- Filtro de sombra suave estilo cómic -->
+    <filter id="comic-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feOffset dx="6" dy="6" result="offset"/>
+      <feFlood flood-color="#1a1a1a" result="flood"/>
+      <feComposite operator="in" in="flood" in2="offset" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo General de la Tarjeta (Crema luminoso) -->
+  <rect width="1080" height="1350" fill="#fffef0" />
+
+  <!-- Fondo Texturizado Halftone para la mitad superior -->
+  <rect x="0" y="0" width="1080" height="850" fill="url(#halftone)" />
+
+  <!-- Marco Exterior Cómic (Respetando margen inferior para texto) -->
+  <rect x="70" y="70" width="940" height="1130" fill="#ffffff" stroke="#1a1a1a" stroke-width="8" rx="20" filter="url(#comic-shadow)"/>
+
+  <!-- Viñeta Principal (Superior-Media) -->
+  <g clip-path="url(#panel-clip)">
+    <clipPath id="panel-clip">
+      <rect x="90" y="90" width="900" height="680" rx="12" />
+    </clipPath>
+    
+    <!-- Fondo de la viñeta con rayos -->
+    <rect x="90" y="90" width="900" height="680" fill="#e8f4f8" />
+    <circle cx="540" cy="430" r="350" fill="url(#sunburst)" />
+
+    <!-- Elemento Céntrico Dinámico: Adviento alegre (Velas de Adviento, Corona y Estrella de Belén) -->
+    <!-- Estela de la Estrella -->
+    <polygon points="540,110 570,220 510,220" fill="#ffca28" stroke="#1a1a1a" stroke-width="4" />
+    <polygon points="540,90 555,200 525,200" fill="#ffffff" />
+    
+    <!-- Estrella de Belén Pop Art -->
+    <g transform="translate(540, 180)" filter="url(#comic-shadow)">
+      <path d="M0,-60 L15,-15 L60,0 L15,15 L0,60 L-15,15 L-60,0 L-15,-15 Z" fill="#ffd54f" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M0,-30 L8,-8 L30,0 L8,8 L0,30 L-8,8 L-30,0 L-8,-8 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Corona de Adviento (Estilo Cómico Pl1ano y Vivo) -->
+    <g transform="translate(540, 520)">
+      <!-- Sombra base -->
+      <ellipse cx="0" cy="80" rx="240" ry="80" fill="#1a1a1a" opacity="0.15"/>
+      
+      <!-- Base de Hojas (Verde vibrante) -->
+      <path d="M-220,50 C-220,130 220,130 220,50 C220,10 -220,10 -220,50 Z" fill="#2e7d32" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="50" rx="180" ry="50" fill="#e8f4f8" stroke="#1a1a1a" stroke-width="6"/>
+
+      <!-- Detalle de hojas estilizadas -->
+      <path d="M-180,30 Q-200,10 -160,0" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M180,30 Q200,10 160,0" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0,95 Q20,110 0,120" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Velas de Adviento (Colores litúrgicos: Morado alegre y Rosa de Gaudete) -->
+      <!-- Vela 1 (Morada) -->
+      <g transform="translate(-130, -10)">
+        <rect x="-25" y="-30" width="50" height="90" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="5" rx="6"/>
+        <line x1="-25" y1="-10" x2="25" y2="-10" stroke="#1a1a1a" stroke-width="4"/>
+        <!-- Mecha y Fuego -->
+        <path d="M0,-30 L0,-40" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-40 C15,-55 10,-75 0,-85 C-10,-75 -15,-55 0,-40 Z" fill="#ff7043" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-50 C6,-60 4,-70 0,-75 C-4,-70 -6,-60 0,-50 Z" fill="#ffeb3b"/>
+      </g>
+
+      <!-- Vela 2 (Morada) -->
+      <g transform="translate(-45, -20)">
+        <rect x="-25" y="-30" width="50" height="90" fill="#7e57c2" stroke="#1a1a1a" stroke-width="5" rx="6"/>
+        <line x1="-25" y1="-10" x2="25" y2="-10" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-30 L0,-40" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-40 C15,-55 10,-75 0,-85 C-10,-75 -15,-55 0,-40 Z" fill="#ff7043" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-50 C6,-60 4,-70 0,-75 C-4,-70 -6,-60 0,-50 Z" fill="#ffeb3b"/>
+      </g>
+
+      <!-- Vela 3 (Rosa - Alegría de Gaudete) -->
+      <g transform="translate(45, -20)">
+        <rect x="-25" y="-30" width="50" height="90" fill="#f48fb1" stroke="#1a1a1a" stroke-width="5" rx="6"/>
+        <line x1="-25" y1="-10" x2="25" y2="-10" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-30 L0,-40" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-40 C15,-55 10,-75 0,-85 C-10,-75 -15,-55 0,-40 Z" fill="#ff7043" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-50 C6,-60 4,-70 0,-75 C-4,-70 -6,-60 0,-50 Z" fill="#ffeb3b"/>
+      </g>
+
+      <!-- Vela 4 (Morada) -->
+      <g transform="translate(130, -10)">
+        <rect x="-25" y="-30" width="50" height="90" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="5" rx="6"/>
+        <line x1="-25" y1="-10" x2="25" y2="-10" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-30 L0,-40" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-40 C15,-55 10,-75 0,-85 C-10,-75 -15,-55 0,-40 Z" fill="#ff7043" stroke="#1a1a1a" stroke-width="4"/>
+        <path d="M0,-50 C6,-60 4,-70 0,-75 C-4,-70 -6,-60 0,-50 Z" fill="#ffeb3b"/>
+      </g>
+    </g>
+
+    <!-- Destellos Pop Art estilo cómico -->
+    <path d="M 180,200 L 210,230 M 190,230 L 210,200" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 870,220 L 900,250 M 880,250 L 900,220" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="820" cy="150" r="10" fill="#ffeb3b" stroke="#1a1a1a" stroke-width="4"/>
+    <circle cx="260" cy="180" r="8" fill="#ff7043" stroke="#1a1a1a" stroke-width="4"/>
+  </g>
+
+  <!-- Borde Interno de la Viñeta -->
+  <rect x="90" y="90" width="900" height="680" fill="none" stroke="#1a1a1a" stroke-width="8" rx="12"/>
+
+  <!-- SÍMBOLO DEVOCIONAL SECUNDARIO (A escala mediana, aprox 50% más grande que miniatura, esquina inferior izquierda de la viñeta) -->
+  <g transform="translate(150, 680)" filter="url(#comic-shadow)">
+    <!-- Fondo blanco circular para destacar el símbolo -->
+    <circle cx="0" cy="0" r="65" fill="#ffffff" stroke="#1a1a1a" stroke-width="6"/>
+    
+    <!-- Detalle interno: Rosario estilizado y silueta tierna de la Medalla Milagrosa / Inmaculada -->
+    <circle cx="0" cy="-12" r="38" fill="#fff9c4" stroke="#1a1a1a" stroke-width="4"/>
+    
+    <!-- Cuentas de rosario alrededor -->
+    <circle cx="-25" cy="15" r="5" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="-15" cy="28" r="5" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="0" cy="35" r="6" fill="#fbc02d" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="15" cy="28" r="5" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="2"/>
+    <circle cx="25" cy="15" r="5" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="2"/>
+
+    <!-- Cruz del rosario colgando abajo -->
+    <path d="M0,35 L0,55 M-6,43 L6,43" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Silueta de la Virgen María (Perfil simplificado y devocional) -->
+    <path d="M-12,5 C-15,-5 -8,-25 0,-30 C8,-25 15,-5 12,5 C10,12 -10,12 -12,5 Z" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="3"/>
+    <path d="M-16,8 C-16,-8 -10,-28 0,-34 C10,-28 16,-8 16,8 Z" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+    <!-- Brillo estilo cómic en la medalla -->
+    <path d="M-5,-20 L-2,-15" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Elemento Pop Art Decorativo Esquina Superior Derecha -->
+  <g transform="translate(930, 130)">
+    <path d="M 0,0 L 20,10 L 10,30 Z" fill="#ff7043" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="-15" cy="20" r="6" fill="#ffd54f" stroke="#1a1a1a" stroke-width="4"/>
+  </g>
+
+  <!-- ZONA INFERIOR RESERVADA PARA TEXTO (Limpia, con sutiles puntos de continuidad) -->
+  <g opacity="0.7">
+    <line x1="120" y1="840" x2="960" y2="840" stroke="#d0bdf4" stroke-width="3" stroke-dasharray="12,12" />
+    
+    <!-- Iconografía sutil de guía visual de margen superior de texto -->
+    <circle cx="540" cy="840" r="8" fill="#6d4c9b" stroke="#1a1a1a" stroke-width="3"/>
+  </g>
+
+</svg>
