@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from pathlib import Path
@@ -317,11 +318,43 @@ def _tarjeta_valida(texto: str) -> bool:
     return 25 <= _n_palabras(texto) <= 40
 
 
+def _frase_del_texto(texto: str) -> str:
+    """Primera unidad con sentido (6–14 palabras) del texto bíblico del día.
+
+    Los respaldos deterministas deben citar SIEMPRE el texto real del día
+    (p. ej. el salmo responsorial) y nunca una frase fija ajena a la liturgia
+    — reportado: «El Señor es mi pastor» aparecía aunque el salmo fuera otro.
+    """
+    t = re.sub(r"\s+", " ", texto or "").strip()
+    if not t:
+        return ""
+    # respuesta responsorial: entre la primera "R." y la siguiente
+    m = re.search(r"\bR\.\s*(.+?)(?:\s+R\.|$)", t)
+    base = m.group(1) if m else t
+    oraciones = [s.strip(" «»\"") for s in
+                 re.split(r"(?<=[.!?…:;])\s+", base) if s.strip()]
+    for o in oraciones:
+        if o.endswith(":"):  # fórmulas introductorias ("En aquel tiempo, dijo…:")
+            continue
+        if 6 <= _n_palabras(o) <= 14:
+            return o.rstrip(".,;:")
+    # ninguna oración cabe: recorta la primera en ≤14 palabras
+    if oraciones:
+        palabras = oraciones[0].split()
+        if len(palabras) > 14:
+            return " ".join(palabras[:14]).rstrip(".,;:") + "…"
+        return oraciones[0].rstrip(".,;:")
+    return ""
+
+
 def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
+    # La cita se deriva del texto del día siempre que se pueda (salmo y
+    # evangelio); si no, se usan frases neutras sin afirmaciones litúrgicas.
+    cita = _frase_del_texto(lectura.get("texto", "")) if tipo in ("salmo", "evangelio") else ""
     frases = {
         "lectura": ["La palabra de hoy ilumina el camino que recorremos juntos"],
-        "salmo": ["El Señor es mi pastor y nada me falta hoy"],
-        "evangelio": ["Preparen hoy el camino del Señor con gran alegría"],
+        "salmo": [cita] if cita else ["La oración de hoy nos acerca a la misericordia de Dios"],
+        "evangelio": [cita] if cita else ["La Palabra de Dios nos invita a conversión y amor"],
         "santo": ["Los santos nos enseñan a seguir a Cristo con alegría"],
     }
     cuerpos = {
@@ -331,12 +364,12 @@ def _fallback_texto(tipo: str, lectura: dict, fecha: str) -> dict:
             "compartiendo la palabra; en la sociedad, sirviendo con amor al prójimo."
         ),
         "salmo": (
-            "El salmo de hoy nos confía en la ternura de Dios. Vivámoslo hoy: "
-            "en lo individual, confiando; en familia, orando juntos; en la sociedad, "
+            f"Hoy el salmo nos regala esta promesa: «{frases['salmo'][0]}». Vivámoslo hoy: "
+            "en lo individual, confiando en Dios; en familia, orando juntos; en la sociedad, "
             "sembrando paz y justicia con obras concretas."
         ),
         "evangelio": (
-            "El Evangelio nos invita a preparar el camino del Señor. Apliquémoslo hoy: "
+            f"Hoy el Evangelio nos dice: «{frases['evangelio'][0]}». Apliquémoslo hoy: "
             "en lo individual, con conversión; en familia, con perdón; en la sociedad, "
             "con obras de misericordia que renueven el mundo."
         ),
@@ -395,7 +428,12 @@ def generar_texto(tipo: str, lectura: dict, fecha: str, temporada: str,
     for intento in range(3):
         datos = _gemini_json(prompt)
         if not datos:
-            break
+            if not GEMINI_API_KEY or intento > 0:
+                break
+            # Gemini suele responder 503 en ráfagas: un respiro y un reintento
+            log(f"[texto:{tipo}] Gemini sin respuesta, espero 30 s y reintento")
+            time.sleep(30)
+            continue
         frase = str(datos.get("frase", "")).strip().strip('"“”')
         cuerpo = str(datos.get("cuerpo", "")).strip()
         tarjeta = str(datos.get("tarjeta", "")).strip().strip('"“”')
