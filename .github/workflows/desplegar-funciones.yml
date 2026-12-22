@@ -1,0 +1,33 @@
+# Despliega las Edge Functions de Supabase desde el repo
+# (enviar-telegram y regenerar-imagen). Ejecutar a mano cuando cambie
+# alguna función en supabase/functions/.
+name: Desplegar funciones Supabase
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Desplegar enviar-telegram
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          npx supabase@3.5.0 functions deploy enviar-telegram \
+            --project-ref ncknkvctkeidemrfrnkp \
+            --yes
+      - name: Desplegar regenerar-imagen
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          npx supabase@3.5.0 functions deploy regenerar-imagen \
+            --project-ref ncknkvctkeidemrfrnkp \
+            --yes

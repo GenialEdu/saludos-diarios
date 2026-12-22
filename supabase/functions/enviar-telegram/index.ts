@@ -12,6 +12,16 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const PIE = "— Hecho con fe por ♥ JJ Genial Labs";
+
+/** Día N del proyecto (1 = 06-dic-2026); ver scripts/contador.py. */
+function diaN(fecha?: string | null): number {
+  const f = fecha ? new Date(fecha + "T12:00:00") : new Date();
+  const inicio = new Date("2026-12-06T12:00:00");
+  return Math.max(
+    1,
+    Math.round((f.getTime() - inicio.getTime()) / 86400000) + 1,
+  );
+}
 const MAX_CAPTION = 1024;
 
 const CORS: Record<string, string> = {
@@ -37,7 +47,7 @@ function textoMensaje(row: Record<string, string | null>): string {
     "",
     (row.cierre ?? "").trim(),
     "",
-    PIE,
+    `${PIE} · Día ${diaN(row.fecha)}`,
   ];
   let texto = partes.join("\n");
   while (texto.includes("\n\n\n")) texto = texto.replace("\n\n\n", "\n\n");
@@ -66,11 +76,13 @@ Deno.serve(async (req) => {
     const { fecha, tipo, oracion_id } = await req.json().catch(() => ({}));
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ??
+    const serviceKey =
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ??
       Deno.env.get("SUPABASE_ANON_KEY")!;
     const token = Deno.env.get("TELEGRAM_BOT_TOKEN");
     const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
-    if (!token || !chatId) return json({ error: "faltan secrets de Telegram" }, 500);
+    if (!token || !chatId)
+      return json({ error: "faltan secrets de Telegram" }, 500);
 
     const db = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false },
@@ -86,7 +98,10 @@ Deno.serve(async (req) => {
       if (error) return json({ error: error.message }, 500);
       if (!data) return json({ error: "oración no encontrada" }, 404);
       if (data.estado !== "aprobado") {
-        return json({ error: "la oración debe estar aprobada antes de enviarla" }, 409);
+        return json(
+          { error: "la oración debe estar aprobada antes de enviarla" },
+          409,
+        );
       }
       if (data.enviado_en) return json({ ok: true, ya_enviado: true });
 
@@ -97,7 +112,8 @@ Deno.serve(async (req) => {
         .eq("id", oracion_id)
         .is("enviado_en", null)
         .select("id");
-      if (!reclamado || reclamado.length === 0) return json({ ok: true, ya_enviado: true });
+      if (!reclamado || reclamado.length === 0)
+        return json({ ok: true, ya_enviado: true });
 
       const caption = textoOracion(data);
       const api = `https://api.telegram.org/bot${token}`;
@@ -114,28 +130,39 @@ Deno.serve(async (req) => {
           enviado = true;
           const j = await r.json().catch(() => ({}));
           msgId = j.result?.message_id ?? null;
-        } else ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
+        } else
+          ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
       } catch (e) {
         ultimoError = `sendMessage: ${e}`;
       }
       if (enviado) {
-        if (msgId) await db.from("oraciones").update({ telegram_message_id: msgId }).eq("id", oracion_id);
+        if (msgId)
+          await db
+            .from("oraciones")
+            .update({ telegram_message_id: msgId })
+            .eq("id", oracion_id);
         return json({ ok: true, message_id: msgId });
       }
       if (!enviado) {
-        await db.from("oraciones").update({ enviado_en: null })
-          .eq("id", oracion_id).eq("enviado_en", ahora);
+        await db
+          .from("oraciones")
+          .update({ enviado_en: null })
+          .eq("id", oracion_id)
+          .eq("enviado_en", ahora);
         return json({ error: `telegram falló: ${ultimoError}` }, 502);
       }
       return json({ ok: true });
     }
 
     // ---------- Mensaje diario ----------
-    if (!fecha || !tipo) return json({ error: "falta fecha o tipo (o oracion_id)" }, 400);
+    if (!fecha || !tipo)
+      return json({ error: "falta fecha o tipo (o oracion_id)" }, 400);
 
     const { data, error } = await db
       .from("mensajes")
-      .select("fecha,tipo,encabezado,cuerpo,cierre,referencia,imagen_url,estado,enviado_en")
+      .select(
+        "fecha,tipo,encabezado,cuerpo,cierre,referencia,imagen_url,estado,enviado_en",
+      )
       .eq("fecha", fecha)
       .eq("tipo", tipo)
       .maybeSingle();
@@ -143,7 +170,10 @@ Deno.serve(async (req) => {
     if (error) return json({ error: error.message }, 500);
     if (!data) return json({ error: "mensaje no encontrado" }, 404);
     if (data.estado !== "aprobado") {
-      return json({ error: "el mensaje debe estar aprobado antes de enviarlo" }, 409);
+      return json(
+        { error: "el mensaje debe estar aprobado antes de enviarlo" },
+        409,
+      );
     }
     if (data.enviado_en) return json({ ok: true, ya_enviado: true });
 
@@ -182,8 +212,8 @@ Deno.serve(async (req) => {
           enviado = true;
           const j = await r.json().catch(() => ({}));
           msgId = j.result?.message_id ?? null;
-        }
-        else ultimoError = `sendPhoto: ${r.status} ${(await r.text()).slice(0, 200)}`;
+        } else
+          ultimoError = `sendPhoto: ${r.status} ${(await r.text()).slice(0, 200)}`;
       } catch (e) {
         ultimoError = `sendPhoto: ${e}`;
       }
@@ -199,13 +229,16 @@ Deno.serve(async (req) => {
         enviado = true;
         const j = await r.json().catch(() => ({}));
         msgId = j.result?.message_id ?? null;
-      }
-      else ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
+      } else
+        ultimoError = `sendMessage: ${r.status} ${(await r.text()).slice(0, 200)}`;
     }
 
     if (enviado && msgId) {
-      await db.from("mensajes").update({ telegram_message_id: msgId })
-        .eq("fecha", fecha).eq("tipo", tipo);
+      await db
+        .from("mensajes")
+        .update({ telegram_message_id: msgId })
+        .eq("fecha", fecha)
+        .eq("tipo", tipo);
     }
 
     if (!enviado) {

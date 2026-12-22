@@ -21,7 +21,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -123,6 +123,7 @@ def main() -> int:
         "frase": frase,
         "referencia": referencia,
         "fecha_larga": meta.get("fecha_larga", a.fecha),
+        "dia_n": G.contador.dia_n(date.fromisoformat(a.fecha)),
     }
     final = G.componer_imagen(G.renderizar_svg(svg), datos)
 

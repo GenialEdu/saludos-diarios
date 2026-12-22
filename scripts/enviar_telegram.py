@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import requests
 
@@ -28,8 +28,17 @@ SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-PIE = "— Hecho con fe por ♥ JJ Genial Labs"
+PIE_BASE = "— Hecho con fe por ♥ JJ Genial Labs"
 MAX_CAPTION = 1024  # límite de Telegram para el pie de la foto
+
+
+def pie(fecha: str) -> str:
+    """Pie con el contador del proyecto («Día N», ver scripts/contador.py)."""
+    try:
+        import contador
+        return f"{PIE_BASE} · Día {contador.dia_n(date.fromisoformat(fecha))}"
+    except Exception:
+        return PIE_BASE
 
 
 def log(msg: str) -> None:
@@ -96,7 +105,7 @@ def texto_mensaje(row: dict) -> str:
         "",
         (row.get("cierre") or "").strip(),
         "",
-        PIE,
+        pie(row.get("fecha") or ""),
     ]
     texto = "\n".join(partes)
     # colapsa líneas dobles sobrantes

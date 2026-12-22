@@ -30,6 +30,8 @@ import cairosvg
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+import contador
+
 TZ = ZoneInfo("America/Mexico_City")
 BASE = Path(__file__).resolve().parent.parent
 DOCS = BASE / "docs"
@@ -709,6 +711,13 @@ def componer_imagen(img: Image.Image, datos: dict, ancho: int = ANCHO,
     w2 = draw.textlength(linea2, font=font_pie)
     draw.text(((ancho - w2) / 2, y_pie + 30), linea2, font=font_pie,
               fill=relleno)
+    # 6) Contador del proyecto: "Día N" (ver scripts/contador.py)
+    dia_n = datos.get("dia_n")
+    if dia_n:
+        linea3 = f"Día {dia_n} compartiendo la Palabra"
+        w3 = draw.textlength(linea3, font=font_pie)
+        draw.text(((ancho - w3) / 2, y_pie + 60), linea3, font=font_pie,
+                  fill=(76, 86, 100))
     return img
 
 
@@ -830,6 +839,7 @@ def main() -> int:
             "frase": texto["frase"],
             "referencia": texto["referencia"],
             "fecha_larga": fecha_larga,
+            "dia_n": contador.dia_n(date.fromisoformat(fecha)),
         }
         final = componer_imagen(img, datos)
 
