@@ -36,4 +36,5 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           npx supabase@3.5.0 functions deploy regenerar-imagen \
-            --project-ref ncknkvctkeidemrfrnkp
+            --project-ref ncknkvctkeidemrfrnkp \
+            --yes
