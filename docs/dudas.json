@@ -1,7 +1,7 @@
 {
  "inicio": "2026-12-13",
  "cadencia": 2,
- "actualizado": "2026-12-22T20:12:05+00:00",
+ "actualizado": "2026-12-23T14:00:52+00:00",
  "dudas": [
   {
    "fecha": "2026-12-13",
@@ -221,6 +221,18 @@
     "titulo": "Analizando las objeciones contra el celibato sacerdotal",
     "url": "https://apologeticacatolica.org/varios-es/analizando-las-objeciones-contra-el-celibato-sacerdotal/",
     "busqueda": "celibato sacerdotal"
+   }
+  },
+  {
+   "fecha": "2027-01-20",
+   "pregunta": "¿Es verdad que la Iglesia condenó a Galileo por enseñar que la Tierra gira?",
+   "respuesta": "Es una excelente pregunta y entiendo perfectamente por qué causa inquietud hoy en día. Mucha gente piensa que la Iglesia se opone a la ciencia, pero la verdad histórica es mucho más compleja y estuvo llena de malentendidos políticos y filosóficos de la época, no de una guerra entre fe y razón.\n\nGalileo era un hombre de fe muy querido por varios cardenales, incluido el Papa Urbano VIII, pero el problema no fue tanto lo que descubrió, sino cómo quiso interpretar la Biblia sin tener pruebas definitivas en ese momento y queriendo imponer su lectura a los teólogos.\n\nLa Iglesia reconoce hoy con humildad que hubo errores de procedimiento en aquel juicio. La ciencia y la fe nunca pueden contradecirse verdaderamente porque ambas vienen de Dios, quien nos dio la inteligencia para investigar y el corazón para creer.",
+   "referencia": "Catecismo de la Iglesia Católica 159; Juan Pablo II, Discurso a la Academia Pontificia de las Ciencias (1992)",
+   "tema": "leyendas negras",
+   "fuente": {
+    "titulo": "Tres lugares comunes de leyendas negras",
+    "url": "https://apologeticacatolica.org/leyendasnegras/tres-lugares-comunes-de-leyendas-negras/",
+    "busqueda": "leyendas negras"
    }
   }
  ]
