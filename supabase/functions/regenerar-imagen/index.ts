@@ -1,6 +1,6 @@
 // Supabase Edge Function: regenerar-imagen
 // Dispara el workflow de GitHub "Regenerar imagen" (imagen.yml) para volver a
-// crear SOLO la imagen de un mensaje (estilo vitral o comics) sin tocar el
+// crear SOLO la imagen de un mensaje (estilo vitral o ia) sin tocar el
 // texto. revisar.html la llama con {fecha, tipo, estilo} y después observa
 // editado_en de la fila para refrescar la vista.
 //
@@ -23,7 +23,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 const TIPOS = ["lectura", "salmo", "evangelio", "santo"];
-const ESTILOS = ["vitral", "comics"];
+const ESTILOS = ["vitral", "ia"];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });

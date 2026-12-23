@@ -4,11 +4,11 @@
 Lo dispara el workflow imagen.yml (a su vez desde la Edge Function
 regenerar-imagen en revisar.html, o desde Actions a mano):
 
-    python scripts/regenerar_imagen.py --fecha 2026-12-21 --tipo salmo --estilo comics
+    python scripts/regenerar_imagen.py --fecha 2026-12-21 --tipo salmo --estilo ia
 
 - Texto vigente: tabla mensajes de Supabase (frase, motivo, referencia).
 - Metadatos litúrgicos y tarjeta: docs/historial/<fecha>/meta.json.
-- Estilos: vitral (imagen normal) | comics (variante).
+- Estilos: vitral (imagen normal) | ia (fotografía de Pollinations gratis).
 - Sube la imagen a Storage y marca editado_en en la fila: revisar.html usa
   esa marca como señal para refrescar la vista.
 
@@ -17,6 +17,7 @@ Requiere: GEMINI_API_KEY, SUPABASE_URL, SUPABASE_KEY (service role).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -33,7 +34,7 @@ import generar as G  # noqa: E402
 TZ = ZoneInfo("America/Mexico_City")
 BUCKET = "saludos"
 TIPOS = ("lectura", "salmo", "evangelio", "santo")
-ESTILOS = ("vitral", "comics")
+ESTILOS = ("vitral", "ia")
 
 
 def log(msg: str) -> None:
@@ -116,8 +117,6 @@ def main() -> int:
 
     color_hex = G._color_temporada(meta.get("temporada", ""), meta.get("color", ""))
     log(f"[imagen] {a.fecha}/{a.tipo} estilo={a.estilo} motivo={motivo!r}")
-    svg = G.generar_svg(motivo, meta.get("temporada", ""), color_hex, estilo=a.estilo)
-    respaldo = G._svg_respaldario(color_hex)
     datos = {
         "saludo": G.ENCABEZADO,
         "mensaje": mensaje,
@@ -126,14 +125,29 @@ def main() -> int:
         "fecha_larga": meta.get("fecha_larga", a.fecha),
         "dia_n": G.contador.dia_n(date.fromisoformat(a.fecha)),
     }
-    final = G.componer_imagen(G.renderizar_svg(svg, respaldo=respaldo), datos)
+
+    svg = None
+    respaldo = G._svg_respaldario(color_hex)
+    if a.estilo == "ia":
+        # Misma semilla que la corrida diaria: regenerar devuelve la misma
+        # escena (si el servicio está caído, se reintenta y si no, se avisa).
+        semilla = int(hashlib.md5(f"{a.fecha}{a.tipo}".encode()).hexdigest()[:8], 16)
+        arte = G.generar_arte_ia(motivo, meta.get("temporada", ""), semilla)
+        if arte is None:
+            log("[imagen] sin escena IA disponible; vuelve a intentarlo en unos minutos")
+            return 1
+        final = G.componer_imagen(arte, datos)
+    else:
+        svg = G.generar_svg(motivo, meta.get("temporada", ""), color_hex)
+        final = G.componer_imagen(G.renderizar_svg(svg, respaldo=respaldo), datos)
 
     carpeta = G.HIST / a.fecha
     carpeta.mkdir(parents=True, exist_ok=True)
-    sufijo = "_comics" if a.estilo == "comics" else ""
+    sufijo = "_ia" if a.estilo == "ia" else ""
     final.save(carpeta / f"{a.tipo}{sufijo}.png", optimize=True)
     final.save(carpeta / f"{a.tipo}{sufijo}.jpg", quality=82, optimize=True)
-    (carpeta / f"{a.tipo}{sufijo}.svg").write_text(svg, encoding="utf-8")
+    if svg is not None:
+        (carpeta / f"{a.tipo}.svg").write_text(svg, encoding="utf-8")
 
     # Pinterest solo para la imagen normal del evangelio (2º pin del día).
     if a.tipo == "evangelio" and a.estilo == "vitral":

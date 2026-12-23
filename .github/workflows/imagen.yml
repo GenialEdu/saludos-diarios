@@ -1,5 +1,5 @@
 # Regenera SOLO la imagen de un mensaje (sin tocar el texto), en el estilo
-# vitral o comics. Lo dispara la Edge Function regenerar-imagen desde
+# vitral o ia (fondo fotográfico gratis). Lo dispara la Edge Function regenerar-imagen desde
 # revisar.html, o a mano desde Actions.
 name: Regenerar imagen
 
@@ -21,7 +21,7 @@ on:
         type: choice
         required: true
         default: "vitral"
-        options: [vitral, comics]
+        options: [vitral, ia]
 
 concurrency:
   group: imagen

@@ -339,8 +339,8 @@
         let MODO = "db"; // 'db' | 'local'
         let ORACION = null; // oración especial en edición
         let IMG_VER = {}; // "fecha/tipo" → marca para refrescar tras regenerar
-        let IMG_COMICS = {}; // "fecha/tipo" → true si existe la variante cómic
-        let ELEGIDA = {}; // "fecha/tipo" → 'normal' | 'comics' elegida en la vista
+        let IMG_IA = {}; // "fecha/tipo" → true si existe la variante cómic
+        let ELEGIDA = {}; // "fecha/tipo" → 'normal' | 'ia' elegida en la vista
 
         const $ = (id) => document.getElementById(id);
 
@@ -377,23 +377,21 @@
         /* ------------------------------------------------- selector de imagen */
         function baseNormal(m, fecha, tipo) {
           const u = m.imagen_url || `historial/${fecha}/${tipo}.jpg`;
-          return u.replace("_comics.jpg", ".jpg");
+          return u.replace("_ia.jpg", ".jpg");
         }
 
-        function urlComics(m, fecha, tipo) {
-          return baseNormal(m, fecha, tipo).replace(/\.jpg$/, "_comics.jpg");
+        function urlIa(m, fecha, tipo) {
+          return baseNormal(m, fecha, tipo).replace(/\.jpg$/, "_ia.jpg");
         }
 
         function urlElegida(m, fecha, tipo) {
           const key = `${fecha}/${tipo}`;
           const estilo =
             ELEGIDA[key] ||
-            ((m.imagen_url || "").endsWith("_comics.jpg")
-              ? "comics"
-              : "normal");
+            ((m.imagen_url || "").endsWith("_ia.jpg") ? "ia" : "normal");
           const u =
-            estilo === "comics"
-              ? urlComics(m, fecha, tipo)
+            estilo === "ia"
+              ? urlIa(m, fecha, tipo)
               : baseNormal(m, fecha, tipo);
           const v = IMG_VER[key];
           return v ? `${u}?v=${v}` : u;
@@ -406,10 +404,8 @@
           const m = MENSAJES.find((x) => x.tipo === tipo) || {};
           const estilo =
             ELEGIDA[key] ||
-            ((m.imagen_url || "").endsWith("_comics.jpg")
-              ? "comics"
-              : "normal");
-          const local = `historial/${fecha}/${tipo}${estilo === "comics" ? "_comics" : ""}.jpg`;
+            ((m.imagen_url || "").endsWith("_ia.jpg") ? "ia" : "normal");
+          const local = `historial/${fecha}/${tipo}${estilo === "ia" ? "_ia" : ""}.jpg`;
           if (!img.src.endsWith(local)) img.src = local;
         }
         window.imgFallback = imgFallback;
@@ -421,26 +417,24 @@
           const key = `${fecha}/${tipo}`;
           const m = MENSAJES.find((x) => x.tipo === tipo) || {};
 
-          if (!(key in IMG_COMICS)) {
+          if (!(key in IMG_IA)) {
             try {
-              const r = await fetch(`historial/${fecha}/${tipo}_comics.jpg`, {
+              const r = await fetch(`historial/${fecha}/${tipo}_ia.jpg`, {
                 method: "HEAD",
                 cache: "no-store",
               });
-              IMG_COMICS[key] = r.ok;
+              IMG_IA[key] = r.ok;
             } catch (_) {
-              IMG_COMICS[key] = false;
+              IMG_IA[key] = false;
             }
           }
-          if (!IMG_COMICS[key]) return;
+          if (!IMG_IA[key]) return;
 
           cont.hidden = false;
           cont.style.display = "flex";
           const actual =
             ELEGIDA[key] ||
-            ((m.imagen_url || "").endsWith("_comics.jpg")
-              ? "comics"
-              : "normal");
+            ((m.imagen_url || "").endsWith("_ia.jpg") ? "ia" : "normal");
           cont.querySelectorAll("input[type=radio]").forEach((r) => {
             r.checked = r.value === actual;
             r.addEventListener("change", () => {
@@ -549,7 +543,7 @@
             <input type="radio" name="imgst-${tipo}" value="normal" style="accent-color:#6b4a7d"> ✝️ Vitral
           </label>
           <label class="btn btn-ghost" style="cursor:pointer;padding:.25rem .6rem">
-            <input type="radio" name="imgst-${tipo}" value="comics" style="accent-color:#6b4a7d"> 🎨 Comics
+            <input type="radio" name="imgst-${tipo}" value="ia" style="accent-color:#6b4a7d"> 🌅 IA
           </label>
         </div>
         <p class="frase-dia">${esc(m.frase || "")}</p>
@@ -775,8 +769,8 @@
           const elegida = ELEGIDA[`${fecha}/${tipo}`];
           if (elegida && mAct.imagen_url) {
             const urlNueva =
-              elegida === "comics"
-                ? urlComics(mAct, fecha, tipo)
+              elegida === "ia"
+                ? urlIa(mAct, fecha, tipo)
                 : baseNormal(mAct, fecha, tipo);
             if (urlNueva && urlNueva !== mAct.imagen_url)
               body.imagen_url = urlNueva;
@@ -851,10 +845,8 @@
           const m = MENSAJES.find((x) => x.tipo === tipo) || {};
           const elegida =
             ELEGIDA[key] ||
-            ((m.imagen_url || "").endsWith("_comics.jpg")
-              ? "comics"
-              : "normal");
-          const estilo = elegida === "comics" ? "comics" : "vitral";
+            ((m.imagen_url || "").endsWith("_ia.jpg") ? "ia" : "normal");
+          const estilo = elegida === "ia" ? "ia" : "vitral";
           const antes = m.editado_en || "";
           btn.disabled = true;
           try {
@@ -891,7 +883,7 @@
               return;
             }
             IMG_VER[key] = Date.now();
-            delete IMG_COMICS[key];
+            delete IMG_IA[key];
             const rr = await fetch(
               `${CFG.supabase_url}/rest/v1/mensajes?fecha=eq.${fecha}&select=*`,
               { headers: headersDB() },

@@ -101,13 +101,13 @@ def main() -> int:
         tipo = msg.get("tipo", "")
         urls[tipo] = None
         for nombre, ctype in ((f"{tipo}.jpg", "image/jpeg"), (f"{tipo}.svg", "image/svg+xml"),
-                              (f"{tipo}_comics.jpg", "image/jpeg")):
+                              (f"{tipo}_ia.jpg", "image/jpeg")):
             archivo = HIST / fecha / nombre
             if not archivo.exists():
                 continue
             try:
                 publica = subir_archivo(f"{fecha}/{nombre}", archivo.read_bytes(), ctype)
-                if nombre.endswith(".jpg"):
+                if nombre == f"{tipo}.jpg":   # la variante IA no pisa la URL
                     urls[tipo] = publica
             except Exception as e:
                 log(f"[supabase] storage {fecha}/{nombre}: {e}")

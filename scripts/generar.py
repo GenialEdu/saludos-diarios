@@ -14,6 +14,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import io
 import json
@@ -478,30 +479,16 @@ def _color_temporada(temporada: str, color: str) -> str:
     return "#2e7d32"
 
 
-def _svg_gemini(motivo: str, temporada: str, color_hex: str,
-                estilo: str = "vitral") -> str | None:
-    if estilo == "comics":
-        apertura = (
-            "Crea una tarjeta devocional católica en SVG vectorial con diseño "
-            f"tipo CÓMIC / pop art americano (tema: {motivo}, temporada litúrgica: "
-            f"{temporada or 'tiempo ordinario'}). "
-            "Estilo y composición: viñeta principal con contornos negros marcados, colores "
-            "planos y vivos, tramas de puntos (halftone) sutiles y un medallón o escena "
-            "central pequeña (luz, estrella, candelabro, pan…) alegre y dinámica, con los "
-            "colores litúrgicos de la temporada sobre un fondo de color claro.\n\n"
-            "Tono emocional: ALEGRE Y SERENO — energía de cómic respetuoso y luminoso, "
-            "sin ironía ni agresividad; una devoción que invita a sonreír en paz.\n\n"
-        )
-    else:
-        apertura = (
-            "Crea una tarjeta devocional católica en SVG vectorial con diseño PREDESEÑADO tipo "
-            f"manuscrito iluminado / vitral (tema: {motivo}, temporada litúrgica: {temporada or 'tiempo ordinario'}). "
-            "Estilo y composición: marco decorativo elegante con esquinas ornamentales doradas, viñetas "
-            "finas y un medallón o escena central pequeña (luz, estrella, candelabro, pan…) con los "
-            "colores litúrgicos de la temporada sobre fondo crema de papel antiguo.\n\n"
-            "Tono emocional: SOLEMNE, CÁLIDO, SERENO Y EN PAZ — reverente y esperanzador, como una "
-            "página de misal iluminado; luz suave, sin oscuridad dramática ni elementos agresivos.\n\n"
-        )
+def _svg_gemini(motivo: str, temporada: str, color_hex: str) -> str | None:
+    apertura = (
+        "Crea una tarjeta devocional católica en SVG vectorial con diseño PREDESEÑADO tipo "
+        f"manuscrito iluminado / vitral (tema: {motivo}, temporada litúrgica: {temporada or 'tiempo ordinario'}). "
+        "Estilo y composición: marco decorativo elegante con esquinas ornamentales doradas, viñetas "
+        "finas y un medallón o escena central pequeña (luz, estrella, candelabro, pan…) con los "
+        "colores litúrgicos de la temporada sobre fondo crema de papel antiguo.\n\n"
+        "Tono emocional: SOLEMNE, CÁLIDO, SERENO Y EN PAZ — reverente y esperanzador, como una "
+        "página de misal iluminado; luz suave, sin oscuridad dramática ni elementos agresivos.\n\n"
+    )
     prompt = (
         apertura
         + "Identidad católica: integra en un rincón discreto pero visible — un símbolo devocional "
@@ -559,13 +546,81 @@ def _svg_respaldario(color_hex: str) -> str:
 </svg>"""
 
 
-def generar_svg(motivo: str, temporada: str, color_hex: str,
-                estilo: str = "vitral") -> str:
-    svg = _svg_gemini(motivo, temporada, color_hex, estilo)
+def generar_svg(motivo: str, temporada: str, color_hex: str) -> str:
+    svg = _svg_gemini(motivo, temporada, color_hex)
     if svg:
         return _sanear_svg(svg)
     log("[svg] usando plantilla de respaldo")
     return _svg_respaldario(color_hex)
+
+
+# ------------------------------------------------- variante IA (fondo foto)
+def _escena_por_temporada(temporada: str) -> str:
+    """Escena fotográfica según la temporada litúrgica (prompt en inglés,
+    que es lo que mejor entiende el modelo de imágenes)."""
+    t = (temporada or "").lower()
+    if "adviento" in t:
+        return ("a single lit candle glowing warmly in the darkness, "
+                "hopeful waiting, evergreen branches")
+    if "navidad" in t:
+        return ("warm golden light of a nativity stable on a snowy winter "
+                "night village, peaceful and reverent")
+    if "cuaresma" in t:
+        return ("a quiet desert path at dawn with a simple stone cross, "
+                "introspective soft light")
+    if "pascua" in t:
+        return ("radiant sunrise over an empty garden with an open tomb, "
+                "joyful dawn light")
+    if "semana santa" in t or "semana mayor" in t:
+        return ("solemn hilltop with three crosses at dusk, deep blue sky")
+    # Tiempo ordinario (por defecto): familia contemplando la creación
+    return ("a family seen from behind watching the sunrise over a calm "
+            "lake between mountains, a simple wooden cross on the right")
+
+
+def _prompt_ia(motivo: str, temporada: str) -> str:
+    escena = _escena_por_temporada(temporada)
+    return (
+        f"Photograph, cinematic devotional scene: {escena}, theme of "
+        f"{motivo or 'faith'}. Deep blue starry sky in the upper half, warm "
+        "golden light at the horizon, reverent and serene mood, natural "
+        "photo, shallow depth of field, vertical composition. Absolutely no "
+        "typography, no words, no letters, no caption, no poster, no logo, "
+        "no watermark."
+    )
+
+
+def generar_arte_ia(motivo: str, temporada: str, semilla: int,
+                    intentos: int = 3) -> Image.Image | None:
+    """Descarga una escena fotográfica gratis (Pollinations) para la tarjeta.
+
+    Servicio sin clave con límite de ~1 imagen/45 s y errores intermitentes
+    (503/402): reintenta con espera. Devuelve None si no hay suerte — el
+    llamador se queda con la tarjeta vitral.
+    """
+    from urllib.parse import quote
+
+    # Pollinations valida seed <= 2^31-1 (si no: HTTP 400 "Too big").
+    semilla = int(semilla) % 2147483648
+    url = ("https://image.pollinations.ai/prompt/"
+           + quote(_prompt_ia(motivo, temporada))
+           + f"?width=1080&height=1350&nologo=true&model=flux&seed={semilla}")
+    for i in range(intentos):
+        try:
+            r = requests.get(url, timeout=150)
+            tipo = r.headers.get("content-type", "")
+            if r.ok and tipo.startswith("image") and len(r.content) > 20000:
+                img = Image.open(io.BytesIO(r.content)).convert("RGB")
+                log(f"[ia] escena lista ({img.size[0]}×{img.size[1]}, "
+                    f"intento {i + 1})")
+                return img
+            log(f"[ia] intento {i + 1}: HTTP {r.status_code} ({tipo or 'sin tipo'})")
+        except Exception as e:
+            log(f"[ia] intento {i + 1}: {e}")
+        if i < intentos - 1:
+            time.sleep(50)   # el servicio pide ~45 s entre imágenes
+    log("[ia] sin escena disponible; se usa la tarjeta vitral")
+    return None
 
 
 def _sanear_svg(svg: str) -> str:
@@ -773,12 +828,11 @@ def limpiar_retencion() -> None:
         if edad > HISTORIA_DIAS_PNG:
             for t in TIPOS:
                 (carpeta / f"{t}.png").unlink(missing_ok=True)
-                (carpeta / f"{t}_comics.png").unlink(missing_ok=True)
+                (carpeta / f"{t}_ia.png").unlink(missing_ok=True)
         if edad > HISTORIA_DIAS_JPG:
             for t in TIPOS:
                 (carpeta / f"{t}.jpg").unlink(missing_ok=True)
-                (carpeta / f"{t}_comics.jpg").unlink(missing_ok=True)
-                (carpeta / f"{t}_comics.svg").unlink(missing_ok=True)
+                (carpeta / f"{t}_ia.jpg").unlink(missing_ok=True)
 
 
 def _actualizar_indices(fecha: str, fecha_larga: str, mensajes: list) -> None:
@@ -875,21 +929,21 @@ def main() -> int:
         final.save(carpeta / f"{tipo}.jpg", quality=82, optimize=True)
         (carpeta / f"{tipo}.svg").write_text(svg, encoding="utf-8")
 
-        # Variante cómic: segunda opción que se elige al aprobar en revisar.html.
-        comics_ok = False
+        # Variante IA: fondo fotográfico gratis (Pollinations) que se elige
+        # al aprobar en revisar.html. Si el servicio no responde, la tarjeta
+        # se queda solo con el vitral (el saludo nunca se queda sin imagen).
+        ia_ok = False
         try:
-            svg_c = generar_svg(texto.get("motivo", "fe"),
-                                lecturas.get("temporada", ""), color_hex,
-                                estilo="comics")
-            final_c = componer_imagen(
-                renderizar_svg(svg_c, respaldo=_svg_respaldario(color_hex)),
-                datos)
-            final_c.save(carpeta / f"{tipo}_comics.png", optimize=True)
-            final_c.save(carpeta / f"{tipo}_comics.jpg", quality=82, optimize=True)
-            (carpeta / f"{tipo}_comics.svg").write_text(svg_c, encoding="utf-8")
-            comics_ok = True
+            semilla = int(hashlib.md5(f"{fecha}{tipo}".encode()).hexdigest()[:8], 16)
+            arte_ia = generar_arte_ia(texto.get("motivo", "fe"),
+                                     lecturas.get("temporada", ""), semilla)
+            if arte_ia is not None:
+                final_ia = componer_imagen(arte_ia, datos)
+                final_ia.save(carpeta / f"{tipo}_ia.png", optimize=True)
+                final_ia.save(carpeta / f"{tipo}_ia.jpg", quality=82, optimize=True)
+                ia_ok = True
         except Exception as e:
-            log(f"[main] {tipo}: variante cómic falló ({e}); se omite")
+            log(f"[main] {tipo}: variante IA falló ({e}); se omite")
 
         if tipo == "evangelio":
             # Variante Pinterest (1000×1500): segundo pin del día.
@@ -912,7 +966,7 @@ def main() -> int:
             "imagen": f"historial/{fecha}/{tipo}.png",
             "jpg": f"historial/{fecha}/{tipo}.jpg",
             "svg": f"historial/{fecha}/{tipo}.svg",
-            "comics": f"historial/{fecha}/{tipo}_comics.jpg" if comics_ok else "",
+            "ia": f"historial/{fecha}/{tipo}_ia.jpg" if ia_ok else "",
             "estado": "borrador",
         })
         log(f"[main] {tipo} listo ({_n_palabras(texto['cuerpo'])} palabras de cuerpo)")

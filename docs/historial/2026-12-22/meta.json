@@ -17,8 +17,8 @@
       "imagen": "historial/2026-12-22/lectura.png",
       "jpg": "historial/2026-12-22/lectura.jpg",
       "svg": "historial/2026-12-22/lectura.svg",
-      "comics": "historial/2026-12-22/lectura_comics.jpg",
-      "estado": "borrador"
+      "estado": "borrador",
+      "ia": "historial/2026-12-22/lectura_ia.jpg"
     },
     {
       "fecha": "2026-12-22",
@@ -35,8 +35,8 @@
       "imagen": "historial/2026-12-22/salmo.png",
       "jpg": "historial/2026-12-22/salmo.jpg",
       "svg": "historial/2026-12-22/salmo.svg",
-      "comics": "historial/2026-12-22/salmo_comics.jpg",
-      "estado": "borrador"
+      "estado": "borrador",
+      "ia": "historial/2026-12-22/salmo_ia.jpg"
     },
     {
       "fecha": "2026-12-22",
@@ -53,8 +53,8 @@
       "imagen": "historial/2026-12-22/evangelio.png",
       "jpg": "historial/2026-12-22/evangelio.jpg",
       "svg": "historial/2026-12-22/evangelio.svg",
-      "comics": "historial/2026-12-22/evangelio_comics.jpg",
-      "estado": "borrador"
+      "estado": "borrador",
+      "ia": "historial/2026-12-22/evangelio_ia.jpg"
     },
     {
       "fecha": "2026-12-22",
@@ -71,8 +71,8 @@
       "imagen": "historial/2026-12-22/santo.png",
       "jpg": "historial/2026-12-22/santo.jpg",
       "svg": "historial/2026-12-22/santo.svg",
-      "comics": "historial/2026-12-22/santo_comics.jpg",
-      "estado": "borrador"
+      "estado": "borrador",
+      "ia": "historial/2026-12-22/santo_ia.jpg"
     }
   ],
   "temporada": "Adviento",
