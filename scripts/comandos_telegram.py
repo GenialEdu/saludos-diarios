@@ -61,6 +61,7 @@ TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 OFFSET_FILE = "/tmp/telegram_offset.txt"
+OFFSET_PREF = "telegram_offset"   # offset en Supabase: /tmp no sobrevive entre corridas de CI
 
 # Comandos permitidos (solo para chats privados, no el canal)
 COMANDOS = {
@@ -103,6 +104,14 @@ def headers() -> dict:
 
 
 def get_offset() -> int:
+    # Supabase primero: en CI /tmp arranca vacío en cada corrida, así que sin
+    # esta clave Telegram reenviaba los mismos updates durante 24 h.
+    try:
+        filas = db_select("preferencias", f"clave=eq.{OFFSET_PREF}&select=valor")
+        if filas:
+            return int(str(filas[0].get("valor") or "0").strip() or 0)
+    except Exception:
+        pass
     try:
         with open(OFFSET_FILE, "r") as f:
             return int(f.read().strip() or "0")
@@ -116,12 +125,32 @@ def set_offset(offset: int) -> None:
             f.write(str(offset))
     except Exception:
         pass
+    try:
+        requests.post(
+            f"{SUPABASE_URL}/rest/v1/preferencias",
+            headers={**headers(), "Prefer": "resolution=merge-duplicates"},
+            json={"clave": OFFSET_PREF, "valor": str(offset)},
+            params={"on_conflict": "clave"},
+            timeout=30,
+        ).raise_for_status()
+    except Exception as e:
+        log(f"[comandos] no se pudo guardar offset en Supabase: {e}")
 
 
 def api_telegram(method: str, payload: dict) -> dict:
     r = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/{method}",
                       json=payload, timeout=30)
-    r.raise_for_status()
+    if not r.ok:
+        detalle = r.text[:300]
+        # Un chat que bloqueó al bot (403) u otro rechazo del propio chat no
+        # debe tumbar la corrida entera (un solo update envenenado dejaba el
+        # bot sin procesar NADA): se registra y ese mensaje se omite.
+        if method == "sendMessage" and r.status_code in (400, 403, 409):
+            log(f"[comandos] sendMessage omitido (HTTP {r.status_code}): {detalle}")
+            return {"ok": False, "error_code": r.status_code, "description": detalle}
+        # El resto sí falla fuerte, pero con el cuerpo de Telegram (ahí está
+        # la causa real; raise_for_status solo da el código).
+        raise RuntimeError(f"{method} HTTP {r.status_code}: {detalle}")
     return r.json()
 
 

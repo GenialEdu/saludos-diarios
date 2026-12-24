@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Una sola corrida a la vez: si se solapan podrían responder dos veces.
+concurrency:
+  group: comandos-telegram
+  cancel-in-progress: false
+
 jobs:
   comandos:
     runs-on: ubuntu-latest
