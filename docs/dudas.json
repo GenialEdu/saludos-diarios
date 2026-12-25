@@ -1,7 +1,7 @@
 {
  "inicio": "2026-12-13",
  "cadencia": 2,
- "actualizado": "2026-12-24T19:46:37+00:00",
+ "actualizado": "2026-12-25T14:00:48+00:00",
  "dudas": [
   {
    "fecha": "2026-12-13",
@@ -232,6 +232,18 @@
    "fuente": {
     "titulo": "Tres lugares comunes de leyendas negras",
     "url": "https://apologeticacatolica.org/leyendasnegras/tres-lugares-comunes-de-leyendas-negras/",
+    "busqueda": "leyendas negras"
+   }
+  },
+  {
+   "fecha": "2027-01-22",
+   "pregunta": "¿Qué fue la Inquisición y qué tan cruel fue de verdad?",
+   "respuesta": "Hermano, entiendo perfectamente tu inquietud porque la Inquisición es uno de los temas que más dolor y malentendidos causa al mirar nuestra historia. Es verdad que en esos tribunales eclesiásticos y civiles se cometieron abusos graves y acciones violentas que hoy nos repugnan y de las cuales la Iglesia ya ha pedido perdón con mucha humildad.\n\nSin embargo, la investigacion historica seria nos muestra que la llamada leyenda negra exagero enormemente las cifras de ejecuciones por motivos politicos y de propaganda anticatolica. Aquella sociedad medieval no distinguia entre la ley civil y la religiosa, viendo la herejia como una traicion al Estado y a la fe que amenazaba la unidad social, lo cual llevo a lamentables tragedias que superaron con creces el espiritu del Evangelio.",
+   "referencia": "Juan Pablo II, Discurso sobre el arrepentimiento y las culpas del pasado, 2000; Catecismo de la Iglesia Catolica 853",
+   "tema": "leyendas negras",
+   "fuente": {
+    "titulo": "¿Qué se dice de Benedicto XVI?",
+    "url": "https://apologeticacatolica.org/leyendasnegras/%c2%bfQue-se-dice-de-Benedicto-XVI/",
     "busqueda": "leyendas negras"
    }
   }
