@@ -499,10 +499,15 @@ def main() -> int:
         log("[oraciones] banco vacío; nada que enviar")
         return 1
 
-    elegida = elegir(banco, fecha, slot)
-    if elegida is None:
-        return 0
-    oracion = elegida[0]
+    if args.solo_imagen:
+        # Prueba local sin Supabase: oración determinista por fecha+slot.
+        n = int(hashlib.md5(f"{fecha}{slot}".encode()).hexdigest()[:8], 16)
+        oracion = banco[n % len(banco)]
+    else:
+        elegida = elegir(banco, fecha, slot)
+        if elegida is None:
+            return 0
+        oracion = elegida[0]
 
     log(f"[oraciones] {fecha} {slot}: «{oracion['texto'][:60]}…» — "
         f"{oracion.get('autor', '')}")
