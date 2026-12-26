@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Background Gradient: Warm Ancient Cream -->
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="75%" fx="50%" fy="30%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="60%" stop-color="#f5efe6"/>
+      <stop offset="100%" stop-color="#e8decb"/>
+    </radialGradient>
+
+    <!-- Rich Gold Gradients for Ornamentation -->
+    <linearGradient id="goldLinear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#996515"/>
+      <stop offset="25%" stop-color="#e6c687"/>
+      <stop offset="50%" stop-color="#b8860b"/>
+      <stop offset="75%" stop-color="#fdf0cd"/>
+      <stop offset="100%" stop-color="#8b6508"/>
+    </linearGradient>
+
+    <linearGradient id="goldLight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="50%" stop-color="#fff3d1"/>
+      <stop offset="100%" stop-color="#aa7c11"/>
+    </linearGradient>
+
+    <!-- Christmas Liturgical Accents (White & Gold, Deep Blue/Crimson Hints) -->
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#ffeeaa" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#ffcc33" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#b8860b" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Stained Glass / Medallion Gradients -->
+    <radialGradient id="medallionBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a365d" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#0f2038" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#091321" stop-opacity="1"/>
+    </radialGradient>
+
+    <linearGradient id="rubyRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b0000"/>
+      <stop offset="100%" stop-color="#5c0000"/>
+    </linearGradient>
+
+    <linearGradient id="royalBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#102a45"/>
+      <stop offset="100%" stop-color="#061220"/>
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow for Medallion & Frame Depth -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3d2c1e" flood-opacity="0.25"/>
+    </filter>
+    
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Corner Ornament Template -->
+    <g id="cornerOrnament">
+      <path d="M 0,0 L 0,110 C 0,50 50,0 110,0 Z" fill="url(#goldLinear)" opacity="0.85"/>
+      <path d="M 10,10 L 10,90 C 10,45 45,10 90,10 Z" fill="#fdf0cd" opacity="0.5"/>
+      <path d="M 0,0 L 0,80 C 0,35 35,0 80,0 Z" fill="url(#goldLight)"/>
+      <circle cx="25" cy="25" r="8" fill="#8b6508"/>
+      <circle cx="25" cy="25" r="4" fill="#ffdf73"/>
+      <path d="M 5,45 Q 35,35 45,5 Q 50,25 30,30 Q 15,35 5,45 Z" fill="url(#goldLinear)"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1350" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Parchment Texture / Inner Pattern -->
+  <g opacity="0.04" stroke="#4a3525" stroke-width="1">
+    <path d="M 0,150 L 1080,150 M 0,300 L 1080,300 M 0,450 L 1080,450 M 0,600 L 1080,600" />
+    <path d="M 150,0 L 150,1350 M 300,0 L 300,1350 M 900,0 L 900,1350" />
+  </g>
+
+  <!-- Outer Decorative Border Frame -->
+  <g filter="url(#softShadow)">
+    <!-- Outer Gold Line -->
+    <rect x="55" y="55" width="970" height="1240" fill="none" stroke="url(#goldLinear)" stroke-width="3"/>
+    <!-- Inner Fine Line -->
+    <rect x="67" y="67" width="946" height="1216" fill="none" stroke="url(#goldLight)" stroke-width="1.5" stroke-dasharray="12 4 4 4"/>
+    <!-- Absolute Border Edge for Lower Safe Area (Fades out gracefully downwards) -->
+    <rect x="63" y="63" width="954" height="1228" fill="none" stroke="url(#goldLinear)" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- Corner Ornaments -->
+  <!-- Top-Left -->
+  <use href="#cornerOrnament" x="65" y="65" />
+  <!-- Top-Right -->
+  <use href="#cornerOrnament" x="1015" y="65" transform="scale(-1, 1) translate(-1080, 0)"/>
+  <!-- Bottom-Left -->
+  <use href="#cornerOrnament" x="65" y="1285" transform="scale(1, -1) translate(0, -1350)"/>
+  <!-- Bottom-Right -->
+  <use href="#cornerOrnament" x="1015" y="1285" transform="scale(-1, -1) translate(-1080, -1350)"/>
+
+  <!-- Side Fleur-de-lis / Midpoint Ornaments -->
+  <g fill="url(#goldLinear)" stroke="#704e0a" stroke-width="1" opacity="0.9">
+    <!-- Top Center -->
+    <path d="M 540,65 Q 525,95 540,115 Q 555,95 540,65 Z M 525,85 L 555,85" />
+    <!-- Left Center -->
+    <path d="M 65,550 Q 95,535 115,550 Q 95,565 65,550 Z M 85,535 L 85,565" />
+    <!-- Right Center -->
+    <path d="M 1015,550 Q 985,535 965,550 Q 985,565 1015,550 Z M 995,535 L 995,565" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CENTRAL ILLUMINATED MEDALLION (CHRISTMAS)  -->
+  <!-- ========================================== -->
+  <g transform="translate(540, 390)" filter="url(#softShadow)">
+    
+    <!-- Outer Aura Glow -->
+    <circle cx="0" cy="0" r="225" fill="url(#starGlow)" filter="url(#glow)"/>
+
+    <!-- Outer Ornamental Starburst Frame -->
+    <circle cx="0" cy="0" r="205" fill="url(#goldLinear)" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="197" fill="url(#medallionBg)" stroke="url(#goldLight)" stroke-width="4"/>
+
+    <!-- Stained Glass Inner Details (Geometric tracery) -->
+    <g opacity="0.3" stroke="url(#goldLight)" stroke-width="2" fill="none">
+      <circle cx="0" cy="0" r="175"/>
+      <path d="M 0,-175 L 0,175 M -175,0 L 175,0"/>
+      <path d="M -123,-123 L 123,123 M -123,123 L 123,-123"/>
+    </g>
+
+    <!-- Christmas Scene: The Stable, Star of Bethlehem, and Manger / Light -->
+    <g>
+      <!-- Sky / Night gradient inside medallion -->
+      <circle cx="0" cy="0" r="195" fill="url(#medallionBg)" clip-path="url(#clipMedallion)"/>
+
+      <!-- Star Rays (Nativity Star) -->
+      <path d="M 0,-160 L 15,-40 L 0,10 L -15,-40 Z" fill="#ffffff" opacity="0.9"/>
+      <path d="M -120,-100 L -20,-30 L 10,-60 Z" fill="url(#starGlow)"/>
+      <circle cx="0" cy="-40" r="25" fill="#fff" filter="url(#glow)"/>
+      <circle cx="0" cy="-40" r="12" fill="#fffdf0"/>
+
+      <!-- Landscape / Stable Hill -->
+      <path d="M -200,120 Q -80,60 0,70 Q 80,60 200,120 L 200,200 L -200,200 Z" fill="#0d1b2a" stroke="url(#goldLight)" stroke-width="1.5"/>
+      <path d="M -150,140 Q -50,90 0,95 Q 50,90 150,140 L 150,200 L -150,200 Z" fill="#132742"/>
+
+      <!-- The Stable Silhouette -->
+      <path d="M -70,80 L 0,25 L 70,80 L 50,85 L 0,45 L -50,85 Z" fill="url(#goldLinear)"/>
+      <rect x="-45" y="80" width="90" height="50" fill="#091321" stroke="url(#goldLight)" stroke-width="1.5"/>
+
+      <!-- The Manger (Source of Warm Light - Refugio) -->
+      <path d="M -15,100 L 15,100 L 20,120 L -20,120 Z" fill="url(#goldLinear)"/>
+      <path d="M -25,95 L 25,95 L 20,100 L -20,100 Z" fill="#d4af37"/>
+      <!-- Glowing Christ Child Swaddled / Light Symbol -->
+      <ellipse cx="0" cy="92" rx="14" ry="9" fill="#ffffff" filter="url(#glow)"/>
+      <ellipse cx="0" cy="92" rx="10" ry="6" fill="#fffdf0"/>
+
+      <!-- Architectural Arch / Vitral Border inside Medallion -->
+      <path d="M -140,140 L -140,0 C -140,-80 -80,-140 0,-140 C 80,-140 140,-80 140,0 L 140,140" fill="none" stroke="url(#goldLinear)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M -132,140 L -132,0 C -132,-75 -75,-132 0,-132 C 75,-132 132,-75 132,0 L 132,140" fill="none" stroke="#fdf0cd" stroke-width="1.5" opacity="0.7"/>
+
+      <!-- Tiny Liturgical Jewels set in Frame -->
+      <circle cx="0" cy="-136" r="5" fill="#8b0000" stroke="url(#goldLight)" stroke-width="1.5"/>
+      <circle cx="-136" cy="0" r="5" fill="#102a45" stroke="url(#goldLight)" stroke-width="1.5"/>
+      <circle cx="136" cy="0" r="5" fill="#102a45" stroke="url(#goldLight)" stroke-width="1.5"/>
+    </g>
+  </g>
+
+
+  <!-- ========================================== -->
+  <!-- CATHOLIC DEVOTIONAL SYMBOL (MEDIUM SCALE)  -->
+  <!-- Positioned discreetly yet prominently to the -->
+  <!-- lower-left of the medallion: A Rosary & Lily -->
+  <!-- (~50% larger than miniature, high contrast) -->
+  <!-- ========================================== -->
+  <g transform="translate(240, 680)" filter="url(#softShadow)">
+    <!-- Background Shield / Vignette Badge -->
+    <circle cx="0" cy="0" r="65" fill="#fcf9f0" stroke="url(#goldLinear)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="57" fill="#f3ebd8" stroke="url(#goldLight)" stroke-width="1"/>
+
+    <!-- Rosary Beads & Crucifix / Symbolism -->
+    <g>
+      <!-- Rosary Chain Loop -->
+      <circle cx="0" cy="-5" r="38" fill="none" stroke="url(#goldLinear)" stroke-width="2.5" stroke-dasharray="4 4"/>
+      
+      <!-- Ave Beads (Gold and Ivory) -->
+      <circle cx="-27" cy="-22" r="4.5" fill="#fff" stroke="#996515" stroke-width="1.5"/>
+      <circle cx="-35" cy="2" r="4.5" fill="#fff" stroke="#996515" stroke-width="1.5"/>
+      <circle cx="-20" cy="28" r="4.5" fill="#fff" stroke="#996515" stroke-width="1.5"/>
+      <circle cx="12" cy="32" r="4.5" fill="#fff" stroke="#996515" stroke-width="1.5"/>
+      <circle cx="30" cy="15" r="4.5" fill="#fff" stroke="#996515" stroke-width="1.5"/>
+      <circle cx="34" cy="-12" r="4.5" fill="#fff" stroke="#996515" stroke-width="1.5"/>
+      <circle cx="20" cy="-32" r="4.5" fill="#fff" stroke="#996515" stroke-width="1.5"/>
+
+      <!-- Center Medal (M) -->
+      <circle cx="0" cy="-5" r="10" fill="url(#goldLinear)" stroke="#fff" stroke-width="1"/>
+      <text x="0" y="0" font-family="serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">M</text>
+
+      <!-- Crucifix Hanging Down -->
+      <path d="M 0,33 L 0,60 M -8,43 L 8,43" stroke="url(#goldLinear)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 0,33 L 0,60 M -7,43 L 7,43" stroke="#fff1b8" stroke-width="1"/>
+      <circle cx="0" cy="62" r="3" fill="url(#goldLinear)"/>
+    </g>
+  </g>
+
+  <!-- Balanced Decorative Accent on Right Side (Matching Balance) -->
+  <g transform="translate(840, 680)" filter="url(#softShadow)" opacity="0.85">
+    <circle cx="0" cy="0" r="50" fill="#fcf9f0" stroke="url(#goldLinear)" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="43" fill="#f3ebd8" stroke="url(#goldLight)" stroke-width="1"/>
+    <!-- Star of David / Bethlehem 8-pointed Star Motif -->
+    <path d="M 0,-25 L 6,-8 L 23,-8 L 9,3 L 15,20 L 0,10 L -15,20 L -9,3 L -23,-8 L -6,-8 Z" fill="url(#goldLinear)" stroke="#fff1b8" stroke-width="1"/>
+    <circle cx="0" cy="1" r="5" fill="#fff" stroke="#996515" stroke-width="1"/>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- FLORAL / FILIGREE VIGNETTES (TRANSITION)   -->
+  <!-- ========================================== -->
+  <g stroke="url(#goldLinear)" stroke-width="1.5" fill="none" opacity="0.75" stroke-linecap="round">
+    <!-- Left Flourish -->
+    <path d="M 120,830 Q 180,810 220,850 T 320,840" />
+    <path d="M 150,840 Q 190,870 240,830" />
+    <!-- Right Flourish -->
+    <path d="M 960,830 Q 900,810 860,850 T 760,840" />
+    <path d="M 930,840 Q 890,870 840,830" />
+
+    <!-- Center Divider Ornament (Above Text Zone) -->
+    <path d="M 440,810 Q 540,830 640,810" stroke-width="2"/>
+    <circle cx="540" cy="820" r="5" fill="url(#goldLinear)" />
+    <circle cx="500" cy="817" r="3" fill="url(#goldLight)" />
+    <circle cx="580" cy="817" r="3" fill="url(#goldLight)" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LOWER RESERVED AREA (CLEAN BACKGROUND)     -->
+  <!-- No text or clutter here. Ready for user typography. -->
+  <!-- ========================================== -->
+  
+  <!-- Subtle vertical framing lines continuing downward to maintain structure -->
+  <g stroke="url(#goldLinear)" stroke-width="1.5" opacity="0.4">
+    <line x1="75" y1="880" x2="75" y2="1270" />
+    <line x1="1005" y1="880" x2="1005" y2="1270" />
+    <!-- Bottom Framing Bar -->
+    <line x1="75" y1="1270" x2="1005" y2="1270" />
+  </g>
+
+</svg>
