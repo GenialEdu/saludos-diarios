@@ -53,12 +53,15 @@ TZ = ZoneInfo("America/Mexico_City")
 CLAVE_ROTACION = "oraciones_rotacion"   # índice de rotación del banco
 CLAVE_ULTIMO = "oraciones_ultimo"       # guardia anti-reenvío por slot
 
-# slot -> (emoji, título para la tarjeta)
+# slot -> (emoji, título para la tarjeta, color de identidad)
+# Cada momento tiene su color para que el suscriptor distinga de un vistazo
+# la oración de un saludo (que es el estilo vitral con banda blanca).
 SLOTS = {
-    "mañana": ("🌅", "Oración de la mañana"),
-    "tarde": ("🌞", "Oración de la tarde"),
-    "noche": ("🌙", "Oración de la noche"),
+    "mañana": ("🌅", "Oración de la mañana", "#e8590c"),   # amanecer naranja
+    "tarde": ("🌞", "Oración de la tarde", "#b45309"),     # sol de la tarde
+    "noche": ("🌙", "Oración de la noche", "#312e81"),     # cielo nocturno
 }
+COLOR_FONDO = "#faf7f0"   # crema, distinto del blanco puro de los saludos
 
 # escena fotográfica (prompt en inglés) según el momento del día
 ESCENAS = {
@@ -251,47 +254,57 @@ def pedir_ia(prompt: str, semilla: int, intentos: int = 2):
     return None
 
 
+def _rgb(hex_color: str) -> tuple:
+    h = (hex_color or "#000000").lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
 def componer_oracion(img, datos: dict, ancho: int = ANCHO, alto: int = ALTO,
                      banda: int = BANDA_Y):
-    """Tarjeta de oración: arte arriba + oración centrada + crédito del autor.
+    """Tarjeta «Bendición de alimentos»: cabecera de color + foto + oración.
 
-    Igual que `generar.componer_imagen` pero con sitio para el texto largo
-    de la oración (hasta ~7 líneas) y sin bloque de cita bíblica: la
-    referencia lleva el crédito del autor.
+    Identidad propia para no confundirla con un saludo (que usa arte vitral,
+    banda blanca y la invitación al canal): aquí hay cabecera con el color
+    del momento del día, fondo crema y pie de dos líneas sin el «Únete a mi
+    canal». ancho/alto/banda permiten la variante Pinterest (1000×1500).
     """
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-    if img.size != (ancho, alto):
-        nuevo_alto = round(img.height * ancho / img.width)
-        img = img.resize((ancho, nuevo_alto))
-        fondo = Image.new("RGB", (ancho, alto), "#ffffff")
-        fondo.paste(img, (0, 0))
-        img = fondo
-    else:
-        img = img.copy()
-    img = img.convert("RGB")
-    draw = ImageDraw.Draw(img)
-    draw.rectangle([0, banda, ancho, alto], fill="#ffffff")
+    color = datos.get("color_slot", "#312e81")
+    cabecera = round(alto * 0.0815)          # 110 en 1350 · 122 en 1500
+    lienzo = Image.new("RGB", (ancho, alto), COLOR_FONDO)
+    draw = ImageDraw.Draw(lienzo)
+
+    # 1) Cabecera de color: nombre del proyecto + momento del día
+    draw.rectangle([0, 0, ancho, cabecera], fill=color)
+    font_cab = ImageFont.truetype(str(FUENTE_SEMIBOLD), 42)
+    font_sub = ImageFont.truetype(str(FUENTE), 26)
+    _dibujar_centrado(draw, "BENDICIÓN DE ALIMENTOS", font_cab, 12,
+                      (255, 255, 255), ancho - 80, interlineado=1.0,
+                      ancho=ancho)
+    _dibujar_centrado(draw, datos.get("saludo", ""), font_sub,
+                      round(cabecera * 0.62), (255, 240, 225), ancho - 80,
+                      interlineado=1.0, ancho=ancho)
+
+    # 2) Foto recortada al hueco entre cabecera y banda de texto
+    hueco = banda - cabecera
+    try:
+        foto = ImageOps.fit(img.convert("RGB"), (ancho, hueco),
+                            method=Image.LANCZOS, centering=(0.5, 0.42))
+        lienzo.paste(foto, (0, cabecera))
+    except Exception as e:
+        log(f"[oraciones] no se pudo recortar la foto ({e}); queda color liso")
+        draw = ImageDraw.Draw(lienzo)
 
     margen = 70
     ancho_max = ancho - 2 * margen
-    y = banda + 42
-
-    font_saludo = ImageFont.truetype(str(FUENTE_SEMIBOLD), 50)
+    y = banda + 40
     font_mensaje = ImageFont.truetype(str(FUENTE), 34)
     font_autor = ImageFont.truetype(str(FUENTE), 26)
     font_fecha = ImageFont.truetype(str(FUENTE), 24)
     font_pie = ImageFont.truetype(str(FUENTE_ITALIC), 22)
 
-    # 1) Título con el momento del día
-    y = _dibujar_centrado(draw, datos.get("saludo", ""), font_saludo, y,
-                          (31, 41, 55), ancho_max, alto_max=120,
-                          interlineado=1.15, ancho=ancho)
-    y += 12
-    _separador(draw, y, ancho)
-    y += 22
-
-    # 2) La oración (texto principal, hasta ~7 líneas)
+    # 3) La oración (texto principal, hasta ~7 líneas)
     y = _dibujar_centrado(draw, datos.get("mensaje", ""), font_mensaje, y,
                           (55, 65, 81), ancho_max, alto_max=340,
                           interlineado=1.3, ancho=ancho)
@@ -299,53 +312,43 @@ def componer_oracion(img, datos: dict, ancho: int = ANCHO, alto: int = ALTO,
     _separador(draw, y, ancho)
     y += 22
 
-    # 3) Crédito del autor
+    # 4) Crédito del autor
     autor = (datos.get("autor") or "").strip()
     if autor:
         y = _dibujar_centrado(draw, f"— {autor}", font_autor, y,
                               (75, 85, 99), ancho_max, interlineado=1.25,
                               ancho=ancho)
 
-    # 4) Fecha
+    # 5) Fecha
     y = _dibujar_centrado(draw, datos.get("fecha_larga", ""), font_fecha, y,
                           (156, 163, 175), ancho_max, interlineado=1.2,
                           ancho=ancho)
 
-    # 5) Pie del proyecto (mismo que los saludos)
-    font_corazon = _fuente_corazon(20)
-    relleno = (100, 110, 125)
-    y_pie = alto - 122
-    partes = ["Únete a mi canal católico ", "♥"]
-    w1 = sum(draw.textlength(t, font=(font_corazon if t == "♥" else font_pie))
-             for t in partes)
-    x = (ancho - w1) / 2
-    for t in partes:
-        f = font_corazon if t == "♥" else font_pie
-        draw.text((x, y_pie + (1 if t == "♥" else 0)), t, font=f, fill=relleno)
-        x += draw.textlength(t, font=f)
+    # 6) Pie propio (dos líneas, SIN la invitación al canal de los saludos)
+    dia = datos.get("dia_n")
+    linea1 = f"Bendición de alimentos · Día {dia}" if dia \
+        else "Bendición de alimentos"
+    w1 = draw.textlength(linea1, font=font_pie)
+    draw.text(((ancho - w1) / 2, alto - 116), linea1, font=font_pie,
+              fill=_rgb(color))
     linea2 = "Un paso diario con Jesús · WhatsApp y Telegram"
     w2 = draw.textlength(linea2, font=font_pie)
-    draw.text(((ancho - w2) / 2, y_pie + 30), linea2, font=font_pie,
-              fill=relleno)
-    dia = datos.get("dia_n")
-    if dia:
-        linea3 = f"Día {dia} compartiendo la Palabra"
-        w3 = draw.textlength(linea3, font=font_pie)
-        draw.text(((ancho - w3) / 2, y_pie + 60), linea3, font=font_pie,
-                  fill=(76, 86, 100))
-    return img
+    draw.text(((ancho - w2) / 2, alto - 80), linea2, font=font_pie,
+              fill=(100, 110, 125))
+    return lienzo
 
 
 def generar_tarjetas(fecha: str, slot: str, oracion: dict,
                      solo: bool = False) -> tuple[Path | None, Path | None]:
     """Genera la tarjeta 1080×1350 y la variante Pinterest 1000×1500."""
-    _emoji, titulo = SLOTS[slot]   # el emoji solo va en el caption (la
-    datos = {                       # fuente de la tarjeta no lo trae)
+    _emoji, titulo, _color = SLOTS[slot]  # el emoji solo va en el caption
+    datos = {                             # (la fuente no lo trae)
         "saludo": titulo,
         "mensaje": oracion["texto"].strip(),
         "autor": oracion.get("autor", ""),
         "fecha_larga": _fecha_larga(fecha),
         "dia_n": dia_n(date.fromisoformat(fecha)),
+        "color_slot": SLOTS[slot][2],
     }
     color = _color_temporada("tiempo ordinario", "")
     semilla = int(hashlib.md5(f"{fecha}{slot}".encode()).hexdigest()[:8], 16)
@@ -413,13 +416,47 @@ def subir_storage(fecha: str, slot: str, ruta, ruta_pin) -> None:
             log(f"[oraciones] storage {destino} falló: {e}")
 
 
+def actualizar_indice(fecha: str, slot: str, oracion: dict,
+                      ruta: Path | None) -> None:
+    """Actualiza docs/oraciones/indice.json (lo lee revisar.html)."""
+    indice_path = CARPETA / "indice.json"
+    try:
+        entradas = json.loads(indice_path.read_text(encoding="utf-8"))
+        if not isinstance(entradas, list):
+            entradas = []
+    except Exception:
+        entradas = []
+    entradas = [e for e in entradas
+                if not (e.get("fecha") == fecha and e.get("slot") == slot)]
+    entrada = {
+        "fecha": fecha,
+        "slot": slot,
+        "titulo": SLOTS[slot][1],
+        "color": SLOTS[slot][2],
+        "texto": (oracion.get("texto") or "").strip(),
+        "autor": (oracion.get("autor") or "").strip(),
+        "fuente": (oracion.get("fuente") or "").strip(),
+    }
+    if ruta and Path(ruta).exists():
+        # ruta relativa a docs/ (así la carga revisar.html)
+        entrada["imagen"] = str(Path(ruta).relative_to(CARPETA.parent))
+    entradas.append(entrada)
+    entradas.sort(key=lambda e: (e.get("fecha", ""), e.get("slot", "")),
+                  reverse=True)
+    CARPETA.mkdir(parents=True, exist_ok=True)
+    indice_path.write_text(
+        json.dumps(entradas[:90], ensure_ascii=False, indent=2),
+        encoding="utf-8")
+    log(f"[oraciones] índice actualizado ({len(entradas[:90])} entradas)")
+
+
 # ------------------------------------------------------------------ envío
 def caption(fecha: str, slot: str, oracion: dict) -> str:
     emoji, titulo = SLOTS[slot]
     texto = oracion["texto"].strip()
     autor = (oracion.get("autor") or "").strip()
     fuente = (oracion.get("fuente") or "").strip()
-    lineas = [f"{emoji} <b>{titulo} · para bendecir los alimentos</b>", "",
+    lineas = [f"{emoji} <b>Bendición de alimentos</b>", f"<i>{titulo}</i>", "",
               texto, ""]
     if autor:
         lineas.append(f"✨ {autor}")
@@ -549,6 +586,7 @@ def main() -> int:
     if ok_canal or ok_priv:
         rotar()
         marcar_enviado(fecha, slot)
+        actualizar_indice(fecha, slot, oracion, ruta)
     else:
         log("[oraciones] nada llegó; el slot queda pendiente de reintento")
         return 1

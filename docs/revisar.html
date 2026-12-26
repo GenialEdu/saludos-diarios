@@ -206,6 +206,23 @@
         pierden al regenerar el día.
       </p>
 
+      <!-- ===================== Bendición de alimentos ===================== -->
+      <section class="panel" id="panel-bendicion">
+        <div class="panel-cabecera">
+          <h3>🍽️ Bendición de alimentos</h3>
+          <span class="badge enviado">automático · 3 al día</span>
+        </div>
+        <div class="panel-cuerpo">
+          <p class="nota">
+            Oraciones de la mesa que salen solas a las 07:15, 13:45 y 19:00
+            (hora de México). El banco vive en
+            <code>scripts/oraciones_comidas.json</code>; este índice se
+            actualiza con cada envío.
+          </p>
+          <div id="bend-lista" class="vacio">Cargando…</div>
+        </div>
+      </section>
+
       <!-- ===================== Fechas especiales (Onomásticos y Cumpleaños) ===================== -->
       <section class="panel" id="panel-fechas">
         <div class="panel-cabecera">
@@ -1563,8 +1580,57 @@
               alert("No se pudo borrar: " + e.message);
             }
           });
+          /* Tarjetas de «Bendición de alimentos» (índice del envío automático) */
+          async function cargarBendicion() {
+            const cont = $("bend-lista");
+            try {
+              const r = await fetch("oraciones/indice.json", {
+                cache: "no-store",
+              });
+              const idx = r.ok ? await r.json() : [];
+              if (!Array.isArray(idx) || !idx.length) {
+                cont.className = "vacio";
+                cont.textContent = "Aún no hay oraciones publicadas.";
+                return;
+              }
+              cont.className = "bend-grid";
+              cont.innerHTML = idx
+                .slice(0, 12)
+                .map((e) => {
+                  const color = esc(e.color || "#312e81");
+                  const img = e.imagen
+                    ? `<img src="${esc(e.imagen)}" alt="${esc(
+                        e.titulo,
+                      )}" loading="lazy">`
+                    : "";
+                  const fuente = e.fuente
+                    ? `<a class="bend-fuente" href="${esc(
+                        e.fuente,
+                      )}" target="_blank" rel="noopener">Fuente ↗</a>`
+                    : "";
+                  return `<figure class="bend-card">${img}
+            <figcaption>
+              <span class="bend-slot" style="background:${color}">${esc(
+                e.titulo,
+              )}</span>
+              <p class="bend-texto">${esc(e.texto)}</p>
+              <small class="bend-meta">${esc(e.autor || "")} · ${esc(
+                e.fecha,
+              )}</small>
+              ${fuente}
+            </figcaption>
+          </figure>`;
+                })
+                .join("");
+            } catch (err) {
+              cont.className = "vacio";
+              cont.textContent = "No se pudo cargar el índice de oraciones.";
+            }
+          }
+
           await cargar();
           await cargarFechas();
+          cargarBendicion();
         })();
       })();
     </script>
