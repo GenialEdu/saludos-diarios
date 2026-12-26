@@ -1,0 +1,72 @@
+name: Oraciones de la mesa
+
+# Oración para bendecir los alimentos, 3 veces al día (mañana/tarde/noche).
+# Disparo principal: cron-job.org vía workflow_dispatch (puntual); este
+# `schedule` es solo red de seguridad — la guardia oraciones_ultimo evita
+# que un nativo atrasado duplique el mensaje.
+# 13:15 UTC = 07:15 MX · 19:45 UTC = 13:45 MX · 02:45 UTC = 20:45 MX (día
+# anterior en UTC; el script calcula la fecha en hora de México).
+on:
+  schedule:
+    - cron: "15 13 * * *"
+    - cron: "45 19 * * *"
+    - cron: "45 2 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Momento del día (vacío = según la hora de México)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oraciones
+  cancel-in-progress: false
+
+jobs:
+  oraciones:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Enviar la oración del momento
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/oraciones_diario.py --slot "${{ github.event.inputs.slot || '' }}"
+
+      - name: Commit y push de las tarjetas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/oraciones
+          if git diff --cached --quiet; then
+            echo "Sin cambios; nada que commitear."
+            exit 0
+          fi
+          git commit -m "Oraciones de la mesa $(date -u +%F)"
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push rechazado (carrera); reintentando ($i)…"
+            git pull --rebase origin main
+            sleep 5
+          done
+          exit 1
