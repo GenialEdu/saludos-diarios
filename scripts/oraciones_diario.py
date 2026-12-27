@@ -452,7 +452,7 @@ def actualizar_indice(fecha: str, slot: str, oracion: dict,
 
 # ------------------------------------------------------------------ envío
 def caption(fecha: str, slot: str, oracion: dict) -> str:
-    emoji, titulo = SLOTS[slot]
+    emoji, titulo, _color = SLOTS[slot]
     texto = oracion["texto"].strip()
     autor = (oracion.get("autor") or "").strip()
     fuente = (oracion.get("fuente") or "").strip()
@@ -520,7 +520,7 @@ def limpiar_viejas() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--slot", default="", choices=list(SLOTS),
+    parser.add_argument("--slot", default="", choices=[""] + list(SLOTS),
                         help="momento del día (por defecto, según la hora MX)")
     parser.add_argument("--fecha", default="", help="YYYY-MM-DD (hoy en MX)")
     parser.add_argument("--solo-imagen", action="store_true",
