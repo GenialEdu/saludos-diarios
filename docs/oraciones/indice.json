@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2026-12-27",
+    "slot": "noche",
+    "titulo": "Oración de la noche",
+    "color": "#312e81",
+    "texto": "El Rey de la gloria eterna nos haga partícipes de la mesa celestial. Amén.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-27/noche.png"
+  },
+  {
     "fecha": "2026-12-26",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
