@@ -558,9 +558,9 @@ def main() -> int:
     p.add_argument("--tipo", default="evangelio",
                    choices=["lectura", "salmo", "evangelio", "santo"])
     p.add_argument("--salida", default="")
-    p.add_argument("--subtitulos", default="fijos",
+    p.add_argument("--subtitulos", default="creditos",
                    choices=["fijos", "creditos"],
-                   help="estilo: anclados abajo o en desplazamiento")
+                   help="estilo: créditos en desplazamiento (por defecto) o anclados abajo")
     a = p.parse_args()
 
     fecha = a.fecha.strip() or datetime.now(TZ).date().isoformat()
