@@ -1,6 +1,16 @@
 [
   {
     "fecha": "2026-12-28",
+    "slot": "tarde",
+    "titulo": "Oración de la tarde",
+    "color": "#b45309",
+    "texto": "En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén. Bendícenos, Señor, y bendice los alimentos que vamos a tomar para mantenernos en tu santo servicio. Amén.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-28/tarde.png"
+  },
+  {
+    "fecha": "2026-12-28",
     "slot": "noche",
     "titulo": "Oración de la noche",
     "color": "#312e81",
