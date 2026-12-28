@@ -11,6 +11,7 @@ Opcional: FECHA (YYYY-MM-DD), VOZ (por defecto es-MX-DaliaNeural).
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import sys
 from datetime import datetime
@@ -43,9 +44,30 @@ def texto_mensaje(m: dict) -> str:
     return ". ".join(p.strip().rstrip(".") for p in partes if p and p.strip()) + ". Hecho con fe por ♥ JJ Genial Labs."
 
 
-async def generar_mp3(texto: str, salida: Path) -> None:
-    comm = edge_tts.Communicate(texto, VOZ, rate="+0%", volume="+0%")
-    await comm.save(str(salida))
+async def generar_mp3(texto: str, salida: Path) -> list[dict]:
+    """Sintetiza el MP3 y guarda las marcas de palabra junto al audio.
+
+    Escribe <tipo>.palabras.json (inicio/duración de cada palabra en
+    segundos) para que short_youtube.py sincronice los subtítulos.
+    Devuelve la lista de marcas.
+    """
+    comm = edge_tts.Communicate(texto, VOZ, rate="+0%", volume="+0%",
+                                boundary="WordBoundary")
+    palabras: list[dict] = []
+    with open(salida, "wb") as f:
+        async for chunk in comm.stream():
+            tipo = str(chunk.get("type", ""))
+            if tipo == "audio":
+                f.write(chunk["data"])
+            elif tipo == "WordBoundary":
+                palabras.append({
+                    "palabra": chunk.get("text", ""),
+                    "inicio": round(chunk["offset"] / 1e7, 3),
+                    "dur": round(chunk.get("duration", 0) / 1e7, 3),
+                })
+    salida.with_name(salida.stem + ".palabras.json").write_text(
+        json.dumps(palabras, ensure_ascii=False), encoding="utf-8")
+    return palabras
 
 
 def subir(fecha: str, tipo: str, archivo: Path) -> bool:
