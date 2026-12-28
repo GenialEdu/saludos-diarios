@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2026-12-28",
+    "slot": "noche",
+    "titulo": "Oración de la noche",
+    "color": "#312e81",
+    "texto": "Te damos gracias por todos tus beneficios, omnipotente Dios, que vives y reinas por los siglos de los siglos. Amén.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-28/noche.png"
+  },
+  {
     "fecha": "2026-12-27",
     "slot": "noche",
     "titulo": "Oración de la noche",
