@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350">
+  <defs>
+    <!-- Background Gradient: Warm Ancient Parchment/Paper -->
+    <radialGradient id="parchment" cx="50%" cy="40%" r="70%" fx="50%" fy="30%">
+      <stop offset="0%" stop-color="#fffef9"/>
+      <stop offset="60%" stop-color="#f7f1e3"/>
+      <stop offset="100%" stop-color="#eae0cc"/>
+    </radialGradient>
+
+    <!-- Gold Gradients for Filigree & Borders -->
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="50%" stop-color="#aa771c"/>
+      <stop offset="100%" stop-color="#8c5810"/>
+    </linearGradient>
+
+    <linearGradient id="gold-bright" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f3e5ab"/>
+      <stop offset="50%" stop-color="#c59b27"/>
+      <stop offset="100%" stop-color="#e2c368"/>
+    </linearGradient>
+
+    <!-- Liturgical Christmas Accent: Deep Royal Blue & Rich Crimson -->
+    <linearGradient id="navy-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b365d"/>
+      <stop offset="100%" stop-color="#0d1b2a"/>
+    </linearGradient>
+
+    <linearGradient id="crimson-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a1c1c"/>
+      <stop offset="100%" stop-color="#540c0c"/>
+    </linearGradient>
+
+    <!-- Star Glow / Soft Light -->
+    <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf0" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#ffe8a3" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#d4af37" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Accent Color (#b8860b Dark Goldenrod inspired) -->
+    <linearGradient id="accent-bronze" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8860b"/>
+      <stop offset="100%" stop-color="#8b6508"/>
+    </linearGradient>
+
+    <!-- Corner Ornament Symbol -->
+    <g id="corner-ornament">
+      <path d="M 0 0 L 80 0 C 80 40, 40 80, 0 80 Z" fill="url(#gold)" opacity="0.3"/>
+      <path d="M 10 10 L 65 10 C 50 35, 35 50, 10 65 Z" fill="url(#gold)"/>
+      <circle cx="22" cy="22" r="5" fill="#fffef9"/>
+      <path d="M 0 0 L 95 12 C 95 12, 50 50, 12 95 Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M 5 5 L 40 5 M 5 5 L 5 40" stroke="url(#gold-bright)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- 1. BACKGROUND -->
+  <rect width="1080" height="1350" fill="url(#parchment)"/>
+
+  <!-- Subtle Inner Paper Texture / Vignette -->
+  <rect x="50" y="50" width="980" height="1250" fill="none" stroke="url(#accent-bronze)" stroke-width="1" opacity="0.25"/>
+  <rect x="62" y="62" width="956" height="1226" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.4"/>
+
+  <!-- 2. ILLUMINATED BORDER & FRAMING (Extending down discreetly, leaving bottom half open for text) -->
+  <!-- Outer Double Frame -->
+  <rect x="75" y="75" width="930" height="1200" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="85" y="85" width="910" height="1180" fill="none" stroke="url(#accent-bronze)" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Corner Ornaments (Top-Left, Top-Right, Bottom-Left, Bottom-Right) -->
+  <use href="#corner-ornament" x="75" y="75"/>
+  <use href="#corner-ornament" x="1005" y="75" transform="scale(-1, 1) translate(-1080, 0)"/>
+  <use href="#corner-ornament" x="75" y="1275" transform="scale(1, -1) translate(0, -1350)"/>
+  <use href="#corner-ornament" x="1005" y="1275" transform="scale(-1, -1) translate(-1080, -1350)"/>
+
+  <!-- Mid-Border Fleur-de-lis / Motifs -->
+  <g fill="url(#gold)" transform="translate(540, 75)">
+    <path d="M 0 -10 C 8 -25, 20 -15, 10 -2 C 20 5, 10 15, 0 8 C -10 15, -20 5, -10 -2 C -20 -15, -8 -25, 0 -10 Z"/>
+    <circle cx="0" cy="-22" r="3" fill="url(#gold-bright)"/>
+  </g>
+  <g fill="url(#gold)" transform="translate(75, 675) rotate(90)">
+    <path d="M 0 -10 C 8 -25, 20 -15, 10 -2 C 20 5, 10 15, 0 8 C -10 15, -20 5, -10 -2 C -20 -15, -8 -25, 0 -10 Z"/>
+    <circle cx="0" cy="-22" r="3" fill="url(#gold-bright)"/>
+  </g>
+  <g fill="url(#gold)" transform="translate(1005, 675) rotate(-90)">
+    <path d="M 0 -10 C 8 -25, 20 -15, 10 -2 C 20 5, 10 15, 0 8 C -10 15, -20 5, -10 -2 C -20 -15, -8 -25, 0 -10 Z"/>
+    <circle cx="0" cy="-22" r="3" fill="url(#gold-bright)"/>
+  </g>
+
+  <!-- 3. CENTRAL MEDALLION & CHRISTMAS REFUGE SCENE (Stained Glass / Manuscript Style) -->
+  <!-- Medallion Background Glow -->
+  <circle cx="540" cy="410" r="230" fill="url(#star-glow)"/>
+
+  <!-- Outer Medallion Rings -->
+  <circle cx="540" cy="410" r="215" fill="none" stroke="url(#accent-bronze)" stroke-width="2" opacity="0.6"/>
+  <circle cx="540" cy="410" r="205" fill="url(#navy-blue)" stroke="url(#gold)" stroke-width="8"/>
+  <circle cx="540" cy="410" r="195" fill="none" stroke="url(#gold-bright)" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Stained Glass Scene Inner Clip -->
+  <clipPath id="medallion-clip">
+    <circle cx="540" cy="410" r="193"/>
+  </clipPath>
+
+  <g clip-path="url(#medallion-clip)">
+    <!-- Sky / Interior backdrop -->
+    <rect x="340" y="210" width="400" height="400" fill="url(#navy-blue)"/>
+
+    <!-- Architectural Refuge (Stable / Arch) -->
+    <path d="M 380 610 L 380 430 C 380 340, 440 280, 540 280 C 640 280, 700 340, 700 430 L 700 610 Z" fill="url(#crimson-red)" opacity="0.85"/>
+    <path d="M 410 610 L 410 440 C 410 360, 465 310, 540 310 C 615 310, 670 360, 670 440 L 670 610 Z" fill="#111a2e"/>
+
+    <!-- Floor / Ground -->
+    <path d="M 340 540 Q 540 520 740 540 L 740 620 L 340 620 Z" fill="url(#gold)" opacity="0.3"/>
+
+    <!-- Radiant Christmas Star & Light Rays -->
+    <g transform="translate(540, 360)">
+      <!-- Light Rays -->
+      <path d="M 0 -120 L 15 0 L 0 120 L -15 0 Z" fill="url(#gold-bright)" opacity="0.4"/>
+      <path d="M -120 0 L 0 15 L 120 0 L 0 -15 Z" fill="url(#gold-bright)" opacity="0.4"/>
+      <path d="M -85 -85 L 10 10 L 85 85 L -10 -10 Z" fill="url(#gold-bright)" opacity="0.3"/>
+      <path d="M 85 -85 L -10 10 L -85 85 L 10 -10 Z" fill="url(#gold-bright)" opacity="0.3"/>
+
+      <!-- 8-Pointed Nativity Star -->
+      <path d="M 0 -45 C 5 -15, 15 -5, 45 0 C 15 5, 5 15, 0 45 C -5 15, -15 5, -45 0 C -15 -5, -5 -15, 0 -45 Z" fill="#fffef9"/>
+      <circle cx="0" cy="0" r="8" fill="url(#gold)"/>
+    </g>
+
+    <!-- The Manger / Cradled Light (Symbol of Refuge & Incarnation) -->
+    <g transform="translate(540, 480)">
+      <!-- Crib structure -->
+      <path d="M -40 20 L -25 60 L 25 60 L 40 20 Z" fill="url(#accent-bronze)"/>
+      <path d="M -50 20 L 50 20 L 35 10 L -35 10 Z" fill="url(#gold)"/>
+      
+      <!-- Swaddled Divine Light / Bread of Life imagery -->
+      <ellipse cx="0" cy="5" rx="22" ry="14" fill="#fffef9"/>
+      <ellipse cx="0" cy="5" rx="16" ry="10" fill="url(#gold-bright)"/>
+      <circle cx="0" cy="5" r="4" fill="#fffef9"/>
+    </g>
+
+    <!-- Secondary Stylized Figures (Holy Family Silhouette in Gold) -->
+    <!-- St. Joseph (Left) -->
+    <path d="M 440 560 C 430 520, 440 460, 460 440 C 475 425, 485 450, 485 480 L 490 560 Z" fill="url(#gold)" opacity="0.9"/>
+    <!-- Our Lady (Right) -->
+    <path d="M 640 560 C 650 520, 640 460, 620 440 C 605 425, 595 450, 595 480 L 590 560 Z" fill="url(#gold)" opacity="0.9"/>
+  </g>
+
+  <!-- Medallion Lead / Inner Border Highlights -->
+  <circle cx="540" cy="410" r="193" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <circle cx="540" cy="410" r="185" fill="none" stroke="#fffef9" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- 4. CATHOLIC DEVOTIONAL SYMBOL (MEDIUM SCALE ~50% larger than miniature, distinct contrast) -->
+  <!-- Placed gracefully overlapping the lower-left corner of the medallion: A Rosary & Miraculous Medal motif -->
+  <g transform="translate(320, 560)">
+    <!-- Soft background halo for the devotional element to make it pop against parchment -->
+    <circle cx="35" cy="35" r="42" fill="url(#parchment)" stroke="url(#gold)" stroke-width="2.5"/>
+    <circle cx="35" cy="35" r="38" fill="url(#navy-blue)" opacity="0.15"/>
+
+    <!-- Rosary Beads -->
+    <g fill="url(#gold-bright)" stroke="url(#accent-bronze)" stroke-width="1">
+      <circle cx="15" cy="15" r="5"/>
+      <circle cx="28" cy="10" r="5"/>
+      <circle cx="43" cy="12" r="5"/>
+      <circle cx="56" cy="22" r="5"/>
+      <circle cx="63" cy="36" r="5"/>
+      <circle cx="62" cy="52" r="5"/>
+    </g>
+
+    <!-- Miraculous Medal / Marian Pendant Silhouette -->
+    <g transform="translate(35, 38)">
+      <!-- Oval Medal -->
+      <rect x="-12" y="-16" width="24" height="32" rx="10" ry="10" fill="url(#gold)" stroke="#fffef9" stroke-width="1.5"/>
+      <rect x="-10" y="-14" width="20" height="28" rx="8" ry="8" fill="url(#crimson-red)"/>
+      <!-- Tiny Marian 'M' & Cross Symbol inside -->
+      <path d="M -5 6 L -5 -4 L 0 2 L 5 -4 L 5 6" fill="none" stroke="url(#gold-bright)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="0" y1="-8" x2="0" y2="-12" stroke="url(#gold-bright)" stroke-width="1.5"/>
+      <line x1="-2" y1="-10" x2="2" y2="-10" stroke="url(#gold-bright)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Crucifix dangling from rosary -->
+    <g transform="translate(52, 60)">
+      <path d="M 0 0 L 0 20 M -4 6 L 4 6" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2" fill="url(#gold-bright)"/>
+    </g>
+  </g>
+
+  <!-- 5. ILLUMINATED MANUSCRIPT FLORAL VIGNETTES & DETAILS -->
+  <!-- Upper Header Foliage / Leaves branching out from top center -->
+  <g fill="url(#gold)" opacity="0.85">
+    <path d="M 540 100 C 510 120, 480 100, 460 80 C 490 85, 515 75, 540 55 C 565 75, 590 85, 620 80 C 600 100, 570 120, 540 100 Z"/>
+    <path d="M 440 90 C 420 115, 390 110, 370 95 C 395 95, 415 85, 430 70 Z"/>
+    <path d="M 640 90 C 660 115, 690 110, 710 95 C 685 95, 665 85, 650 70 Z"/>
+    <circle cx="540" cy="65" r="6" fill="url(#crimson-red)"/>
+    <circle cx="450" cy="85" r="4" fill="url(#crimson-red)"/>
+    <circle cx="630" cy="85" r="4" fill="url(#crimson-red)"/>
+  </g>
+
+  <!-- Mid-Section Divider Ornament (Above the reserved text area) -->
+  <g transform="translate(540, 675)">
+    <!-- Elegant horizontal ornamental divider -->
+    <path d="M -350 0 L -80 0 C -50 0, -30 10, 0 15 C 30 10, 50 0, 80 0 L 350 0" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+    <path d="M -250 -6 L -70 -6 C -40 -6, -20 2, 0 6 C 20 2, 40 -6, 70 -6 L 250 -6" fill="none" stroke="url(#accent-bronze)" stroke-width="1" opacity="0.7"/>
+    
+    <!-- Center Diamond Cluster -->
+    <rect x="-10" y="-10" width="20" height="20" transform="rotate(45)" fill="url(#gold)" stroke="url(#gold-bright)" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4" fill="url(#crimson-red)"/>
+    
+    <!-- Side finials -->
+    <circle cx="-85" cy="0" r="4" fill="url(#gold)"/>
+    <circle cx="85" cy="0" r="4" fill="url(#gold)"/>
+    <path d="M -360 0 L -350 -5 L -350 5 Z" fill="url(#gold)"/>
+    <path d="M 360 0 L 350 -5 L 350 5 Z" fill="url(#gold)"/>
+  </g>
+
+  <!-- 6. BOTTOM HALF RESERVATION (Blank ancient paper background preserved for user text, with subtle continued side borders) -->
+  <!-- Left & Right vertical border lines continuing down discreetly -->
+  <line x1="75" y1="690" x2="75" y2="1275" stroke="url(#gold)" stroke-width="3" opacity="0.5"/>
+  <line x1="1005" y1="690" x2="1005" y2="1275" stroke="url(#gold)" stroke-width="3" opacity="0.5"/>
+  <line x1="85" y1="690" x2="85" y2="1275" stroke="url(#accent-bronze)" stroke-width="1" opacity="0.4"/>
+  <line x1="995" y1="690" x2="995" y2="1275" stroke="url(#accent-bronze)" stroke-width="1" opacity="0.4"/>
+
+  <!-- Bottom decorative flourish anchor -->
+  <g transform="translate(540, 1275)">
+    <path d="M -150 0 C -100 -10, -50 -5, 0 -15 C 50 -5, 100 -10, 150 0" fill="none" stroke="url(#gold)" stroke-width="2"/>
+    <circle cx="0" cy="-12" r="5" fill="url(#gold-bright)"/>
+    <circle cx="-60" cy="-6" r="3" fill="url(#accent-bronze)"/>
+    <circle cx="60" cy="-6" r="3" fill="url(#accent-bronze)"/>
+  </g>
+</svg>
