@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Short vertical (1080×1920) para YouTube a partir de la tarjeta + audio del día.
+"""Short vertical (1080×1920) para YouTube a partir del audio del día.
 
-Compone: fondo con el arte desenfocado en movimiento lento · arte centrado
-(sin panel de texto: todo el texto va en los subtítulos) con «respiración» ·
-título arriba · pie de invitación abajo · audio (voz neuronal) · subtítulos
-en el tercio inferior (letra constante, 2–4 palabras por cuadro) sincronizados
-con las marcas de palabra de edge-tts; estilo fijos o tipo créditos.
+Dos modos:
+  completo (por defecto): fondo vertical de Pixabay rotado por tema+fecha con
+    Ken Burns · velo superior/inferior · título, fecha, pie y CTA fijos ·
+    cita a pantalla completa · música de fondo · subtítulos tipo créditos.
+  tarjeta: diseño anterior con el arte de la tarjeta del día centrado.
+
+Subtítulos: letra constante, 2–4 palabras por cuadro, sincronizados con las
+marcas de palabra de edge-tts (estilo 'fijos' o 'creditos').
 
 Uso:
     python scripts/short_youtube.py [--fecha YYYY-MM-DD] [--tipo lectura|salmo|evangelio|santo]
-                                    [--subtitulos fijos|creditos]
-                                    [--salida RUTA.mp4]
+                                    [--modo-fondo completo|tarjeta] [--fondo NOMBRE]
+                                    [--musica NOMBRE|ninguna] [--vol-musica 0.10]
+                                    [--subtitulos fijos|creditos] [--salida RUTA.mp4]
 Salida por defecto: shorts/<fecha>-<tipo>.mp4
 """
 from __future__ import annotations
@@ -19,6 +23,7 @@ import argparse
 import asyncio
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -35,6 +40,40 @@ HIST = BASE / "docs" / "historial"
 ASSETS = BASE / "assets"
 FUENTE = ASSETS / "fuente.ttf"
 FUENTE_BOLD = ASSETS / "fuente-bold.ttf"
+FONDOS = ASSETS / "fondos"
+MUSICA = ASSETS / "musica"
+
+# Fondos verticales de Pixabay (sin texto integrado; ver docs/musica-licencias.md).
+# Se agrupan por tema litúrgico y se rota de forma determinista por fecha.
+FONDOS_POR_TEMA: dict[str, tuple[str, ...]] = {
+    "evangelio": (
+        "pix-evangelio-1.png", "pix-evangelio-2.jpg",
+        "pix-evangelio-3.png", "pix-evangelio-4.jpg",
+    ),
+    "santo": (
+        "pix-santo-1.jpg", "pix-santo-2.jpg",
+    ),
+    "lectura": (
+        "pix-lectura-1.jpg", "pix-lectura-2.png", "pix-lectura-3.png",
+    ),
+    "salmo": (
+        "pix-salmo-1.jpg", "pix-salmo-2.jpg", "pix-salmo-3.jpg",
+    ),
+}
+
+# Pistas de Pixabay (libres de derechos, ver docs/musica-licencias.md).
+# Se rota una pista por día, de forma independiente del fondo.
+MUSICA_PISTAS: tuple[str, ...] = (
+    "arizonaguide-moses-and-the-hebrews-411010.mp3",
+    "thykingdomcame-betsabe-549915.mp3",
+    "vishiv-the-everlasting-light-the-song-of-jews-376772.mp3",
+    "welbornworks-ancientone-460584.mp3",
+    "welbornworks-burdens-of-zipporah-461257.mp3",
+    "wrenwest25-the-jewish-king-450122.mp3",
+)
+VOL_MUSICA = 0.10           # música normalizada a -37 LUFS (~18 dB bajo la voz)
+FADE_MUSICA_ENTRADA = 1.2
+FADE_MUSICA_SALIDA = 1.5
 
 ANCHO, ALTO = 1080, 1920      # vertical 9:16 (Shorts / Reels / TikTok)
 DESPLAZA_ARTE = 100           # sube el arte p/ dejar sitio a los subtítulos
@@ -128,6 +167,54 @@ def detectar_arte(ruta: Path) -> int:
                 return y
     log("[short] no se detectó panel de texto; arte = 55 % de la tarjeta")
     return int(h * 0.55)
+
+
+def velo_png(ruta: Path, ancho: int = ANCHO, alto: int = ALTO) -> None:
+    """Velo a pantalla completa: degradado arriba (título) y abajo (subtítulos)."""
+    from PIL import Image
+
+    fila = Image.new("RGBA", (1, alto), (0, 0, 0, 0))
+    px = fila.load()
+    for y in range(alto):
+        if y < 520:
+            a = int(165 * ((1 - y / 519) ** 1.5))
+        elif y > 1100:
+            a = int(205 * (((y - 1100) / (alto - 1101)) ** 1.35))
+        else:
+            a = 0
+        px[0, y] = (0, 0, 0, a)
+    fila.resize((ancho, alto)).save(ruta)
+
+
+def elegir_fondo(fecha: str, tipo: str, fondo: str = "") -> Path:
+    """Fondo 9:16 del día. Explícito, o rotación temática determinista."""
+    if fondo:
+        ruta = Path(fondo)
+        if not ruta.exists():
+            ruta = FONDOS / fondo
+        if not ruta.exists():
+            raise FileNotFoundError(f"no existe el fondo {fondo}")
+        return ruta
+    grupo = FONDOS_POR_TEMA.get(tipo, FONDOS_POR_TEMA["evangelio"])
+    dia = int(random.Random(f"{fecha}-{tipo}").randrange(len(grupo)))
+    return FONDOS / grupo[dia]
+
+
+def elegir_musica(fecha: str, musica: str = "") -> Path | None:
+    """Pista de Pixabay del día (o la indicada; 'ninguna' desactiva)."""
+    if musica == "ninguna" or musica == "no":
+        return None
+    if musica:
+        ruta = Path(musica)
+        if not ruta.exists():
+            ruta = MUSICA / musica
+        if not ruta.exists():
+            raise FileNotFoundError(f"no existe la música {musica}")
+        return ruta
+    nombre = MUSICA_PISTAS[int(random.Random(f"musica-{fecha}").randrange(
+        len(MUSICA_PISTAS)))]
+    ruta = MUSICA / nombre
+    return ruta if ruta.exists() else None
 
 
 def duracion_mp3(archivo: Path) -> float:
@@ -388,7 +475,10 @@ def escribir_ass(cues: list[tuple[float, float, list[str]]],
 
 # --------------------------------------------------------------- vídeo
 def construir(fecha: str, tipo: str, salida: Path,
-              subtitulos: str = "fijos") -> int:
+              subtitulos: str = "creditos",
+              modo_fondo: str = "completo",
+              fondo: str = "", musica: str = "",
+              vol_musica: float = VOL_MUSICA) -> int:
     carpeta = HIST / fecha
     meta_path = carpeta / "meta.json"
     if not meta_path.exists():
@@ -402,21 +492,32 @@ def construir(fecha: str, tipo: str, salida: Path,
         log(f"[short] no hay mensaje de tipo {tipo} para {fecha}")
         return 1
 
-    jpg = carpeta / f"{tipo}.jpg"
-    png = carpeta / f"{tipo}.png"
-    audio = carpeta / f"{tipo}.mp3"
-    imagen = jpg if jpg.exists() else (png if png.exists() else None)
-    if not imagen or not audio.exists():
+    audio_base = carpeta / f"{tipo}.mp3"
+    if modo_fondo == "tarjeta":
+        jpg = carpeta / f"{tipo}.jpg"
+        png = carpeta / f"{tipo}.png"
+        imagen = jpg if jpg.exists() else (png if png.exists() else None)
+        arte = detectar_arte(imagen) if imagen else 0
+    else:
+        try:
+            imagen = elegir_fondo(fecha, tipo, fondo)
+        except FileNotFoundError as e:
+            log(f"[short] {e}")
+            return 1
+        arte = 0
+    if not imagen or not audio_base.exists():
         log(f"[short] faltan archivos (imagen={'sí' if imagen else 'no'}, "
-            f"audio={'sí' if audio.exists() else 'no'}) en {carpeta}")
+            f"audio={'sí' if audio_base.exists() else 'no'}) en {carpeta}")
         return 1
 
-    # el video lleva SOLO el arte de la tarjeta (sin panel de texto):
-    # todo el texto vive en los subtítulos, sin contradicciones
-    arte = detectar_arte(imagen)
+    try:
+        pista = elegir_musica(fecha, musica)
+    except FileNotFoundError as e:
+        log(f"[short] {e}")
+        return 1
 
     # subtítulos: voz del video o MP3 guardado + marcas
-    eventos, audio = obtener_audio_palabras(carpeta, tipo, meta, audio)
+    eventos, audio = obtener_audio_palabras(carpeta, tipo, meta, audio_base)
     cues = agrupar_cues(eventos) if eventos else []
     segs = duracion_mp3(audio)
     if segs >= AVISO_SEGUNDOS:
@@ -437,45 +538,100 @@ def construir(fecha: str, tipo: str, salida: Path,
 
     with tempfile.TemporaryDirectory() as tmp:
         t_titulo = Path(tmp) / "titulo.txt"
+        t_fecha = Path(tmp) / "fecha.txt"
         t_pie = Path(tmp) / "pie.txt"
         t_cta = Path(tmp) / "cta.txt"
         t_titulo.write_text(titulo, encoding="utf-8")
+        t_fecha.write_text(meta.get("fecha_larga", fecha), encoding="utf-8")
         t_pie.write_text(pie, encoding="utf-8")
         t_cta.write_text(cta, encoding="utf-8")
 
-        etapas = [
-            # fondo: el ARTE (sin panel de texto) escalado a cubrir
-            # 1350×2400, ventana con pan lento (±60 px) y desenfoque
-            f"[0:v]crop={ANCHO}:{arte}:0:0,"
-            "scale=1350:2400:force_original_aspect_ratio=increase,"
-            "crop=" f"{ANCHO}:{ALTO}:"
-            "x='(in_w-out_w)/2+60*sin(t/10)':"
-            "y='(in_h-out_h)/2+50*cos(t/13)',boxblur=24:4[bg]",
-            # arte nítido centrado, con respiración (±6 px)
-            f"[0:v]crop={ANCHO}:{arte}:0:0,scale={ANCHO}:-2[fg]",
-        ]
-        overlay = (f"[bg][fg]overlay=x=(W-w)/2:"
-                   f"y='(H-h)/2-{DESPLAZA_ARTE}+6*sin(2*PI*t/6)'")
-        if q1 > q0:
-            # durante la cita el arte se oculta (solo queda el fondo)
-            overlay += f":enable='1-between(t,{q0},{q1})'"
-        etapas.append(overlay + "[v]")
-        origen = "[v]"
-        if q1 > q0:
-            # cita: se oculta la tarjeta y entra un velo oscuro
+        cta_ini = (max(segs - CTA_SEG, 0.0)
+                   if segs and segs >= CTA_SEG + 4 else None)
+
+        if modo_fondo == "tarjeta":
+            etapas = [
+                # fondo: el ARTE (sin panel de texto) escalado a cubrir
+                # 1350×2400, ventana con pan lento (±60 px) y desenfoque
+                f"[0:v]crop={ANCHO}:{arte}:0:0,"
+                "scale=1350:2400:force_original_aspect_ratio=increase,"
+                "crop=" f"{ANCHO}:{ALTO}:"
+                "x='(in_w-out_w)/2+60*sin(t/10)':"
+                "y='(in_h-out_h)/2+50*cos(t/13)',boxblur=24:4[bg]",
+                # arte nítido centrado, con respiración (±6 px)
+                f"[0:v]crop={ANCHO}:{arte}:0:0,scale={ANCHO}:-2[fg]",
+            ]
+            overlay = (f"[bg][fg]overlay=x=(W-w)/2:"
+                       f"y='(H-h)/2-{DESPLAZA_ARTE}+6*sin(2*PI*t/6)'")
+            if q1 > q0:
+                overlay += f":enable='1-between(t,{q0},{q1})'"
+            etapas.append(overlay + "[v]")
+            origen = "[v]"
+            if q1 > q0:
+                etapas.append(
+                    f"[v]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.62:t=fill:"
+                    f"enable='between(t,{q0},{q1})'[bx]")
+                origen = "[bx]"
             etapas.append(
-                f"[v]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.62:t=fill:"
-                f"enable='between(t,{q0},{q1})'[bx]")
-            origen = "[bx]"
-        etapas += [
-            f"{origen}drawtext=fontfile={FUENTE_BOLD}:textfile={t_titulo}:"
-            "fontsize=43:fontcolor=white:borderw=3:bordercolor=black@0.55:"
-            "x=(w-text_w)/2:y=120[t]",
-            f"[t]drawtext=fontfile={FUENTE}:textfile={t_pie}:"
-            "fontsize=36:fontcolor=white:borderw=3:bordercolor=black@0.55:"
-            "x=(w-text_w)/2:y=1790[p]",
-        ]
-        origen = "[p]"
+                f"{origen}drawtext=fontfile={FUENTE_BOLD}:textfile={t_titulo}:"
+                "fontsize=43:fontcolor=white:borderw=3:bordercolor=black@0.55:"
+                "x=(w-text_w)/2:y=120[t]")
+            origen = "[t]"
+            y_fecha_cta = 230
+            color_cta = "white"
+        else:
+            # fondo completo + Ken Burns; el velo y los textos van DESPUÉS
+            # del zoom → quedan fijos y legibles sobre cualquier imagen
+            velo = Path(tmp) / "velo.png"
+            velo_png(velo)
+            t_cabecera = Path(tmp) / "cabecera.txt"
+            t_cabecera.write_text("Un paso diario con Jesús", encoding="utf-8")
+            etapas = [
+                f"[0:v]scale={ANCHO}:{ALTO}:force_original_aspect_ratio=increase,"
+                f"crop={ANCHO}:{ALTO},"
+                f"zoompan=z='min(1.1,1+0.05*min(on,{GANCHO_FOTOGRAMAS})/"
+                f"{GANCHO_FOTOGRAMAS}+0.05*on/(30*{segs:.2f}))':"
+                "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                f"s={ANCHO}x{ALTO}:fps=30:d=1[base]",
+                f"[base][2:v]overlay=0:0[vel]",
+            ]
+            if q1 > q0:
+                etapas.append(
+                    f"[vel]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.62:"
+                    f"t=fill:enable='between(t,{q0},{q1})'[bx]")
+                origen = "[bx]"
+            else:
+                origen = "[vel]"
+            etapas.append(
+                f"{origen}drawtext=fontfile={FUENTE_BOLD}:"
+                "textfile=" f"{t_cabecera}:fontsize=58:"
+                "fontcolor=0xF7D774:borderw=3:bordercolor=black@0.6:"
+                "x=(w-text_w)/2:y=110[cab]")
+            # fecha bajo el título; el CTA la sustituye en los últimos 4 s
+            if cta_ini is not None:
+                etapas.append(
+                    f"[cab]drawtext=fontfile={FUENTE}:textfile={t_fecha}:"
+                    "fontsize=36:fontcolor=white:borderw=3:"
+                    "bordercolor=black@0.55:x=(w-text_w)/2:y=225:"
+                    f"enable='between(t,0,{cta_ini:.2f})'[f1]")
+                etapas.append(
+                    f"[f1]drawtext=fontfile={FUENTE_BOLD}:textfile={t_cta}:"
+                    "fontsize=40:fontcolor=0xF7D774:borderw=3:"
+                    "bordercolor=black@0.6:x=(w-text_w)/2:y=222:"
+                    f"enable='between(t,{cta_ini:.2f},{segs + 1:.2f})'[f2]")
+                origen = "[f2]"
+            else:
+                etapas.append(
+                    f"[cab]drawtext=fontfile={FUENTE}:textfile={t_fecha}:"
+                    "fontsize=36:fontcolor=white:borderw=3:"
+                    "bordercolor=black@0.55:x=(w-text_w)/2:y=225[f1]")
+                origen = "[f1]"
+            etapas.append(
+                f"{origen}drawtext=fontfile={FUENTE}:textfile={t_pie}:"
+                "fontsize=36:fontcolor=white:borderw=3:"
+                "bordercolor=black@0.55:x=(w-text_w)/2:y=1790[p]")
+            origen = "[p]"
+
         if q1 > q0:
             # versículo a pantalla completa con entrada/salida en fundido
             alpha = (f"if(lt(t,{q0}),0,if(lt(t,{q0 + 0.6}),"
@@ -503,42 +659,72 @@ def construir(fecha: str, tipo: str, salida: Path,
                 f"y={y0 + len(lineas_frase) * 76 + 16}:alpha='{alpha}':"
                 f"enable='between(t,{q0},{q1})'[qc]")
             origen = "[qc]"
-        # cierre en bucle: los últimos 4 s invitan a volver
-        if segs and segs >= CTA_SEG + 4:
-            cta_ini = max(segs - CTA_SEG, 0.0)
-            etapas.append(
-                f"{origen}drawtext=fontfile={FUENTE_BOLD}:textfile={t_cta}:"
-                "fontsize=40:fontcolor=white:borderw=3:"
-                "bordercolor=black@0.55:x=(w-text_w)/2:y=230:"
-                f"enable='between(t,{cta_ini:.2f},{segs + 1:.2f})'[pc]")
-            origen = "[pc]"
+
         # gancho 0–3 s (100→105 %) + Ken Burns continuo hasta 110 %
+        # (en modo 'tarjeta' va al final, sobre todo el compositado)
         etapas.append(
             f"{origen}zoompan="
             f"z='min(1.1,1+0.05*min(on,{GANCHO_FOTOGRAMAS})/"
             f"{GANCHO_FOTOGRAMAS}+0.05*on/(30*{segs:.2f}))':"
             "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
             f"s={ANCHO}x{ALTO}:fps=30:d=1[z]")
+        origen = "[z]"
+
+        # cierre en bucle: los últimos 4 s invitan a volver (solo tarjeta,
+        # en fondo completo ya reemplazó a la fecha antes del zoom)
+        if modo_fondo == "tarjeta" and cta_ini is not None:
+            etapas.append(
+                f"{origen}drawtext=fontfile={FUENTE_BOLD}:textfile={t_cta}:"
+                f"fontsize=40:fontcolor={color_cta}:borderw=3:"
+                f"bordercolor=black@0.55:x=(w-text_w)/2:y={y_fecha_cta}:"
+                f"enable='between(t,{cta_ini:.2f},{segs + 1:.2f})'[pc]")
+            origen = "[pc]"
+
         if cues:
             ruta_ass = Path(tmp) / "subs.ass"
             escribir_ass(cues, ruta_ass, modo=subtitulos, duracion=segs)
-            etapas.append(f"[z]subtitles='{ruta_ass}':fontsdir='{ASSETS}'"
+            etapas.append(f"{origen}subtitles='{ruta_ass}':fontsdir='{ASSETS}'"
                           "[out]")
             log(f"[short] subtítulos {subtitulos}: {len(cues)} cuadros")
         else:
-            etapas.append("[z]null[out]")
+            etapas.append(f"{origen}null[out]")
+
+        entradas = ["-loop", "1", "-framerate", "30", "-i", str(imagen)]
+        idx_audio = 1
+        entradas += ["-i", str(audio)]
+        idx_velo = None
+        idx_mus = None
+        if modo_fondo != "tarjeta":
+            idx_velo = 2
+            entradas += ["-loop", "1", "-framerate", "30", "-i", str(velo)]
+        if pista:
+            idx_mus = 3 if idx_velo is not None else 2
+            entradas += ["-stream_loop", "-1", "-i", str(pista)]
+
         filtros = ";".join(etapas)
+        if pista:
+            fade_out = max(segs - FADE_MUSICA_SALIDA, 0.0)
+            filtro_audio = (
+                f"[{idx_mus}:a]loudnorm=I=-37:TP=-9:LRA=7,"
+                f"volume={vol_musica / VOL_MUSICA:.3f},"
+                f"afade=t=in:st=0:d={FADE_MUSICA_ENTRADA},"
+                f"afade=t=out:st={fade_out:.2f}:d={FADE_MUSICA_SALIDA}[mus];"
+                "[1:a]alimiter=limit=0.95[voz];"
+                "[voz][mus]amix=inputs=2:duration=first:"
+                "dropout_transition=0:normalize=0,"
+                "loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
+            )
+        else:
+            filtro_audio = "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
 
         cmd = [
             "ffmpeg", "-y", "-v", "error",
-            "-loop", "1", "-framerate", "30", "-i", str(imagen),
-            "-i", str(audio),
-            "-filter_complex", filtros,
-            "-map", "[out]", "-map", "1:a",
+            *entradas,
+            "-filter_complex", filtros + ";" + filtro_audio,
+            "-map", "[out]", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-pix_fmt", "yuv420p", "-r", "30",
             "-c:a", "aac", "-b:a", "160k",
-            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             "-movflags", "+faststart", "-shortest",
             str(salida),
         ]
@@ -548,7 +734,8 @@ def construir(fecha: str, tipo: str, salida: Path,
             return r.returncode
 
     mb = salida.stat().st_size / 1e6
-    log(f"[short] {salida} listo · {segs:.0f}s · {mb:.1f} MB")
+    log(f"[short] {salida} listo · {segs:.0f}s · {mb:.1f} MB · "
+        f"fondo={imagen.name}" + (f" · música={pista.name}" if pista else ""))
     return 0
 
 
@@ -561,11 +748,21 @@ def main() -> int:
     p.add_argument("--subtitulos", default="creditos",
                    choices=["fijos", "creditos"],
                    help="estilo: créditos en desplazamiento (por defecto) o anclados abajo")
+    p.add_argument("--modo-fondo", default="completo",
+                   choices=["completo", "tarjeta"],
+                   help="completo: fondo Pixabay + velos y título (por defecto); tarjeta: diseño anterior")
+    p.add_argument("--fondo", default="", help="imagen concreta (nombre en assets/fondos o ruta)")
+    p.add_argument("--musica", default="",
+                   help="pista concreta (nombre en assets/musica, ruta o 'ninguna')")
+    p.add_argument("--vol-musica", type=float, default=VOL_MUSICA,
+                   help=f"volumen de la música (por defecto {VOL_MUSICA})")
     a = p.parse_args()
 
     fecha = a.fecha.strip() or datetime.now(TZ).date().isoformat()
     salida = Path(a.salida) if a.salida else BASE / "shorts" / f"{fecha}-{a.tipo}.mp4"
-    return construir(fecha, a.tipo, salida, subtitulos=a.subtitulos)
+    return construir(fecha, a.tipo, salida, subtitulos=a.subtitulos,
+                     modo_fondo=a.modo_fondo, fondo=a.fondo, musica=a.musica,
+                     vol_musica=a.vol_musica)
 
 
 if __name__ == "__main__":
