@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2026-12-29",
+    "slot": "noche",
+    "titulo": "Oración de la noche",
+    "color": "#312e81",
+    "texto": "Bendícenos, Señor, y bendice nuestros alimentos. Bendice también a quienes nos los han preparado, y da pan a los que no lo tienen.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-29/noche.png"
+  },
+  {
     "fecha": "2026-12-28",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
