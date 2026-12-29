@@ -1,7 +1,7 @@
 {
  "inicio": "2026-12-13",
  "cadencia": 2,
- "actualizado": "2026-12-28T23:38:47+00:00",
+ "actualizado": "2026-12-29T14:01:00+00:00",
  "dudas": [
   {
    "fecha": "2026-12-13",
@@ -254,6 +254,18 @@
    "referencia": "CCC 2708; Pablo VI, Marialis Cultus 46-47",
    "tema": "rosario",
    "fuente": null
+  },
+  {
+   "fecha": "2027-01-26",
+   "pregunta": "¿La Virgen de Guadalupe es un relato o tiene respaldo histórico?",
+   "respuesta": "Hola, hermano, entiendo perfectamente tu duda porque hoy en día se cuestiona mucho la historicidad de las apariciones y es muy sano querer investigar la verdad antes de creer. La ciencia moderna, con estudios científicos en la tilma que siguen asombrando a los expertos, junto con documentos históricos del siglo XVI como el Nican Mopohua, confirman que Juan Diego existió y que la Virgen realmente se apareció en el Tepeyac.\n\nLejos de ser solo un mito o una leyenda piadosa inventada para evangelizar, el acontecimiento guadalupano tiene bases históricas sólidas y documentadas que muestran cómo la Madre de Dios vino a caminar con nosotros. Ella se quedó grabada milagrosamente en ese ayate para consolarnos, recordándonos con mucha ternura que ella es nuestra madre y que estamos bajo su sombra y su amparo.",
+   "referencia": "Nican Mopohua; Informes Jurídicos de 1723; Benedicto XVI, Homilía en la Basílica de Guadalupe",
+   "tema": "guadalupe",
+   "fuente": {
+    "titulo": "¡Juan Diego existió!: Las pruebas. Revelaciones de la comisión que estudia la historicidad de Guadalupe",
+    "url": "https://apologeticacatolica.org/reliquias/juan-diego-existio-las-pruebas-revelaciones-de-la-comision-que-estudia-la-historicidad-de-guadalupe/",
+    "busqueda": "virgen de guadalupe"
+   }
   }
  ]
 }
