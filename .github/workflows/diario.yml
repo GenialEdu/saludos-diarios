@@ -18,6 +18,11 @@ on:
         type: boolean
         required: false
         default: false
+      subir_youtube:
+        description: 'Subir Short a YouTube'
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
@@ -71,6 +76,29 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           VOZ: es-MX-DaliaNeural
         run: python scripts/generar_audio.py
+
+      - name: Generar Short (vídeo)
+        run: |
+          FECHA="${{ github.event.inputs.fecha }}"
+          if [ -z "$FECHA" ]; then FECHA=$(TZ=America/Mexico_City date +%F); fi
+          mkdir -p shorts
+          python scripts/short_youtube.py \
+            --fecha "$FECHA" \
+            --tipo evangelio \
+            --salida "shorts/${FECHA}-evangelio.mp4"
+
+      - name: Subir Short a YouTube
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.subir_youtube != 'false' }}
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          FECHA="${{ github.event.inputs.fecha }}"
+          if [ -z "$FECHA" ]; then FECHA=$(TZ=America/Mexico_City date +%F); fi
+          python scripts/subir_youtube.py \
+            --video "shorts/${FECHA}-evangelio.mp4" \
+            --fecha "$FECHA" --tipo evangelio --privacidad public
 
       - name: Retos de tiempo ordinario
         env:
