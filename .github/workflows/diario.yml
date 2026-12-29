@@ -2,24 +2,24 @@ name: Saludo diario
 
 on:
   schedule:
-    - cron: '30 12 * * *'   # 12:30 UTC = 06:30 (hora del centro de México)
+    - cron: "30 12 * * *" # 12:30 UTC = 06:30 (hora del centro de México)
   workflow_dispatch:
     inputs:
       fecha:
-        description: 'Fecha YYYY-MM-DD (opcional; por defecto hoy)'
+        description: "Fecha YYYY-MM-DD (opcional; por defecto hoy)"
         required: false
-        default: ''
+        default: ""
       generar:
-        description: 'Tono íntimo, solemne, juvenil o cercano (por defecto cercano)'
+        description: "Tono íntimo, solemne, juvenil o cercano (por defecto cercano)"
         required: false
-        default: 'cercano'
+        default: "cercano"
       regenerar:
-        description: 'Regenerar aunque el día ya exista'
+        description: "Regenerar aunque el día ya exista"
         type: boolean
         required: false
         default: false
       subir_youtube:
-        description: 'Subir Short a YouTube'
+        description: "Subir Short a YouTube"
         type: boolean
         required: false
         default: true
@@ -40,7 +40,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
@@ -76,6 +76,9 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           VOZ: es-MX-DaliaNeural
         run: python scripts/generar_audio.py
+
+      - name: Instalar ffmpeg/ffprobe
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Generar Short (vídeo)
         run: |
