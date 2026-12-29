@@ -10,6 +10,16 @@
     "imagen": "oraciones/2026-12-29/noche.png"
   },
   {
+    "fecha": "2026-12-29",
+    "slot": "mañana",
+    "titulo": "Oración de la mañana",
+    "color": "#e8590c",
+    "texto": "Bendice, Señor, a cuantos hoy comemos este pan. Bendice a quienes lo hicieron y haz que juntos lo comamos en la mesa celestial.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-29/mañana.png"
+  },
+  {
     "fecha": "2026-12-28",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
