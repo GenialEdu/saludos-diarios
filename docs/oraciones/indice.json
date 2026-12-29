@@ -1,6 +1,16 @@
 [
   {
     "fecha": "2026-12-29",
+    "slot": "tarde",
+    "titulo": "Oración de la tarde",
+    "color": "#b45309",
+    "texto": "Porque me das de comer, muchas gracias, Señor. Sé que hay muchos hombres que hoy no comerán. Danos a todos el pan de cada día.",
+    "autor": "Devoción popular católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-29/tarde.png"
+  },
+  {
+    "fecha": "2026-12-29",
     "slot": "noche",
     "titulo": "Oración de la noche",
     "color": "#312e81",
