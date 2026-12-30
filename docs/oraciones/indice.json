@@ -10,6 +10,16 @@
     "imagen": "oraciones/2026-12-30/noche.png"
   },
   {
+    "fecha": "2026-12-30",
+    "slot": "mañana",
+    "titulo": "Oración de la mañana",
+    "color": "#e8590c",
+    "texto": "Gracias, Señor, porque, de nuevo, hemos podido alimentarnos con los dones que tú generosamente nos das. Señor, que no haya más hambre en el mundo.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-30/mañana.png"
+  },
+  {
     "fecha": "2026-12-29",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
