@@ -1,6 +1,16 @@
 [
   {
     "fecha": "2026-12-30",
+    "slot": "tarde",
+    "titulo": "Oración de la tarde",
+    "color": "#b45309",
+    "texto": "Te agradezco, Señor, esta alegría de la mesa: el alimento y la compañía de los míos. Bendice siempre a esta familia y a quienes no tienen ni hogar ni pan.",
+    "autor": "Devoción popular católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-30/tarde.png"
+  },
+  {
+    "fecha": "2026-12-30",
     "slot": "noche",
     "titulo": "Oración de la noche",
     "color": "#312e81",
