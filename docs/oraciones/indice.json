@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2026-12-30",
+    "slot": "noche",
+    "titulo": "Oración de la noche",
+    "color": "#312e81",
+    "texto": "Te damos gracias, Señor, por el alimento que nos has dado; haz que de él nos sirvamos siempre para nuestro bien.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "http://www.es.catholic.net/op/articulos/53926/cat/241/la-fe-en-casa-la-bendicion-de-la-mesa.html",
+    "imagen": "oraciones/2026-12-30/noche.png"
+  },
+  {
     "fecha": "2026-12-29",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
