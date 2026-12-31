@@ -1,6 +1,16 @@
 [
   {
     "fecha": "2026-12-31",
+    "slot": "tarde",
+    "titulo": "Oración de la tarde",
+    "color": "#b45309",
+    "texto": "Bendícenos, Señor, bendice los alimentos que vamos a recibir y a quienes los han preparado, da pan a quienes no lo tienen y concédenos sentarnos contigo en el banquete celestial.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "https://www.es.catholic.net/op/articulos/71908/cat/657/por-que-y-como-hacer-la-bendicion-antes-de-tomar-los-alimentos-.html",
+    "imagen": "oraciones/2026-12-31/tarde.png"
+  },
+  {
+    "fecha": "2026-12-31",
     "slot": "noche",
     "titulo": "Oración de la noche",
     "color": "#312e81",
