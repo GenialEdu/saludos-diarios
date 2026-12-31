@@ -478,7 +478,9 @@ def construir(fecha: str, tipo: str, salida: Path,
               subtitulos: str = "creditos",
               modo_fondo: str = "completo",
               fondo: str = "", musica: str = "",
-              vol_musica: float = VOL_MUSICA) -> int:
+              vol_musica: float = VOL_MUSICA,
+              proveedor_fondo: str = "local", consulta_fondo: str = "",
+              estilo_fondo: str = "") -> int:
     carpeta = HIST / fecha
     meta_path = carpeta / "meta.json"
     if not meta_path.exists():
@@ -499,11 +501,23 @@ def construir(fecha: str, tipo: str, salida: Path,
         imagen = jpg if jpg.exists() else (png if png.exists() else None)
         arte = detectar_arte(imagen) if imagen else 0
     else:
-        try:
-            imagen = elegir_fondo(fecha, tipo, fondo)
-        except FileNotFoundError as e:
-            log(f"[short] {e}")
-            return 1
+        imagen = None
+        if proveedor_fondo in ("pixabay", "gemini") and not fondo:
+            try:
+                from fondo_remoto import obtener_fondo
+                prompt_g = (msg.get("frase") or "").strip()
+                imagen = obtener_fondo(proveedor_fondo, tipo, fecha,
+                                       consulta=consulta_fondo,
+                                       estilo=estilo_fondo, prompt=prompt_g)
+            except Exception as e:
+                log(f"[short] fondo remoto falló ({e}); se usa local")
+                imagen = None
+        if imagen is None:
+            try:
+                imagen = elegir_fondo(fecha, tipo, fondo)
+            except FileNotFoundError as e:
+                log(f"[short] {e}")
+                return 1
         arte = 0
     if not imagen or not audio_base.exists():
         log(f"[short] faltan archivos (imagen={'sí' if imagen else 'no'}, "
@@ -752,6 +766,13 @@ def main() -> int:
                    choices=["completo", "tarjeta"],
                    help="completo: fondo Pixabay + velos y título (por defecto); tarjeta: diseño anterior")
     p.add_argument("--fondo", default="", help="imagen concreta (nombre en assets/fondos o ruta)")
+    p.add_argument("--proveedor-fondo", default="local",
+                   choices=["local", "pixabay", "gemini"],
+                   help="origen del fondo: local (assets/fondos), pixabay (API) o gemini (IA). Si falla, usa local")
+    p.add_argument("--consulta-fondo", default="",
+                   help="consulta para Pixabay o prompt base para Gemini (en inglés funciona mejor)")
+    p.add_argument("--estilo-fondo", default="",
+                   help="estilo visual para Gemini (ej. 'Disney Pixar cinematic, no text')")
     p.add_argument("--musica", default="",
                    help="pista concreta (nombre en assets/musica, ruta o 'ninguna')")
     p.add_argument("--vol-musica", type=float, default=VOL_MUSICA,
@@ -762,7 +783,10 @@ def main() -> int:
     salida = Path(a.salida) if a.salida else BASE / "shorts" / f"{fecha}-{a.tipo}.mp4"
     return construir(fecha, a.tipo, salida, subtitulos=a.subtitulos,
                      modo_fondo=a.modo_fondo, fondo=a.fondo, musica=a.musica,
-                     vol_musica=a.vol_musica)
+                     vol_musica=a.vol_musica,
+                     proveedor_fondo=a.proveedor_fondo,
+                     consulta_fondo=a.consulta_fondo,
+                     estilo_fondo=a.estilo_fondo)
 
 
 if __name__ == "__main__":
