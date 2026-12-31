@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2026-12-31",
+    "slot": "noche",
+    "titulo": "Oración de la noche",
+    "color": "#312e81",
+    "texto": "Te damos gracias Señor por este alimento, te suplicamos también que nos permitas tener el alimento espiritual para aspirar a ser parte de tu Reino. Así sea.",
+    "autor": "Un paso diario con Jesús",
+    "fuente": "https://catolicos.likesyou.org/?i=1",
+    "imagen": "oraciones/2026-12-31/noche.png"
+  },
+  {
     "fecha": "2026-12-30",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
