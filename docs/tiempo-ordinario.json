@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2026-12-30T19:51:33+00:00",
+ "actualizado": "2026-12-31T12:30:45+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -879,6 +879,12 @@
    "titulo": "Semana Santa"
   },
   "2027-03-24": {
+   "tipo": "temporada",
+   "temporada": "semanasanta",
+   "pagina": "semanasanta.html",
+   "titulo": "Semana Santa"
+  },
+  "2027-03-25": {
    "tipo": "temporada",
    "temporada": "semanasanta",
    "pagina": "semanasanta.html",
