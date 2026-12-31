@@ -10,6 +10,16 @@
     "imagen": "oraciones/2026-12-31/noche.png"
   },
   {
+    "fecha": "2026-12-31",
+    "slot": "mañana",
+    "titulo": "Oración de la mañana",
+    "color": "#e8590c",
+    "texto": "Señor Dios, te damos gracias porque nos haces partícipes de tus maravillas; te alabamos por los dones de tu amor y te bendecimos por la amistad que nos concedes vivir en torno a esta mesa. Que esta comida en sencillez de corazón y en alegría sea profecía del banquete del reino. Por Jesucristo, nuestro Señor. Amén.",
+    "autor": "Tradición litúrgica católica",
+    "fuente": "https://www.es.catholic.net/op/articulos/71908/cat/657/por-que-y-como-hacer-la-bendicion-antes-de-tomar-los-alimentos-.html",
+    "imagen": "oraciones/2026-12-31/mañana.png"
+  },
+  {
     "fecha": "2026-12-30",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
