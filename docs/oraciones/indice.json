@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2027-01-01",
+    "slot": "noche",
+    "titulo": "Oración de la noche",
+    "color": "#312e81",
+    "texto": "Señor, bendice estos alimentos que recibimos de tu generosidad. Da pan a los que tienen hambre y hambre de Dios a los que tienen pan.",
+    "autor": "Recopilación de Web católico de Javier",
+    "fuente": "https://webcatolicodejavier.org/bendiciones.html",
+    "imagen": "oraciones/2027-01-01/noche.png"
+  },
+  {
     "fecha": "2026-12-31",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
