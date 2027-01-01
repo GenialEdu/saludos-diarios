@@ -1,6 +1,16 @@
 [
   {
     "fecha": "2027-01-01",
+    "slot": "tarde",
+    "titulo": "Oración de la tarde",
+    "color": "#b45309",
+    "texto": "Bendícenos, Señor, y bendice estos alimentos que vamos a tomar. Haz que no les falte el pan a los que pasan hambre. Amén.",
+    "autor": "Recopilación de Web católico de Javier",
+    "fuente": "https://webcatolicodejavier.org/bendiciones.html",
+    "imagen": "oraciones/2027-01-01/tarde.png"
+  },
+  {
+    "fecha": "2027-01-01",
     "slot": "noche",
     "titulo": "Oración de la noche",
     "color": "#312e81",
