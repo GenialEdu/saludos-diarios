@@ -10,6 +10,16 @@
     "imagen": "oraciones/2027-01-01/noche.png"
   },
   {
+    "fecha": "2027-01-01",
+    "slot": "mañana",
+    "titulo": "Oración de la mañana",
+    "color": "#e8590c",
+    "texto": "Bendito seas, Señor, por esta comida que vamos a compartir y que es signo de paz, de alegría y fraternidad. Amén.",
+    "autor": "Recopilación de Web católico de Javier",
+    "fuente": "https://webcatolicodejavier.org/bendiciones.html",
+    "imagen": "oraciones/2027-01-01/mañana.png"
+  },
+  {
     "fecha": "2026-12-31",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
