@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" style="background-color: #f7f2e6;">
+  <defs>
+    <!-- Gradientes de Oro y Metálicos -->
+    <linearGradient id="goldLinear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9a227"/>
+      <stop offset="25%" stop-color="#fdf0cd"/>
+      <stop offset="50%" stop-color="#b8860b"/>
+      <stop offset="75%" stop-color="#fce8b2"/>
+      <stop offset="100%" stop-color="#996515"/>
+    </linearGradient>
+
+    <linearGradient id="goldSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8860b"/>
+      <stop offset="50%" stop-color="#dfbe55"/>
+      <stop offset="100%" stop-color="#8c620a"/>
+    </linearGradient>
+
+    <!-- Gradientes Litúrgicos Navidad (Blanco/Oro con sutil azul celeste y borgoña) -->
+    <linearGradient id="skyGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1b365d"/>
+      <stop offset="50%" stop-color="#4a6fa5"/>
+      <stop offset="100%" stop-color="#f7f2e6"/>
+    </linearGradient>
+
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#ffe97d" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#f5c751" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#f7f2e6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Patrones e Iluminaciones -->
+    <radialGradient id="paperAging" cx="50%" cy="50%" r="70%">
+      <stop offset="60%" stop-color="#f7f2e6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#e3d4bc" stop-opacity="0.8"/>
+    </radialGradient>
+
+    <!-- Sombra suave para elementos -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#4a3b1c" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo Papel Antiguo -->
+  <rect width="1080" height="1350" fill="#f7f2e6"/>
+  <rect width="1080" height="1350" fill="url(#paperAging)" mix-blend-mode="multiply"/>
+
+  <!-- Trama decorativa sutil de fondo (misal iluminado) -->
+  <g opacity="0.15" stroke="#b8860b" stroke-width="1" fill="none">
+    <path d="M 0,200 Q 540,150 1080,200 M 0,400 Q 540,350 1080,400 M 0,600 Q 540,550 1080,600 M 0,800 Q 540,750 1080,800" />
+    <circle cx="540" cy="310" r="280" stroke-dasharray="4,8"/>
+    <circle cx="540" cy="310" r="260"/>
+  </g>
+
+  <!-- ================= MARCO EXTERIOR E INTERIOR ================= -->
+  <g id="ornate-frame" filter="url(#softShadow)">
+    <!-- Marco Exterior Doble -->
+    <rect x="70" y="70" width="940" height="1210" rx="12" fill="none" stroke="url(#goldLinear)" stroke-width="6"/>
+    <rect x="84" y="84" width="912" height="1182" rx="8" fill="none" stroke="url(#goldSoft)" stroke-width="2"/>
+    <rect x="92" y="92" width="896" height="1166" rx="6" fill="none" stroke="url(#goldLinear)" stroke-width="1" stroke-dasharray="6,3"/>
+
+    <!-- Filigranas en Esquinas (Superiores e Inferiores) -->
+    <!-- Esquina Superior Izquierda -->
+    <g transform="translate(84, 84)">
+      <path d="M 0 0 L 0 120 C 0 40 40 0 120 0 Z" fill="url(#goldSoft)" opacity="0.2"/>
+      <path d="M 10 10 C 60 10, 90 40, 90 90 C 70 50, 50 30, 10 10 Z" fill="url(#goldLinear)"/>
+      <circle cx="35" cy="35" r="8" fill="#8c620a"/>
+      <circle cx="35" cy="35" r="4" fill="#ffefb5"/>
+      <path d="M 0 35 L 120 35 M 35 0 L 35 120" stroke="url(#goldLinear)" stroke-width="3"/>
+    </g>
+
+    <!-- Esquina Superior Derecha -->
+    <g transform="translate(996, 84) scale(-1, 1)">
+      <path d="M 0 0 L 0 120 C 0 40 40 0 120 0 Z" fill="url(#goldSoft)" opacity="0.2"/>
+      <path d="M 10 10 C 60 10, 90 40, 90 90 C 70 50, 50 30, 10 10 Z" fill="url(#goldLinear)"/>
+      <circle cx="35" cy="35" r="8" fill="#8c620a"/>
+      <circle cx="35" cy="35" r="4" fill="#ffefb5"/>
+      <path d="M 0 35 L 120 35 M 35 0 L 35 120" stroke="url(#goldLinear)" stroke-width="3"/>
+    </g>
+
+    <!-- Esquina Inferior Izquierda -->
+    <g transform="translate(84, 1266) scale(1, -1)">
+      <path d="M 0 0 L 0 120 C 0 40 40 0 120 0 Z" fill="url(#goldSoft)" opacity="0.2"/>
+      <path d="M 10 10 C 60 10, 90 40, 90 90 C 70 50, 50 30, 10 10 Z" fill="url(#goldLinear)"/>
+      <circle cx="35" cy="35" r="8" fill="#8c620a"/>
+      <circle cx="35" cy="35" r="4" fill="#ffefb5"/>
+      <path d="M 0 35 L 120 35 M 35 0 L 35 120" stroke="url(#goldLinear)" stroke-width="3"/>
+    </g>
+
+    <!-- Esquina Inferior Derecha -->
+    <g transform="translate(996, 1266) scale(-1, -1)">
+      <path d="M 0 0 L 0 120 C 0 40 40 0 120 0 Z" fill="url(#goldSoft)" opacity="0.2"/>
+      <path d="M 10 10 C 60 10, 90 40, 90 90 C 70 50, 50 30, 10 10 Z" fill="url(#goldLinear)"/>
+      <circle cx="35" cy="35" r="8" fill="#8c620a"/>
+      <circle cx="35" cy="35" r="4" fill="#ffefb5"/>
+      <path d="M 0 35 L 120 35 M 35 0 L 35 120" stroke="url(#goldLinear)" stroke-width="3"/>
+    </g>
+
+    <!-- Ornamentos Centrales en los Bordes (Arriba y Abajo del marco superior) -->
+    <g transform="translate(540, 84)">
+      <path d="M -40 0 C -20 15, 20 15, 40 0 C 20 -15, -20 -15, -40 0 Z" fill="url(#goldLinear)"/>
+      <circle cx="0" cy="0" r="6" fill="#704c0d"/>
+    </g>
+  </g>
+
+  <!-- ================= ESCENA CENTRAL: MEDALLÓN LITÚRGICO (NAVIDAD) ================= -->
+  <g id="central-medallion" transform="translate(540, 320)" filter="url(#softShadow)">
+    <!-- Resplandor de la Estrella -->
+    <circle cx="0" cy="0" r="210" fill="url(#starGlow)"/>
+
+    <!-- Marco Circular Exterior del Medallón -->
+    <circle cx="0" cy="0" r="185" fill="#f7f2e6" stroke="url(#goldLinear)" stroke-width="8"/>
+    <circle cx="0" cy="0" r="173" fill="none" stroke="#704c0d" stroke-width="2"/>
+    <circle cx="0" cy="0" r="167" fill="url(#skyGrad)" stroke="url(#goldLinear)" stroke-width="3"/>
+
+    <!-- Vitral / Escena de Navidad (Estrella de Belén y Luz Divina) -->
+    <g id="nativity-scene">
+      <!-- Rayos de Luz -->
+      <path d="M 0 -120 L 20 20 L -20 20 Z" fill="#ffefb5" opacity="0.6"/>
+      <path d="M 0 -120 L 70 50 L 40 50 Z" fill="#ffefb5" opacity="0.4"/>
+      <path d="M 0 -120 L -70 50 L -40 50 Z" fill="#ffefb5" opacity="0.4"/>
+
+      <!-- Suelo / Belén silueta estilizada -->
+      <path d="M -170 120 Q -80 80 0 100 Q 80 80 170 120 L 170 170 L -170 170 Z" fill="#2c1d0c" opacity="0.9"/>
+      <path d="M -170 120 Q -80 80 0 100 Q 80 80 170 120" fill="none" stroke="url(#goldLinear)" stroke-width="3"/>
+
+      <!-- Pesebre / Cuna y Luz -->
+      <path d="M -25 90 L 25 90 L 15 125 L -15 125 Z" fill="#b8860b" stroke="#ffefb5" stroke-width="2"/>
+      <circle cx="0" cy="80" r="14" fill="#ffffff" filter="url(#softShadow)"/> <!-- Niño Jesús / Luz -->
+      <path d="M -8 75 C -3 65, 3 65, 8 75 Z" fill="#c9a227"/>
+
+      <!-- La Estrella de Belén (Estilo Gótico/Vitral) -->
+      <g transform="translate(0, -75)">
+        <path d="M 0 -45 L 12 -12 L 45 0 L 12 12 L 0 45 L -12 12 L -45 0 L -12 -12 Z" fill="#ffffff" stroke="url(#goldLinear)" stroke-width="2"/>
+        <circle cx="0" cy="0" r="6" fill="#b8860b"/>
+        <!-- Destellos de la estrella -->
+        <path d="M 0 -60 L 0 60 M -60 0 L 60 0" stroke="#ffefb5" stroke-width="2" opacity="0.8"/>
+      </g>
+
+      <!-- Arquitectura Estilizada (Portal de Belén) -->
+      <path d="M -110 50 L -110 -20 Q -110 -60 -70 -70 L 0 -90 L 70 -70 Q 110 -60 110 -20 L 110 50" fill="none" stroke="url(#goldLinear)" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Reborde Interior de Cuentas (Estilo Misal) -->
+    <circle cx="0" cy="0" r="158" fill="none" stroke="url(#goldLinear)" stroke-width="2" stroke-dasharray="2,6"/>
+  </g>
+
+  <!-- ================= SÍMBOLO DEVOCIONAL INTEGRADO (A ESCALA MEDIANA - 50% MÁS GRANDE) ================= -->
+  <!-- Colocado en la esquina superior izquierda interior, equilibrando la composición -->
+  <g id="devotional-symbol" transform="translate(140, 560)" filter="url(#softShadow)">
+    <!-- Halo circular de fondo para destacar el símbolo -->
+    <circle cx="0" cy="0" r="55" fill="#f7f2e6" stroke="url(#goldLinear)" stroke-width="4"/>
+    <circle cx="0" cy="0" r="48" fill="#1b365d" opacity="0.1"/>
+
+    <!-- Iconografía Estilizada: Virgen María con el Niño / Manto y Corona (Contraste claro) -->
+    <g transform="translate(0, 0)">
+      <!-- Manto de la Virgen (Silueta Clásica de la Medalla Milagrosa / Inmaculada) -->
+      <path d="M -18 35 C -25 15, -22 -10, -15 -25 C -8 -35, 8 -35, 15 -25 C 22 -10, 25 15, 18 35 Z" fill="#1b365d" stroke="url(#goldLinear)" stroke-width="3"/>
+      <!-- Rostro / Velo Interior -->
+      <path d="M -10 -20 C -12 -32, 12 -32, 10 -20 C 8 -10, -8 -10, -10 -20 Z" fill="#fce8b2" stroke="#b8860b" stroke-width="1.5"/>
+      <!-- Corona de la Virgen / Reina del Cielo -->
+      <path d="M -8 -32 L -12 -44 L -3 -37 L 0 -47 L 3 -37 L 12 -44 L 8 -32 Z" fill="url(#goldLinear)" stroke="#704c0d" stroke-width="1"/>
+      <!-- Pequeño detalle del Niño / Estrella en el pecho -->
+      <circle cx="0" cy="5" r="8" fill="#ffefb5" stroke="url(#goldLinear)" stroke-width="2"/>
+      <path d="M 0 1 L 0 9 M -4 5 L 4 5" stroke="#b8860b" stroke-width="1.5"/>
+    </g>
+
+    <!-- Pequeña filigrana conectora al marco -->
+    <path d="M -45 0 C -70 0, -70 -70, -45 -70" fill="none" stroke="url(#goldLinear)" stroke-width="2"/>
+    <circle cx="-45" cy="-35" r="4" fill="#b8860b"/>
+  </g>
+
+  <!-- Simetría visual: Pequeño ramo de lirios o estrellas decorativas al lado derecho -->
+  <g id="decor-right" transform="translate(940, 560)" filter="url(#softShadow)">
+    <circle cx="0" cy="0" r="45" fill="#f7f2e6" stroke="url(#goldLinear)" stroke-width="3"/>
+    <!-- Cruz Estilizada de Navidad / Flor de Pascua simplificada -->
+    <path d="M 0 -25 L 0 25 M -25 0 L 25 0" stroke="url(#goldLinear)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="12" fill="#b8860b" stroke="#ffefb5" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4" fill="#ffffff"/>
+  </g>
+
+  <!-- ================= ELEMENTOS DECORATIVOS CENTRALES (DIVISOR) ================= -->
+  <!-- Línea divisoria ornamental que separa la mitad superior (imagen) de la mitad inferior (reservada para texto) -->
+  <g id="ornamental-divider" transform="translate(540, 680)" filter="url(#softShadow)">
+    <path d="M -350 0 L -80 0 C -40 0, -20 10, 0 25 C 20 10, 40 0, 80 0 L 350 0" fill="none" stroke="url(#goldLinear)" stroke-width="3"/>
+    <path d="M -300 -10 L -100 -10 M 100 -10 L 300 -10" fill="none" stroke="url(#goldSoft)" stroke-width="1"/>
+    <!-- Flor central del divisor -->
+    <circle cx="0" cy="25" r="10" fill="url(#goldLinear)" stroke="#704c0d" stroke-width="1.5"/>
+    <circle cx="0" cy="25" r="4" fill="#f7f2e6"/>
+    <!-- Gotas/Puntos ornamentales -->
+    <circle cx="-60" cy="12" r="3" fill="#b8860b"/>
+    <circle cx="60" cy="12" r="3" fill="#b8860b"/>
+    <circle cx="-120" cy="5" r="2" fill="#b8860b"/>
+    <circle cx="120" cy="5" r="2" fill="#b8860b"/>
+  </g>
+
+  <!-- ================= ÁREA INFERIOR RESERVADA (LIBRE DE TEXTO) ================= -->
+  <!-- Sutil motivo de fondo en la zona inferior para mantener la elegancia del misal -->
+  <g id="lower-ornamentation" opacity="0.4">
+    <!-- Guirnalda sutil en la parte inferior para enmarcar el espacio de texto -->
+    <path d="M 150 1200 Q 540 1250 930 1200" fill="none" stroke="url(#goldLinear)" stroke-width="2" stroke-dasharray="4,6"/>
+    <circle cx="540" cy="1233" r="5" fill="#b8860b"/>
+  </g>
+</svg>
