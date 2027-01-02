@@ -14,7 +14,9 @@ Uso:
     python scripts/short_youtube.py [--fecha YYYY-MM-DD] [--tipo lectura|salmo|evangelio|santo]
                                     [--modo-fondo completo|tarjeta] [--fondo NOMBRE]
                                     [--musica NOMBRE|ninguna] [--vol-musica 0.10]
-                                    [--subtitulos fijos|creditos] [--salida RUTA.mp4]
+                                    [--subtitulos fijos|creditos]
+                                    [--subtitulo-tamano 66] [--voz es-MX-JorgeNeural]
+                                    [--salida RUTA.mp4]
 Salida por defecto: shorts/<fecha>-<tipo>.mp4
 """
 from __future__ import annotations
@@ -28,7 +30,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -59,6 +61,10 @@ FONDOS_POR_TEMA: dict[str, tuple[str, ...]] = {
     "salmo": (
         "pix-salmo-1.jpg", "pix-salmo-2.jpg", "pix-salmo-3.jpg",
     ),
+    "desafio": (
+        "pix-lectura-1.jpg", "pix-salmo-1.jpg",
+        "pix-evangelio-2.jpg", "pix-santo-1.jpg",
+    ),
 }
 
 # Pistas de Pixabay (libres de derechos, ver docs/musica-licencias.md).
@@ -84,10 +90,28 @@ CITA_SEG = 5                  # duración de la cita a pantalla completa
 SUB_MAX_PALABRAS = 4          # subtítulos de 2–4 palabras por cuadro
 SUB_GAP = 0.6                 # pausa (s) que corta un cuadro
 SUB_MARGEN_INF = 170          # los subtítulos viven en el tercio inferior
+SUB_TAMANO = 66               # tamaño base de los subtítulos (px)
 
 # Voz del video. Vacío = usar el MP3 guardado (misma voz que Telegram).
 # Por defecto Jorge Neural para el Short; Telegram conserva su voz actual.
 VOZ_VIDEO = os.environ.get("VOZ_VIDEO", "es-MX-JorgeNeural")
+
+# Título de reflexión: una línea para el nombre del vídeo en YouTube y
+# dos líneas para el rótulo superior del Short.
+TITULOS_VIDEO: dict[str, str] = {
+    "lectura": "Reflexión sobre la primera lectura del día",
+    "salmo": "Reflexión sobre el salmo del día",
+    "evangelio": "Reflexión sobre el evangelio de hoy",
+    "santo": "Reflexión sobre el santo del día",
+    "desafio": "Desafío del día",
+}
+TITULOS_LINEAS: dict[str, tuple[str, ...]] = {
+    "lectura": ("Reflexión sobre la primera", "lectura del día"),
+    "salmo": ("Reflexión sobre", "el salmo del día"),
+    "evangelio": ("Reflexión sobre el", "evangelio de hoy"),
+    "santo": ("Reflexión sobre", "el santo del día"),
+    "desafio": ("El desafío", "del día"),
+}
 
 CTA_VIDEO = ("Si este mensaje te bendijo, dale like, suscríbete al canal "
              "y comparte")
@@ -186,6 +210,18 @@ def velo_png(ruta: Path, ancho: int = ANCHO, alto: int = ALTO) -> None:
     fila.resize((ancho, alto)).save(ruta)
 
 
+def fondos_disponibles(tipo: str) -> list[Path]:
+    """Fondos genéricos del tipo (pix-<tipo>-*), ordenados; fallback a lista fija."""
+    patron = sorted(FONDOS.glob(f"pix-{tipo}-*"))
+    patron = [p for p in patron
+              if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+              and not p.name.startswith("desc-")]
+    if patron:
+        return patron
+    base = FONDOS_POR_TEMA.get(tipo, FONDOS_POR_TEMA.get("evangelio", ()))
+    return [FONDOS / n for n in base if (FONDOS / n).exists()]
+
+
 def elegir_fondo(fecha: str, tipo: str, fondo: str = "") -> Path:
     """Fondo 9:16 del día. Explícito, o rotación temática determinista."""
     if fondo:
@@ -195,9 +231,11 @@ def elegir_fondo(fecha: str, tipo: str, fondo: str = "") -> Path:
         if not ruta.exists():
             raise FileNotFoundError(f"no existe el fondo {fondo}")
         return ruta
-    grupo = FONDOS_POR_TEMA.get(tipo, FONDOS_POR_TEMA["evangelio"])
+    grupo = fondos_disponibles(tipo)
+    if not grupo:
+        raise FileNotFoundError(f"no hay fondos para {tipo} en {FONDOS}")
     dia = int(random.Random(f"{fecha}-{tipo}").randrange(len(grupo)))
-    return FONDOS / grupo[dia]
+    return grupo[dia]
 
 
 def elegir_musica(fecha: str, musica: str = "") -> Path | None:
@@ -272,6 +310,60 @@ def texto_video(msg: dict) -> str:
                       if p and p.strip()) + ".")
 
 
+def mensaje_desafio(fecha: str) -> dict | None:
+    """Mensaje de Short a partir del desafío del día (Adviento, Cuaresma, etc.)."""
+    try:
+        from desafios_diario import desafios_hoy
+        from desafios_imagen import fecha_larga
+    except ImportError as e:
+        log(f"[short] no se pudo importar el desafío ({e})")
+        return None
+    try:
+        dia = date.fromisoformat(fecha)
+    except ValueError:
+        log(f"[short] fecha inválida: {fecha}")
+        return None
+    pendientes = desafios_hoy(dia)
+    if not pendientes:
+        log(f"[short] no hay desafío para {fecha}")
+        return None
+    _, ch, _ = pendientes[0]
+    titulo = (ch.get("title") or "").strip()
+    original = (ch.get("original") or "").strip()
+    explicacion = (ch.get("explanation") or "").strip()
+    ref = (ch.get("referencia") or "").strip()
+    cuerpo = ". ".join(p.rstrip(".") for p in (titulo, original, explicacion)
+                       if p)
+    return {
+        "tipo": "desafio",
+        "encabezado": "Buenos días familia y amigos, hoy te propongo un desafío",
+        "cuerpo": cuerpo,
+        "referencia": ref,
+        "frase": original or titulo,
+        "cierre": "Que el Señor te acompañe y te bendiga en este desafío",
+        "desafio_titulo": titulo,
+        "fecha_larga": fecha_larga(fecha),
+    }
+
+
+def sintetizar_desafio(msg: dict, voz: str | None,
+                       tmp: Path) -> tuple[list[dict] | None, Path]:
+    """Sintetiza audio y marcas de palabra para el desafío (sin MP3 guardado)."""
+    ruta = tmp / "desafio.mp3"
+    voz_elegida = (VOZ_VIDEO if voz is None else voz).strip() or VOZ
+    try:
+        eventos = asyncio.run(_sintetizar(texto_video(msg), ruta, voz_elegida))
+    except Exception as e:
+        log(f"[short] falló la síntesis del desafío con {voz_elegida} ({e})")
+        return None, ruta
+    if not eventos:
+        log("[short] edge-tts no devolvió marcas de palabra; sin subtítulos")
+        return None, ruta
+    log(f"[short] audio del desafío sintetizado con {voz_elegida} · "
+        f"{len(eventos)} marcas")
+    return eventos, ruta
+
+
 def envolver(texto: str, ancho: int = 30) -> list[str]:
     """Parte el versículo en líneas de ~30 caracteres para la cita."""
     lineas, act = [], ""
@@ -284,6 +376,21 @@ def envolver(texto: str, ancho: int = 30) -> list[str]:
     if act:
         lineas.append(act)
     return lineas
+
+
+def ancho_texto(texto: str, px: int, bold: bool = True) -> float:
+    """Ancho en píxeles de un texto con la fuente Lato del proyecto."""
+    from PIL import ImageFont
+    fuente = ImageFont.truetype(str(FUENTE_BOLD if bold else FUENTE), px)
+    return fuente.getlength(texto)
+
+
+def ajustar_fontsize(texto: str, px: int, max_ancho: int = ANCHO - 80,
+                     px_min: int = 28, bold: bool = True) -> int:
+    """Reduce el tamaño hasta que el texto quepa en max_ancho."""
+    while px > px_min and ancho_texto(texto, px, bold) > max_ancho:
+        px -= 2
+    return px
 
 
 # ------------------------------------------------------------ subtítulos
@@ -310,21 +417,24 @@ async def _sintetizar(texto: str, mp3: Path,
 
 
 def obtener_audio_palabras(carpeta: Path, tipo: str, meta: dict,
-                           audio_base: Path) -> tuple[list[dict] | None, Path]:
+                           audio_base: Path,
+                           voz: str | None = None) -> tuple[list[dict] | None, Path]:
     """Audio + marcas de palabra para el video.
 
-    · VOZ_VIDEO definido → re-sintetiza SIEMPRE con esa voz (el video tiene
-      voz propia; Telegram sigue usando su MP3 guardado).
-    · sin VOZ_VIDEO → usa <tipo>.palabras.json + MP3 original, y si no
-      existen las marcas, re-sintetiza audio y marcas juntos.
+    · voz definida (por defecto VOZ_VIDEO) → re-sintetiza SIEMPRE con esa voz
+      (el video tiene voz propia; Telegram sigue usando su MP3 guardado).
+    · voz vacía ('') → usa <tipo>.palabras.json + MP3 original, y si no
+      existen las marcas, re-sintetiza con la voz de Telegram.
     """
     msg = next((m for m in meta.get("mensajes", [])
                 if m.get("tipo") == tipo), None)
     if not msg:
         return None, audio_base
 
-    voz = VOZ_VIDEO or VOZ
-    if not VOZ_VIDEO:
+    if voz is None:
+        voz = VOZ_VIDEO
+    voz_elegida = voz.strip()
+    if not voz_elegida:
         ruta = carpeta / f"{tipo}.palabras.json"
         if ruta.exists():
             datos = json.loads(ruta.read_text(encoding="utf-8"))
@@ -334,11 +444,11 @@ def obtener_audio_palabras(carpeta: Path, tipo: str, meta: dict,
     tmp = Path(tempfile.mkdtemp(prefix="short_")) / f"{tipo}.mp3"
     try:
         eventos = asyncio.run(
-            _sintetizar(texto_video(msg) if VOZ_VIDEO else texto_mensaje(msg),
-                        tmp, voz))
+            _sintetizar(texto_video(msg) if voz_elegida else texto_mensaje(msg),
+                        tmp, voz_elegida or VOZ))
     except Exception as e:
-        if VOZ_VIDEO:
-            log(f"[short] falló la síntesis con {voz} ({e}); "
+        if voz_elegida:
+            log(f"[short] falló la síntesis con {voz_elegida} ({e}); "
                 f"uso el MP3 guardado")
             return obtener_audio_palabras_sin_voz(carpeta, tipo, audio_base)
         log(f"[short] no se pudieron generar marcas de palabra ({e}); "
@@ -347,7 +457,8 @@ def obtener_audio_palabras(carpeta: Path, tipo: str, meta: dict,
     if not eventos:
         log("[short] edge-tts no devolvió marcas de palabra; sin subtítulos")
         return None, audio_base
-    log(f"[short] audio sintetizado con {voz} · {len(eventos)} marcas")
+    log(f"[short] audio sintetizado con {voz_elegida or VOZ} · "
+        f"{len(eventos)} marcas")
     return eventos, tmp
 
 
@@ -400,13 +511,18 @@ def agrupar_cues(eventos: list[dict]) -> list[tuple[float, float, list[str]]]:
 
 def escribir_ass(cues: list[tuple[float, float, list[str]]],
                  ruta: Path, modo: str = "fijos",
-                 duracion: float = 0.0) -> None:
-    """Subtítulos con letra constante: Lato, 66 px.
+                 duracion: float = 0.0, tamano: int = SUB_TAMANO) -> None:
+    """Subtítulos con letra constante: Lato, `tamano` px (66 por defecto).
+
+    Si un cuadro no cabe en el ancho del vídeo, se escala en horizontal
+    (\\fscx) para ajustarse a la línea sin desbordar nunca el borde.
 
     modo='fijos'    → anclados en el tercio inferior (estilo actual).
-    modo='creditos' → fluyen hacia arriba a velocidad constante (60 px/s),
+    modo='creditos' → fluyen hacia arriba a velocidad constante (55 px/s),
                       pasando por la zona de lectura justo al pronunciarse.
     """
+    tamano = max(40, min(110, int(tamano)))
+    max_ancho = ANCHO - 90  # 40 px de margen a cada lado + holgura
 
     def ts(s: float) -> str:
         s = max(s, 0.0)
@@ -429,10 +545,10 @@ def escribir_ass(cues: list[tuple[float, float, list[str]]],
         "Alignment, MarginL, MarginR, MarginV, Encoding",
         # letra constante: mismo estilo en todo el vídeo (letra blanca,
         # contorno negro, sin tocar el arte de arriba)
-        f"Style: Sub,Lato,66,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,"
+        f"Style: Sub,Lato,{tamano},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,"
         f"1,0,0,0,100,100,0,0,1,4,1,2,40,40,{SUB_MARGEN_INF},1",
         # variante créditos: centrada (alignment 5) para desplazarse con \\move
-        "Style: Cred,Lato,66,&H00FFFFFF,&H000000FF,&H00000000,&H96000000,"
+        f"Style: Cred,Lato,{tamano},&H00FFFFFF,&H000000FF,&H00000000,&H96000000,"
         "1,0,0,0,100,100,0,0,1,4,1,5,40,40,0,1",
         "",
         "[Events]",
@@ -443,12 +559,20 @@ def escribir_ass(cues: list[tuple[float, float, list[str]]],
     def escapar(t: str) -> str:
         return t.replace("\\", "/").replace("{", "(").replace("}", ")")
 
+    def ajuste(texto: str) -> str:
+        """Prefijo ASS con \\fscx si el texto supera el ancho disponible."""
+        w = ancho_texto(texto, tamano)
+        if w <= max_ancho:
+            return ""
+        escala = max(55, int(100 * max_ancho / w))
+        return f"\\fscx{escala}"
+
     if modo == "creditos":
         # movimiento continuo: cada cue atraviesa el punto de lectura
         # (SLOT) en el instante medio de su pronunciación, acotado a una
         # banda [TOPE_SUP, TOPE_INF] para no pisar el pie ni el título
         vel, slot, ventana = 55.0, 1660.0, 1.2
-        tope_sup, tope_inf = 1540.0, 1760.0
+        tope_sup, tope_inf = 1540.0, max(1660.0, 1760.0 - (tamano - 66) * 0.6)
 
         def banda(y: float) -> float:
             return max(tope_sup, min(tope_inf, y))
@@ -462,14 +586,16 @@ def escribir_ass(cues: list[tuple[float, float, list[str]]],
             y0 = banda(slot + vel * (mid - t0))
             y1 = banda(slot + vel * (mid - t1))
             linea = escapar(" ".join(txt))
+            tags = (f"{{\\move(540,{y0:.1f},540,{y1:.1f})"
+                    f"\\fad(250,250){ajuste(linea)}}}")
             lineas.append(
-                f"Dialogue: 0,{ts(t0)},{ts(t1)},Cred,,0,0,0,,"
-                f"{{\\move(540,{y0:.1f},540,{y1:.1f})\\fad(250,250)}}"
-                f"{linea}")
+                f"Dialogue: 0,{ts(t0)},{ts(t1)},Cred,,0,0,0,,{tags}{linea}")
     else:
         for a, b, txt in cues:
             linea = escapar(" ".join(txt))
-            lineas.append(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{linea}")
+            esc = ajuste(linea)
+            tags = f"{{{esc}}}" if esc else ""
+            lineas.append(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{tags}{linea}")
     ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
 
@@ -480,21 +606,33 @@ def construir(fecha: str, tipo: str, salida: Path,
               fondo: str = "", musica: str = "",
               vol_musica: float = VOL_MUSICA,
               proveedor_fondo: str = "local", consulta_fondo: str = "",
-              estilo_fondo: str = "") -> int:
+              estilo_fondo: str = "",
+              voz: str | None = None,
+              subtitulo_tamano: int = SUB_TAMANO) -> int:
     carpeta = HIST / fecha
-    meta_path = carpeta / "meta.json"
-    if not meta_path.exists():
-        log(f"[short] no existe {meta_path}")
-        return 1
+    if tipo == "desafio":
+        msg = mensaje_desafio(fecha)
+        if not msg:
+            return 1
+        meta = {"fecha_larga": msg["fecha_larga"]}
+        audio_base = None
+    else:
+        meta_path = carpeta / "meta.json"
+        if not meta_path.exists():
+            log(f"[short] no existe {meta_path}. Los textos del día los genera "
+                f"GitHub Actions a las 06:30 (MX) y llegan con `git pull`; "
+                f"o genera local con: python scripts/generar.py --fecha {fecha} "
+                f"(y luego python scripts/generar_audio.py).")
+            return 1
 
-    meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    msg = next((m for m in meta.get("mensajes", []) if m.get("tipo") == tipo),
-               None)
-    if not msg:
-        log(f"[short] no hay mensaje de tipo {tipo} para {fecha}")
-        return 1
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        msg = next((m for m in meta.get("mensajes", [])
+                    if m.get("tipo") == tipo), None)
+        if not msg:
+            log(f"[short] no hay mensaje de tipo {tipo} para {fecha}")
+            return 1
 
-    audio_base = carpeta / f"{tipo}.mp3"
+        audio_base = carpeta / f"{tipo}.mp3"
     if modo_fondo == "tarjeta":
         jpg = carpeta / f"{tipo}.jpg"
         png = carpeta / f"{tipo}.png"
@@ -519,9 +657,10 @@ def construir(fecha: str, tipo: str, salida: Path,
                 log(f"[short] {e}")
                 return 1
         arte = 0
-    if not imagen or not audio_base.exists():
+    if not imagen or (audio_base is not None and not audio_base.exists()):
         log(f"[short] faltan archivos (imagen={'sí' if imagen else 'no'}, "
-            f"audio={'sí' if audio_base.exists() else 'no'}) en {carpeta}")
+            f"audio={'sí' if audio_base and audio_base.exists() else 'no'}) "
+            f"en {carpeta}")
         return 1
 
     try:
@@ -531,7 +670,15 @@ def construir(fecha: str, tipo: str, salida: Path,
         return 1
 
     # subtítulos: voz del video o MP3 guardado + marcas
-    eventos, audio = obtener_audio_palabras(carpeta, tipo, meta, audio_base)
+    if tipo == "desafio":
+        tmp_voz = tempfile.mkdtemp(prefix="short_desafio_")
+        eventos, audio = sintetizar_desafio(msg, voz, Path(tmp_voz))
+    else:
+        eventos, audio = obtener_audio_palabras(carpeta, tipo, meta, audio_base,
+                                                voz=voz)
+    if not audio.exists():
+        log(f"[short] no se pudo preparar el audio de {tipo}")
+        return 1
     cues = agrupar_cues(eventos) if eventos else []
     segs = duracion_mp3(audio)
     if segs >= AVISO_SEGUNDOS:
@@ -545,7 +692,12 @@ def construir(fecha: str, tipo: str, salida: Path,
         q0 = round(segs * 0.4, 2)
         q1 = round(min(q0 + CITA_SEG, segs - 1), 2)
 
-    titulo = f"Saludo de hoy · {meta.get('fecha_larga', fecha)}"
+    titulo = TITULOS_VIDEO.get(tipo, "Reflexión de hoy")
+    tit_px = ajustar_fontsize(titulo, 43)
+    lineas_ref = TITULOS_LINEAS.get(tipo, (titulo,))
+    if tipo == "desafio" and msg.get("desafio_titulo"):
+        lineas_ref = ("Desafío del día", msg["desafio_titulo"])
+    ref_px = ajustar_fontsize(max(lineas_ref, key=len), 54, px_min=36)
     pie = "Un paso diario con Jesús · WhatsApp y Telegram"
     cta = "Suscríbete · Vuelve mañana"
     salida.parent.mkdir(parents=True, exist_ok=True)
@@ -588,7 +740,7 @@ def construir(fecha: str, tipo: str, salida: Path,
                 origen = "[bx]"
             etapas.append(
                 f"{origen}drawtext=fontfile={FUENTE_BOLD}:textfile={t_titulo}:"
-                "fontsize=43:fontcolor=white:borderw=3:bordercolor=black@0.55:"
+                f"fontsize={tit_px}:fontcolor=white:borderw=3:bordercolor=black@0.55:"
                 "x=(w-text_w)/2:y=120[t]")
             origen = "[t]"
             y_fecha_cta = 230
@@ -616,29 +768,39 @@ def construir(fecha: str, tipo: str, salida: Path,
                 origen = "[bx]"
             else:
                 origen = "[vel]"
+            # título de la reflexión en dos líneas, autoajustado al ancho
+            salto = ref_px + 12
+            for i, linea in enumerate(lineas_ref):
+                tf = Path(tmp) / f"ref{i}.txt"
+                tf.write_text(linea, encoding="utf-8")
+                etapas.append(
+                    f"{origen}drawtext=fontfile={FUENTE_BOLD}:textfile={tf}:"
+                    f"fontsize={ref_px}:fontcolor=0xF7D774:borderw=3:"
+                    "bordercolor=black@0.6:x=(w-text_w)/2:"
+                    f"y={95 + i * salto}[ref{i}]")
+                origen = f"[ref{i}]"
             etapas.append(
-                f"{origen}drawtext=fontfile={FUENTE_BOLD}:"
-                "textfile=" f"{t_cabecera}:fontsize=58:"
-                "fontcolor=0xF7D774:borderw=3:bordercolor=black@0.6:"
-                "x=(w-text_w)/2:y=110[cab]")
+                f"{origen}drawtext=fontfile={FUENTE}:textfile={t_cabecera}:"
+                "fontsize=34:fontcolor=white:borderw=3:"
+                "bordercolor=black@0.55:x=(w-text_w)/2:y=235[cab]")
             # fecha bajo el título; el CTA la sustituye en los últimos 4 s
             if cta_ini is not None:
                 etapas.append(
                     f"[cab]drawtext=fontfile={FUENTE}:textfile={t_fecha}:"
-                    "fontsize=36:fontcolor=white:borderw=3:"
-                    "bordercolor=black@0.55:x=(w-text_w)/2:y=225:"
+                    "fontsize=32:fontcolor=white:borderw=3:"
+                    "bordercolor=black@0.55:x=(w-text_w)/2:y=285:"
                     f"enable='between(t,0,{cta_ini:.2f})'[f1]")
                 etapas.append(
                     f"[f1]drawtext=fontfile={FUENTE_BOLD}:textfile={t_cta}:"
-                    "fontsize=40:fontcolor=0xF7D774:borderw=3:"
-                    "bordercolor=black@0.6:x=(w-text_w)/2:y=222:"
+                    "fontsize=36:fontcolor=0xF7D774:borderw=3:"
+                    "bordercolor=black@0.6:x=(w-text_w)/2:y=282:"
                     f"enable='between(t,{cta_ini:.2f},{segs + 1:.2f})'[f2]")
                 origen = "[f2]"
             else:
                 etapas.append(
                     f"[cab]drawtext=fontfile={FUENTE}:textfile={t_fecha}:"
-                    "fontsize=36:fontcolor=white:borderw=3:"
-                    "bordercolor=black@0.55:x=(w-text_w)/2:y=225[f1]")
+                    "fontsize=32:fontcolor=white:borderw=3:"
+                    "bordercolor=black@0.55:x=(w-text_w)/2:y=285[f1]")
                 origen = "[f1]"
             etapas.append(
                 f"{origen}drawtext=fontfile={FUENTE}:textfile={t_pie}:"
@@ -696,7 +858,8 @@ def construir(fecha: str, tipo: str, salida: Path,
 
         if cues:
             ruta_ass = Path(tmp) / "subs.ass"
-            escribir_ass(cues, ruta_ass, modo=subtitulos, duracion=segs)
+            escribir_ass(cues, ruta_ass, modo=subtitulos, duracion=segs,
+                         tamano=subtitulo_tamano)
             etapas.append(f"{origen}subtitles='{ruta_ass}':fontsdir='{ASSETS}'"
                           "[out]")
             log(f"[short] subtítulos {subtitulos}: {len(cues)} cuadros")
@@ -755,9 +918,15 @@ def construir(fecha: str, tipo: str, salida: Path,
 
 def main() -> int:
     p = argparse.ArgumentParser()
+    try:
+        from version_info import version_corta
+        ver = version_corta()
+    except Exception:
+        ver = "?"
+    p.add_argument("--version", action="version", version=f"%(prog)s {ver}")
     p.add_argument("--fecha", default="")
     p.add_argument("--tipo", default="evangelio",
-                   choices=["lectura", "salmo", "evangelio", "santo"])
+                   choices=["lectura", "salmo", "evangelio", "santo", "desafio"])
     p.add_argument("--salida", default="")
     p.add_argument("--subtitulos", default="creditos",
                    choices=["fijos", "creditos"],
@@ -777,6 +946,12 @@ def main() -> int:
                    help="pista concreta (nombre en assets/musica, ruta o 'ninguna')")
     p.add_argument("--vol-musica", type=float, default=VOL_MUSICA,
                    help=f"volumen de la música (por defecto {VOL_MUSICA})")
+    p.add_argument("--voz", default=None,
+                   help=f"voz edge-tts del Short (por defecto {VOZ_VIDEO or VOZ}; "
+                        "vacío '' = usar el MP3 guardado)")
+    p.add_argument("--subtitulo-tamano", type=int, default=SUB_TAMANO,
+                   help=f"tamaño de los subtítulos en px (por defecto {SUB_TAMANO}; "
+                        "las líneas largas se encogen en horizontal, nunca se desbordan)")
     a = p.parse_args()
 
     fecha = a.fecha.strip() or datetime.now(TZ).date().isoformat()
@@ -786,7 +961,8 @@ def main() -> int:
                      vol_musica=a.vol_musica,
                      proveedor_fondo=a.proveedor_fondo,
                      consulta_fondo=a.consulta_fondo,
-                     estilo_fondo=a.estilo_fondo)
+                     estilo_fondo=a.estilo_fondo,
+                     voz=a.voz, subtitulo_tamano=a.subtitulo_tamano)
 
 
 if __name__ == "__main__":
