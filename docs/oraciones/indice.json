@@ -10,6 +10,16 @@
     "imagen": "oraciones/2027-01-02/noche.png"
   },
   {
+    "fecha": "2027-01-02",
+    "slot": "mañana",
+    "titulo": "Oración de la mañana",
+    "color": "#e8590c",
+    "texto": "Señor, te pedimos que bendigas los alimentos que llegaron hoy a nuestra mesa, y las manos que los prepararon. También te pedimos que nos hagas sensibles y solidarios con nuestros hermanos que no tienen, para que los compartamos con ellos. Amén.",
+    "autor": "Recopilación de Web católico de Javier",
+    "fuente": "https://webcatolicodejavier.org/bendiciones.html",
+    "imagen": "oraciones/2027-01-02/mañana.png"
+  },
+  {
     "fecha": "2027-01-01",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
