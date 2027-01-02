@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2027-01-01T20:18:49+00:00",
+ "actualizado": "2027-01-02T12:32:44+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -917,6 +917,16 @@
    "original": "Corrieron a dar la noticia a los discípulos",
    "explanation": "Hermano, comparte hoy la alegría de Cristo con alguien cercano. Llama por teléfono a un amigo triste, visítale en su casa y cuéntale una buena noticia que hayas vivido esta semana. Sé portador vivo de esperanza.",
    "referencia": "Mt 28, 8-15"
+  },
+  "2027-03-30": {
+   "fecha": "2027-03-30",
+   "tipo": "reto",
+   "temporada": "pascua",
+   "icon": "📣",
+   "title": "Anuncia",
+   "original": "Ve a decir a mis hermanos…",
+   "explanation": "Contacta hoy por teléfono o mensaje a un familiar o amigo que esté pasando por un mal momento. Cuéntale una alegría concreta que hayas vivido esta semana y escúchalo con atención durante diez minutos para transmitirle esperanza real.",
+   "referencia": "Jn 20, 11-18"
   }
  }
 }
