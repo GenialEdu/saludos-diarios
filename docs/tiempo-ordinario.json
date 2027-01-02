@@ -1,6 +1,6 @@
 {
  "inicio": "2026-11-26",
- "actualizado": "2027-01-02T12:32:44+00:00",
+ "actualizado": "2027-01-02T13:02:10+00:00",
  "retos": {
   "2026-12-04": {
    "tipo": "temporada",
@@ -927,6 +927,16 @@
    "original": "Ve a decir a mis hermanos…",
    "explanation": "Contacta hoy por teléfono o mensaje a un familiar o amigo que esté pasando por un mal momento. Cuéntale una alegría concreta que hayas vivido esta semana y escúchalo con atención durante diez minutos para transmitirle esperanza real.",
    "referencia": "Jn 20, 11-18"
+  },
+  "2027-03-31": {
+   "fecha": "2027-03-31",
+   "tipo": "reto",
+   "temporada": "pascua",
+   "icon": "🍞",
+   "title": "Comparte",
+   "original": "Quédate con nosotros, porque ya es tarde",
+   "explanation": "Invita hoy a comer a un vecino solitario o a un familiar alejado. Siéntate a la mesa con él, escúchalo con paciencia durante toda la cena y comparte el pan con alegría y cercanía genuina.",
+   "referencia": "Lc 24, 29"
   }
  }
 }
