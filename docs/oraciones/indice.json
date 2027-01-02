@@ -1,5 +1,15 @@
 [
   {
+    "fecha": "2027-01-02",
+    "slot": "noche",
+    "titulo": "Oración de la noche",
+    "color": "#312e81",
+    "texto": "Bendice, Señor, a cuantos hoy comemos este pan; bendice a cuantos lo prepararon y a cuantos no lo tendrán. Amén.",
+    "autor": "Recopilación de Web católico de Javier",
+    "fuente": "https://webcatolicodejavier.org/bendiciones.html",
+    "imagen": "oraciones/2027-01-02/noche.png"
+  },
+  {
     "fecha": "2027-01-01",
     "slot": "tarde",
     "titulo": "Oración de la tarde",
